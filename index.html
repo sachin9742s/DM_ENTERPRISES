@@ -2311,89 +2311,7 @@
   .hnew-stat{background:rgba(255,231,234,.07) !important; border-color:rgba(255,107,122,.18) !important}
 
 
-  /* ================= scroll / touch motion effects ================= */
-  body.fx-off .fx-layer, body.fx-off .fx-ripple{display:none !important}
-
-  /* 1. pour scroll — hero photo fills as you scroll */
-  .fx-pour{
-    position:absolute; inset:0; overflow:hidden; pointer-events:none; border-radius:inherit; z-index:0;
-  }
-  .fx-pour i{
-    position:absolute; left:0; right:0; bottom:0; height:0%;
-    background:linear-gradient(180deg, rgba(212,25,60,.42), rgba(143,0,26,.16));
-    transition:height .18s linear;
-  }
-  body.light .fx-pour i{background:linear-gradient(180deg, rgba(212,25,60,.22), rgba(255,107,122,.12))}
-
-  /* 2. touch ripple */
-  .fx-ripple{
-    position:fixed; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%;
-    border:1.6px solid rgba(255,107,122,.75); pointer-events:none; z-index:120;
-    animation:fxRip .62s cubic-bezier(.22,1,.36,1) forwards;
-  }
-  body.light .fx-ripple{border-color:rgba(143,0,26,.55)}
-  @keyframes fxRip{0%{transform:scale(.4); opacity:.9} 100%{transform:scale(6.5); opacity:0}}
-
-  /* 3. photo trail */
-  .fx-trail{
-    position:fixed; width:54px; height:54px; border-radius:14px; object-fit:cover; pointer-events:none;
-    z-index:119; opacity:.9; box-shadow:0 12px 26px -14px rgba(0,0,0,.9);
-    animation:fxTrail .78s ease-out forwards;
-  }
-  @keyframes fxTrail{0%{transform:scale(.7) rotate(-6deg); opacity:.95} 100%{transform:scale(1) rotate(4deg); opacity:0}}
-
-  /* 4. follow text — headline parallax on touch */
-  .hnew h1, .hnew .sub{will-change:transform; transition:transform .25s cubic-bezier(.22,1,.36,1)}
-
-  /* 5. sunset scroll — glow intensity follows scroll */
-  .fx-sun{
-    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0;
-    background:radial-gradient(70% 40% at 50% 0%, rgba(212,25,60,.35) 0%, rgba(212,25,60,0) 65%);
-    transition:opacity .2s linear;
-  }
-
-  /* 6. liquid glass sheen on cards */
-  .fx-glass{position:relative; overflow:hidden}
-  .fx-glass::after{
-    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-    background:linear-gradient(120deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 68%, rgba(255,255,255,.12) 100%);
-    opacity:.5;
-  }
-
-
-  /* ================= effect 2: WAVES ================= */
-  .fx-wavewrap{position:absolute; inset:0; overflow:hidden; border-radius:inherit; pointer-events:none; z-index:0}
-  .fx-wavewrap svg{position:absolute; left:-50%; bottom:-6px; width:200%; height:70px; opacity:.5}
-  .fx-wavewrap svg path{fill:none; stroke:#FF6B7A; stroke-width:1.4}
-  .fx-wavewrap .w2{animation:waveShift 9s linear infinite; opacity:.45}
-  .fx-wavewrap .w3{animation:waveShift 14s linear infinite reverse; opacity:.3}
-  @keyframes waveShift{from{transform:translateX(0)} to{transform:translateX(50%)}}
-
-  .fx-water{animation:waterShimmer 6s ease-in-out infinite}
-  @keyframes waterShimmer{
-    0%{filter:url(#waterFx) blur(0px)}
-    50%{filter:url(#waterFx) blur(.4px)}
-    100%{filter:url(#waterFx) blur(0px)}
-  }
-
-  /* touch ripple on water */
-  .fx-waveripple{
-    position:fixed; width:20px; height:20px; margin:-10px 0 0 -10px; border-radius:50%;
-    border:2px solid rgba(255,107,122,.85); pointer-events:none; z-index:121;
-    animation:waveRip .9s cubic-bezier(.22,1,.36,1) forwards;
-  }
-  @keyframes waveRip{
-    0%{transform:scale(.3); opacity:.95}
-    55%{transform:scale(5.5); opacity:.35}
-    100%{transform:scale(9); opacity:0}
-  }
-  body.light .fx-waveripple{border-color:rgba(143,0,26,.6)}
-
 </style>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#2B010B">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <div class="shell">
@@ -2604,7 +2522,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v92.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v93.0</footer>
 </div>
 
 <div id="login">
@@ -2648,12 +2566,7 @@
   </div>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="waterFx" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence id="waterTurb" type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="3" result="n"/>
-    <feDisplacementMap id="waterDisp" in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="inkEdge">
     <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="2" seed="7" result="noise"/>
@@ -3010,11 +2923,6 @@
           <span class="st-val" id="stModeVal">Customer</span>
           <svg class="st-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
         </button>
-        <div class="st-row">
-          <span class="st-ico"><svg viewBox="0 0 24 24"><path d="M4 12c3-5 6 5 9 0s5-4 7 0"/></svg></span>
-          <span class="st-label">Motion effects<small>Scroll pour, touch ripple, photo trail</small></span>
-          <label class="st-sw"><input type="checkbox" id="setFX" checked><i></i></label>
-        </div>
         <button class="st-row" type="button" id="stKit">
           <span class="st-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="5" rx="2.5"/><rect x="3.5" y="14" width="10" height="4" rx="2"/></svg></span>
           <span class="st-label">Button kit<small>30 micro-interaction buttons</small></span>
@@ -5265,12 +5173,6 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     $("kitBox").classList.remove("show");
     document.body.style.overflow = "";
   });
-  if ($("setFX")){
-    $("setFX").checked = (localStorage.getItem("ss_fx") !== "0");
-    $("setFX").addEventListener("change", function(){
-      if (window.ssSetFX) window.ssSetFX(this.checked);
-    });
-  }
   var kitRow = $("stKit");
   if (kitRow) kitRow.addEventListener("click", function(){
     if (typeof closeSettings === "function") closeSettings();
@@ -5279,195 +5181,6 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 })();
 
 
-/* ---------- scroll / touch motion effects ---------- */
-(function(){
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  var FX = {
-    on: localStorage.getItem("ss_fx") !== "0",
-    last: 0, lastX: 0, lastY: 0
-  };
-  window.ssFX = FX;
-  if (!FX.on) document.body.classList.add("fx-off");
-
-  function addLayer(){
-    var hero = document.querySelector(".hero.hnew");
-    if (!hero) return;
-    if (!hero.querySelector(".fx-pour")){
-      var p = document.createElement("div");
-      p.className = "fx-pour";
-      p.innerHTML = "<i></i>";
-      hero.insertBefore(p, hero.firstChild);
-      hero.classList.add("fx-glass");
-    }
-    if (!document.querySelector(".fx-sun")){
-      var s = document.createElement("div");
-      s.className = "fx-sun";
-      document.body.appendChild(s);
-    }
-  }
-  setTimeout(addLayer, 120);
-
-  /* scroll: pour + sunset */
-  function onScroll(){
-    if (!FX.on) return;
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var hero = document.querySelector(".hero.hnew");
-    if (hero){
-      var pour = hero.querySelector(".fx-pour i");
-      if (pour){
-        var h = hero.getBoundingClientRect().height || 1;
-        var p = Math.max(0, Math.min(1, y / (h * 1.4)));
-        pour.style.height = (p * 100) + "%";
-      }
-    }
-    var sun = document.querySelector(".fx-sun");
-    if (sun) sun.style.opacity = Math.min(.85, y / 900);
-  }
-  window.addEventListener("scroll", onScroll, {passive:true});
-  setTimeout(onScroll, 300);
-
-  /* touch: ripple + photo trail + headline follow */
-  var TRAIL_IMGS = [];
-  function loadTrail(){
-    try {
-      var names = Object.keys(window.IMG || {}).slice(0, 6);
-      TRAIL_IMGS = names.map(function(n){ return window.IMG[n]; }).filter(Boolean);
-    } catch(e){}
-  }
-  setTimeout(loadTrail, 600);
-
-  function ripple(x, y){
-    if (!FX.on) return;
-    var r = document.createElement("span");
-    r.className = "fx-ripple";
-    r.style.left = x + "px"; r.style.top = y + "px";
-    document.body.appendChild(r);
-    setTimeout(function(){ r.remove(); }, 640);
-  }
-  function trail(x, y){
-    if (!FX.on || !TRAIL_IMGS.length) return;
-    var now = Date.now();
-    if (now - FX.last < 90) return;
-    FX.last = now;
-    var img = document.createElement("img");
-    img.className = "fx-trail";
-    img.src = TRAIL_IMGS[Math.floor(Math.random() * TRAIL_IMGS.length)];
-    img.style.left = (x - 27) + "px";
-    img.style.top = (y - 27) + "px";
-    document.body.appendChild(img);
-    setTimeout(function(){ img.remove(); }, 800);
-  }
-  function follow(x){
-    var hero = document.querySelector(".hero.hnew h1");
-    if (!hero || !FX.on) return;
-    var off = ((x / window.innerWidth) - .5) * 10;
-    hero.style.transform = "translateX(" + off.toFixed(1) + "px)";
-  }
-
-  document.addEventListener("touchstart", function(e){
-    var t = e.touches[0]; if (!t) return;
-    ripple(t.clientX, t.clientY);
-    follow(t.clientX);
-  }, {passive:true});
-
-  document.addEventListener("touchmove", function(e){
-    var t = e.touches[0]; if (!t) return;
-    trail(t.clientX, t.clientY);
-  }, {passive:true});
-
-  document.addEventListener("click", function(e){
-    if (e.pointerType === "mouse") ripple(e.clientX, e.clientY);
-  });
-
-  /* expose toggle */
-  window.ssSetFX = function(on){
-    FX.on = !!on;
-    document.body.classList.toggle("fx-off", !FX.on);
-    try { localStorage.setItem("ss_fx", FX.on ? "1" : "0"); } catch(e){}
-  };
-})();
-
-
-/* ---------- effect 2: WAVES ---------- */
-(function(){
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  var turb = null, disp = null, t0 = 0, raf = null, burst = 0;
-
-  function ensureWave(){
-    var hero = document.querySelector(".hero.hnew");
-    if (!hero) return;
-    if (!hero.querySelector(".fx-wavewrap")){
-      var w = document.createElement("div");
-      w.className = "fx-wavewrap";
-      w.innerHTML =
-        '<svg viewBox="0 0 400 70" preserveAspectRatio="none">' +
-        '<path class="w1" d="M0 40 Q 50 20 100 40 T 200 40 T 300 40 T 400 40"/>' +
-        '<path class="w2" d="M0 52 Q 50 34 100 52 T 200 52 T 300 52 T 400 52"/>' +
-        '<path class="w3" d="M0 26 Q 50 10 100 26 T 200 26 T 300 26 T 400 26"/>' +
-        '</svg>';
-      hero.insertBefore(w, hero.firstChild);
-    }
-    var img = hero.querySelector(".hnew-feat img");
-    if (img && !img.classList.contains("fx-water")) img.classList.add("fx-water");
-    turb = document.getElementById("waterTurb");
-    disp = document.getElementById("waterDisp");
-  }
-  setTimeout(ensureWave, 200);
-
-  function loop(ts){
-    if (!t0) t0 = ts;
-    var t = (ts - t0) / 1000;
-    if (turb){
-      var f = 0.012 + Math.sin(t * 0.6) * 0.004;
-      var g = 0.02 + Math.cos(t * 0.45) * 0.006;
-      turb.setAttribute("baseFrequency", f.toFixed(4) + " " + g.toFixed(4));
-    }
-    if (disp){
-      var base = 5 + Math.sin(t * 1.1) * 2;
-      if (burst > 0){ base += burst * 12; burst *= 0.92; if (burst < 0.02) burst = 0; }
-      disp.setAttribute("scale", base.toFixed(2));
-    }
-    raf = requestAnimationFrame(loop);
-  }
-  if (document.body.classList.contains("fx-off") === false) raf = requestAnimationFrame(loop);
-  var origSet = window.ssSetFX;
-  window.ssSetFX = function(on){
-    if (origSet) origSet(on);
-    if (!on && raf){ cancelAnimationFrame(raf); raf = null; }
-    if (on && !raf){ t0 = 0; raf = requestAnimationFrame(loop); }
-  };
-
-  function waterRipple(x, y){
-    if (document.body.classList.contains("fx-off")) return;
-    for (var i = 0; i < 2; i++){
-      (function(i){
-        setTimeout(function(){
-          var r = document.createElement("span");
-          r.className = "fx-waveripple";
-          r.style.left = x + "px"; r.style.top = y + "px";
-          document.body.appendChild(r);
-          setTimeout(function(){ r.remove(); }, 950);
-        }, i * 130);
-      })(i);
-    }
-    burst = Math.min(1.6, burst + 1);
-  }
-
-  document.addEventListener("touchstart", function(e){
-    var t = e.touches[0]; if (!t) return;
-    waterRipple(t.clientX, t.clientY);
-  }, {passive:true});
-  document.addEventListener("click", function(e){ waterRipple(e.clientX, e.clientY); });
-})();
-
-</script>
-
-<script>
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
-}
 </script>
 </body>
 </html>
