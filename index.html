@@ -3580,6 +3580,83 @@
   input[type="search"]::-webkit-search-cancel-button,
   input[type="search"]::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none}
 
+
+  /* ================= OTP verify experience ================= */
+  .bb-otp{display:flex; gap:9px; justify-content:center; margin:16px 0 8px; position:relative; min-height:56px}
+  .bb-otp input{
+    width:48px; height:56px; border-radius:14px; text-align:center; font-size:22px; font-weight:700;
+    background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.16); color:#FFF4E6; outline:none;
+    transition:transform .5s cubic-bezier(.22,1,.36,1), background .3s, border-color .3s, color .3s, box-shadow .3s;
+  }
+  .bb-otp input:focus{border-color:#FF6B00; box-shadow:0 0 0 3px rgba(255,107,0,.16)}
+  .bb-otp.spin input{
+    position:absolute; left:50%; top:50%; margin:-28px 0 0 -24px;
+    transform:rotate(calc(var(--i) * 60deg)) translateY(-52px) rotate(calc(var(--i) * -60deg));
+    border-color:rgba(74,222,128,.5);
+  }
+  .bb-otp.spin{animation:otpSpin 2.4s linear infinite}
+  @keyframes otpSpin{to{transform:rotate(360deg)}}
+  .bb-otp.ok input{background:rgba(74,222,128,.18); border-color:rgba(74,222,128,.7); color:#4ADE80}
+
+  .bb-paste{
+    display:flex; align-items:center; gap:10px; width:100%; padding:11px 12px; margin:6px 0 14px; cursor:pointer;
+    border-radius:14px; background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.14); font:inherit; text-align:left;
+  }
+  .bp-ic{width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:rgba(74,222,128,.16); flex-shrink:0}
+  .bp-ic svg{width:14px; height:14px; stroke:#4ADE80; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .bp-txt{flex:1; font-size:10.5px; color:#C9A98F}
+  .bp-txt b{color:#FFF4E6; font-weight:700}
+  .bp-go{width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.10); display:grid; place-items:center}
+  .bp-go svg{width:11px; height:11px; stroke:#FFF4E6; fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+
+  .bb-ok{display:none; text-align:center; padding-top:6px}
+  .bb-ok.show{display:block; animation:okIn .45s cubic-bezier(.22,1,.36,1)}
+  @keyframes okIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+  .bb-ok-ic{
+    width:88px; height:88px; border-radius:26px; margin:6px auto 14px; display:grid; place-items:center; position:relative;
+    background:rgba(74,222,128,.12); border:1px solid rgba(74,222,128,.35);
+  }
+  .bb-ok-ic::before{content:""; position:absolute; inset:-10px; border-radius:32px; border:1px dashed rgba(74,222,128,.35); animation:okOrbit 9s linear infinite}
+  @keyframes okOrbit{to{transform:rotate(360deg)}}
+  .bb-ok-ic svg{width:42px; height:42px; stroke:#4ADE80; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .bb-ok-badge{position:absolute; left:50%; top:50%; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%;
+    background:radial-gradient(circle, rgba(74,222,128,.28), rgba(74,222,128,0) 70%); pointer-events:none; display:none}
+  .bb-ok-sec{display:inline-flex; align-items:center; gap:6px; margin:0 0 10px; padding:5px 11px; border-radius:99px;
+    background:rgba(74,222,128,.14); border:1px solid rgba(74,222,128,.32); color:#4ADE80; font-size:9.5px; font-weight:700}
+  .bb-ok-sec svg{width:12px; height:12px; stroke:#4ADE80; fill:none; stroke-width:2}
+  .bb-ok h1{font-size:20px; margin:0 0 4px; color:#FFF4E6}
+  .bb-ok .bb-note{color:#C9A98F; font-size:11px; margin:0 0 16px}
+
+  body.light .bb-otp input{background:#fff; border-color:rgba(62,7,23,.16); color:#1A0B10}
+  body.light .bb-paste{background:#fff; border-color:rgba(62,7,23,.12)}
+  body.light .bp-txt{color:#8A6B57}
+  body.light .bp-txt b{color:#1A0B10}
+  body.light .bb-ok h1{color:#1A0B10}
+
+
+  /* OTP on the light login card */
+  .bb-otp input{
+    background:#FFFFFF !important; border:1.5px solid #E6D9CC !important; color:#2B010B !important;
+    -webkit-text-fill-color:#2B010B !important;
+  }
+  .bb-otp input:focus{border-color:#8A1338 !important; box-shadow:0 0 0 3px rgba(138,19,56,.12) !important}
+  .bb-paste{background:#FFFFFF !important; border:1.5px solid #E6D9CC !important}
+  .bp-txt{color:#8A6B57 !important}
+  .bp-txt b{color:#2B010B !important}
+  .bp-go{background:#F3E7D8 !important}
+  .bp-go svg{stroke:#8A1338 !important}
+  .bb-ok h1{color:#2B010B !important}
+  .bb-ok .bb-note{color:#8A6B57 !important}
+  .bb-ok-sec{background:#EAF9EF !important; border-color:#B7E9C8 !important; color:#1B8F4D !important}
+  .bb-ok-sec svg{stroke:#1B8F4D !important}
+  .bb-ok-ic{background:#EAF9EF !important; border-color:#B7E9C8 !important}
+  .bb-ok-ic svg{stroke:#1B8F4D !important}
+  .bb-ok-ic::before{border-color:rgba(27,143,77,.35) !important}
+
+  /* verified panel heading must be dark on the cream card */
+  #bbOk h1, #bbOk .bb-ok h1, .bb-ok.show h1{color:#2B010B !important}
+  #bbOk .bb-note{color:#8A6B57 !important}
+
 </style>
 </head>
 <body>
@@ -3994,12 +4071,28 @@
       <p class="bb-note">We sent a 6 digit OTP to <b id="bbNum">+91</b></p>
       <div class="bb-otp" id="bbOtp"></div>
       <p class="bb-demo" id="bbDemo"></p>
+      <button class="bb-paste" id="bbPaste" type="button">
+        <span class="bp-ic"><svg viewBox="0 0 24 24"><rect x="8" y="3.5" width="11" height="14" rx="2"/><path d="M5 7.5v11A2 2 0 0 0 7 20.5h8"/></svg></span>
+        <span class="bp-txt"><b id="bbPasteCode">Code</b> is your verification code</span>
+        <span class="bp-go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
       <button class="bb-btn" id="bbVerify" type="button">Verify &amp; continue</button>
       <div class="bb-row">
         <button class="bb-link" id="bbResend" type="button">Resend OTP</button>
         <button class="bb-link" id="bbBack" type="button">Change number</button>
       </div>
       <p class="bb-status" id="bbStatus2"></p>
+
+      <div class="bb-ok" id="bbOk">
+        <div class="bb-ok-badge"><span class="bb-ok-dot"></span></div>
+        <div class="bb-ok-ic">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+        </div>
+        <p class="bb-ok-sec"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg> Verified and secure</p>
+        <h1>Verified successfully</h1>
+        <p class="bb-note">Your number has been verified.</p>
+        <button class="bb-btn" id="bbOkGo" type="button">Continue</button>
+      </div>
     </div>
   </div>
 </div>
@@ -5969,6 +6062,8 @@ function animateMoney(el, to){
     tries = 0;
     $("bbNum").textContent = "+91 " + mobile;
     $("bbDemo").innerHTML = "Demo mode — OTP: <b>" + code + "</b> · valid 3 minutes";
+    var pcEl = $("bbPasteCode"); if (pcEl) pcEl.textContent = code;
+    var pcBtn = $("bbPaste"); if (pcBtn) pcBtn.style.display = "flex";
     startTimer();
     var first = $("bbOtp").querySelector("input");
     if (first) setTimeout(function(){ first.focus(); }, 120);
@@ -5983,6 +6078,21 @@ function animateMoney(el, to){
   });
   $("bbResend").addEventListener("click", function(){ if (sendOtp()) st("bbStatus2", "OTP sent again", true); });
   $("bbBack").addEventListener("click", function(){ showStep(1); });
+  /* paste chip: shows the demo code and fills it in one tap */
+  function paintPaste(){
+    var el = $("bbPasteCode");
+    if (el) el.textContent = code || "------";
+    var pc = $("bbPaste");
+    if (pc) pc.style.display = code ? "flex" : "none";
+  }
+  if ($("bbPaste")) $("bbPaste").addEventListener("click", function(){
+    if (!code) return;
+    var inputs = $("bbOtp").querySelectorAll("input");
+    for (var i = 0; i < inputs.length; i++) inputs[i].value = code[i] || "";
+    if (inputs[0]) inputs[0].focus();
+    st("bbStatus2", "Code filled — tap Verify");
+  });
+
   $("bbVerify").addEventListener("click", function(){
     if (!code){ st("bbStatus2", "Please request a new OTP"); return; }
     if (Date.now() > expires){ st("bbStatus2", "OTP expired — tap Resend"); return; }
@@ -5992,15 +6102,43 @@ function animateMoney(el, to){
     if (v !== code){ tries++; st("bbStatus2", "Wrong OTP · " + (MAX_TRIES - tries) + " attempts left"); return; }
     code = null;
     st("bbStatus2", "Verified ✓", true);
-    startSession(mobile, PROF.name || "");
-    if (!PROF.phone){ PROF.phone = mobile; saveProf(); }
-    showSigning(function(){
-      $("login").classList.remove("show");
-      document.body.style.overflow = "";
-      paintCust();
-      toast("Welcome ✓");
-      if (!PROF.locked && !PROF.addr) setTimeout(openSetup, 400);
-    });
+
+    /* video-style verify animation: digits spin into a ring, turn green, then success panel */
+    var otp = $("bbOtp");
+    var inputs = otp.querySelectorAll("input");
+    Array.prototype.forEach.call(inputs, function(inp, i){ inp.style.setProperty("--i", i); inp.disabled = true; });
+    otp.classList.add("spin");
+    setTimeout(function(){ otp.classList.add("ok"); }, 900);
+    setTimeout(function(){
+      otp.classList.remove("spin");
+      otp.style.display = "none";
+      var v = $("bbOk");
+      if (v) v.classList.add("show");
+      /* hide the OTP inputs / buttons behind the success panel */
+      ["bbDemo","bbPaste","bbVerify"].forEach(function(id){ var e = $(id); if (e) e.style.display = "none"; });
+      var rowEl = document.querySelector("#bbStep2 .bb-row"); if (rowEl) rowEl.style.display = "none";
+      var noteEl = document.querySelector("#bbStep2 .bb-note"); if (noteEl) noteEl.style.display = "none";
+      var st2 = $("bbStatus2"); if (st2) st2.style.display = "none";
+      var badge = document.querySelector(".bb-ok-badge"); if (badge) badge.style.display = "block";
+    }, 1900);
+
+    function finish(){
+      startSession(mobile, PROF.name || "");
+      if (!PROF.phone){ PROF.phone = mobile; saveProf(); }
+      showSigning(function(){
+        $("login").classList.remove("show");
+        document.body.style.overflow = "";
+        paintCust();
+        toast("Welcome ✓");
+        if (!PROF.locked && !PROF.addr) setTimeout(openSetup, 400);
+      });
+    }
+    window.__otpFinish = finish;
+    setTimeout(finish, 4600);
+  });
+
+  if ($("bbOkGo")) $("bbOkGo").addEventListener("click", function(){
+    if (window.__otpFinish) window.__otpFinish();
   });
 
   $("bbGuest").addEventListener("click", function(){
