@@ -2518,6 +2518,100 @@
   body.light .gl-slide .sl-track-txt{color:#8A6B75}
 
 
+
+  /* ================= status card + quick actions ================= */
+  .qa-top{margin:0 0 12px}
+  .st-card{
+    display:flex; align-items:center; gap:11px; padding:12px 14px; border-radius:18px;
+    background:linear-gradient(158deg, rgba(255,231,234,.08), rgba(255,231,234,.03));
+    border:1px solid rgba(255,107,122,.16);
+  }
+  .st-ic{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:rgba(212,25,60,.18); border:1px solid rgba(255,107,122,.28); flex-shrink:0}
+  .st-ic svg{width:16px; height:16px; stroke:#FF6B7A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .st-mid{flex:1; min-width:0}
+  .st-mid b{display:block; font-size:12.5px; font-weight:700; color:#FFE7EA}
+  .st-mid span{display:flex; align-items:center; gap:5px; font-size:9.5px; color:#C9929B; margin-top:2px}
+  .st-mid span i{width:5px; height:5px; border-radius:50%; background:#4ADE80; display:inline-block}
+  .st-pill{font-size:9.5px; font-weight:700; padding:6px 10px; border-radius:99px; background:rgba(74,222,128,.14); color:#4ADE80; border:1px solid rgba(74,222,128,.3)}
+
+  .qa-wrap{margin:0 0 14px}
+  .qa-head{display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 9px}
+  .qa-head h3{margin:0; font-size:13.5px; font-weight:700; color:#FFE7EA}
+  .qa-head span{font-size:9px; color:#C9929B}
+  .qa-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .qa-big{
+    grid-column:1 / -1; display:flex; align-items:center; gap:12px; padding:15px 16px; border-radius:18px; cursor:pointer; font:inherit;
+    background:linear-gradient(120deg,#8F001A,#D4193C 70%,#FF6B7A); border:0; color:#fff; text-align:left;
+    box-shadow:0 14px 30px -18px rgba(212,25,60,.9);
+  }
+  .qa-big-txt{flex:1; min-width:0}
+  .qa-big-txt b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.01em}
+  .qa-big-txt small{display:block; font-size:10px; color:rgba(255,255,255,.82); margin-top:3px}
+  .qa-arrow{width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.18); display:grid; place-items:center; flex-shrink:0}
+  .qa-arrow svg{width:16px; height:16px; stroke:#fff; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+  .qa-sm{
+    display:flex; align-items:center; gap:9px; padding:12px; border-radius:16px; cursor:pointer; font:inherit; text-align:left;
+    background:linear-gradient(158deg, rgba(255,231,234,.07), rgba(255,231,234,.025));
+    border:1px solid rgba(255,107,122,.14); color:#FFE7EA;
+  }
+  .qa-ic{width:30px; height:30px; border-radius:10px; display:grid; place-items:center; background:rgba(212,25,60,.16); border:1px solid rgba(255,107,122,.24); flex-shrink:0}
+  .qa-ic svg{width:15px; height:15px; stroke:#FF6B7A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .qa-t{flex:1; min-width:0}
+  .qa-t b{display:block; font-size:11.5px; font-weight:700}
+  .qa-t small{display:block; font-size:8.5px; color:#C9929B; margin-top:2px}
+  .qa-chev{width:13px; height:13px; stroke:#C9929B; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0}
+  .qa-big:active,.qa-sm:active{transform:scale(.98)}
+
+  /* ================= order confirmed ================= */
+  .ordsheet{text-align:center}
+  .ord-tick{
+    width:64px; height:64px; border-radius:50%; margin:6px auto 12px; display:grid; place-items:center;
+    background:rgba(74,222,128,.16); border:1px solid rgba(74,222,128,.35);
+    animation:ordPop .5s cubic-bezier(.34,1.4,.5,1) both;
+  }
+  .ord-tick svg{width:30px; height:30px; stroke:#4ADE80; fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+  @keyframes ordPop{0%{transform:scale(.6); opacity:0} 60%{transform:scale(1.08)} 100%{transform:scale(1); opacity:1}}
+  .ordsheet h2{margin:0 0 4px; font-size:19px}
+  .ord-sub{margin:0 0 16px; font-size:11px; color:var(--muted)}
+  .ord-list{text-align:left; margin-bottom:12px; max-height:150px; overflow-y:auto}
+  .ord-row{display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.06); font-size:11.5px; color:#FFE7EA}
+  .ord-row:last-child{border-bottom:0}
+  .ord-row span{color:#C9929B}
+  .ord-total{display:flex; justify-content:space-between; align-items:baseline; padding:12px 14px; border-radius:14px;
+    background:rgba(212,25,60,.12); border:1px solid rgba(255,107,122,.26); margin-bottom:14px}
+  .ord-total span{font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#C9929B; font-weight:700}
+  .ord-total b{font-size:19px; font-weight:800; color:#FF6B7A}
+  .ord-btn{
+    width:100%; height:50px; border:0; border-radius:14px; cursor:pointer; font:inherit; font-size:13.5px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; gap:8px; color:#04160C;
+    background:linear-gradient(160deg,#25D366,#128C4A); box-shadow:0 14px 30px -16px rgba(37,211,102,.9);
+  }
+  .ord-btn svg{width:17px; height:17px; stroke:#04160C; fill:none; stroke-width:2}
+  .ord-close{width:100%; margin-top:8px; background:transparent; border:0; color:#C9929B; font:inherit; font-size:11.5px; padding:10px; cursor:pointer}
+
+  /* 3D theme toggle */
+  .t3d{display:flex; align-items:center; gap:12px; margin:6px 0 14px}
+  .t3d-sw{
+    position:relative; width:78px; height:38px; border-radius:999px; cursor:pointer; border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(160deg,#2B010B,#540012); box-shadow:inset 0 3px 8px rgba(0,0,0,.6), inset 0 -1px 0 rgba(255,255,255,.08);
+  }
+  .t3d-sw i{
+    position:absolute; left:4px; top:4px; width:30px; height:30px; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #FFD9A0, #F0A93C 60%, #B26A0E);
+    box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .3s cubic-bezier(.22,1,.36,1), background .3s;
+  }
+  .t3d-sw.night{background:linear-gradient(160deg,#1B2340,#0B1024)}
+  .t3d-sw.night i{transform:translateX(40px); background:radial-gradient(circle at 32% 28%, #E8ECFF, #98A6D8 60%, #4A5578)}
+  .t3d-lbl{font-size:12px; font-weight:700; color:#FFE7EA}
+
+  body.light .st-card, body.light .qa-sm{background:#fff !important; border-color:rgba(143,0,26,.10) !important}
+  body.light .st-mid b, body.light .qa-t b, body.light .qa-head h3, body.light .t3d-lbl{color:#1A1013 !important}
+  body.light .st-mid span, body.light .qa-t small, body.light .qa-head span{color:#8A6B75 !important}
+  body.light .st-ic, body.light .qa-ic{background:#FFE1E5 !important; border-color:#FFC2CA !important}
+  body.light .st-ic svg, body.light .qa-ic svg{stroke:#8F001A !important}
+  body.light .ord-row{color:#1A1013 !important}
+
 </style>
 </head>
 <body>
@@ -2536,6 +2630,42 @@
 
 
   <div class="catrow" id="homeCats" data-page="home"></div>
+
+  <div class="qa-top" data-page="home">
+    <div class="st-card">
+      <span class="st-ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
+      <div class="st-mid">
+        <b>Shop open</b>
+        <span><i></i>All systems online · 10 AM – 8 PM</span>
+      </div>
+      <span class="st-pill" id="stPill">48 items</span>
+    </div>
+  </div>
+
+  <div class="qa-wrap" data-page="home">
+    <div class="qa-head"><h3>Quick actions</h3><span id="qaSee">See all</span></div>
+    <div class="qa-grid">
+      <button class="qa-big" id="qaBrowse" type="button">
+        <span class="qa-big-txt"><b>Browse items</b><small>48 products · priced by weight</small></span>
+        <span class="qa-arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+      <button class="qa-sm" id="qaCart" type="button">
+        <span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
+        <span class="qa-t"><b>Cart</b><small>Bill &amp; booking</small></span>
+        <svg class="qa-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button class="qa-sm" id="qaDash" type="button">
+        <span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M4 18V9"/><path d="M10 18V5"/><path d="M16 18v-6"/><path d="M22 18V3"/></svg></span>
+        <span class="qa-t"><b>Dashboard</b><small>Sales overview</small></span>
+        <svg class="qa-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button class="qa-sm" id="qaShop" type="button">
+        <span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5h16V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg></span>
+        <span class="qa-t"><b>Shop</b><small>Call · WhatsApp</small></span>
+        <svg class="qa-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
 
   <section class="hero hnew" data-page="home">
     <div class="hnew-grid">
@@ -2801,7 +2931,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v110.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v111.0</footer>
 </div>
 
 <div id="login">
@@ -3081,6 +3211,21 @@
       <button class="ow-btn danger" id="owDelete" type="button">Delete item</button>
       <button class="ow-btn" id="owSave" type="button">Save item</button>
     </div>
+  </div>
+</div>
+
+<div class="overlay" id="ordBox">
+  <div class="sheet ordsheet">
+    <div class="ord-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <h2>Order confirmed</h2>
+    <p class="ord-sub">Your booking is ready to send on WhatsApp</p>
+    <div class="ord-list" id="ordList"></div>
+    <div class="ord-total"><span>Total</span><b id="ordTotal">₹0</b></div>
+    <button class="ord-btn" id="ordGo" type="button">
+      <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.4-4.6A8.4 8.4 0 1 1 20.5 11.6z"/></svg>
+      Open WhatsApp
+    </button>
+    <button class="ord-close" id="ordClose" type="button">Close</button>
   </div>
 </div>
 
@@ -5801,6 +5946,64 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   }
 })();
 
+
+
+/* ---------- status card, quick actions, order confirm ---------- */
+(function(){
+  function paintStatus(){
+    var p = $("stPill");
+    if (p) p.textContent = ITEMS.length + " items";
+  }
+  setTimeout(paintStatus, 500);
+
+  function go(fn){ try { fn(); } catch(e){} }
+  if ($("qaBrowse")) $("qaBrowse").addEventListener("click", function(){ showPage("items"); });
+  if ($("qaCart")) $("qaCart").addEventListener("click", function(){ showPage("cart"); });
+  if ($("qaDash")) $("qaDash").addEventListener("click", function(){ showPage("dashboard"); });
+  if ($("qaShop")) $("qaShop").addEventListener("click", function(){ showPage("shop"); });
+  if ($("qaSee")) $("qaSee").addEventListener("click", function(){ showPage("items"); });
+
+  /* order confirmed sheet — shown before WhatsApp opens */
+  function openOrd(){
+    if (!bill || !bill.length){ toast("Bill is empty — add an item"); return false; }
+    var list = $("ordList"), tot = 0;
+    if (list){
+      list.innerHTML = bill.map(function(l){
+        var amt = l.rate * l.qty; tot += amt;
+        return '<div class="ord-row"><span>' + l.name + ' · ' + l.w + ' × ' + num(l.qty) + '</span><b>' + money(amt) + '</b></div>';
+      }).join("");
+    }
+    if ($("ordTotal")) $("ordTotal").textContent = money(tot);
+    $("ordBox").classList.add("show");
+    document.body.style.overflow = "hidden";
+    return true;
+  }
+  window.ssOpenOrd = openOrd;
+
+  if ($("ordClose")) $("ordClose").addEventListener("click", function(){
+    $("ordBox").classList.remove("show");
+    document.body.style.overflow = "";
+  });
+  if ($("ordGo")) $("ordGo").addEventListener("click", function(){
+    $("ordBox").classList.remove("show");
+    document.body.style.overflow = "";
+    setTimeout(function(){ try { openWhatsApp(); } catch(e){} }, 200);
+  });
+  var ob = $("ordBox");
+  if (ob) ob.addEventListener("click", function(e){
+    if (e.target === ob){ ob.classList.remove("show"); document.body.style.overflow = ""; }
+  });
+
+  /* the cart send button now shows the confirm animation first */
+  var sendBtn = $("wa");
+  if (sendBtn){
+    sendBtn.addEventListener("click", function(e){
+      if (!bill || !bill.length) return;
+      e.preventDefault(); e.stopPropagation();
+      openOrd();
+    }, true);
+  }
+})();
 
 </script>
 </body>
