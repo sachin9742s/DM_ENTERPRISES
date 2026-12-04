@@ -3023,6 +3023,55 @@
   body.light .lnav.lgnav button.on{color:#8F001A !important}
   body.light .lnav.lgnav button.on svg{stroke:#8F001A !important}
 
+
+  /* ================= order status (placed / not placed) ================= */
+  .stsheet{position:relative; text-align:center; overflow:hidden}
+  .stg{
+    position:absolute; left:50%; top:-40px; width:220px; height:220px; margin-left:-110px; border-radius:50%;
+    background:radial-gradient(circle, rgba(74,222,128,.55) 0%, rgba(74,222,128,.18) 45%, rgba(74,222,128,0) 70%);
+    opacity:0; transform:scale(.6); transition:opacity .5s, transform .6s cubic-bezier(.22,1,.36,1); pointer-events:none;
+  }
+  .stsheet.ok .stg{opacity:1; transform:scale(1)}
+  .stsheet.bad .stg{background:radial-gradient(circle, rgba(255,107,122,.5) 0%, rgba(255,107,122,.16) 45%, rgba(255,107,122,0) 70%)}
+  .sttick{
+    position:relative; width:58px; height:58px; border-radius:50%; margin:2px auto 12px; display:grid; place-items:center;
+    background:rgba(255,107,122,.16); border:1px solid rgba(255,107,122,.34); transition:background .35s, border-color .35s, transform .35s;
+  }
+  .sttick svg{width:26px; height:26px; stroke:#FF6B7A; fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; transition:stroke .35s}
+  .stsheet.ok .sttick{background:rgba(74,222,128,.18); border-color:rgba(74,222,128,.42); transform:scale(1.06)}
+  .stsheet.ok .sttick svg{stroke:#4ADE80}
+  .stsheet h2{margin:0 0 4px; font-size:18px}
+  .st-sub{margin:0 0 14px; font-size:11px; color:var(--muted)}
+  .st-rows{text-align:left; margin-bottom:14px}
+  .st-rows:empty{display:none}
+  .st-row{display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.06); font-size:11.5px; color:#FFF5E1}
+  .st-row:last-child{border-bottom:0}
+  .st-row span{color:#C9A98F}
+  .st-yes{
+    width:100%; height:48px; border:0; border-radius:14px; cursor:pointer; font:inherit; font-size:13px; font-weight:800; color:#04160C;
+    background:linear-gradient(160deg,#25D366,#128C4A); box-shadow:0 14px 28px -16px rgba(37,211,102,.9); margin-bottom:8px;
+  }
+  .st-no{
+    width:100%; height:44px; border-radius:13px; cursor:pointer; font:inherit; font-size:12px; font-weight:700; color:#FFB0BA;
+    background:rgba(212,25,60,.14); border:1px solid rgba(212,25,60,.4);
+  }
+  .st-done{
+    width:100%; height:46px; border:0; border-radius:13px; cursor:pointer; font:inherit; font-size:13px; font-weight:700;
+    background:rgba(255,245,225,.10); border:1px solid rgba(255,245,225,.18); color:#FFF5E1;
+  }
+  body.light .st-row{color:#2B010B !important}
+  body.light .st-row span{color:#8A6B4F !important}
+  body.light .st-done{background:#FFF1D8 !important; color:#8F001A !important; border-color:#E8CFA6 !important}
+
+  /* bottom status pill on cart */
+  .ord-status{
+    display:flex; align-items:center; gap:9px; padding:11px 14px; border-radius:14px; margin:0 0 12px;
+    background:rgba(74,222,128,.12); border:1px solid rgba(74,222,128,.32); color:#4ADE80; font-size:11.5px; font-weight:700;
+  }
+  .ord-status.bad{background:rgba(255,107,122,.12); border-color:rgba(255,107,122,.32); color:#FF6B7A}
+  .ord-status svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0}
+  .ord-status small{display:block; font-size:9px; font-weight:600; color:#C9A98F; margin-top:1px}
+
 </style>
 </head>
 <body>
@@ -3344,6 +3393,8 @@
     <div class="totalbox" id="totalBox" style="display:none">
       <span>Total</span><b id="total">₹0</b>
     </div>
+    <div class="ord-status" id="ordStatus" style="display:none"></div>
+
     <button class="gl confirm-gl" id="ordBtn" type="button" style="display:none">
       <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
       <span class="gl-lbl">Confirm your order</span>
@@ -3369,7 +3420,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v134.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v136.0</footer>
 </div>
 
 <div id="login">
@@ -3666,6 +3717,21 @@
       <button class="ow-btn danger" id="owDelete" type="button">Delete item</button>
       <button class="ow-btn" id="owSave" type="button">Save item</button>
     </div>
+  </div>
+</div>
+
+<div class="overlay" id="stBox">
+  <div class="sheet stsheet">
+    <div class="stg" id="stGlow"></div>
+    <div class="sttick" id="stTick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <h2 id="stTitle">Order placed?</h2>
+    <p class="st-sub" id="stSub">Did you send the booking on WhatsApp?</p>
+
+    <div class="st-rows" id="stRows"></div>
+
+    <button class="st-yes" id="stYes" type="button">Yes, I sent it</button>
+    <button class="st-no" id="stNo" type="button">No, not sent</button>
+    <button class="st-done" id="stDone" type="button" style="display:none">Done</button>
   </div>
 </div>
 
@@ -4304,6 +4370,8 @@ function openWhatsApp(){
   }
   function done(){ document.removeEventListener("visibilitychange", onHide); window.removeEventListener("blur", onHide); }
   function stillHere(){ return !left && !document.hidden && document.visibilityState === "visible"; }
+
+  try { if (window.__waPending) window.__waPending(); } catch(e){}
 
   /* 1) app scheme (works in most browsers + WebView APK) */
   window.__waTarget = appUrl;
@@ -6567,6 +6635,93 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       document.body.appendChild(a); a.click(); a.remove();
     } catch(e){ toast("Could not open WhatsApp"); }
   });
+})();
+
+
+/* ---------- order placed / not placed after WhatsApp ---------- */
+(function(){
+  var KEY = "ss_last_order";
+  var pending = false;
+
+  function readLast(){ try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){ return null; } }
+  function saveLast(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+
+  function money2(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+
+  function paintCartStatus(){
+    var box = $("ordStatus");
+    if (!box) return;
+    var last = readLast();
+    if (!last || !last.status){ box.style.display = "none"; return; }
+    box.style.display = "flex";
+    box.className = "ord-status" + (last.status === "placed" ? "" : " bad");
+    var icon = last.status === "placed"
+      ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'
+      : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>';
+    var txt = last.status === "placed" ? "Order placed" : "Item not placed";
+    box.innerHTML = icon + '<span>' + txt + '<small>' + (last.total ? money2(last.total) : "") + (last.time ? " · " + last.time : "") + '</small></span>';
+  }
+
+  function showQuestion(){
+    var box = $("stBox");
+    if (!box) return;
+    box.classList.add("show");
+    document.body.style.overflow = "hidden";
+    var sheet = box.querySelector(".stsheet");
+    sheet.classList.remove("ok", "bad");
+    $("stTitle").textContent = "Order placed?";
+    $("stSub").textContent = "Did you send the booking on WhatsApp?";
+    $("stRows").innerHTML = "";
+    $("stYes").style.display = "block";
+    $("stNo").style.display = "block";
+    $("stDone").style.display = "none";
+  }
+
+  function showResult(ok){
+    var sheet = $("stBox").querySelector(".stsheet");
+    sheet.classList.remove("ok", "bad");
+    sheet.classList.add(ok ? "ok" : "bad");
+    var tot = 0; try { bill.forEach(function(l){ tot += l.rate * l.qty; }); } catch(e){}
+    var now = new Date();
+    var tstr = now.toLocaleDateString("en-IN", { day:"numeric", month:"short" }) + " · " + now.toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit" });
+    $("stTitle").textContent = ok ? "Order placed" : "Item not placed";
+    $("stSub").textContent = ok ? "Your booking was sent on WhatsApp" : "You came back without sending — the shop did not get this order";
+    $("stRows").innerHTML =
+      '<div class="st-row"><span>Items</span><b>' + (bill ? bill.length : 0) + '</b></div>' +
+      '<div class="st-row"><span>Total</span><b>' + money2(tot) + '</b></div>' +
+      '<div class="st-row"><span>Time</span><b>' + tstr + '</b></div>';
+    $("stYes").style.display = "none";
+    $("stNo").style.display = "none";
+    $("stDone").style.display = "block";
+    saveLast({ status: ok ? "placed" : "not", total: tot, time: tstr });
+    paintCartStatus();
+    if (ok && bill && bill.length){
+      setTimeout(function(){
+        bill = []; save(); try { renderGrid(); } catch(e){}
+        if (typeof renderBill === "function") renderBill();
+        if (typeof watchCards === "function") watchCards();
+      }, 900);
+    }
+  }
+
+  if ($("stYes")) $("stYes").addEventListener("click", function(){ showResult(true); });
+  if ($("stNo")) $("stNo").addEventListener("click", function(){ showResult(false); });
+  if ($("stDone")) $("stDone").addEventListener("click", function(){
+    $("stBox").classList.remove("show");
+    document.body.style.overflow = "";
+  });
+
+  /* when the user comes back from WhatsApp, ask them */
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible" && pending){
+      pending = false;
+      setTimeout(showQuestion, 500);
+    }
+  });
+  window.__waPending = function(){ pending = true; };
+
+  paintCartStatus();
+  setInterval(paintCartStatus, 2000);
 })();
 
 </script>
