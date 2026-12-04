@@ -3450,6 +3450,97 @@
   body.light .mic.listening{background:#FFE3D0}
   body.light .wave{color:#8A1338}
 
+
+  /* ================= editorial home (dry-fruits store) ================= */
+  .hero2{position:relative; border-radius:24px; overflow:hidden; margin:0 0 16px; min-height:330px; display:flex; align-items:flex-end}
+  .h2-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0}
+  .h2-ov{position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(10,8,6,.30) 0%, rgba(10,8,6,.62) 46%, rgba(10,8,6,.92) 100%),
+               radial-gradient(70% 60% at 80% 20%, rgba(255,140,60,.22), transparent 60%)}
+  .h2-top{position:relative; z-index:2; padding:18px 18px 20px; width:100%}
+  .h2-eyebrow{margin:0 0 4px; font-size:8.5px; letter-spacing:.26em; text-transform:uppercase; color:#F6E7D3; font-weight:800; opacity:.9}
+  .h2-title{
+    margin:0; font-family:"Playfair Display", Georgia, serif; font-weight:900; font-size:64px; line-height:.86;
+    letter-spacing:-.03em; color:#FFF4E6; text-shadow:0 6px 26px rgba(0,0,0,.45);
+  }
+  .h2-sub{margin:10px 0 6px; font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:#FFB07A; font-weight:800}
+  .h2-desc{margin:0 0 14px; font-size:11px; line-height:1.55; color:rgba(255,244,230,.78); max-width:250px}
+  .h2-row{display:flex; align-items:center; gap:10px}
+  .h2-cta{
+    display:flex; align-items:center; gap:8px; padding:13px 18px; border-radius:999px; cursor:pointer; font:inherit;
+    font-size:12.5px; font-weight:800; color:#1A0B10; border:0;
+    background:linear-gradient(150deg,#FFE9C9,#FFD39B);
+    box-shadow:0 12px 26px -14px rgba(255,180,90,.9);
+  }
+  .h2-cta svg{width:15px; height:15px; stroke:#1A0B10; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .h2-story{display:flex; align-items:center; gap:7px; background:none; border:0; color:#FFF4E6; font:inherit; font-size:11.5px; font-weight:600; cursor:pointer}
+  .h2-play{width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,244,230,.5); display:grid; place-items:center}
+  .h2-play svg{width:10px; height:10px; stroke:#FFF4E6; fill:#FFF4E6; stroke-width:0}
+  .h2-badge{
+    position:absolute; right:12px; bottom:74px; z-index:3; display:flex; align-items:center; gap:8px;
+    padding:9px 11px; border-radius:14px; background:rgba(20,12,6,.62); border:1px solid rgba(255,244,230,.22);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); max-width:172px;
+  }
+  .h2-badge svg{width:16px; height:16px; stroke:#FFB07A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0}
+  .h2-badge b{display:block; font-size:9.5px; color:#FFF4E6; font-weight:800}
+  .h2-badge span{display:block; font-size:8px; color:rgba(255,244,230,.66); margin-top:1px}
+
+  /* categories */
+  .cats{margin:0 0 18px}
+  .cats-head, .feat-head{display:flex; align-items:flex-end; justify-content:space-between; margin:0 2px 10px}
+  .cats-head span, .feat-head span{display:block; font-size:8.5px; letter-spacing:.22em; text-transform:uppercase; color:#C9A48F; font-weight:800; margin-bottom:2px}
+  .cats-head h2, .feat-head h2{margin:0; font-family:"Playfair Display", Georgia, serif; font-size:19px; letter-spacing:-.01em; color:#FFF4E6}
+  .cats-all{background:none; border:0; color:#FFB07A; font:inherit; font-size:10.5px; font-weight:700; cursor:pointer; padding:4px 0}
+  .cats-row{display:flex; gap:9px; overflow-x:auto; padding-bottom:3px; scrollbar-width:none}
+  .cats-row::-webkit-scrollbar{display:none}
+  .cat-card{
+    position:relative; flex:0 0 104px; height:104px; border-radius:16px; overflow:hidden; cursor:pointer; padding:0; border:1px solid rgba(255,244,230,.14);
+  }
+  .cat-card img{width:100%; height:100%; object-fit:cover}
+  .cat-card .cc-ov{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.78) 100%)}
+  .cat-card .cc-lb{position:absolute; left:8px; bottom:8px; right:26px; font-size:9.5px; font-weight:800; color:#fff; text-align:left; text-transform:uppercase; letter-spacing:.04em; line-height:1.2}
+  .cat-card .cc-ar{position:absolute; right:7px; bottom:7px; width:18px; height:18px; border-radius:50%; background:rgba(255,255,255,.92); display:grid; place-items:center}
+  .cat-card .cc-ar svg{width:10px; height:10px; stroke:#1A0B10; fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+
+  /* featured */
+  .feat{margin:0 0 18px}
+  .feat-row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .fp{position:relative; border-radius:16px; overflow:hidden; background:rgba(255,244,230,.05); border:1px solid rgba(255,244,230,.12); padding:8px 8px 10px}
+  .fp-imgwrap{position:relative; border-radius:12px; overflow:hidden; background:#fff; aspect-ratio:1/1}
+  .fp-imgwrap img{width:100%; height:100%; object-fit:contain; padding:6px}
+  .fp-heart{position:absolute; top:6px; right:6px; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,.92); border:0; display:grid; place-items:center; cursor:pointer; padding:0}
+  .fp-heart svg{width:13px; height:13px; stroke:#8A1338; fill:none; stroke-width:2}
+  .fp-heart.on svg{fill:#E64A00; stroke:#E64A00}
+  .fp-name{margin:8px 0 1px; font-size:11px; font-weight:700; color:#FFF4E6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .fp-wt{margin:0 0 6px; font-size:9px; color:#C9A48F}
+  .fp-row{display:flex; align-items:center; gap:6px}
+  .fp-price{font-size:13px; font-weight:800; color:#FFB07A}
+  .fp-mrp{font-size:9.5px; color:#9A8A7E; text-decoration:line-through}
+  .fp-off{font-size:8px; font-weight:800; color:#FFB07A; background:rgba(255,107,0,.16); border:1px solid rgba(255,107,0,.3); padding:2px 5px; border-radius:5px}
+  .fp-add{margin-left:auto; width:28px; height:28px; border-radius:50%; border:0; background:linear-gradient(150deg,#FFE9C9,#FFD39B); display:grid; place-items:center; cursor:pointer; flex-shrink:0}
+  .fp-add svg{width:14px; height:14px; stroke:#1A0B10; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+
+  /* trust strip */
+  .trust{display:flex; gap:6px; padding:12px 6px; border-radius:16px; margin:0 0 16px;
+    background:rgba(255,244,230,.05); border:1px solid rgba(255,244,230,.10)}
+  .trust-i{flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center}
+  .trust-i svg{width:17px; height:17px; stroke:#FFB07A; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  .trust-i span{font-size:7px; line-height:1.25; letter-spacing:.02em; color:#C9A48F; font-weight:700; text-transform:uppercase}
+
+  /* light mode */
+  body.light .h2-title{color:#FFF4E6}
+  body.light .cats-head h2, body.light .feat-head h2{color:#3E0717 !important}
+  body.light .cats-head span, body.light .feat-head span{color:#8A5A48 !important}
+  body.light .cats-all{color:#8A1338 !important}
+  body.light .fp{background:#fff !important; border-color:rgba(62,7,23,.10) !important}
+  body.light .fp-name{color:#1A0B10 !important}
+  body.light .fp-wt{color:#8A6B57 !important}
+  body.light .fp-price{color:#8A1338 !important}
+  body.light .fp-off{color:#8A1338 !important; background:#FFF1E3 !important; border-color:#E8CFA6 !important}
+  body.light .trust{background:#fff !important; border-color:rgba(62,7,23,.10) !important}
+  body.light .trust-i svg{stroke:#8A1338 !important}
+  body.light .trust-i span{color:#6B4636 !important}
+
 </style>
 </head>
 <body>
@@ -3517,44 +3608,52 @@
     </div>
   </div>
 
-  <section class="hero hnew" data-page="home">
-    <div class="hnew-grid">
-      <div class="hnew-left">
-        <p class="eyebrow">Peenya · Bengaluru</p>
-        <h1>Fresh dry fruits,<br>seeds &amp; spices.</h1>
-        <p class="sub">48 items · priced by weight</p>
-        <button class="hnew-btn" id="goItems2" type="button">Explore products
+  <section class="hero2" data-page="home">
+    <img class="h2-img" id="h2Img" alt="">
+    <div class="h2-ov"></div>
+    <div class="h2-top">
+      <p class="h2-eyebrow">Premium &amp; natural</p>
+      <h1 class="h2-title">DRY<br>FRUITS</h1>
+      <p class="h2-sub">NATURE'S POWER SNACK</p>
+      <p class="h2-desc">Handpicked, packed fresh at our Peenya shop — priced by weight, delivered the same day.</p>
+      <div class="h2-row">
+        <button class="h2-cta" id="goItems2" type="button">Shop dry fruits
           <svg viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
         </button>
+        <button class="h2-story" id="h2Story" type="button">
+          <span class="h2-play"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
+          Our shop
+        </button>
       </div>
-      <button class="hnew-feat" id="hnewFeat" type="button">
-        <img id="hnewImg" alt="">
-        <span class="hf-tag">BEST</span>
-        <span class="hf-name" id="hnewName">BADAM</span>
-        <span class="hf-price" id="hnewPrice">₹76.50</span>
-      </button>
     </div>
-    <div class="hnew-foot">
-      <div class="stat hnew-stat">
-        <b id="heroTotal">₹0</b>
-        <span id="heroItems">no items in bill</span>
-      </div>
+    <div class="h2-badge">
+      <svg viewBox="0 0 24 24"><path d="M12 3c4 2 6 5 6 9a6 6 0 0 1-12 0c0-4 2-7 6-9z"/><path d="M12 9v6"/></svg>
+      <div><b>Fresh harvest</b><span>100% natural · grade-A</span></div>
     </div>
   </section>
 
-  <div class="hstats" data-page="home">
-    <div class="hstat">
-      <span class="hs-ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
-      <span class="hs-t"><small>Items</small><b id="hsItems">48</b></span>
+  <div class="cats" data-page="home">
+    <div class="cats-head">
+      <div><span>Explore</span><h2>OUR CATEGORIES</h2></div>
+      <button class="cats-all" id="catsAll" type="button">All items →</button>
     </div>
-    <div class="hstat">
-      <span class="hs-ic"><svg viewBox="0 0 24 24"><path d="M4 18V9"/><path d="M10 18V5"/><path d="M16 18v-6"/><path d="M22 18V3"/></svg></span>
-      <span class="hs-t"><small>Today</small><b id="hsToday">₹0</b></span>
+    <div class="cats-row" id="catsRow"></div>
+  </div>
+
+  <div class="feat" data-page="home">
+    <div class="feat-head">
+      <div><span>Best sellers</span><h2>FEATURED PRODUCTS</h2></div>
+      <button class="cats-all" id="featAll" type="button">View all →</button>
     </div>
-    <div class="hstat">
-      <span class="hs-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-      <span class="hs-t"><small>Delivery</small><b>30 min</b></span>
-    </div>
+    <div class="feat-row" id="featRow"></div>
+  </div>
+
+  <div class="trust" data-page="home">
+    <div class="trust-i"><svg viewBox="0 0 24 24"><path d="M12 3c4 2 6 5 6 9a6 6 0 0 1-12 0c0-4 2-7 6-9z"/></svg><span>100%<br>natural</span></div>
+    <div class="trust-i"><svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-3-5 3z"/></svg><span>No added<br>preservatives</span></div>
+    <div class="trust-i"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><span>Premium<br>quality</span></div>
+    <div class="trust-i"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10h3l2 3v4h-5z"/></svg><span>Secure<br>packaging</span></div>
+    <div class="trust-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.2"/><path d="M5 20c1.2-3.2 3.8-4.6 7-4.6s5.8 1.4 7 4.6"/></svg><span>Trusted by<br>customers</span></div>
   </div>
 
   <div class="marq" data-page="home">
@@ -3800,7 +3899,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v151.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v154.0</footer>
 </div>
 
 <div id="login">
@@ -4615,9 +4714,9 @@ function renderBill(){
   var n = bill.length;
   $("billCount").textContent = n ? n + (n === 1 ? " item" : " items") : "no items";
   animateMoney($("total"), total);
-  animateMoney($("heroTotal"), total);
-  $("heroItems").textContent = n ? (n + (n === 1 ? " item" : " items")) : "no items";
-  $("heroBar").style.width = n ? Math.min(100, n * 20) + "%" : "0%";
+  if ($("heroTotal")) animateMoney($("heroTotal"), total);
+  if ($("heroItems")) $("heroItems").textContent = n ? (n + (n === 1 ? " item" : " items")) : "no items";
+  if ($("heroBar")) $("heroBar").style.width = n ? Math.min(100, n * 20) + "%" : "0%";
   $("totalBox").style.display = n ? "flex" : "none";
   $("share").style.display = n ? "block" : "none";
   var ob2 = $("ordBtn");
@@ -7240,6 +7339,77 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   }
 
   mic.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); startVoice(); });
+})();
+
+
+/* ---------- editorial home: hero photo, categories, featured ---------- */
+(function(){
+  function pickImg(names){
+    for (var i=0;i<names.length;i++){ if (window.IMG && IMG[names[i]]) return IMG[names[i]]; }
+    return "";
+  }
+  /* hero photo */
+  var h2 = $("h2Img");
+  if (h2){ h2.src = pickImg(["W320","BADAM","W240","GRAPES"]); }
+
+  /* categories */
+  var row = $("catsRow");
+  if (row && typeof CATS !== "undefined"){
+    var cats = CATS.filter(function(c){ return c.id !== "all"; });
+    row.innerHTML = cats.map(function(c){
+      var img = pickImg(ITEMS.filter(function(it){ return catOf(it.name) === c.id; }).map(function(it){ return it.name; }));
+      return '<button class="cat-card" type="button" data-cat="' + c.id + '">' +
+             (img ? '<img src="' + img + '" alt="">' : '') +
+             '<span class="cc-ov"></span><span class="cc-lb">' + c.label + '</span>' +
+             '<span class="cc-ar"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></button>';
+    }).join("");
+    row.querySelectorAll(".cat-card").forEach(function(b){
+      b.addEventListener("click", function(){
+        try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
+        showPage("items");
+      });
+    });
+  }
+  if ($("catsAll")) $("catsAll").addEventListener("click", function(){ try{ activeCat="all"; renderChipsBar(); renderGrid(); }catch(e){} showPage("items"); });
+  if ($("featAll")) $("featAll").addEventListener("click", function(){ showPage("items"); });
+  if ($("h2Story")) $("h2Story").addEventListener("click", function(){ showPage("shop"); });
+
+  /* featured products — biggest pack price + real saving vs smallest pack */
+  var fr = $("featRow");
+  if (fr){
+    var picks = ["BADAM","W320","SALTED PISTA","WALNUT"];
+    var list = picks.map(function(n){ return ITEMS.filter(function(it){ return it.name === n; })[0]; }).filter(Boolean);
+    fr.innerHTML = list.map(function(it){
+      var small = it.p.find(function(v){ return v !== null && v !== undefined; });
+      var big = 0, bigW = "";
+      for (var i = it.p.length - 1; i >= 0; i--){ if (it.p[i]) { big = it.p[i]; bigW = W[i]; break; } }
+      var smallW = W[it.p.indexOf(small)];
+      function grams(w){ var n = parseFloat(w) || 0; return /kg/i.test(w) ? n * 1000 : n; }
+      var perKgSmall = small * (1000 / grams(smallW));
+      var perKgBig = big * (1000 / grams(bigW));
+      var save = perKgSmall > 0 ? Math.round((1 - perKgBig / perKgSmall) * 100) : 0;
+      var img = (window.IMG && IMG[it.name]) || "";
+      return '<div class="fp">' +
+        '<div class="fp-imgwrap">' + (img ? '<img src="' + img + '" alt="">' : '') +
+          '<button class="fp-heart" type="button" data-fav="' + it.name + '"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg></button>' +
+        '</div>' +
+        '<p class="fp-name">' + it.name + '</p>' +
+        '<p class="fp-wt">' + bigW + ' pack</p>' +
+        '<div class="fp-row"><span class="fp-price">' + money(big) + '</span>' +
+          (save > 0 ? '<span class="fp-off">SAVE ' + save + '%</span>' : '') +
+          '<button class="fp-add" type="button" data-add="' + it.name + '"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>' +
+        '</div></div>';
+    }).join("");
+    fr.querySelectorAll("[data-add]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var it = ITEMS.filter(function(x){ return x.name === b.dataset.add; })[0];
+        if (it) { try { openItem(it); } catch(e){} }
+      });
+    });
+    fr.querySelectorAll("[data-fav]").forEach(function(b){
+      b.addEventListener("click", function(){ b.classList.toggle("on"); });
+    });
+  }
 })();
 
 </script>
