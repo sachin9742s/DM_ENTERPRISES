@@ -2740,6 +2740,98 @@
   body.light .ord-mini-btn{background:#fff !important; border-color:rgba(0,0,0,.10) !important}
   body.light .ord-mini-btn svg{stroke:#5A6478 !important}
 
+
+  /* ================= new home screen ================= */
+  .hs-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 18px}
+  .hs-loc{
+    display:flex; align-items:center; gap:7px; padding:10px 14px; border-radius:999px; cursor:pointer; font:inherit;
+    background:linear-gradient(160deg, rgba(255,231,234,.10), rgba(255,231,234,.04));
+    border:1px solid rgba(255,107,122,.18); color:#FFE7EA; font-size:11.5px; font-weight:600;
+  }
+  .hs-loc svg{width:15px; height:15px; stroke:#FF6B7A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .hs-loc .hs-chev{width:12px; height:12px; stroke:#C9929B; stroke-width:2.2}
+  .hs-av{
+    width:42px; height:42px; border-radius:50%; border:2px solid rgba(255,107,122,.4); cursor:pointer; padding:0;
+    background:linear-gradient(150deg,#FFD98A,#D4193C); color:#2B010B; font-size:14px; font-weight:800;
+    display:grid; place-items:center; overflow:hidden; flex-shrink:0;
+  }
+  .hs-av img{width:100%; height:100%; object-fit:cover}
+
+  .hs-greet{margin:0 0 16px}
+  .hs-date{margin:0 0 6px; font-size:10.5px; color:#C9929B; font-weight:600; letter-spacing:.02em}
+  .hs-hello{margin:0; font-size:26px; line-height:1.16; font-weight:800; color:#FFE7EA; letter-spacing:-.025em}
+
+  .hs-card{
+    padding:16px; border-radius:22px; margin:0 0 16px;
+    background:linear-gradient(160deg, rgba(255,231,234,.09), rgba(255,231,234,.035));
+    border:1px solid rgba(255,107,122,.18);
+  }
+  .hs-card h2{margin:0 0 4px; font-size:16px; font-weight:700; color:#FFE7EA}
+  .hs-card-sub{margin:0 0 12px; font-size:11px; color:#C9929B; line-height:1.45}
+  .hs-ask{position:relative; margin-bottom:12px}
+  .hs-ask input{
+    width:100%; padding:14px 90px 14px 14px; border-radius:14px; font:inherit; font-size:12.5px; color:#FFE7EA;
+    background:rgba(0,0,0,.22); border:1px solid rgba(255,107,122,.16); outline:none;
+  }
+  .hs-ask input::placeholder{color:#8E6A73}
+  .hs-plus{
+    position:absolute; left:10px; bottom:-46px; width:30px; height:30px; border-radius:50%; cursor:pointer;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16); color:#FFE7EA; display:none;
+  }
+  .hs-ai{
+    position:absolute; right:8px; top:50%; transform:translateY(-50%); display:flex; align-items:center; gap:5px;
+    padding:7px 10px; border-radius:9px; border:1px solid rgba(255,107,122,.28); background:rgba(212,25,60,.16);
+    color:#FFB0BA; font:inherit; font-size:9.5px; font-weight:700; cursor:pointer;
+  }
+  .hs-ai svg{width:12px; height:12px; stroke:#FFB0BA; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  .hs-cta{
+    width:100%; height:48px; border:0; border-radius:14px; cursor:pointer; font:inherit; font-size:13.5px; font-weight:700;
+    color:#fff; background:linear-gradient(160deg,#D4193C,#8F001A);
+    box-shadow:0 14px 28px -16px rgba(212,25,60,.9), inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .hs-cta:active{transform:scale(.985)}
+
+  .hs-pop{margin:0 0 16px}
+  .hs-pop-head{display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 10px}
+  .hs-pop-head h3{margin:0; font-size:15px; font-weight:700; color:#FFE7EA}
+  .hs-pop-head span{font-size:10px; color:#C9929B; font-weight:600}
+  .hs-chips{display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none}
+  .hs-chips::-webkit-scrollbar{display:none}
+  .hs-chip{
+    flex:0 0 auto; display:flex; align-items:center; gap:7px; padding:11px 15px; border-radius:999px; cursor:pointer; font:inherit;
+    background:linear-gradient(160deg, rgba(255,231,234,.09), rgba(255,231,234,.035));
+    border:1px solid rgba(255,107,122,.18); color:#FFE7EA; font-size:12px; font-weight:600;
+  }
+  .hs-chip svg{width:15px; height:15px; stroke:#FF6B7A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .hs-chip:active{transform:scale(.97)}
+
+  .hs-next-card{
+    display:flex; align-items:center; gap:11px; padding:10px; border-radius:20px;
+    background:linear-gradient(160deg, rgba(255,231,234,.09), rgba(255,231,234,.035));
+    border:1px solid rgba(255,107,122,.18);
+  }
+  .hs-next-card img{width:58px; height:58px; border-radius:14px; object-fit:contain; background:#fff; flex-shrink:0}
+  .hs-next-mid{flex:1; min-width:0}
+  .hs-next-pill{display:inline-block; font-size:8.5px; font-weight:700; padding:4px 8px; border-radius:99px; background:rgba(212,25,60,.18); color:#FFB0BA; margin-bottom:5px}
+  .hs-next-mid b{display:block; font-size:12.5px; font-weight:700; color:#FFE7EA; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hs-next-sub{display:flex; align-items:center; gap:4px; font-size:9.5px; color:#C9929B; margin-top:3px}
+  .hs-next-sub svg{width:11px; height:11px; stroke:#C9929B; fill:none; stroke-width:1.9}
+  .hs-next-btn{
+    flex-shrink:0; padding:9px 16px; border-radius:999px; cursor:pointer; font:inherit; font-size:11px; font-weight:700;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); color:#FFE7EA;
+  }
+
+  /* light */
+  body.light .hs-loc, body.light .hs-card, body.light .hs-chip, body.light .hs-next-card{
+    background:#fff !important; border-color:rgba(143,0,26,.10) !important; color:#1A1013 !important;
+  }
+  body.light .hs-hello, body.light .hs-card h2, body.light .hs-pop-head h3, body.light .hs-next-mid b{color:#1A1013 !important}
+  body.light .hs-date, body.light .hs-card-sub, body.light .hs-pop-head span, body.light .hs-next-sub{color:#8A6B75 !important}
+  body.light .hs-ask input{background:#F6F0F1 !important; border-color:rgba(143,0,26,.10) !important; color:#1A1013 !important}
+  body.light .hs-cta{background:linear-gradient(160deg,#D4193C,#8F001A) !important; color:#fff !important}
+  body.light .hs-chip svg, body.light .hs-loc svg{stroke:#8F001A !important}
+  body.light .hs-next-btn{background:#FFE1E5 !important; color:#8F001A !important; border-color:#FFC2CA !important}
+
 </style>
 </head>
 <body>
@@ -2759,39 +2851,51 @@
 
   <div class="catrow" id="homeCats" data-page="home"></div>
 
-  <div class="qa-top" data-page="home">
-    <div class="st-card">
-      <span class="st-ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
-      <div class="st-mid">
-        <b>Shop open</b>
-        <span><i></i>All systems online · 10 AM – 8 PM</span>
-      </div>
-      <span class="st-pill" id="stPill">48 items</span>
-    </div>
+  <div class="hs-top" data-page="home">
+    <button class="hs-loc" id="hsLocBtn" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span id="hsLoc">Peenya, Bengaluru</span>
+      <svg class="hs-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <button class="hs-av" id="hsAvatar" type="button" aria-label="Profile"><span id="hsAvTxt">R</span></button>
   </div>
 
-  <div class="qa-wrap" data-page="home">
-    <div class="qa-head"><h3>Quick actions</h3><span id="qaSee">See all</span></div>
-    <div class="qa-grid">
-      <button class="qa-big" id="qaBrowse" type="button">
-        <span class="qa-big-txt"><b>Browse items</b><small>48 products · priced by weight</small></span>
-        <span class="qa-arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+  <div class="hs-greet" data-page="home">
+    <p class="hs-date" id="hsDate">Today</p>
+    <h1 class="hs-hello" id="hsHello">Good morning, Ramesh</h1>
+  </div>
+
+  <div class="hs-card" data-page="home">
+    <h2>Need anything today?</h2>
+    <p class="hs-card-sub">Tell us what you need and we'll pack it fresh</p>
+    <div class="hs-ask">
+      <input id="hsAsk" type="text" placeholder="e.g. 250g badam, 100g jeera…" autocomplete="off">
+      <button class="hs-plus" id="hsPlus" type="button" aria-label="Add">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
       </button>
-      <button class="qa-sm" id="qaCart" type="button">
-        <span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
-        <span class="qa-t"><b>Cart</b><small>Bill &amp; booking</small></span>
-        <svg class="qa-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      <button class="hs-ai" id="hsAi" type="button">
+        <svg viewBox="0 0 24 24"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/></svg>
+        Ask shop
       </button>
-      <button class="qa-sm" id="qaDash" type="button">
-        <span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M4 18V9"/><path d="M10 18V5"/><path d="M16 18v-6"/><path d="M22 18V3"/></svg></span>
-        <span class="qa-t"><b>Dashboard</b><small>Sales overview</small></span>
-        <svg class="qa-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-      </button>
-      <button class="qa-sm" id="qaShop" type="button">
-        <span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5h16V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg></span>
-        <span class="qa-t"><b>Shop</b><small>Call · WhatsApp</small></span>
-        <svg class="qa-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-      </button>
+    </div>
+    <button class="hs-cta" id="hsCta" type="button">Browse items</button>
+  </div>
+
+  <div class="hs-pop" data-page="home">
+    <div class="hs-pop-head"><h3>Popular categories</h3><span id="hsSeeAll">See all</span></div>
+    <div class="hs-chips" id="hsChips"></div>
+  </div>
+
+  <div class="hs-next" data-page="home" id="hsNext" style="display:none">
+    <div class="hs-pop-head"><h3>Your last bill</h3></div>
+    <div class="hs-next-card">
+      <img id="hsNextImg" alt="">
+      <div class="hs-next-mid">
+        <span class="hs-next-pill" id="hsNextDate">Today</span>
+        <b id="hsNextTitle">2 items</b>
+        <span class="hs-next-sub"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="hsNextAddr">Peenya</span></span>
+      </div>
+      <button class="hs-next-btn" id="hsNextView" type="button">View</button>
     </div>
   </div>
 
@@ -3074,7 +3178,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v123.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v124.0</footer>
 </div>
 
 <div id="login">
@@ -6231,6 +6335,100 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
   var ordBtn = $("ordBtn");
   if (ordBtn) ordBtn.addEventListener("click", function(){ openOrd(); });
+})();
+
+
+/* ---------- new home screen logic ---------- */
+(function(){
+  function greet(){
+    var d = new Date();
+    var hh = d.getHours();
+    var g = hh < 12 ? "Good morning" : hh < 17 ? "Good afternoon" : "Good evening";
+    var nm = (typeof PROF !== "undefined" && PROF.name) ? PROF.name.split(" ")[0] : "there";
+    var el = $("hsHello"); if (el) el.textContent = g + ", " + nm;
+    var dt = $("hsDate");
+    if (dt) dt.textContent = d.toLocaleDateString("en-IN", { weekday:"short", day:"numeric", month:"short" });
+  }
+  function paintLoc(){
+    var el = $("hsLoc");
+    if (!el) return;
+    if (typeof PROF !== "undefined" && PROF.addr){
+      var parts = PROF.addr.split(",");
+      el.textContent = parts.slice(-2).join(",").replace(/\s*\d{6}\s*$/,"").trim() || PROF.addr;
+    } else el.textContent = "Set your location";
+  }
+  function paintAvatar(){
+    var box = $("hsAvatar");
+    if (!box) return;
+    if (typeof PROF !== "undefined" && PROF.photo){
+      box.innerHTML = '<img src="' + PROF.photo + '" alt="">';
+    } else {
+      var nm = (typeof PROF !== "undefined" && PROF.name) ? PROF.name.trim() : "R";
+      box.innerHTML = '<span id="hsAvTxt">' + (nm[0] || "R").toUpperCase() + '</span>';
+    }
+  }
+  function paintChips(){
+    var box = $("hsChips"); if (!box) return;
+    var cats = (typeof CATS !== "undefined" ? CATS : []).filter(function(c){ return c.id !== "all"; });
+    box.innerHTML = cats.map(function(c){
+      return '<button class="hs-chip" type="button" data-cat="' + c.id + '"><svg viewBox="0 0 24 24">' + c.icon + '</svg>' + c.label + '</button>';
+    }).join("");
+    box.querySelectorAll(".hs-chip").forEach(function(b){
+      b.addEventListener("click", function(){
+        try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
+        showPage("items");
+      });
+    });
+  }
+  function paintNext(){
+    var card = $("hsNext");
+    if (!card) return;
+    var n = 0, tot = 0;
+    try { n = bill.length; bill.forEach(function(l){ tot += l.rate * l.qty; }); } catch(e){}
+    if (!n){ card.style.display = "none"; return; }
+    card.style.display = "block";
+    if ($("hsNextTitle")) $("hsNextTitle").textContent = n + (n === 1 ? " item" : " items") + " · " + money(tot);
+    if ($("hsNextDate")) $("hsNextDate").textContent = "Today · " + new Date().toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit" });
+    if ($("hsNextAddr")) $("hsNextAddr").textContent = (typeof PROF !== "undefined" && PROF.addr) ? PROF.addr.split(",")[1] || "Peenya" : "Peenya";
+    var img = $("hsNextImg");
+    if (img && bill[0]){
+      var nm = bill[0].name;
+      if (window.IMG && IMG[nm]) img.src = IMG[nm];
+    }
+  }
+
+  greet(); paintLoc(); paintAvatar(); paintChips(); paintNext();
+  setInterval(paintNext, 1500);
+  setTimeout(function(){ greet(); paintLoc(); paintAvatar(); }, 900);
+
+  if ($("hsAvatar")) $("hsAvatar").addEventListener("click", function(){ showPage("profile"); });
+  if ($("hsLocBtn")) $("hsLocBtn").addEventListener("click", function(){ if (typeof openSetup === "function") openSetup(); });
+  if ($("hsCta")) $("hsCta").addEventListener("click", function(){ showPage("items"); });
+  if ($("hsSeeAll")) $("hsSeeAll").addEventListener("click", function(){ showPage("items"); });
+  if ($("hsNextView")) $("hsNextView").addEventListener("click", function(){ showPage("cart"); });
+
+  /* ask box -> live search in items */
+  if ($("hsAsk")) $("hsAsk").addEventListener("keydown", function(e){
+    if (e.key === "Enter"){
+      var v = this.value.trim();
+      if (!v) return;
+      showPage("items");
+      setTimeout(function(){
+        var q = $("q");
+        if (q){ q.value = v; q.dispatchEvent(new Event("input")); try { renderGrid(); } catch(err){} }
+      }, 240);
+    }
+  });
+  if ($("hsAi")) $("hsAi").addEventListener("click", function(){
+    var v = ($("hsAsk") && $("hsAsk").value || "").trim();
+    var txt = "Hello DM Enterprises, I need: " + (v || "some items. Please help.");
+    try {
+      var a = document.createElement("a");
+      a.href = "https://wa.me/917975261497?text=" + encodeURIComponent(txt);
+      a.target = "_blank"; a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch(e){ toast("Could not open WhatsApp"); }
+  });
 })();
 
 </script>
