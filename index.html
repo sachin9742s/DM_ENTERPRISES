@@ -3461,26 +3461,27 @@
   .h2-top{position:relative; z-index:2; padding:18px 18px 20px; width:100%}
   .h2-eyebrow{margin:0 0 4px; font-size:8.5px; letter-spacing:.26em; text-transform:uppercase; color:#F6E7D3; font-weight:800; opacity:.9}
   .h2-title{
-    margin:0; font-family:"Playfair Display", Georgia, serif; font-weight:900; font-size:64px; line-height:.86;
-    letter-spacing:-.03em; color:#FFF4E6; text-shadow:0 6px 26px rgba(0,0,0,.45);
+    margin:0; font-family:"Playfair Display", Georgia, serif; font-weight:900;
+    font-size:clamp(58px, 19vw, 76px); line-height:.82; letter-spacing:-.035em;
+    color:#FFF4E6; text-shadow:0 8px 30px rgba(0,0,0,.5);
   }
   .h2-sub{margin:10px 0 6px; font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:#FFB07A; font-weight:800}
   .h2-desc{margin:0 0 14px; font-size:11px; line-height:1.55; color:rgba(255,244,230,.78); max-width:250px}
   .h2-row{display:flex; align-items:center; gap:10px}
   .h2-cta{
-    display:flex; align-items:center; gap:8px; padding:13px 18px; border-radius:999px; cursor:pointer; font:inherit;
+    display:flex; align-items:center; gap:8px; padding:14px 20px; border-radius:999px; cursor:pointer; font:inherit;
     font-size:12.5px; font-weight:800; color:#1A0B10; border:0;
-    background:linear-gradient(150deg,#FFE9C9,#FFD39B);
-    box-shadow:0 12px 26px -14px rgba(255,180,90,.9);
+    background:#FFF4E6;
+    box-shadow:0 14px 30px -16px rgba(0,0,0,.65);
   }
   .h2-cta svg{width:15px; height:15px; stroke:#1A0B10; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
   .h2-story{display:flex; align-items:center; gap:7px; background:none; border:0; color:#FFF4E6; font:inherit; font-size:11.5px; font-weight:600; cursor:pointer}
   .h2-play{width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,244,230,.5); display:grid; place-items:center}
   .h2-play svg{width:10px; height:10px; stroke:#FFF4E6; fill:#FFF4E6; stroke-width:0}
   .h2-badge{
-    position:absolute; right:12px; bottom:74px; z-index:3; display:flex; align-items:center; gap:8px;
-    padding:9px 11px; border-radius:14px; background:rgba(20,12,6,.62); border:1px solid rgba(255,244,230,.22);
-    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); max-width:172px;
+    position:absolute; right:10px; top:14px; z-index:3; display:flex; align-items:center; gap:7px;
+    padding:8px 10px; border-radius:12px; background:rgba(20,12,6,.55); border:1px solid rgba(255,244,230,.20);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); max-width:150px;
   }
   .h2-badge svg{width:16px; height:16px; stroke:#FFB07A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0}
   .h2-badge b{display:block; font-size:9.5px; color:#FFF4E6; font-weight:800}
@@ -3490,7 +3491,8 @@
   .cats{margin:0 0 18px}
   .cats-head, .feat-head{display:flex; align-items:flex-end; justify-content:space-between; margin:0 2px 10px}
   .cats-head span, .feat-head span{display:block; font-size:8.5px; letter-spacing:.22em; text-transform:uppercase; color:#C9A48F; font-weight:800; margin-bottom:2px}
-  .cats-head h2, .feat-head h2{margin:0; font-family:"Playfair Display", Georgia, serif; font-size:19px; letter-spacing:-.01em; color:#FFF4E6}
+  .cats-head h2, .feat-head h2{margin:0; font-family:"Playfair Display", Georgia, serif; font-size:24px; line-height:1.05; letter-spacing:-.02em; color:#FFF4E6; text-transform:uppercase}
+  .feat-head{border-bottom:1px solid rgba(255,244,230,.16); padding-bottom:10px}
   .cats-all{background:none; border:0; color:#FFB07A; font:inherit; font-size:10.5px; font-weight:700; cursor:pointer; padding:4px 0}
   .cats-row{display:flex; gap:9px; overflow-x:auto; padding-bottom:3px; scrollbar-width:none}
   .cats-row::-webkit-scrollbar{display:none}
@@ -3518,13 +3520,15 @@
   .fp-price{font-size:13px; font-weight:800; color:#FFB07A}
   .fp-mrp{font-size:9.5px; color:#9A8A7E; text-decoration:line-through}
   .fp-off{font-size:8px; font-weight:800; color:#FFB07A; background:rgba(255,107,0,.16); border:1px solid rgba(255,107,0,.3); padding:2px 5px; border-radius:5px}
+  .fp-offrow{margin-top:5px; display:flex}
   .fp-add{margin-left:auto; width:28px; height:28px; border-radius:50%; border:0; background:linear-gradient(150deg,#FFE9C9,#FFD39B); display:grid; place-items:center; cursor:pointer; flex-shrink:0}
   .fp-add svg{width:14px; height:14px; stroke:#1A0B10; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
 
   /* trust strip */
   .trust{display:flex; gap:6px; padding:12px 6px; border-radius:16px; margin:0 0 16px;
     background:rgba(255,244,230,.05); border:1px solid rgba(255,244,230,.10)}
-  .trust-i{flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center}
+  .trust-i{flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center; position:relative}
+  .trust-i + .trust-i::before{content:""; position:absolute; left:0; top:12%; bottom:12%; width:1px; background:rgba(255,244,230,.14)}
   .trust-i svg{width:17px; height:17px; stroke:#FFB07A; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
   .trust-i span{font-size:7px; line-height:1.25; letter-spacing:.02em; color:#C9A48F; font-weight:700; text-transform:uppercase}
 
@@ -3690,40 +3694,6 @@
     <h1 class="hs-hello" id="hsHello">Good morning, Ramesh</h1>
   </div>
 
-  <div class="hs-card" data-page="home">
-    <h2>Need anything today?</h2>
-    <p class="hs-card-sub">Tell us what you need and we'll pack it fresh</p>
-    <div class="hs-ask">
-      <input id="hsAsk" type="text" placeholder="e.g. 250g badam, 100g jeera…" autocomplete="off">
-      <button class="hs-plus" id="hsPlus" type="button" aria-label="Add">
-        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-      </button>
-      <button class="hs-ai" id="hsAi" type="button">
-        <svg viewBox="0 0 24 24"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/></svg>
-        Ask shop
-      </button>
-    </div>
-    <button class="hs-cta" id="hsCta" type="button">Browse items</button>
-  </div>
-
-  <div class="hs-pop" data-page="home">
-    <div class="hs-pop-head"><h3>Popular categories</h3><span id="hsSeeAll">See all</span></div>
-    <div class="hs-chips" id="hsChips"></div>
-  </div>
-
-  <div class="hs-next" data-page="home" id="hsNext" style="display:none">
-    <div class="hs-pop-head"><h3>Your last bill</h3></div>
-    <div class="hs-next-card">
-      <img id="hsNextImg" alt="">
-      <div class="hs-next-mid">
-        <span class="hs-next-pill" id="hsNextDate">Today</span>
-        <b id="hsNextTitle">2 items</b>
-        <span class="hs-next-sub"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="hsNextAddr">Peenya</span></span>
-      </div>
-      <button class="hs-next-btn" id="hsNextView" type="button">View</button>
-    </div>
-  </div>
-
   <section class="hero2" data-page="home">
     <img class="h2-img" id="h2Img" alt="">
     <div class="h2-ov"></div>
@@ -3774,6 +3744,42 @@
 
   <div class="marq" data-page="home">
     <div class="marq-head"><span>Auto-running · top picks</span><span class="marq-hint">tap to open</span></div>
+
+  <div class="hs-card" data-page="home">
+    <h2>Need anything today?</h2>
+    <p class="hs-card-sub">Tell us what you need and we'll pack it fresh</p>
+    <div class="hs-ask">
+      <input id="hsAsk" type="text" placeholder="e.g. 250g badam, 100g jeera…" autocomplete="off">
+      <button class="hs-plus" id="hsPlus" type="button" aria-label="Add">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="hs-ai" id="hsAi" type="button">
+        <svg viewBox="0 0 24 24"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/></svg>
+        Ask shop
+      </button>
+    </div>
+    <button class="hs-cta" id="hsCta" type="button">Browse items</button>
+  </div>
+
+  <div class="hs-pop" data-page="home">
+    <div class="hs-pop-head"><h3>Popular categories</h3><span id="hsSeeAll">See all</span></div>
+    <div class="hs-chips" id="hsChips"></div>
+  </div>
+
+  <div class="hs-next" data-page="home" id="hsNext" style="display:none">
+    <div class="hs-pop-head"><h3>Your last bill</h3></div>
+    <div class="hs-next-card">
+      <img id="hsNextImg" alt="">
+      <div class="hs-next-mid">
+        <span class="hs-next-pill" id="hsNextDate">Today</span>
+        <b id="hsNextTitle">2 items</b>
+        <span class="hs-next-sub"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="hsNextAddr">Peenya</span></span>
+      </div>
+      <button class="hs-next-btn" id="hsNextView" type="button">View</button>
+    </div>
+  </div>
+
+
     <div class="marq-track" id="marqTrack"></div>
   </div>
 
@@ -7595,9 +7601,11 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
         '<p class="fp-name">' + it.name + '</p>' +
         '<p class="fp-wt">' + bigW + ' pack</p>' +
         '<div class="fp-row"><span class="fp-price">' + money(big) + '</span>' +
-          (save > 0 ? '<span class="fp-off">SAVE ' + save + '%</span>' : '') +
+          (save > 0 ? '<span class="fp-mrp">' + money(Math.round(big / (1 - save/100))) + '</span>' : '') +
           '<button class="fp-add" type="button" data-add="' + it.name + '"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>' +
-        '</div></div>';
+        '</div>' +
+        (save > 0 ? '<div class="fp-offrow"><span class="fp-off">' + save + '% OFF</span></div>' : '') +
+        '</div>';
     }).join("");
     fr.querySelectorAll("[data-add]").forEach(function(b){
       b.addEventListener("click", function(){
