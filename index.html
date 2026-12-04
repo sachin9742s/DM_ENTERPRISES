@@ -3730,6 +3730,74 @@
   /* category count line */
   .cat-card .cc-n{position:absolute; left:8px; bottom:24px; font-size:7.5px; color:rgba(255,255,255,.75); font-weight:600}
 
+
+  /* ================= Glass sidebar (V15) ================= */
+  .gside{
+    position:fixed; left:10px; top:74px; bottom:96px; width:212px; z-index:75; display:flex; flex-direction:column; gap:8px;
+    padding:12px 10px; border-radius:26px; overflow:hidden;
+    background:linear-gradient(165deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.09) 34%, rgba(255,255,255,.05) 68%, rgba(255,255,255,.16) 100%), rgba(28,18,12,.55);
+    border:1px solid rgba(255,255,255,.28);
+    -webkit-backdrop-filter:blur(30px) saturate(190%); backdrop-filter:blur(30px) saturate(190%);
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.14);
+    transform:translateX(-260px); opacity:0; pointer-events:none;
+    transition:transform .42s cubic-bezier(.22,1,.36,1), opacity .3s;
+  }
+  .gside.show{transform:none; opacity:1; pointer-events:auto}
+  .gside::after{content:""; position:absolute; inset:1px; border-radius:25px; pointer-events:none;
+    background:linear-gradient(115deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,0) 36%, rgba(255,255,255,0) 68%, rgba(255,255,255,.14) 100%);
+    mix-blend-mode:screen; opacity:.5}
+
+  .gs-head{display:flex; align-items:center; gap:9px; padding:2px 2px 8px; border-bottom:1px solid rgba(255,255,255,.14)}
+  .gs-avatar{width:30px; height:30px; border-radius:10px; display:grid; place-items:center; font-size:9px; font-weight:800;
+    background:linear-gradient(150deg,#FFB07A,#E64A00); color:#1A0B10; flex-shrink:0}
+  .gs-brand b{display:block; font-size:11px; color:#FFF4E6; font-weight:800; line-height:1.1}
+  .gs-brand span{display:block; font-size:8px; color:rgba(255,244,230,.6); margin-top:2px}
+  .gs-x{margin-left:auto; width:24px; height:24px; border-radius:50%; border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.10); color:#FFF4E6; font-size:10px; cursor:pointer; padding:0; line-height:1}
+
+  .gs-nav{display:flex; flex-direction:column; gap:2px}
+  .gs-row{display:flex; align-items:center; gap:10px; padding:8px 9px; border-radius:12px; border:0; background:transparent;
+    color:rgba(255,244,230,.82); font:inherit; font-size:11px; font-weight:600; cursor:pointer; text-align:left; width:100%; position:relative;
+    transition:background .2s, color .2s}
+  .gs-row:hover, .gs-row.on{background:rgba(255,255,255,.16); color:#FFF4E6}
+  .gs-ic{width:24px; height:24px; border-radius:8px; display:grid; place-items:center; background:rgba(255,255,255,.10); flex-shrink:0}
+  .gs-row.on .gs-ic{background:rgba(255,107,0,.32)}
+  .gs-ic svg{width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .gs-dot{margin-left:auto; min-width:16px; height:16px; border-radius:99px; background:#FF6B00; color:#1A0B10;
+    font-size:8px; font-weight:800; display:grid; place-items:center; padding:0 4px}
+
+  .gs-spaces{padding-top:6px; border-top:1px solid rgba(255,255,255,.12)}
+  .gs-lbl{margin:0 0 4px 4px; font-size:7.5px; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,244,230,.5); font-weight:800}
+  .gs-sp{display:flex; align-items:center; gap:7px; width:100%; padding:6px 8px; border:0; border-radius:9px; background:transparent;
+    color:rgba(255,244,230,.78); font:inherit; font-size:10px; font-weight:600; cursor:pointer; text-align:left}
+  .gs-sp:hover{background:rgba(255,255,255,.12)}
+  .gs-sp i{width:6px; height:6px; border-radius:50%; flex-shrink:0}
+  .gs-sp span{margin-left:auto; font-size:8px; opacity:.55}
+
+  .gs-store{padding:8px 4px 0; margin-top:auto}
+  .gs-store-top{display:flex; justify-content:space-between; font-size:8.5px; color:rgba(255,244,230,.6); margin-bottom:4px}
+  .gs-store-top b{color:#FFF4E6}
+  .gs-bar{height:4px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden}
+  .gs-bar i{display:block; width:72%; height:100%; border-radius:99px; background:linear-gradient(90deg,#FFB07A,#E64A00)}
+
+  .gs-user{display:flex; align-items:center; gap:8px; padding:8px 4px 2px; border-top:1px solid rgba(255,255,255,.12); margin-top:6px}
+  .gs-uav{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:9px; font-weight:800;
+    background:linear-gradient(150deg,#FFD9B8,#FF8A3D); color:#1A0B10}
+  .gs-user b{display:block; font-size:10px; color:#FFF4E6}
+  .gs-user span{display:block; font-size:8px; color:rgba(255,244,230,.55)}
+
+  body.light .gside{background:linear-gradient(165deg, rgba(255,255,255,.96), rgba(255,255,255,.86)), #fff; border-color:rgba(62,7,23,.10)}
+  body.light .gs-brand b, body.light .gs-user b{color:#1A0B10}
+  body.light .gs-brand span, body.light .gs-user span{color:#8A6B57}
+  body.light .gs-row{color:#5C4536}
+  body.light .gs-row.on, body.light .gs-row:hover{background:rgba(138,19,56,.10); color:#8A1338}
+  body.light .gs-ic{background:rgba(138,19,56,.08)}
+  body.light .gs-row.on .gs-ic{background:#FFE1E5}
+  body.light .gs-lbl, body.light .gs-store-top{color:#8A6B57}
+  body.light .gs-sp{color:#5C4536}
+  body.light .gs-x{background:#F3E7D8; color:#1A0B10; border-color:rgba(62,7,23,.12)}
+  body.light .gs-bar{background:rgba(62,7,23,.10)}
+
 </style>
 </head>
 <body>
@@ -4211,49 +4279,62 @@
 
 <div class="scrim" id="scrim"></div>
 
-<aside class="sidebar" id="sidebar" aria-hidden="true">
-  <div class="sidehead">
-    <span class="sidetitle">Menu</span>
-    <button class="sideclose" id="sideClose" type="button" aria-label="Close">✕</button>
+<aside class="gside" id="sidebar" aria-hidden="true">
+  <div class="gs-head">
+    <span class="gs-avatar">DM</span>
+    <div class="gs-brand"><b>DM Enterprises</b><span>Dry fruits &amp; spices</span></div>
+    <button class="gs-x" id="sideClose" type="button" aria-label="Close">✕</button>
   </div>
 
-  <button class="srow" type="button" data-act="dash">
-    <svg viewBox="0 0 24 24"><path d="M4 18V9"/><path d="M10 18V5"/><path d="M16 18v-6"/><path d="M22 18V3"/></svg>
-    Dashboard
-  </button>
+  <nav class="gs-nav">
+    <button class="gs-row on" type="button" data-act="home">
+      <span class="gs-ic"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg></span>
+      <span class="gs-lb">Home</span>
+    </button>
+    <button class="gs-row" type="button" data-act="items">
+      <span class="gs-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>
+      <span class="gs-lb">Discover</span>
+    </button>
+    <button class="gs-row" type="button" data-act="cart">
+      <span class="gs-ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
+      <span class="gs-lb">Cart</span>
+      <span class="gs-dot" id="sideCnt" style="display:none">0</span>
+    </button>
+    <button class="gs-row" type="button" data-act="shop">
+      <span class="gs-ic"><svg viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5h16V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg></span>
+      <span class="gs-lb">Shop</span>
+    </button>
+    <button class="gs-row" type="button" data-act="dash">
+      <span class="gs-ic"><svg viewBox="0 0 24 24"><path d="M4 18V9"/><path d="M10 18V5"/><path d="M16 18v-6"/><path d="M22 18V3"/></svg></span>
+      <span class="gs-lb">Dashboard</span>
+    </button>
+    <button class="gs-row" type="button" data-act="profile">
+      <span class="gs-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg></span>
+      <span class="gs-lb">Account</span>
+    </button>
+    <button class="gs-row" type="button" data-act="settings">
+      <span class="gs-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg></span>
+      <span class="gs-lb">Settings</span>
+    </button>
+  </nav>
 
-  <button class="srow on" type="button" data-act="home">
-    <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
-    Overview
-  </button>
+  <div class="gs-spaces">
+    <p class="gs-lbl">Spaces</p>
+    <button class="gs-sp" type="button" data-cat="dry"><i style="background:#C77DFF"></i>Dry fruits<span>10</span></button>
+    <button class="gs-sp" type="button" data-cat="seeds"><i style="background:#4ADE80"></i>Seeds<span>8</span></button>
+    <button class="gs-sp" type="button" data-cat="spices"><i style="background:#FFB07A"></i>Spices<span>23</span></button>
+    <button class="gs-sp" type="button" data-cat="masala"><i style="background:#60A5FA"></i>Masala<span>7</span></button>
+  </div>
 
-  <button class="srow" type="button" data-act="items">
-    <svg viewBox="0 0 24 24"><path d="M4 5.5h7v13H4z"/><path d="M13 5.5h7v13h-7z"/><path d="M6.5 9h2M15.5 9h2"/></svg>
-    Items &amp; prices
-  </button>
+  <div class="gs-store">
+    <div class="gs-store-top"><span>Storage</span><b>72%</b></div>
+    <div class="gs-bar"><i></i></div>
+  </div>
 
-  <button class="srow" type="button" data-act="cart">
-    <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-    Cart / Bill
-    <span class="cnt" id="sideCnt" style="display:none">0</span>
-  </button>
-
-  <button class="srow" type="button" data-act="shop">
-    <svg viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5h16V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg>
-    Shop details
-  </button>
-
-  <button class="srow" type="button" data-act="settings">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9 4.6 1.6 1.6 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
-    Settings
-  </button>
-
-  <button class="srow" type="button" data-act="cust">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg>
-    Customer details
-  </button>
-
-  <div class="sidefoot" id="sideFoot">SS Dry Fruits &amp; Spices</div>
+  <div class="gs-user">
+    <span class="gs-uav">R</span>
+    <div><b id="gsUserName">Ramesh</b><span id="gsUserRole">Customer</span></div>
+  </div>
 </aside>
 
 <div class="navwrap" id="navwrap">
@@ -5169,14 +5250,14 @@ $("copyArea").addEventListener("click", function(){ this.select(); });
 /* ---------- liquid-glass sidebar ---------- */
 function openSide(){
   document.body.classList.add("menu-open");
-  $("sidebar").classList.add("open");
+  $("sidebar").classList.add("open", "show");
   $("sidebar").setAttribute("aria-hidden","false");
   $("scrim").classList.add("show");
   document.body.style.overflow = "hidden";
 }
 function closeSide(){
   document.body.classList.remove("menu-open");
-  $("sidebar").classList.remove("open");
+  $("sidebar").classList.remove("open", "show");
   $("sidebar").setAttribute("aria-hidden","true");
   $("scrim").classList.remove("show");
   document.body.style.overflow = "";
@@ -7751,6 +7832,44 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   if ($("qpCart")) $("qpCart").addEventListener("click", function(){ showPage("cart"); toggle(false); });
   if ($("qpBill")) $("qpBill").addEventListener("click", function(){ showPage("cart"); toggle(false); });
   if ($("qpFav")) $("qpFav").addEventListener("click", function(){ showPage("items"); toggle(false); });
+})();
+
+
+/* ---------- glass sidebar wiring ---------- */
+(function(){
+  var side = $("sidebar");
+  if (!side) return;
+  side.querySelectorAll(".gs-row").forEach(function(b){
+    b.addEventListener("click", function(){
+      var act = b.dataset.act;
+      side.querySelectorAll(".gs-row").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      if (act === "home") showPage("home");
+      else if (act === "items") showPage("items");
+      else if (act === "cart") showPage("cart");
+      else if (act === "shop") showPage("shop");
+      else if (act === "dash") showPage("dashboard");
+      else if (act === "profile") showPage("profile");
+      else if (act === "settings") { showPage("profile"); setTimeout(function(){ var s=$("stGroup"); if(s) s.scrollIntoView({behavior:"smooth"}); }, 300); }
+      closeSide();
+    });
+  });
+  side.querySelectorAll(".gs-sp").forEach(function(b){
+    b.addEventListener("click", function(){
+      try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
+      showPage("items"); closeSide();
+    });
+  });
+  function closeSide(){ side.classList.remove("show"); side.setAttribute("aria-hidden","true"); var sc=$("scrim"); if(sc) sc.classList.remove("show"); }
+  window.closeSide = closeSide;
+
+  function paintUser(){
+    var n = (typeof PROF !== "undefined" && PROF.name) ? PROF.name : "Customer";
+    var e1 = $("gsUserName"); if (e1) e1.textContent = n.split(" ")[0];
+    var e2 = $("gsUserRole"); if (e2) e2.textContent = (typeof PROF !== "undefined" && PROF.addr) ? "Registered" : "Guest";
+    var av = side.querySelector(".gs-uav"); if (av) av.textContent = (n[0] || "D").toUpperCase();
+  }
+  paintUser(); setInterval(paintUser, 2500);
 })();
 
 </script>
