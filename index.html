@@ -3858,6 +3858,47 @@
   body:not(.light) .ml-btn{background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.16); color:#FFF4E6}
   body:not(.light) .ml-btn svg{stroke:#FFB07A}
 
+
+  /* ================= permission screen ================= */
+  .overlay.perm{z-index:220 !important; background:rgba(8,5,3,.72) !important; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+  .perm .perm-sheet{
+    text-align:center; padding:26px 20px calc(22px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#2A1008,#180A06) !important; border-radius:28px 28px 0 0 !important;
+  }
+  .perm-ic{width:62px; height:62px; border-radius:20px; margin:0 auto 14px; display:grid; place-items:center;
+    background:rgba(255,107,0,.16); border:1px solid rgba(255,107,0,.34)}
+  .perm-ic svg{width:30px; height:30px; stroke:#FF8A3D; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  .perm h2{margin:0 0 6px; font-size:21px; color:#FFF4E6; letter-spacing:-.01em}
+  .perm-sub{margin:0 0 18px; font-size:11.5px; color:#C9A48F; line-height:1.5}
+  .perm-list{display:flex; flex-direction:column; gap:9px; margin-bottom:18px; text-align:left}
+  .perm-row{display:flex; align-items:center; gap:11px; padding:12px; border-radius:14px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.10)}
+  .perm-ico{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:rgba(255,255,255,.08); flex-shrink:0}
+  .perm-ico svg{width:17px; height:17px; stroke:#FFB07A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .perm-txt{flex:1; min-width:0}
+  .perm-txt b{display:block; font-size:12.5px; color:#FFF4E6; font-weight:700}
+  .perm-txt small{display:block; font-size:9.5px; color:#C9A48F; margin-top:2px}
+  .perm-state{font-size:8.5px; font-weight:800; padding:4px 8px; border-radius:99px; white-space:nowrap;
+    background:rgba(255,255,255,.08); color:#C9A48F; border:1px solid rgba(255,255,255,.12)}
+  .perm-state.ok{background:rgba(74,222,128,.16); color:#4ADE80; border-color:rgba(74,222,128,.34)}
+  .perm-state.no{background:rgba(255,107,122,.16); color:#FF6B7A; border-color:rgba(255,107,122,.34)}
+  .perm-btn{
+    width:100%; height:50px; border:0; border-radius:15px; cursor:pointer; font:inherit; font-size:14px; font-weight:800;
+    background:linear-gradient(160deg,#FF8A3D,#E64A00); color:#140800; margin-bottom:8px;
+    box-shadow:0 16px 32px -18px rgba(255,107,0,.9);
+  }
+  .perm-skip{width:100%; height:44px; border:0; border-radius:13px; background:transparent; color:#C9A48F; font:inherit; font-size:12px; font-weight:600; cursor:pointer}
+
+  body.light .perm .perm-sheet{background:linear-gradient(180deg,#FFF9F0,#FFF1E3) !important}
+  body.light .perm h2{color:#3E0717 !important}
+  body.light .perm-sub{color:#8A6B57 !important}
+  body.light .perm-row{background:#fff !important; border-color:rgba(62,7,23,.10) !important}
+  body.light .perm-txt b{color:#1A0B10 !important}
+  body.light .perm-txt small{color:#8A6B57 !important}
+  body.light .perm-ico{background:#FFE9C9 !important}
+  body.light .perm-ico svg{stroke:#8A1338 !important}
+  body.light .perm-skip{color:#8A6B57 !important}
+
 </style>
 </head>
 <body>
@@ -4222,7 +4263,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v183.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v186.0</footer>
 </div>
 
 <div id="login">
@@ -4306,6 +4347,8 @@
   <p class="splash-name">DM ENTERPRISES</p>
   <p class="splash-tag">SS Dry Fruits &amp; Spices · Peenya, Bengaluru</p>
   <div class="splash-bar"><i></i></div>
+
+
   <p class="splash-foot">Price list · Bill · WhatsApp booking</p>
 </div>
 
@@ -4837,6 +4880,36 @@
 </div>
 
 <div id="toast" class="toast"></div>
+
+<div class="overlay perm" id="permBox">
+  <div class="sheet perm-sheet">
+    <div class="perm-ic">
+      <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+    </div>
+    <h2>Allow a few things</h2>
+    <p class="perm-sub">So we can find your address and send order updates</p>
+
+    <div class="perm-list">
+      <div class="perm-row" id="permLoc">
+        <span class="perm-ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <div class="perm-txt"><b>Location</b><small>Auto-fill your delivery address</small></div>
+        <span class="perm-state" id="permLocState">Required</span>
+      </div>
+      <div class="perm-row" id="permNotif">
+        <span class="perm-ico"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></span>
+        <div class="perm-txt"><b>Notifications</b><small>Order status and offers</small></div>
+        <span class="perm-state" id="permNotifState">Optional</span>
+      </div>
+      <div class="perm-row">
+        <span class="perm-ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.4"/><path d="M8 6l1.5-2h5L16 6"/></svg></span>
+        <div class="perm-txt"><b>Camera</b><small>Only if you upload a photo</small></div>
+        <span class="perm-state" id="permCamState">On demand</span>
+      </div>
+    </div>
+
+    <button class="perm-btn" id="permAllow" type="button">Allow all</button>
+    <button class="perm-skip" id="permSkip" type="button">Not now</button>
+  </div>
 
 <script>
 /* ---------- price data (25g,50g,100g,250g,500g,1kg) ---------- */
@@ -8030,6 +8103,95 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   window.ssMapLinks = setLinks;
 })();
 
+
+/* ---------- first-run permission screen ---------- */
+(function(){
+  var KEY = "ss_perm_done";
+  var box = $("permBox");
+  if (!box) return;
+
+  function setState(id, text, cls){
+    var el = $(id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = "perm-state" + (cls ? " " + cls : "");
+  }
+
+  function askLocation(){
+    return new Promise(function(res){
+      if (!navigator.geolocation){ setState("permLocState", "Not available", "no"); return res(false); }
+      setState("permLocState", "Asking…", "");
+      navigator.geolocation.getCurrentPosition(function(pos){
+        try {
+          PROF.lat = Math.round(pos.coords.latitude * 1e6) / 1e6;
+          PROF.lng = Math.round(pos.coords.longitude * 1e6) / 1e6;
+          PROF.acc = Math.round(pos.coords.accuracy || 0);
+          saveProf(); paintCust();
+          if (typeof window.ssMapLinks === "function") window.ssMapLinks();
+          if (typeof addressFromGeo === "function") addressFromGeo();
+        } catch(e){}
+        setState("permLocState", "Allowed ✓", "ok");
+        res(true);
+      }, function(){
+        setState("permLocState", "Blocked", "no");
+        res(false);
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    });
+  }
+
+  function askNotif(){
+    return new Promise(function(res){
+      if (!("Notification" in window)){ setState("permNotifState", "Not supported", ""); return res(false); }
+      if (Notification.permission === "granted"){ setState("permNotifState", "Allowed ✓", "ok"); return res(true); }
+      if (Notification.permission === "denied"){ setState("permNotifState", "Blocked", "no"); return res(false); }
+      setState("permNotifState", "Asking…", "");
+      Notification.requestPermission().then(function(p){
+        if (p === "granted"){ setState("permNotifState", "Allowed ✓", "ok"); res(true); }
+        else { setState("permNotifState", p === "denied" ? "Blocked" : "Skipped", p === "denied" ? "no" : ""); res(false); }
+      }).catch(function(){ setState("permNotifState", "Skipped", ""); res(false); });
+    });
+  }
+
+  function openPerm(){
+    box.classList.add("show");
+    document.body.style.overflow = "hidden";
+    if ("Notification" in window){
+      if (Notification.permission === "granted") setState("permNotifState", "Allowed ✓", "ok");
+      else if (Notification.permission === "denied") setState("permNotifState", "Blocked", "no");
+    }
+    if (typeof PROF !== "undefined" && PROF.lat) setState("permLocState", "Allowed ✓", "ok");
+  }
+  function closePerm(){
+    box.classList.remove("show");
+    document.body.style.overflow = "";
+    try { localStorage.setItem(KEY, "1"); } catch(e){}
+  }
+
+  if ($("permAllow")) $("permAllow").addEventListener("click", function(){
+    var btn = this;
+    btn.disabled = true; btn.textContent = "Allowing…";
+    askLocation().then(function(){
+      return askNotif();
+    }).then(function(){
+      btn.textContent = "Done ✓";
+      setTimeout(closePerm, 500);
+    });
+  });
+  if ($("permSkip")) $("permSkip").addEventListener("click", closePerm);
+
+  window.ssOpenPerm = openPerm;
+
+  /* show once, after the splash */
+  setTimeout(function(){
+    var done = false;
+    try { done = localStorage.getItem(KEY) === "1"; } catch(e){}
+    if (!done) openPerm();
+  }, 1800);
+})();
+
 </script>
+
+
+</div>
 </body>
 </html>
