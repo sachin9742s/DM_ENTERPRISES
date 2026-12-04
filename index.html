@@ -3798,6 +3798,29 @@
   body.light .gs-x{background:#F3E7D8; color:#1A0B10; border-color:rgba(62,7,23,.12)}
   body.light .gs-bar{background:rgba(62,7,23,.10)}
 
+
+  /* ================= 4 fixes: hierarchy · one headline · less noise · spacing ================= */
+  .hero2{min-height:300px; margin:0 0 26px}
+  .h2-top{padding:20px 18px 22px}
+  .h2-eyebrow{margin:0 0 10px; font-size:8px; letter-spacing:.28em}
+  .h2-title{
+    font-family:"Playfair Display", Georgia, serif; font-weight:900; font-size:clamp(44px, 13.5vw, 58px);
+    line-height:.92; letter-spacing:-.03em; color:#FFF4E6; margin:0 0 14px;
+  }
+  .h2-title em{font-style:italic; font-weight:600; color:#FFB07A; display:block; font-size:.6em; letter-spacing:-.01em; margin-top:4px}
+  .h2-desc{margin:0 0 18px; font-size:11.5px; line-height:1.6; color:rgba(255,244,230,.76); max-width:240px}
+  .h2-cta{padding:13px 20px; font-size:12px}
+  .h2-tag{
+    position:absolute; top:14px; right:12px; z-index:3; padding:6px 11px; border-radius:99px;
+    font-size:8.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+    background:rgba(255,244,230,.14); border:1px solid rgba(255,244,230,.3); color:#FFF4E6;
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  }
+  .cats, .feat, .trust, .hs-card, .hs-next{margin:0 0 26px !important}
+  .cats-head, .feat-head{margin:0 0 14px !important; border-bottom:0 !important; padding-bottom:0 !important}
+  .cats-head h2, .feat-head h2{font-size:21px !important}
+  .cats-row, .feat-row{margin-left:0 !important; margin-right:0 !important}
+
 </style>
 </head>
 <body>
@@ -3836,32 +3859,14 @@
     <div class="h2-ov"></div>
     <div class="h2-top">
       <p class="h2-eyebrow">Premium &amp; natural</p>
-      <h1 class="h2-title">DRY<br>FRUITS</h1>
-      <p class="h2-sub">NATURE'S POWER SNACK</p>
-      <p class="h2-desc">Handpicked, packed fresh at our Peenya shop — priced by weight, delivered the same day.</p>
-      <div class="h2-row">
-        <button class="h2-cta" id="goItems2" type="button">Shop dry fruits
-          <svg viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
-        </button>
-        <button class="h2-story" id="h2Story" type="button">
-          <span class="h2-play"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
-          Our shop
-        </button>
-      </div>
+      <h1 class="h2-title">Dry<br>fruits<em>&amp; more</em></h1>
+      <p class="h2-desc">Handpicked and packed fresh at our Peenya shop — priced by weight.</p>
+      <button class="h2-cta" id="goItems2" type="button">Shop now
+        <svg viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+      </button>
     </div>
-    <div class="h2-badge">
-      <svg viewBox="0 0 24 24"><path d="M12 3c4 2 6 5 6 9a6 6 0 0 1-12 0c0-4 2-7 6-9z"/><path d="M12 9v6"/></svg>
-      <div><b>Fresh harvest</b><span>100% natural · grade-A</span></div>
-    </div>
+    <span class="h2-tag">Same-day delivery</span>
   </section>
-
-  <div class="fchips" data-page="home">
-    <div class="fchip"><span class="fc-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.4 6.7 19.1l1.1-5.8L3.5 9.2l5.9-.8z"/></svg></span><div><b>Peak quality</b><span>Grade-A stock</span></div></div>
-    <div class="fchip"><span class="fc-ic"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/></svg></span><div><b>New arrivals</b><span>Fresh stock</span></div></div>
-    <div class="fchip"><span class="fc-ic"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><div><b>Best price</b><span>By weight</span></div></div>
-    <div class="fchip"><span class="fc-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10h3l2 3v4h-5z"/></svg></span><div><b>Same-day</b><span>Local delivery</span></div></div>
-    <div class="fchip"><span class="fc-ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><div><b>WhatsApp</b><span>Order in 1 tap</span></div></div>
-  </div>
 
   <div class="cats" data-page="home">
     <div class="cats-head">
