@@ -3088,6 +3088,82 @@
   .st-spin{width:15px; height:15px; border-radius:50%; border:2px solid rgba(255,245,225,.25); border-top-color:#4ADE80; animation:stspin .8s linear infinite}
   @keyframes stspin{to{transform:rotate(360deg)}}
 
+
+  /* ================= editorial product sheet (designer-led style) ================= */
+  .sheet.isheet{
+    background:#FAF3EA !important; border:1px solid rgba(0,0,0,.06) !important;
+    color:#2A1C12 !important; border-radius:26px 26px 0 0 !important;
+    box-shadow:0 -20px 60px -30px rgba(0,0,0,.7) !important;
+  }
+  .isheet .igrab{background:rgba(42,28,18,.18) !important}
+  .isheet .isheet-x{background:rgba(255,255,255,.9) !important; color:#2A1C12 !important; border:1px solid rgba(42,28,18,.12) !important; z-index:9}
+  .isheet .iphotowrap{margin:-4px -18px 16px !important; height:230px !important; border-radius:26px 26px 0 0 !important; background:#F3E7D8 !important}
+  .isheet .iphotowrap .iphoto{object-fit:contain !important; padding:10px}
+  .isheet .iveg{background:rgba(255,255,255,.92) !important; border:1px solid rgba(42,28,18,.10) !important}
+  .isheet .iveg b{color:#2A1C12 !important}
+
+  .isheet h2#isName{
+    font-family:"Playfair Display", Georgia, "Times New Roman", serif !important;
+    font-size:27px !important; font-weight:700 !important; letter-spacing:-.02em !important;
+    color:#2A1C12 !important; margin:0 0 4px !important; line-height:1.15;
+  }
+  .isheet .imeta{color:#8A6B4F !important; font-size:12px !important; letter-spacing:.02em; margin:0 0 2px !important}
+  .isheet .iserves{color:#A8825F !important; font-size:11px !important; margin:0 0 12px !important}
+
+  .ipricerow{display:flex; align-items:baseline; gap:9px; margin:0 0 16px}
+  .iprice-now{font-size:23px; font-weight:800; color:#8F001A; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+  .iprice-per{font-size:11px; color:#A8825F}
+
+  /* description */
+  .isheet .idesc{color:#5C4536 !important; font-size:12.5px; line-height:1.6; margin:0 0 6px !important}
+  .isheet .idesc.clamp{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .iread{background:none; border:0; padding:0; margin:0 0 12px; font:inherit; font-size:11.5px; font-weight:700; color:#8F001A; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+
+  .isheet .irows{gap:6px !important; margin-top:6px}
+  .isheet .irow2{background:#F3E7D8 !important; border:1px solid rgba(42,28,18,.06) !important}
+  .isheet .irow2 .ik{color:#A8825F !important}
+  .isheet .irow2 .iv{color:#2A1C12 !important}
+
+  .isheet .isec-head{margin-top:6px}
+  .isheet .isec-title2, .isheet .isec-title{color:#8A6B4F !important; font-size:8.5px !important; letter-spacing:.18em !important; font-weight:800 !important}
+  .isheet .isec-hint{color:#A8825F !important}
+
+  /* variant chips */
+  .isheet .isizes{gap:8px !important}
+  .isheet .isize{
+    background:#FFFFFF !important; border:1px solid rgba(42,28,18,.14) !important; color:#2A1C12 !important;
+    border-radius:999px !important; padding:9px 12px !important; font-size:11px !important; font-weight:600 !important;
+  }
+  .isheet .isize small{color:#A8825F !important; font-size:9px !important}
+  .isheet .isize.on{background:#8F001A !important; border-color:#8F001A !important; color:#FFF5E1 !important}
+  .isheet .isize.on small{color:rgba(255,245,225,.8) !important}
+  .isheet .isize:disabled{opacity:.35 !important}
+
+  /* qty + note */
+  .isheet .iqty{background:#F3E7D8 !important; border:1px solid rgba(42,28,18,.08) !important}
+  .isheet .iqty span{color:#2A1C12 !important}
+  .isheet .iqbtn{background:#FFFFFF !important; border:1px solid rgba(42,28,18,.12) !important; color:#2A1C12 !important}
+  .isheet .inote{background:#FFFFFF !important; border:1px solid rgba(42,28,18,.12) !important; color:#2A1C12 !important}
+  .isheet .inote::placeholder{color:#B49A82 !important}
+
+  /* one clear action */
+  .isheet .iaddbar{
+    position:sticky !important; bottom:0 !important; z-index:6 !important;
+    margin:14px -18px 0 !important; padding:14px 18px calc(18px + env(safe-area-inset-bottom)) !important;
+    background:#FAF3EA !important;
+    border-top:1px solid rgba(42,28,18,.08) !important;
+    box-shadow:0 -14px 24px -18px rgba(42,28,18,.35) !important;
+  }
+  .isheet{padding-bottom:0 !important}
+  .isheet .iaddprice b{color:#2A1C12 !important}
+  .isheet .iaddprice span{color:#A8825F !important}
+  .isheet .iaddbtn{
+    background:#F0684C !important; color:#FFF8F3 !important; border:0 !important; border-radius:16px !important;
+    font-size:14.5px !important; font-weight:800 !important; height:54px !important;
+    box-shadow:0 16px 30px -16px rgba(240,104,76,.9) !important;
+  }
+  .isheet .iaddbtn:active{transform:scale(.985)}
+
 </style>
 </head>
 <body>
@@ -3436,7 +3512,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v140.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v144.0</footer>
 </div>
 
 <div id="login">
@@ -3649,8 +3725,14 @@
     <p class="imeta" id="isMeta"></p>
     <p class="iserves" id="isServes"></p>
 
+    <div class="ipricerow">
+      <b class="iprice-now" id="isPriceNow">₹0</b>
+      <span class="iprice-per" id="isPricePer">per 25g</span>
+    </div>
+
     <div class="idet">
       <p class="idesc" id="isDesc"></p>
+      <button class="iread" id="isRead" type="button">Read more</button>
       <div class="irows" id="isInfo"></div>
     </div>
 
@@ -6791,6 +6873,43 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
   paintCartStatus();
   setInterval(paintCartStatus, 2000);
+})();
+
+
+/* ---------- editorial sheet: read more + price ---------- */
+(function(){
+  var desc = $("isDesc"), read = $("isRead");
+  function refreshRead(){
+    if (!desc || !read) return;
+    var long = (desc.textContent || "").length > 110;
+    read.style.display = long ? "block" : "none";
+    if (!long) desc.classList.remove("clamp");
+    else if (!desc.dataset.open) desc.classList.add("clamp");
+  }
+  if (read) read.addEventListener("click", function(){
+    var open = desc.dataset.open === "1";
+    desc.dataset.open = open ? "0" : "1";
+    desc.classList.toggle("clamp", open);
+    read.textContent = open ? "Read more" : "Read less";
+  });
+
+  var origPaint = window.paintDetails;
+  if (typeof origPaint === "function"){
+    window.paintDetails = function(it){
+      origPaint(it);
+      var now = $("isPriceNow"), per = $("isPricePer");
+      if (now){
+        var idx = pack[it.name] || 0;
+        var rate = it.p[idx];
+        now.textContent = (typeof money === "function") ? money(rate) : ("₹" + rate);
+        if (per) per.textContent = "per " + W[idx];
+      }
+      if (desc){ desc.dataset.open = "0"; desc.classList.remove("clamp"); }
+      if (read) read.textContent = "Read more";
+      refreshRead();
+    };
+  }
+  setInterval(refreshRead, 900);
 })();
 
 </script>
