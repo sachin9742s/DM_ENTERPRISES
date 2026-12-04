@@ -2311,6 +2311,97 @@
   .hnew-stat{background:rgba(255,231,234,.07) !important; border-color:rgba(255,107,122,.18) !important}
 
 
+
+  /* ================= dashboard ================= */
+  .dash{padding:0 0 96px}
+  .dash-head{display:flex; align-items:flex-start; justify-content:space-between; margin:2px 2px 14px}
+  .dash-hi{margin:0; font-size:19px; font-weight:700; color:#FFE7EA; letter-spacing:-.01em}
+  .dash-hi b{color:#FF6B7A}
+  .dash-sub{margin:4px 0 0; font-size:10.5px; color:#C9929B}
+  .dash-live{display:flex; align-items:center; gap:5px; font-size:8px; font-weight:800; letter-spacing:.14em; color:#4ADE80;
+    background:rgba(74,222,128,.12); border:1px solid rgba(74,222,128,.28); padding:5px 9px; border-radius:99px}
+  .dash-live i{width:5px; height:5px; border-radius:50%; background:#4ADE80; animation:livePulse 1.6s ease-in-out infinite}
+  @keyframes livePulse{0%,100%{opacity:1; transform:scale(1)}50%{opacity:.35; transform:scale(.7)}}
+
+  .dash-kpis{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px}
+  .kpi{
+    position:relative; padding:13px 13px 12px; border-radius:18px; overflow:hidden;
+    background:linear-gradient(158deg, rgba(255,231,234,.075), rgba(255,231,234,.03));
+    border:1px solid rgba(255,107,122,.16);
+    opacity:0; transform:translateY(14px);
+  }
+  .kpi.in{animation:kpiIn .5s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes kpiIn{to{opacity:1; transform:translateY(0)}}
+  .kpi-ic{width:30px; height:30px; border-radius:10px; display:grid; place-items:center; background:rgba(212,25,60,.18); border:1px solid rgba(255,107,122,.28); margin-bottom:9px}
+  .kpi-ic svg{width:15px; height:15px; stroke:#FF6B7A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .kpi-ic.amber{background:rgba(255,107,122,.16)}
+  .kpi-lbl{display:block; font-size:8.5px; letter-spacing:.16em; text-transform:uppercase; color:#C9929B; font-weight:700}
+  .kpi-val{display:block; font-size:20px; font-weight:800; color:#FFE7EA; margin-top:4px; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+  .kpi-trend{position:absolute; right:12px; top:13px; font-size:8.5px; font-weight:700; color:#C9929B}
+  .kpi-trend.up{color:#4ADE80}
+
+  .dash-card{
+    padding:14px; border-radius:18px; margin-bottom:12px;
+    background:linear-gradient(158deg, rgba(255,231,234,.06), rgba(255,231,234,.025));
+    border:1px solid rgba(255,107,122,.14);
+    opacity:0; transform:translateY(14px);
+  }
+  .dash-card.in{animation:kpiIn .55s cubic-bezier(.22,1,.36,1) forwards}
+  .dc-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:12px}
+  .dc-head h3{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dc-head h3{margin:0; font-size:11.5px; font-weight:600; color:#FFE7EA}
+  .dc-val{font-size:11px; font-weight:700; color:#FF6B7A}
+
+  .bars{display:flex; align-items:flex-end; gap:7px; height:92px}
+  .dash .bar{flex:1; border-radius:7px 7px 4px 4px; background:rgba(255,231,234,.13); position:relative; height:4px; transition:height .7s cubic-bezier(.22,1,.36,1)}
+  .dash .bar i{position:absolute; inset:0; border-radius:inherit; background:linear-gradient(180deg,#FF6B7A,#8F001A); opacity:.95}
+  .dash .bar.top i{background:linear-gradient(180deg,#4ADE80,#1B8F4D)}
+  .dash .bar span{position:absolute; left:50%; top:-17px; transform:translateX(-50%); font-size:8px; font-weight:700; color:#C9929B; white-space:nowrap}
+  .dash .bar.top span{color:#4ADE80}
+  .bars-x{display:flex; gap:7px; margin-top:7px}
+  .bars-x span{flex:1; text-align:center; font-size:8px; color:#9C6B74; letter-spacing:.04em}
+
+  .dash-row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .donut-card{display:flex; flex-direction:column; align-items:center}
+  .donut{
+    width:96px; height:96px; border-radius:50%; display:grid; place-items:center; margin:2px 0 10px;
+    background:conic-gradient(#FF6B7A 0deg, #FF6B7A 0deg, rgba(255,231,234,.12) 0deg);
+    transition:background .8s ease;
+  }
+  .donut span{width:70px; height:70px; border-radius:50%; background:#1B0009; display:grid; place-items:center; font-size:15px; font-weight:800; color:#FFE7EA}
+  .donut small{display:block; font-size:7px; letter-spacing:.12em; color:#C9929B; margin-top:-30px; margin-bottom:30px}
+  .legend{display:flex; flex-direction:column; gap:5px; width:100%}
+  .legend div{display:flex; align-items:center; gap:6px; font-size:9px; color:#C9929B}
+  .legend i{width:7px; height:7px; border-radius:2px; flex-shrink:0}
+  .legend b{margin-left:auto; color:#FFE7EA; font-size:9px; font-weight:700}
+  .toplist{display:flex; flex-direction:column; gap:8px}
+  .tl{display:flex; align-items:center; gap:8px; font-size:10px; color:#FFE7EA}
+  .tl img{width:22px; height:22px; border-radius:6px; object-fit:contain; background:#fff}
+  .tl b{margin-left:auto; color:#FF6B7A; font-size:10px; font-weight:700}
+
+  /* skeleton shimmer */
+  .sk::before{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(100deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.10) 45%, rgba(255,255,255,0) 70%);
+    background-size:220% 100%; animation:skShine 1.15s linear infinite;
+  }
+  .sk.ready::before{display:none}
+  @keyframes skShine{0%{background-position:140% 0}100%{background-position:-40% 0}}
+
+  /* light */
+  body.light .dash-hi{color:#1A1013 !important}
+  body.light .dash-hi b{color:#8F001A !important}
+  body.light .dash-sub, body.light .kpi-lbl, body.light .legend div, body.light .bars-x span{color:#8A6B75 !important}
+  body.light .kpi, body.light .dash-card{background:#FFFFFF !important; border-color:rgba(143,0,26,.10) !important; box-shadow:0 8px 22px rgba(143,0,26,.07)}
+  body.light .kpi-val, body.light .dc-head h3, body.light .tl{color:#1A1013 !important}
+  body.light .kpi-ic{background:#FFE1E5 !important; border-color:#FFC2CA !important}
+  body.light .kpi-ic svg{stroke:#8F001A !important}
+  body.light .dc-val, body.light .tl b{color:#8F001A !important}
+  body.light .dash .bar{background:rgba(143,0,26,.10)}
+  body.light .dash .bar i{background:linear-gradient(180deg,#D4193C,#8F001A)}
+  body.light .donut span{background:#FFF3F4; color:#1A1013}
+  body.light .legend b{color:#1A1013 !important}
+
 </style>
 </head>
 <body>
@@ -2475,6 +2566,61 @@
     </div>
   </section>
 
+  <section class="dash" data-page="dashboard">
+    <div class="dash-head">
+      <div>
+        <p class="dash-hi">Hello, <b id="dashName">Owner</b></p>
+        <p class="dash-sub">Shop overview · <span id="dashDate">today</span></p>
+      </div>
+      <span class="dash-live"><i></i>LIVE</span>
+    </div>
+
+    <div class="dash-kpis">
+      <div class="kpi sk" data-k="items">
+        <span class="kpi-ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
+        <span class="kpi-lbl">Items</span>
+        <b class="kpi-val" data-val="0">0</b>
+        <span class="kpi-trend up" data-trend>+0</span>
+      </div>
+      <div class="kpi sk" data-k="sales">
+        <span class="kpi-ic amber"><svg viewBox="0 0 24 24"><path d="M4 18V9"/><path d="M10 18V5"/><path d="M16 18v-6"/><path d="M22 18V3"/></svg></span>
+        <span class="kpi-lbl">Today's bill</span>
+        <b class="kpi-val" data-val="0">₹0</b>
+        <span class="kpi-trend up" data-trend>+0</span>
+      </div>
+      <div class="kpi sk" data-k="bill">
+        <span class="kpi-ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-4 2-4-2-3 2z"/><path d="M9 9h6M9 13h4"/></svg></span>
+        <span class="kpi-lbl">In cart</span>
+        <b class="kpi-val" data-val="0">0</b>
+        <span class="kpi-trend" data-trend>items</span>
+      </div>
+      <div class="kpi sk" data-k="cats">
+        <span class="kpi-ic amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/></svg></span>
+        <span class="kpi-lbl">Categories</span>
+        <b class="kpi-val" data-val="0">0</b>
+        <span class="kpi-trend" data-trend>types</span>
+      </div>
+    </div>
+
+    <div class="dash-card sk">
+      <div class="dc-head"><h3>Bill · last 7 days</h3><span class="dc-val" id="dashWeekTotal">₹0</span></div>
+      <div class="bars" id="dashBars"></div>
+      <div class="bars-x" id="dashBarsX"></div>
+    </div>
+
+    <div class="dash-row">
+      <div class="dash-card donut-card sk">
+        <div class="dc-head"><h3>By category</h3></div>
+        <div class="donut" id="dashDonut"><span id="dashDonutVal">0</span><small>items</small></div>
+        <div class="legend" id="dashLegend"></div>
+      </div>
+      <div class="dash-card sk">
+        <div class="dc-head"><h3>Top priced</h3></div>
+        <div class="toplist" id="dashTop"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="card cust" id="custCard" data-page="shop">
     <h2>Deliver to <span><button class="linkbtn" id="editCust" type="button">Change</button></span></h2>
     <div id="custBody"></div>
@@ -2522,7 +2668,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v94.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v97.0</footer>
 </div>
 
 <div id="login">
@@ -2598,6 +2744,11 @@
     <span class="sidetitle">Menu</span>
     <button class="sideclose" id="sideClose" type="button" aria-label="Close">✕</button>
   </div>
+
+  <button class="srow" type="button" data-act="dash">
+    <svg viewBox="0 0 24 24"><path d="M4 18V9"/><path d="M10 18V5"/><path d="M16 18v-6"/><path d="M22 18V3"/></svg>
+    Dashboard
+  </button>
 
   <button class="srow on" type="button" data-act="home">
     <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
@@ -3415,6 +3566,7 @@ document.querySelectorAll(".srow").forEach(function(row){
       else if (act === "cart"){ showPage("cart"); sideActive("cart"); }
       else if (act === "shop"){ showPage("shop"); sideActive("shop"); }
       else if (act === "cust"){ showPage("profile"); sideActive("cust"); }
+      else if (act === "dash"){ showPage("dashboard"); sideActive("dash"); }
       else if (act === "wa"){
         if (!bill.length){ toast("Bill is empty — add an item first"); }
         else { openWhatsApp(); }
@@ -3424,8 +3576,8 @@ document.querySelectorAll(".srow").forEach(function(row){
 });
 
 /* ---------- pages: home / items / cart / shop ---------- */
-var PAGES = { home: 1, items: 1, cart: 1, shop: 1, profile: 1 };
-var SIDE_MAP = { home: "home", items: "items", cart: "cart", shop: "shop", cust: "profile" };
+var PAGES = { home: 1, items: 1, cart: 1, shop: 1, profile: 1, dashboard: 1 };
+var SIDE_MAP = { home: "home", items: "items", cart: "cart", shop: "shop", cust: "profile", dash: "dashboard" };
 function showPage(key, noHistory){
   if (!PAGES[key]) key = "home";
   var cur = document.body.dataset.pg;
@@ -5180,6 +5332,175 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   });
 })();
 
+
+
+/* ---------- dashboard ---------- */
+(function(){
+  var DAY = 864e5;
+
+  function todayKey(d){ d = d || new Date(); return d.toISOString().slice(0,10); }
+  function readDaily(){ try { return JSON.parse(localStorage.getItem("ss_daily") || "{}") || {}; } catch(e){ return {}; } }
+  function writeDaily(o){ try { localStorage.setItem("ss_daily", JSON.stringify(o)); } catch(e){} }
+
+  /* keep today's bill total in the daily history */
+  function trackToday(){
+    var total = 0;
+    try { bill.forEach(function(l){ total += l.rate * l.qty; }); } catch(e){}
+    var d = readDaily();
+    if (total > 0) d[todayKey()] = Math.round(total);
+    else if (!d[todayKey()]) d[todayKey()] = 0;
+    writeDaily(d);
+  }
+  setInterval(trackToday, 8000);
+  setTimeout(trackToday, 1500);
+
+  function money0(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+  function countUp(el, to, fmt, ms){
+    var from = 0, t0 = performance.now();
+    ms = ms || 700;
+    function step(t){
+      var p = Math.min(1, (t - t0) / ms);
+      var v = from + (to - from) * (1 - Math.pow(1 - p, 3));
+      el.textContent = fmt ? fmt(v) : Math.round(v);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function catCounts(){
+    var out = {}, total = 0;
+    ITEMS.forEach(function(it){
+      var c = (typeof catOf === "function" ? catOf(it.name) : "other") || "other";
+      out[c] = (out[c] || 0) + 1; total++;
+    });
+    return { out: out, total: total };
+  }
+
+  function renderDash(){
+    var el = document.querySelector('.dash');
+    if (!el) return;
+
+    var nameEl = $("dashName");
+    if (nameEl) nameEl.textContent = (typeof PROF !== "undefined" && PROF.name) ? PROF.name.split(" ")[0] : "Owner";
+    var dEl = $("dashDate");
+    if (dEl){
+      var d = new Date();
+      dEl.textContent = d.toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" });
+    }
+
+    var daily = readDaily();
+    var today = daily[todayKey()] || 0;
+    var week = 0, days = [];
+    for (var i = 6; i >= 0; i--){
+      var dt = new Date(Date.now() - i * DAY);
+      var k = todayKey(dt);
+      var v = daily[k] || 0;
+      week += v;
+      days.push({ label: dt.toLocaleDateString("en-IN", { weekday:"short" }).slice(0,3), v: v });
+    }
+
+    var cats = catCounts();
+    var catN = Object.keys(cats.out).length;
+    var cartN = 0; try { cartN = bill.length; } catch(e){}
+    var maxV = Math.max.apply(null, days.map(function(d){ return d.v; }).concat([1]));
+
+    /* KPI values with count-up */
+    var kpis = el.querySelectorAll(".kpi");
+    var vals = [
+      { v: ITEMS.length, f: function(x){ return Math.round(x); }, trend: "in list" },
+      { v: today, f: money0, trend: today > 0 ? "today" : "no sales" },
+      { v: cartN, f: function(x){ return Math.round(x); }, trend: cartN === 1 ? "item" : "items" },
+      { v: catN, f: function(x){ return Math.round(x); }, trend: "types" }
+    ];
+    kpis.forEach(function(k, i){
+      var b = k.querySelector(".kpi-val");
+      var tr = k.querySelector("[data-trend]");
+      if (b) countUp(b, vals[i].v, vals[i].f, 650 + i * 90);
+      if (tr && vals[i].trend) tr.textContent = vals[i].trend;
+    });
+
+    /* bars */
+    var bars = $("dashBars"), bx = $("dashBarsX");
+    if (bars){
+      bars.innerHTML = days.map(function(d){
+        var hPct = d.v ? Math.max(8, Math.round((d.v / maxV) * 100)) : 3;
+        var isTop = d.v === maxV && d.v > 0;
+        return '<div class="bar' + (isTop ? " top" : "") + '" data-h="' + hPct + '">' +
+               (d.v ? '<span>' + money0(d.v) + '</span>' : '') + '<i></i></div>';
+      }).join("");
+      if (bx) bx.innerHTML = days.map(function(d){ return "<span>" + d.label + "</span>"; }).join("");
+      requestAnimationFrame(function(){
+        setTimeout(function(){
+          bars.querySelectorAll(".bar").forEach(function(b, i){
+            setTimeout(function(){ b.style.height = b.dataset.h + "%"; }, i * 55);
+          });
+        }, 120);
+      });
+    }
+    var wt = $("dashWeekTotal");
+    if (wt) wt.textContent = money0(week);
+
+    /* donut */
+    var donut = $("dashDonut"), legend = $("dashLegend"), dv = $("dashDonutVal");
+    if (donut && legend){
+      var COLORS = ["#FF6B7A", "#D4193C", "#8F001A", "#FFB0BA", "#C9929B"];
+      var keys = Object.keys(cats.out);
+      var acc = 0, segs = [], leg = "";
+      keys.forEach(function(k, i){
+        var n = cats.out[k], pct = n / Math.max(1, cats.total);
+        var from = acc * 360, to = (acc + pct) * 360;
+        segs.push(COLORS[i % COLORS.length] + " " + from.toFixed(1) + "deg " + to.toFixed(1) + "deg");
+        acc += pct;
+        var lab = k;
+        try {
+          var c = CATS.filter(function(x){ return x.id === k; })[0];
+          if (c) lab = c.label;
+        } catch(e){}
+        leg += '<div><i style="background:' + COLORS[i % COLORS.length] + '"></i>' + lab + '<b>' + n + '</b></div>';
+      });
+      donut.style.background = "conic-gradient(" + segs.join(",") + ")";
+      legend.innerHTML = leg;
+      if (dv) countUp(dv, cats.total, function(x){ return Math.round(x); }, 700);
+    }
+
+    /* top priced */
+    var top = $("dashTop");
+    if (top){
+      var list = ITEMS.slice().map(function(it){
+        var first = it.p.find(function(v){ return v !== null && v !== undefined; });
+        return { name: it.name, price: first || 0, img: (window.IMG || {})[it.name] || "" };
+      }).sort(function(a, b){ return b.price - a.price; }).slice(0, 4);
+      top.innerHTML = list.map(function(x){
+        return '<div class="tl">' + (x.img ? '<img src="' + x.img + '" alt="">' : '<img alt="">') +
+               x.name + '<b>' + money(x.price) + '</b></div>';
+      }).join("");
+    }
+
+    /* entrance stagger + skeleton off */
+    var cards = el.querySelectorAll(".kpi, .dash-card");
+    cards.forEach(function(c, i){
+      c.classList.remove("in");
+      setTimeout(function(){ c.classList.add("in", "ready"); }, 60 + i * 80);
+    });
+  }
+  window.ssRenderDash = renderDash;
+
+  /* render whenever the page opens */
+  var origShow = window.showPage;
+  if (typeof origShow === "function" && !origShow.__dashWrapped){
+    var wrapped = function(k, noHist){
+      var r = origShow.apply(this, arguments);
+      if (k === "dashboard") setTimeout(renderDash, 60);
+      return r;
+    };
+    wrapped.__dashWrapped = true;
+    window.showPage = wrapped;
+  }
+  document.addEventListener("click", function(e){
+    if (e.target.closest('[data-act="dash"]')) setTimeout(renderDash, 260);
+  });
+  setTimeout(function(){ try { trackToday(); renderDash(); } catch(e){} }, 1400);
+})();
 
 </script>
 </body>
