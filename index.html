@@ -3272,6 +3272,99 @@
   body.light .st-row span, body.light .ord-row span{color:#6B4636 !important}
   body.light .bk-t, body.light .bk-s, body.light .bk-amt{color:#FFF4E6 !important}
 
+
+  /* ================= DARK MODE: orange studio (reference) ================= */
+  body:not(.light){
+    background:
+      radial-gradient(90% 52% at 8% -10%, rgba(255,107,0,.42) 0%, rgba(255,107,0,0) 62%),
+      radial-gradient(70% 40% at 100% 0%, rgba(255,138,61,.20) 0%, rgba(255,138,61,0) 60%),
+      radial-gradient(95% 55% at 50% 108%, rgba(120,30,0,.55) 0%, rgba(120,30,0,0) 66%),
+      linear-gradient(175deg,#120A06 0%,#0B0B0D 46%,#08080A 100%) !important;
+    color:#FFFFFF;
+  }
+  body:not(.light) .brand{color:#fff !important}
+  body:not(.light) .brand i{color:#FF6B00 !important}
+  body:not(.light) .brandsub{color:#B9AFA6 !important}
+
+  body:not(.light) h1, body:not(.light) h2, body:not(.light) .pname, body:not(.light) .hs-hello,
+  body:not(.light) .card h2, body:not(.light) .sectitle h2, body:not(.light) .billrow .nm,
+  body:not(.light) .billrow .amt, body:not(.light) .stat b, body:not(.light) .kpi-val,
+  body:not(.light) .hs-card h2, body:not(.light) .qa-head h3, body:not(.light) .st-mid b{color:#FFFFFF !important}
+
+  body:not(.light) .punit, body:not(.light) .hero .sub, body:not(.light) .billrow .meta,
+  body:not(.light) .sectitle span, body:not(.light) .hs-date, body:not(.light) .hs-card-sub,
+  body:not(.light) .qa-t small, body:not(.light) .st-mid span, body:not(.light) .custmeta{color:#B9AFA6 !important}
+
+  /* accent text + prices */
+  body:not(.light) .pprice, body:not(.light) .hf-price, body:not(.light) .dc-val,
+  body:not(.light) .ord-total b, body:not(.light) .tl b{color:#FF8A3D !important}
+  body:not(.light) .eyebrow, body:not(.light) .card h2 span{color:#FF6B00 !important}
+
+  /* cards */
+  body:not(.light) .hero, body:not(.light) .card, body:not(.light) .pcard, body:not(.light) .rail .rcard,
+  body:not(.light) .profile, body:not(.light) .pf-settings, body:not(.light) .hs-card,
+  body:not(.light) .hs-next-card, body:not(.light) .st-card, body:not(.light) .qa-sm,
+  body:not(.light) .kpi, body:not(.light) .dash-card, body:not(.light) .hstat,
+  body:not(.light) .hs-chip, body:not(.light) .hs-loc{
+    background:linear-gradient(158deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.022) 58%, rgba(255,255,255,.012) 100%) !important;
+    border-color:rgba(255,107,0,.20) !important;
+  }
+  body:not(.light) .pcard.has{border-color:rgba(255,107,0,.7) !important}
+
+  /* buttons: orange gradient */
+  body:not(.light) .addbtn, body:not(.light) .qstep, body:not(.light) .iaddbtn,
+  body:not(.light) .pill, body:not(.light) .hs-cta, body:not(.light) .hnew-btn{
+    background:linear-gradient(160deg,#FF8A3D,#FF6B00 55%,#E64A00) !important;
+    border:1px solid rgba(255,138,61,.55) !important; color:#140800 !important; font-weight:800 !important;
+    box-shadow:0 16px 32px -18px rgba(255,107,0,.95), inset 0 1px 0 rgba(255,255,255,.28) !important;
+  }
+  body:not(.light) .qa-big{background:linear-gradient(120deg,#E64A00,#FF6B00 60%,#FF8A3D) !important; color:#140800 !important}
+  body:not(.light) .qa-big small{color:rgba(20,8,0,.75) !important}
+
+  /* inputs */
+  body:not(.light) .psel, body:not(.light) .search input, body:not(.light) .hs-ask input,
+  body:not(.light) .inote, body:not(.light) .iqbtn{
+    background-color:rgba(255,255,255,.055) !important; border-color:rgba(255,107,0,.22) !important; color:#fff !important;
+  }
+
+  /* nav */
+  body:not(.light) .lnav.lgnav{
+    background:linear-gradient(180deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.05) 30%, rgba(255,255,255,.025) 62%, rgba(255,255,255,.08) 100%), rgba(11,11,13,.72) !important;
+    border-color:rgba(255,107,0,.32) !important;
+  }
+  body:not(.light) .lg-pill{
+    background:linear-gradient(165deg, rgba(255,138,61,.85), rgba(255,107,0,.55)) !important;
+    border-color:rgba(255,180,120,.6) !important;
+  }
+  body:not(.light) .lnav.lgnav button.on{color:#140800 !important}
+  body:not(.light) .lnav.lgnav button.on svg{stroke:#140800 !important}
+  body:not(.light) .lnav.lgnav .badge{background:#FF6B00 !important; color:#140800 !important; border-color:#fff}
+
+  /* basket bar */
+  body:not(.light) .basketbar{background:linear-gradient(135deg,#FF6B00,#E64A00 62%,#B33A00) !important}
+  body:not(.light) .basketbar .bk-t, body:not(.light) .basketbar .bk-amt{color:#140800 !important}
+  body:not(.light) .basketbar .bk-s{color:rgba(20,8,0,.72) !important}
+  body:not(.light) .basketbar .bk-btn{background:#140800 !important; color:#FF8A3D !important; border-color:transparent !important}
+
+  /* pills / tags */
+  body:not(.light) .st-pill, body:not(.light) .hs-next-pill{
+    background:rgba(255,107,0,.16) !important; color:#FF8A3D !important; border-color:rgba(255,107,0,.36) !important;
+  }
+  body:not(.light) .hf-tag{background:#FF6B00 !important; color:#140800 !important}
+
+  /* sheets + settings */
+  body:not(.light) .sheet{background:linear-gradient(180deg,#141210,#0B0B0D) !important; border-color:rgba(255,107,0,.22) !important}
+  body:not(.light) .st-ico{background:rgba(255,107,0,.16) !important; border-color:rgba(255,107,0,.32) !important}
+  body:not(.light) .st-ico svg{stroke:#FF8A3D !important}
+  body:not(.light) .st-save, body:not(.light) .schip.on{
+    background:linear-gradient(160deg,#FF8A3D,#E64A00) !important; color:#140800 !important; border-color:rgba(255,138,61,.5) !important;
+  }
+  body:not(.light) .ttab.on::after{background:linear-gradient(90deg,#FF6B00,#FF8A3D) !important}
+  body:not(.light) .navwrap{background:linear-gradient(180deg, rgba(11,11,13,0) 0%, rgba(11,11,13,.9) 55%, #08080A 100%) !important}
+  body:not(.light) .gl.confirm-gl{background:linear-gradient(160deg,#FF8A3D,#E64A00) !important; color:#140800 !important; border-color:rgba(255,138,61,.5) !important}
+  body:not(.light) .gl.confirm-gl svg{stroke:#140800 !important}
+  body:not(.light) .top{background:linear-gradient(180deg,#120A06 0%,rgba(11,11,13,.94) 70%,rgba(11,11,13,0)) !important}
+
 </style>
 </head>
 <body>
@@ -3620,7 +3713,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v146.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v147.0</footer>
 </div>
 
 <div id="login">
