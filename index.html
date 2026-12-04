@@ -1345,14 +1345,14 @@
   .bb-link{background:none; border:0; padding:4px; font:inherit; font-size:11.5px; font-weight:600; color:#0F8A24; cursor:pointer}
 
   /* ---------- item customise sheet (McDonald's style) ---------- */
-  .isheet{max-height:92vh; overflow-y:auto; padding-bottom:0}
+  .isheet{max-height:92vh; overflow-y:auto; padding-bottom:96px}
   .isheet-x{
     position:absolute; right:14px; top:14px; z-index:5; width:32px; height:32px; border-radius:50%;
     border:1px solid rgba(255,255,255,.18); background:rgba(14,16,22,.62); color:#fff; font-size:13px;
     display:grid; place-items:center; cursor:pointer; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
   }
-  .iphotowrap{position:relative; margin:-4px -18px 14px; height:190px; overflow:hidden; border-radius:22px 22px 0 0}
-  .iphotowrap .iphoto{width:100%; height:100%; object-fit:cover; display:block; margin:0; border-radius:0}
+  .iphotowrap{position:relative; margin:-4px -18px 14px; height:150px; overflow:hidden; border-radius:22px 22px 0 0}
+  .iphotowrap .iphoto{width:100%; height:100%; object-fit:cover; object-position:center; display:block; margin:0; border-radius:0}
   .iveg{
     position:absolute; left:14px; bottom:12px; display:flex; align-items:center; gap:6px;
     padding:5px 9px; border-radius:8px; background:rgba(12,14,20,.72);
@@ -1784,7 +1784,7 @@
   }
   .isize .sz{font-size:12.5px; font-weight:700}
   .isize .sp{font-size:9.5px; color:var(--muted); font-weight:500}
-  .isize.on{background:#0E1016; border-color:#0E1016; color:#fff}
+  .isize.on{background:linear-gradient(160deg,#D4193C,#8F001A); border-color:#D4193C; color:#fff}
   .isize.on .sp{color:rgba(255,255,255,.72)}
   .isize:disabled{opacity:.34; cursor:not-allowed}
   .iaddbar{
@@ -1801,8 +1801,8 @@
     flex:0 0 auto; width:auto !important; height:50px; padding:0 18px; border:0; border-radius:14px; cursor:pointer; font:inherit;
     justify-content:center; white-space:nowrap;
     display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700;
-    background:#0E1016; color:#fff; border:1px solid rgba(255,255,255,.14);
-    box-shadow:0 12px 26px -14px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.10);
+    background:linear-gradient(160deg,#D4193C,#8F001A); color:#fff; border:1px solid rgba(255,107,122,.35);
+    box-shadow:0 12px 26px -14px rgba(212,25,60,.9), inset 0 1px 0 rgba(255,255,255,.18);
   }
   .iaddbtn svg{width:16px; height:16px; stroke:#fff; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
   .iaddbtn:active{transform:scale(.985)}
@@ -2280,7 +2280,7 @@
   body.light .sheet{background:#FFFFFF !important}
   body.light .iradio, body.light .irow2, body.light .inote, body.light .isize{background:#FFF3F4 !important; border-color:rgba(143,0,26,.10) !important}
   body.light .iradio.on, body.light .isize.on{background:#FFE1E5 !important; border-color:#D4193C !important}
-  body.light .isize.on{background:#2B010B !important; color:#fff !important; border-color:#2B010B !important}
+  body.light .isize.on{background:linear-gradient(160deg,#D4193C,#8F001A) !important; color:#fff !important; border-color:#D4193C !important}
   body.light .st-group{background:#FFFFFF !important; border-color:rgba(143,0,26,.10) !important}
   body.light .st-ico{background:#FFE1E5 !important; border-color:#FFC2CA !important}
   body.light .st-ico svg{stroke:#8F001A !important}
@@ -2801,7 +2801,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v108.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v110.0</footer>
 </div>
 
 <div id="login">
@@ -3667,16 +3667,25 @@ function openWhatsApp(){
     if (!left && !document.hidden && document.visibilityState === "visible"){
       window.location.href = webUrl;
     }
-  }, 1800);
+  }, 1500);
 
   var target = isAndroid ? intentUrl : appUrl;
   window.__waTarget = target;   // verification hook
-  try {
-    window.location.href = target;
-  } catch(e){
-    clearTimeout(timer);
-    window.location.href = webUrl;
+
+  /* a real anchor click is far more reliable than location.href on mobile */
+  function open(url){
+    try {
+      var a = document.createElement("a");
+      a.href = url;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ a.remove(); }, 800);
+      return true;
+    } catch(e){ return false; }
   }
+
+  if (!open(target)){ clearTimeout(timer); window.location.href = webUrl; }
 }
 $("share").addEventListener("click", function(){
   if (!bill.length){ toast("Bill is empty — add an item"); return; }
