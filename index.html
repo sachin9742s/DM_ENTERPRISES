@@ -1006,14 +1006,6 @@
     100%{transform:scale(2.4); opacity:0}
   }
 
-  /* ---------- pull to refresh ---------- */
-  .ptr{
-    position:fixed; top:0; left:0; right:0; z-index:60; display:flex; align-items:center; justify-content:center;
-    gap:9px; height:0; overflow:hidden; background:linear-gradient(180deg, rgba(14,16,22,.98), rgba(14,16,22,0));
-    transition:height .18s ease; pointer-events:none;
-  }
-  .ptr .spinner{width:18px; height:18px; border-width:2px}
-  .ptr span{font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); font-weight:600}
 
   /* ---------- morphing add -> stepper ---------- */
   .addbtn,.qstep{animation:pop .28s cubic-bezier(.34,1.4,.5,1)}
@@ -1709,8 +1701,6 @@
   /* misc */
   body.light .footer, body.light footer, body.light .credits{color:#A08A92 !important}
   body.light .credits{background:#FFFFFF !important; border-color:rgba(92,10,46,.08) !important}
-  body.light .ptr{background:#FFFFFF !important; border-color:rgba(92,10,46,.10) !important; color:#8A6B75 !important}
-  body.light .ptr .spinner{border-color:rgba(92,10,46,.18); border-top-color:#8E1B4A}
   body.light .toast{background:rgba(92,10,46,.95); color:#fff}
 
 
@@ -2962,6 +2952,22 @@
   body.light .st-ico{background:#FFF1D8 !important; border-color:#E8CFA6 !important}
   body.light .st-ico svg{stroke:#A66B2E !important}
 
+
+  /* voice search mic */
+  .mic{width:30px; height:30px; border-radius:50%; border:1px solid rgba(209,164,80,.26); background:rgba(212,25,60,.16);
+    cursor:pointer; display:grid; place-items:center; padding:0; flex-shrink:0}
+  .mic svg{width:14px !important; height:14px !important; stroke:#F2D7A4; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .mic.on{background:rgba(212,25,60,.34)}
+  body.light .mic{background:#FFF1D8 !important; border-color:#E8CFA6 !important}
+  body.light .mic svg{stroke:#8F001A !important}
+
+
+  /* search bar layout: mic + chip + clear inside the pill */
+  .search input{padding-right:46px !important}
+  .search .mic{position:absolute; right:8px; top:50%; transform:translateY(-50%); z-index:2}
+  .search .gl-chip{position:absolute; right:44px; top:50%; transform:translateY(-50%); z-index:2}
+  .search .gl-x{position:absolute; right:9px; top:50%; transform:translateY(-50%); z-index:3}
+
 </style>
 </head>
 <body>
@@ -3308,7 +3314,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v127.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v131.0</footer>
 </div>
 
 <div id="login">
@@ -3375,7 +3381,7 @@
   <p class="splash-foot">Price list · Bill · WhatsApp booking</p>
 </div>
 
-<div class="ptr" id="ptr"><div class="spinner"></div><span id="ptrText">Pull to refresh</span></div>
+
 
 <div class="scrim" id="scrim"></div>
 
@@ -5191,49 +5197,6 @@ function animateMoney(el, to){
   requestAnimationFrame(frame);
 }
 
-/* ---------- pull to refresh ---------- */
-var ptrY = null, ptrPull = 0, ptrBusy = false;
-function ptrSet(h, txt){
-  var el = $("ptr");
-  if (!el) return;
-  el.style.height = h + "px";
-  if (txt) $("ptrText").textContent = txt;
-}
-document.addEventListener("touchstart", function(e){
-  if (window.pageYOffset > 2 || ptrBusy) { ptrY = null; return; }
-  if ($("setup") && $("setup").classList.contains("show")) { ptrY = null; return; }
-  ptrY = e.touches[0].clientY; ptrPull = 0;
-}, {passive:true});
-document.addEventListener("touchmove", function(e){
-  if (ptrY === null) return;
-  var d = e.touches[0].clientY - ptrY;
-  if (d <= 0){ ptrSet(0); return; }
-  ptrPull = Math.min(d * 0.55, 84);
-  ptrSet(ptrPull, ptrPull > 56 ? "Release to refresh" : "Pull to refresh");
-}, {passive:true});
-document.addEventListener("touchend", function(){
-  if (ptrY === null) return;
-  var go = ptrPull > 56;
-  ptrY = null;
-  if (!go){ ptrSet(0, "Pull to refresh"); return; }
-  refreshAll();
-}, {passive:true});
-
-function refreshAll(){
-  ptrBusy = true;
-  ptrSet(64, "Refreshing");
-  var g = $("grid");
-  var back = g.innerHTML;
-  g.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
-  setTimeout(function(){
-    renderGrid();
-    watchCards();
-    renderBill();
-    ptrSet(0, "Pull to refresh");
-    ptrBusy = false;
-    toast("Refreshed ✓");
-  }, 620);
-}
 
 /* ---------- login: BigBasket style (mobile + OTP) ---------- */
 (function(){
@@ -6309,6 +6272,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       if (!v){
         if (cnt) cnt.style.display = "none";
         if (clrBtn) clrBtn.style.display = "none";
+        var micEl2 = $("qMic"); if (micEl2) micEl2.style.display = "grid";
         return;
       }
       var n = ITEMS.filter(function(it){ return it.name.toLowerCase().indexOf(v.toLowerCase()) >= 0; }).length;
@@ -6318,6 +6282,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
         cnt.classList.toggle("zero", n === 0);
       }
       if (clrBtn) clrBtn.style.display = "grid";
+      var micEl = $("qMic"); if (micEl) micEl.style.display = "none";
     }
     q.addEventListener("input", updateCount);
     if (clrBtn) clrBtn.addEventListener("click", function(){
