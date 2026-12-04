@@ -3424,6 +3424,32 @@
   body:not(.light) .mic{background:rgba(255,107,0,.16) !important; border-color:rgba(255,107,0,.34) !important}
   body:not(.light) .mic svg{stroke:#FF8A3D !important}
 
+
+  /* ================= 4. VOICE SEARCH (rings + waveform) ================= */
+  .search{position:relative}
+  .search input{position:relative; z-index:1; pointer-events:auto !important}
+  .mic{position:absolute; right:10px; top:50%; transform:translateY(-50%); z-index:5; width:34px; height:34px;
+    border-radius:50%; display:grid; place-items:center; cursor:pointer; overflow:visible}
+  .mic svg{width:16px !important; height:16px !important; position:relative; z-index:2}
+  .mic-ring{position:absolute; inset:0; border-radius:50%; border:1.5px solid currentColor; opacity:0; pointer-events:none}
+  .mic.listening .mic-ring{animation:micRing 1.6s ease-out infinite}
+  .mic.listening .mic-ring.d2{animation-delay:.55s}
+  @keyframes micRing{0%{transform:scale(1); opacity:.65} 70%{transform:scale(2.2); opacity:0} 100%{opacity:0}}
+  .wave{position:absolute; left:16px; right:56px; top:50%; transform:translateY(-50%); height:22px; z-index:2;
+    display:none; align-items:center; justify-content:center; gap:3px; pointer-events:none}
+  .wave.on{display:flex}
+  .wave i{width:3px; height:6px; border-radius:2px; background:currentColor; opacity:.9; animation:wv 900ms ease-in-out infinite}
+  .wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}
+  .wave i:nth-child(5){animation-delay:.4s}.wave i:nth-child(6){animation-delay:.5s}.wave i:nth-child(7){animation-delay:.6s}
+  .wave i:nth-child(8){animation-delay:.7s}
+  @keyframes wv{0%,100%{height:5px}50%{height:20px}}
+  body:not(.light) .mic{color:#FF8A3D; background:rgba(255,107,0,.16); border:1px solid rgba(255,107,0,.4)}
+  body:not(.light) .mic.listening{background:rgba(255,107,0,.32)}
+  body:not(.light) .wave{color:#FF8A3D}
+  body.light .mic{color:#8A1338; background:#FFF1E3; border:1px solid rgba(138,19,56,.3)}
+  body.light .mic.listening{background:#FFE3D0}
+  body.light .wave{color:#8A1338}
+
 </style>
 </head>
 <body>
@@ -3715,8 +3741,10 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9bba6" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
     <input type="search" id="q" placeholder="Search item… badam, jeera, till" autocomplete="off">
     <button class="mic" id="qMic" type="button" aria-label="Voice search">
+      <span class="mic-ring"></span><span class="mic-ring d2"></span>
       <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
     </button>
+    <div class="wave" id="qWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <span class="gl-chip" id="qCount" style="display:none">0</span>
     <button class="gl-x" id="qClear" type="button" style="display:none" aria-label="Clear search">✕</button>
   </div>
@@ -3772,7 +3800,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v149.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v151.0</footer>
 </div>
 
 <div id="login">
@@ -7170,6 +7198,48 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     };
   }
   setInterval(refreshRead, 900);
+})();
+
+
+/* ---------- 4. VOICE SEARCH ---------- */
+(function(){
+  var mic = $("qMic"), wave = $("qWave");
+  if (!mic) return;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, listening = false;
+
+  function stopUI(){
+    listening = false;
+    mic.classList.remove("listening", "on");
+    if (wave) wave.classList.remove("on");
+    var q = $("q"); if (q) q.style.opacity = "";
+  }
+
+  function startVoice(){
+    if (!SR){ toast("Voice search is not supported here — type instead"); return; }
+    if (listening){ try { rec.stop(); } catch(e){} stopUI(); return; }
+    rec = new SR();
+    rec.lang = "en-IN";
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.onstart = function(){
+      listening = true;
+      mic.classList.add("listening", "on");
+      if (wave) wave.classList.add("on");
+      var q = $("q"); if (q) q.style.opacity = "0";
+    };
+    rec.onresult = function(ev){
+      var t = "";
+      for (var i = ev.resultIndex; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+      var q = $("q");
+      if (q){ q.value = t; q.dispatchEvent(new Event("input")); try { renderGrid(); } catch(e){} }
+    };
+    rec.onerror = function(){ toast("Could not hear — try again"); stopUI(); };
+    rec.onend = function(){ stopUI(); };
+    try { rec.start(); } catch(e){ stopUI(); }
+  }
+
+  mic.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); startVoice(); });
 })();
 
 </script>
