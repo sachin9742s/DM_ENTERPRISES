@@ -2832,6 +2832,136 @@
   body.light .hs-chip svg, body.light .hs-loc svg{stroke:#8F001A !important}
   body.light .hs-next-btn{background:#FFE1E5 !important; color:#8F001A !important; border-color:#FFC2CA !important}
 
+
+  /* ================= MIX: Cherry Cola × Champagne Gold ================= */
+  :root{
+    --ch-1:#2B010B; --ch-2:#540012; --ch-3:#8F001A; --ch-4:#D4193C; --ch-5:#FF6B7A; --ch-6:#FFE7EA;
+    --gd-1:#2E1A05; --gd-2:#5C3311; --gd-3:#A66B2E; --gd-4:#D1A450; --gd-5:#F2D7A4; --gd-6:#FFF5E1;
+    --amber:#F2D7A4; --amber-2:#D1A450;
+    --lblue:#FFC7A8;
+    --muted:#C9A98F; --dim:#A8825F;
+  }
+  body{
+    background:
+      radial-gradient(80% 45% at 8% -6%, rgba(143,0,26,.55) 0%, rgba(143,0,26,0) 58%),
+      radial-gradient(70% 40% at 100% 2%, rgba(209,164,80,.28) 0%, rgba(209,164,80,0) 62%),
+      radial-gradient(90% 50% at 50% 104%, rgba(84,0,18,.72) 0%, rgba(84,0,18,0) 64%),
+      linear-gradient(170deg,#2B010B 0%,#2A1208 46%,#1E0A06 100%) !important;
+    color:#FFF5E1;
+  }
+  .brand{color:#FFF5E1 !important}
+  .brand i{color:#D1A450 !important}
+  .brandsub{color:#B08A6A !important}
+
+  /* text */
+  .hero h1, .hnew h1, .hs-hello, .card h2, .sectitle h2, .pname, .custname, .pf-name,
+  .billrow .nm, .billrow .amt, .stat b, .hs-card h2, .hs-pop-head h3, .qa-head h3,
+  .st-mid b, .kpi-val, .dc-head h3{color:#FFF5E1 !important}
+  .punit, .hero .sub, .custmeta, .billrow .meta, .sectitle span, .pf-sub, .count,
+  .hs-date, .hs-card-sub, .hs-pop-head span, .qa-t small, .st-mid span{color:#C9A98F !important}
+
+  /* gold accents */
+  .pprice, .hf-price, .dc-val, .ord-total b, .tl b{color:#F2D7A4 !important}
+  .eyebrow, .card h2 span, .hero .eyebrow{color:#D1A450 !important}
+  .hf-tag, .badge, .lnav .badge{background:#D1A450 !important; color:#2B010B !important}
+  .hnew-stat b{color:#F2D7A4 !important}
+  .st-pill{background:rgba(209,164,80,.16) !important; color:#F2D7A4 !important; border-color:rgba(209,164,80,.34) !important}
+  .hs-next-pill{background:rgba(209,164,80,.18) !important; color:#F2D7A4 !important}
+
+  /* cards: warm cherry-brown glass */
+  .hero, .card, .pcard, .rail .rcard, .profile, .pf-settings,
+  .hs-card, .hs-next-card, .st-card, .qa-sm, .kpi, .dash-card, .hstat, .hs-chip, .hs-loc{
+    background:linear-gradient(158deg, rgba(255,245,225,.075) 0%, rgba(255,245,225,.032) 58%, rgba(255,245,225,.018) 100%) !important;
+    border-color:rgba(209,164,80,.20) !important;
+  }
+  .pcard.has{border-color:rgba(212,25,60,.6) !important}
+
+  /* buttons: cherry body + gold rim */
+  .addbtn, .qstep, .iaddbtn, .pill, .hs-cta, .hnew-btn{
+    background:linear-gradient(160deg,#D4193C,#8F001A) !important;
+    border:1px solid rgba(209,164,80,.45) !important;
+    color:#FFF5E1 !important;
+    box-shadow:0 14px 30px -18px rgba(212,25,60,.95), inset 0 1px 0 rgba(255,245,225,.18) !important;
+  }
+  .qa-big{background:linear-gradient(120deg,#540012,#8F001A 55%,#A66B2E) !important}
+  .gl.confirm-gl{background:linear-gradient(160deg,#D4193C,#8F001A) !important; border-color:rgba(209,164,80,.5) !important}
+  .gl.wa-gl{background:linear-gradient(160deg, rgba(37,211,102,.18), rgba(37,211,102,.07)) !important; border-color:rgba(37,211,102,.34) !important}
+
+  /* inputs */
+  .psel, .search input, .hs-ask input, .inote, .iradio, .irow2, .iqbtn{
+    background-color:rgba(255,245,225,.055) !important; border-color:rgba(209,164,80,.20) !important; color:#FFF5E1 !important;
+  }
+  .psel option{background:#2B010B; color:#FFF5E1}
+
+  /* nav */
+  .lnav{
+    background:linear-gradient(180deg, rgba(255,245,225,.14) 0%, rgba(255,245,225,.05) 24%, rgba(255,245,225,.025) 58%, rgba(255,245,225,.08) 100%), rgba(43,1,11,.66) !important;
+    border-color:rgba(209,164,80,.28) !important;
+  }
+  .lnav.drnav button{color:#B08A6A !important}
+  .lnav.drnav button.on{color:#FFF5E1 !important}
+  .lnav.drnav button.on svg{stroke:#D1A450 !important}
+  .lnav.drnav .fabc .fc-ic{background:linear-gradient(160deg,#D4193C,#8F001A) !important; border-color:rgba(209,164,80,.55) !important}
+  .navwrap{background:linear-gradient(180deg, rgba(43,1,11,0) 0%, rgba(43,1,11,.88) 55%, #1E0A06 100%) !important}
+
+  /* basket bar: cherry → gold */
+  .basketbar{background:linear-gradient(135deg,#8F001A,#540012 62%,#5C3311) !important}
+  .basketbar .bk-btn{border-color:rgba(209,164,80,.4) !important}
+
+  /* sheets + settings */
+  .sheet{background:linear-gradient(180deg,#2B010B,#22100A) !important; border-color:rgba(209,164,80,.20) !important}
+  .st-ico{background:rgba(212,25,60,.18) !important; border-color:rgba(209,164,80,.30) !important}
+  .st-ico svg{stroke:#F2D7A4 !important}
+  .st-sw input:checked + i{background:linear-gradient(150deg,#D4193C,#A66B2E) !important}
+  .st-save, .schip.on{background:linear-gradient(160deg,#D4193C,#8F001A) !important; border:1px solid rgba(209,164,80,.4) !important}
+  .ttab.on::after{background:linear-gradient(90deg,#D4193C,#D1A450) !important}
+
+  /* ---------- light mode: champagne cream + cherry ---------- */
+  body.light{
+    background:#FFF5E1 !important;
+    background-image:
+      radial-gradient(90% 50% at 4% -6%, rgba(212,25,60,.14) 0%, rgba(212,25,60,0) 60%),
+      radial-gradient(70% 40% at 100% 2%, rgba(209,164,80,.30) 0%, rgba(209,164,80,0) 62%) !important;
+    color:#2B010B;
+  }
+  body.light .brand{color:#8F001A !important}
+  body.light .brand i{color:#A66B2E !important}
+  body.light .brandsub{color:#A8825F !important}
+  body.light .top{background:linear-gradient(180deg,#FFF5E1 0%,rgba(255,245,225,.94) 70%,rgba(255,245,225,0)) !important}
+  body.light .hero, body.light .card, body.light .pcard, body.light .rail .rcard, body.light .profile,
+  body.light .pf-settings, body.light .hs-card, body.light .hs-next-card, body.light .st-card,
+  body.light .qa-sm, body.light .kpi, body.light .dash-card, body.light .hstat, body.light .hs-chip, body.light .hs-loc{
+    background:#FFFFFF !important; border-color:rgba(166,107,46,.18) !important;
+    box-shadow:0 10px 26px rgba(43,1,11,.08) !important;
+  }
+  body.light h1, body.light h2, body.light .pname, body.light .hs-hello, body.light .hs-card h2,
+  body.light .billrow .nm, body.light .billrow .amt, body.light .stat b{color:#2B010B !important}
+  body.light .pprice, body.light .hf-price{color:#A66B2E !important}
+  body.light .punit, body.light .hero .sub, body.light .billrow .meta, body.light .hs-date,
+  body.light .hs-card-sub, body.light .custmeta, body.light .pf-sub{color:#8A6B4F !important}
+  body.light .eyebrow, body.light .card h2 span{color:#8F001A !important}
+  body.light .addbtn, body.light .qstep, body.light .pill, body.light .hs-cta, body.light .iaddbtn{
+    background:linear-gradient(160deg,#D4193C,#8F001A) !important; color:#FFF5E1 !important; border-color:#D1A450 !important;
+  }
+  body.light .navwrap{background:linear-gradient(180deg, rgba(255,245,225,0) 0%, rgba(255,245,225,.92) 55%, #FFF5E1 100%) !important}
+  body.light .lnav{background:rgba(255,255,255,.97) !important; border-color:rgba(166,107,46,.18) !important}
+  body.light .lnav.drnav button{color:#8A6B4F !important}
+  body.light .lnav.drnav button.on{color:#2B010B !important}
+  body.light .lnav.drnav button.on svg{stroke:#8F001A !important}
+  body.light .hs-next-btn{background:#FFF1D8 !important; color:#8F001A !important; border-color:#E8CFA6 !important}
+  body.light .hs-ai{background:#FFF1D8 !important; color:#8F001A !important; border-color:#E8CFA6 !important}
+  body.light .hs-ai svg{stroke:#8F001A !important}
+  body.light .hs-ask input::placeholder{color:#A8825F !important}
+  body.light .lnav.drnav .fabc span:last-child{color:#8F001A !important}
+  body.light .lnav.drnav .fabc .fc-ic{background:linear-gradient(160deg,#D4193C,#8F001A) !important; border-color:#D1A450 !important}
+  body.light .st-pill{background:#FFF1D8 !important; color:#8F001A !important; border-color:#E8CFA6 !important}
+  body.light .hs-next-pill{background:#FFF1D8 !important; color:#8F001A !important}
+  body.light .sheet{background:#FFFFFF !important; border-color:rgba(166,107,46,.16) !important}
+  body.light .ord-h2, body.light .ord-row{color:#2B010B !important}
+  body.light .st-group{background:#FFFFFF !important; border-color:rgba(166,107,46,.16) !important}
+  body.light .st-ico{background:#FFF1D8 !important; border-color:#E8CFA6 !important}
+  body.light .st-ico svg{stroke:#A66B2E !important}
+
 </style>
 </head>
 <body>
@@ -3178,7 +3308,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v124.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v126.0</footer>
 </div>
 
 <div id="login">
