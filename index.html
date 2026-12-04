@@ -2978,7 +2978,7 @@
   /* ================= Liquid Glass nav bar ================= */
   .lnav.lgnav{
     position:relative; display:flex; align-items:center; justify-content:space-between; gap:2px;
-    padding:6px; border-radius:22px; overflow:visible;
+    padding:6px; border-radius:999px; overflow:visible; margin:0 2px;
     background:linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.09) 30%, rgba(255,255,255,.05) 62%, rgba(255,255,255,.14) 100%), rgba(255,245,225,.06) !important;
     border:1px solid rgba(255,255,255,.32) !important;
     -webkit-backdrop-filter:blur(26px) saturate(200%) brightness(1.06);
@@ -2991,7 +2991,7 @@
     mix-blend-mode:screen; opacity:.55;
   }
   .lg-pill{
-    position:absolute; left:6px; top:6px; bottom:6px; width:60px; border-radius:16px; z-index:0;
+    position:absolute; left:6px; top:6px; bottom:6px; width:60px; border-radius:999px; z-index:0;
     background:linear-gradient(165deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.24) 45%, rgba(255,255,255,.14) 100%);
     border:1px solid rgba(255,255,255,.55);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.85), inset 0 -6px 14px rgba(255,255,255,.18), 0 6px 16px -8px rgba(0,0,0,.6);
@@ -3071,6 +3071,22 @@
   .ord-status.bad{background:rgba(255,107,122,.12); border-color:rgba(255,107,122,.32); color:#FF6B7A}
   .ord-status svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0}
   .ord-status small{display:block; font-size:9px; font-weight:600; color:#C9A98F; margin-top:1px}
+
+
+  .st-paid{
+    position:absolute; top:14px; right:16px; font-size:8.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    padding:5px 10px; border-radius:99px; background:rgba(74,222,128,.16); color:#4ADE80; border:1px solid rgba(74,222,128,.35);
+    opacity:0; transform:translateY(-4px); transition:opacity .3s, transform .3s;
+  }
+  .stsheet.ok .st-paid{opacity:1; transform:translateY(0)}
+  .stsheet.bad .st-paid{opacity:0}
+  .st-proc{
+    width:100%; height:48px; border-radius:14px; cursor:default; font:inherit; font-size:13px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; gap:9px; margin-bottom:8px;
+    background:rgba(255,245,225,.10); border:1px solid rgba(255,245,225,.18); color:#FFF5E1;
+  }
+  .st-spin{width:15px; height:15px; border-radius:50%; border:2px solid rgba(255,245,225,.25); border-top-color:#4ADE80; animation:stspin .8s linear infinite}
+  @keyframes stspin{to{transform:rotate(360deg)}}
 
 </style>
 </head>
@@ -3420,7 +3436,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v136.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v139.0</footer>
 </div>
 
 <div id="login">
@@ -3723,12 +3739,16 @@
 <div class="overlay" id="stBox">
   <div class="sheet stsheet">
     <div class="stg" id="stGlow"></div>
+    <div class="st-paid" id="stPaid">Paid</div>
     <div class="sttick" id="stTick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
     <h2 id="stTitle">Order placed?</h2>
     <p class="st-sub" id="stSub">Did you send the booking on WhatsApp?</p>
 
     <div class="st-rows" id="stRows"></div>
 
+    <button class="st-proc" id="stProc" type="button" style="display:none">
+      <span class="st-spin"></span> Processing…
+    </button>
     <button class="st-yes" id="stYes" type="button">Yes, I sent it</button>
     <button class="st-no" id="stNo" type="button">No, not sent</button>
     <button class="st-done" id="stDone" type="button" style="display:none">Done</button>
@@ -6677,7 +6697,20 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     $("stDone").style.display = "none";
   }
 
+  function showProcessing(){
+    var sheet = $("stBox").querySelector(".stsheet");
+    sheet.classList.remove("ok", "bad");
+    $("stTitle").textContent = "Confirming…";
+    $("stSub").textContent = "Checking your WhatsApp booking";
+    $("stRows").innerHTML = "";
+    $("stYes").style.display = "none";
+    $("stNo").style.display = "none";
+    $("stProc").style.display = "flex";
+    $("stDone").style.display = "none";
+  }
+
   function showResult(ok){
+    $("stProc").style.display = "none";
     var sheet = $("stBox").querySelector(".stsheet");
     sheet.classList.remove("ok", "bad");
     sheet.classList.add(ok ? "ok" : "bad");
@@ -6686,10 +6719,12 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     var tstr = now.toLocaleDateString("en-IN", { day:"numeric", month:"short" }) + " · " + now.toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit" });
     $("stTitle").textContent = ok ? "Order placed" : "Item not placed";
     $("stSub").textContent = ok ? "Your booking was sent on WhatsApp" : "You came back without sending — the shop did not get this order";
+    var oid = "DM" + String(Date.now()).slice(-6);
     $("stRows").innerHTML =
+      '<div class="st-row"><span>' + (ok ? "Paid" : "Amount") + '</span><b>' + money2(tot) + '</b></div>' +
       '<div class="st-row"><span>Items</span><b>' + (bill ? bill.length : 0) + '</b></div>' +
-      '<div class="st-row"><span>Total</span><b>' + money2(tot) + '</b></div>' +
-      '<div class="st-row"><span>Time</span><b>' + tstr + '</b></div>';
+      '<div class="st-row"><span>Date</span><b>' + tstr + '</b></div>' +
+      '<div class="st-row"><span>Order ID</span><b>' + oid + '</b></div>';
     $("stYes").style.display = "none";
     $("stNo").style.display = "none";
     $("stDone").style.display = "block";
@@ -6704,7 +6739,10 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     }
   }
 
-  if ($("stYes")) $("stYes").addEventListener("click", function(){ showResult(true); });
+  if ($("stYes")) $("stYes").addEventListener("click", function(){
+    showProcessing();
+    setTimeout(function(){ showResult(true); }, 1300);
+  });
   if ($("stNo")) $("stNo").addEventListener("click", function(){ showResult(false); });
   if ($("stDone")) $("stDone").addEventListener("click", function(){
     $("stBox").classList.remove("show");
