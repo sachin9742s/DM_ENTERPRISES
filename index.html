@@ -2402,6 +2402,114 @@
   body.light .donut span{background:#FFF3F4; color:#1A1013}
   body.light .legend b{color:#1A1013 !important}
 
+
+  /* ================= LIQUID GLASS CONTROLS ================= */
+  .gl{
+    position:relative; display:inline-flex; align-items:center; gap:9px; cursor:pointer; font:inherit;
+    border-radius:999px; padding:13px 18px; border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.04) 60%, rgba(255,255,255,.02));
+    -webkit-backdrop-filter:blur(22px) saturate(180%); backdrop-filter:blur(22px) saturate(180%);
+    box-shadow:0 14px 30px -18px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.35);
+    color:#FFE7EA; font-size:13px; font-weight:600; overflow:hidden;
+    transition:transform .18s cubic-bezier(.22,1,.36,1), background .25s, color .25s, border-color .25s;
+    -webkit-tap-highlight-color:transparent; user-select:none;
+  }
+  .gl:active{transform:scale(.975)}
+  .gl svg{width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0}
+  .gl .gl-fill{
+    position:absolute; inset:0; border-radius:inherit; transform-origin:left center;
+    background:linear-gradient(90deg,#D4193C,#8F001A); opacity:0; transform:scaleX(0); transition:transform .28s linear, opacity .2s;
+  }
+  .gl .gl-lbl, .gl svg{position:relative; z-index:1}
+  .gl.done{background:linear-gradient(160deg,#4ADE80,#1B8F4D); color:#06140C; border-color:transparent}
+  .gl.copied{background:linear-gradient(160deg,#5C86FF,#3355CC); color:#fff; border-color:transparent}
+  .gl.sent{background:linear-gradient(160deg,#4ADE80,#1B8F4D); color:#06140C; border-color:transparent}
+  .gl.holding .gl-fill{opacity:1; transform:scaleX(1)}
+  .gl.holding{color:#fff}
+
+  /* slide to pay */
+  .gl-slide{
+    position:relative; width:100%; height:56px; border-radius:999px; overflow:hidden; cursor:pointer;
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.16); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+    display:flex; align-items:center; justify-content:center; user-select:none;
+  }
+  .gl-slide .sl-track-txt{font-size:12px; font-weight:700; letter-spacing:.06em; color:rgba(255,231,234,.72); z-index:1; padding-left:56px}
+  .gl-slide .sl-fill{position:absolute; left:0; top:0; bottom:0; width:56px; background:linear-gradient(90deg,#1B8F4D,#4ADE80); opacity:.0; transition:opacity .2s}
+  .gl-slide .sl-knob{
+    position:absolute; left:5px; top:5px; width:46px; height:46px; border-radius:50%; z-index:2;
+    background:linear-gradient(160deg,#fff,#E8E8F0); display:grid; place-items:center;
+    box-shadow:0 8px 18px -8px rgba(0,0,0,.8); transition:left .22s cubic-bezier(.22,1,.36,1);
+  }
+  .gl-slide .sl-knob svg{width:18px; height:18px; stroke:#1B0009; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .gl-slide.done{background:linear-gradient(160deg,#4ADE80,#1B8F4D)}
+  .gl-slide.done .sl-track-txt{color:#06140C; font-weight:800}
+  .gl-slide.done .sl-knob{left:calc(100% - 51px); background:#fff}
+
+  /* live search */
+  .gl-search{
+    display:flex; align-items:center; gap:9px; padding:11px 14px; border-radius:999px;
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.14); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+  }
+  .gl-search svg{width:16px; height:16px; stroke:#C9929B; fill:none; stroke-width:2}
+  .gl-search input{flex:1; min-width:0; border:0; background:transparent; outline:none; color:#FFE7EA; font:inherit; font-size:13px}
+  .gl-search input::placeholder{color:#9C6B74}
+  .gl-chip{font-size:9px; font-weight:800; letter-spacing:.06em; padding:4px 8px; border-radius:99px; background:rgba(74,222,128,.16); color:#4ADE80; border:1px solid rgba(74,222,128,.3); white-space:nowrap}
+  .gl-chip.zero{background:rgba(255,107,122,.14); color:#FF6B7A; border-color:rgba(255,107,122,.3)}
+  .gl-x{width:20px; height:20px; border-radius:50%; border:0; background:rgba(255,255,255,.10); color:#C9929B; font-size:11px; cursor:pointer; display:grid; place-items:center; padding:0}
+
+  /* cart stepper */
+  .gl-stepper{display:inline-flex; align-items:center; gap:12px; padding:7px 9px; border-radius:999px;
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.14)}
+  .gl-stepper button{width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.08); color:#FFE7EA; font-size:15px; cursor:pointer}
+  .gl-stepper span{font-size:12.5px; font-weight:700; color:#FFE7EA; min-width:44px; text-align:center}
+  .gl-stepper.ok{background:linear-gradient(160deg,#F0A93C,#C97B14); border-color:transparent}
+  .gl-stepper.ok span, .gl-stepper.ok button{color:#1B0F00}
+
+  /* theme switch */
+  .gl-theme{
+    display:inline-flex; align-items:center; gap:10px; padding:6px; border-radius:999px; cursor:pointer;
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.16); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+  }
+  .gl-theme .th-ic{width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-size:17px;
+    background:linear-gradient(160deg,#FFD98A,#F0A93C); color:#2B1600; transition:.3s}
+  .gl-theme .th-lbl{font-size:12px; font-weight:700; color:#FFE7EA; padding-right:10px}
+  .gl-theme.night .th-ic{background:linear-gradient(160deg,#4A5578,#1B2340); color:#E7E9F5}
+
+  /* voice note */
+  .gl-voice{display:flex; align-items:center; gap:10px; padding:11px 16px; border-radius:999px;
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.16)}
+  .gl-voice .vw{display:flex; align-items:flex-end; gap:2px; height:20px}
+  .gl-voice .vw i{width:2.5px; border-radius:2px; background:#FF6B7A; height:6px; animation:vw 900ms ease-in-out infinite}
+  .gl-voice .vw i:nth-child(2n){animation-delay:.12s}
+  .gl-voice .vw i:nth-child(3n){animation-delay:.24s}
+  .gl-voice .vw i:nth-child(4n){animation-delay:.36s}
+  @keyframes vw{0%,100%{height:5px}50%{height:18px}}
+  .gl-voice .vt{font-size:11.5px; font-weight:700; color:#FF6B7A; letter-spacing:.04em}
+
+  /* share bloom */
+  .gl-share{display:inline-flex; align-items:center; gap:9px; padding:12px 18px; border-radius:999px;
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.16)}
+  .gl-share.sent{background:linear-gradient(160deg,#5C86FF,#3355CC); border-color:transparent; color:#fff}
+
+  /* elastic volume */
+  .gl-vol{display:flex; align-items:center; gap:10px; width:100%; padding:12px 16px; border-radius:999px;
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.16)}
+  .gl-vol .vb{flex:1; height:6px; border-radius:99px; background:rgba(255,255,255,.14); position:relative}
+  .gl-vol .vb i{position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:linear-gradient(90deg,#FF6B7A,#D4193C); width:0%}
+  .gl-vol .vb b{position:absolute; top:50%; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:#fff; left:0%}
+  .gl-vol .vp{font-size:11px; font-weight:700; color:#C9929B; min-width:34px; text-align:right}
+
+  body.light .gl, body.light .gl-slide, body.light .gl-search, body.light .gl-stepper, body.light .gl-theme,
+  body.light .gl-voice, body.light .gl-share, body.light .gl-vol{
+    background:linear-gradient(160deg,#fff,#FFF3F4); border-color:rgba(143,0,26,.12); color:#1A1013;
+  }
+  body.light .gl-search input{color:#1A1013}
+  body.light .gl-stepper span, body.light .gl-theme .th-lbl, body.light .gl-vol .vp{color:#1A1013}
+  body.light .gl-slide .sl-track-txt{color:#8A6B75}
+
 </style>
 </head>
 <body>
@@ -2629,6 +2737,8 @@
   <div class="search" data-page="items">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9bba6" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
     <input type="search" id="q" placeholder="Search item… badam, jeera, till" autocomplete="off">
+    <span class="gl-chip" id="qCount" style="display:none">0</span>
+    <button class="gl-x" id="qClear" type="button" style="display:none" aria-label="Clear search">✕</button>
   </div>
 
   <div class="home-cta" data-page="home">
@@ -2655,20 +2765,36 @@
     <div class="totalbox" id="totalBox" style="display:none">
       <span>Total</span><b id="total">₹0</b>
     </div>
-    <button class="pill wa" id="wa" type="button" style="display:none">
+    <div class="gl-slide" id="wa" style="display:none" role="button" aria-label="Slide to send booking">
+      <span class="sl-fill"></span>
+      <span class="sl-track-txt" id="waTxt">Slide to send · DM ENTERPRISES</span>
+      <span class="sl-knob"><svg viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></span>
+    </div>
+    <button class="pill wa" id="waOld" type="button" style="display:none">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1a1208" stroke-width="2.1" stroke-linecap="round" style="vertical-align:-3px;margin-right:7px"><path d="M20.5 11.6a8.4 8.4 0 01-12.3 7.5L3.5 20.5l1.4-4.6A8.4 8.4 0 1120.5 11.6z"/><path d="M8.6 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.5l.7 1.6c.1.3 0 .5-.2.7l-.5.6c-.1.2-.2.3 0 .6.5.9 1.3 1.6 2.3 2.1.3.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .9-.7 1.7-1.5 1.9-.5.1-1.1.2-3.2-.7-2.5-1.1-4-3.7-4.1-3.9-.1-.2-1-1.4-1-2.6 0-.9.4-1.4.6-1.6z"/></svg>Send booking · DM ENTERPRISES
     </button>
     <p class="wahint" id="wahint" style="display:none">If WhatsApp does not open, tap <b>Copy bill</b> and paste it in WhatsApp.</p>
-    <button class="pill ghost" id="trackBtn" style="display:none">Track booking</button>
-    <button class="pill ghost" id="share" style="display:none">Copy bill</button>
-    <button class="pill danger" id="clear" style="display:none">Clear bill</button>
+    <button class="gl" id="trackBtn" style="display:none">
+      <svg viewBox="0 0 24 24"><path d="M4 17V8"/><path d="M10 17V4"/><path d="M16 17v-5"/><path d="M22 17v-9"/></svg>
+      <span class="gl-lbl">Track booking</span>
+    </button>
+    <button class="gl" id="share" style="display:none">
+      <span class="gl-fill"></span>
+      <svg viewBox="0 0 24 24"><rect x="8" y="3.5" width="11" height="14" rx="2"/><path d="M5 7.5v11A2 2 0 0 0 7 20.5h8"/></svg>
+      <span class="gl-lbl">Copy bill</span>
+    </button>
+    <button class="gl" id="clear" style="display:none">
+      <span class="gl-fill"></span>
+      <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6 7l1 13h10l1-13"/></svg>
+      <span class="gl-lbl">Hold to clear</span>
+    </button>
   </section>
 
   <details class="credits">
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v97.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v99.0</footer>
 </div>
 
 <div id="login">
@@ -3106,6 +3232,7 @@
     </section>
 
     <!-- page: appearance -->
+
     <section class="st-page out-right" id="stAppearance">
       <div class="st-group">
         <div class="st-row">
@@ -5500,6 +5627,142 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     if (e.target.closest('[data-act="dash"]')) setTimeout(renderDash, 260);
   });
   setTimeout(function(){ try { trackToday(); renderDash(); } catch(e){} }, 1400);
+})();
+
+
+/* ================= LIQUID GLASS CONTROLS (live wiring) ================= */
+(function(){
+
+  /* --- 1. Slide to send --- */
+  var slide = $("wa");
+  if (slide){
+    var dragging = false, startX = 0, maxX = 0, done = false;
+    function knob(){ return slide.querySelector(".sl-knob"); }
+    function fill(){ return slide.querySelector(".sl-fill"); }
+    function reset(){
+      if (knob()) knob().style.left = "5px";
+      if (fill()) fill().style.width = "56px";
+    }
+    function complete(){
+      if (done) return;
+      done = true;
+      slide.classList.add("done");
+      var t = $("waTxt"); if (t) t.textContent = "Sending…";
+      setTimeout(function(){
+        try { if (typeof slide.onclick === "function") slide.onclick.call(slide, {type:"click"}); } catch(e){}
+        var t2 = $("waTxt"); if (t2) t2.textContent = "✓ Sent";
+        setTimeout(function(){
+          slide.classList.remove("done");
+          if (t) t.textContent = "Slide to send · DM ENTERPRISES";
+          reset(); done = false;
+        }, 1800);
+      }, 260);
+    }
+    slide.addEventListener("pointerdown", function(e){
+      if (done) return;
+      dragging = true; startX = e.clientX;
+      var r = slide.getBoundingClientRect();
+      maxX = r.width - 56;
+      slide.setPointerCapture && slide.setPointerCapture(e.pointerId);
+    });
+    slide.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      var dx = Math.max(0, Math.min(maxX, e.clientX - startX));
+      if (knob()) knob().style.left = (5 + dx) + "px";
+      if (fill()) fill().style.width = (56 + dx) + "px";
+      if (dx > maxX * 0.82){ dragging = false; complete(); }
+    });
+    slide.addEventListener("pointerup", function(){ if (dragging){ dragging = false; reset(); } });
+    slide.addEventListener("pointercancel", function(){ dragging = false; reset(); });
+    slide.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); complete(); } });
+    slide.addEventListener("click", function(e){ if (!done) { e.preventDefault(); e.stopPropagation(); toast("Slide the arrow to send"); } }, true);
+  }
+
+  /* --- 2. Liquid copy --- */
+  var share = $("share");
+  if (share){
+    share.addEventListener("click", function(){
+      setTimeout(function(){
+        var lbl = share.querySelector(".gl-lbl");
+        var old = lbl ? lbl.textContent : "";
+        if (!bill || !bill.length) return;
+        share.classList.add("copied");
+        if (lbl) lbl.textContent = "Copied";
+        setTimeout(function(){
+          share.classList.remove("copied");
+          if (lbl) lbl.textContent = old || "Copy bill";
+        }, 1600);
+      }, 120);
+    });
+  }
+
+  /* --- 3. Hold to delete --- */
+  var clr = $("clear");
+  if (clr){
+    var holdT = null;
+    var lblC = clr.querySelector(".gl-lbl");
+    function startHold(e){
+      if (!bill || !bill.length){ toast("Bill is empty"); return; }
+      clr.classList.add("holding");
+      holdT = setTimeout(function(){
+        clr.classList.remove("holding");
+        if (lblC) lblC.textContent = "Clearing…";
+        $("confirmBox").classList.add("show");
+        setTimeout(function(){ if (lblC) lblC.textContent = "Hold to clear"; }, 900);
+      }, 700);
+    }
+    function endHold(){
+      clearTimeout(holdT);
+      clr.classList.remove("holding");
+    }
+    clr.addEventListener("pointerdown", startHold);
+    clr.addEventListener("pointerup", endHold);
+    clr.addEventListener("pointerleave", endHold);
+    clr.addEventListener("pointercancel", endHold);
+  }
+
+  /* --- 4. Live search count --- */
+  var q = $("q");
+  if (q){
+    var cnt = $("qCount"), clrBtn = $("qClear");
+    function updateCount(){
+      var v = (q.value || "").trim();
+      if (!v){
+        if (cnt) cnt.style.display = "none";
+        if (clrBtn) clrBtn.style.display = "none";
+        return;
+      }
+      var n = ITEMS.filter(function(it){ return it.name.toLowerCase().indexOf(v.toLowerCase()) >= 0; }).length;
+      if (cnt){
+        cnt.style.display = "inline-block";
+        cnt.textContent = n + (n === 1 ? " match" : " matches");
+        cnt.classList.toggle("zero", n === 0);
+      }
+      if (clrBtn) clrBtn.style.display = "grid";
+    }
+    q.addEventListener("input", updateCount);
+    if (clrBtn) clrBtn.addEventListener("click", function(){
+      q.value = ""; updateCount();
+      try { renderGrid(); } catch(e){}
+      q.focus();
+    });
+  }
+
+  /* --- 5. Add to bag success morph --- */
+  var addBtn = $("isAdd");
+  if (addBtn){
+    addBtn.addEventListener("click", function(){
+      var old = addBtn.innerHTML;
+      setTimeout(function(){
+        addBtn.innerHTML = '<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2"><path d="M5 12.5l4.5 4.5L19 7"/></svg> In bag';
+        addBtn.classList.add("sent");
+        setTimeout(function(){
+          addBtn.innerHTML = old;
+          addBtn.classList.remove("sent");
+        }, 900);
+      }, 60);
+    });
+  }
 })();
 
 </script>
