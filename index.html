@@ -3899,6 +3899,21 @@
   body.light .perm-ico svg{stroke:#8A1338 !important}
   body.light .perm-skip{color:#8A6B57 !important}
 
+
+  /* full name row */
+  .namerow{display:grid; grid-template-columns:1fr 1fr 1fr; gap:7px; margin-bottom:12px}
+  .namerow input{width:100%; padding:12px 10px; font-size:11.5px}
+  body.light .namerow input, #setupBox .namerow input{background:#fff; border:1px solid #E6D9CC; color:#1A0B10}
+  @media (max-width:340px){ .namerow{grid-template-columns:1fr 1fr} }
+
+  /* animated greeting */
+  .hs-hello .gw{display:inline-block; opacity:0; transform:translateY(10px); animation:gwIn .5s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes gwIn{to{opacity:1; transform:none}}
+  .hs-hello .gname{display:inline-block; background:linear-gradient(100deg,#FFF4E6 0%,#FFB07A 40%,#FFF4E6 80%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    background-size:220% 100%; animation:gwIn .5s .18s cubic-bezier(.22,1,.36,1) forwards, gshine 3.2s 1.2s linear infinite}
+  @keyframes gshine{0%{background-position:120% 0}100%{background-position:-40% 0}}
+
 </style>
 </head>
 <body>
@@ -4263,7 +4278,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v186.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v188.0</footer>
 </div>
 
 <div id="login">
@@ -4695,8 +4710,13 @@
     <h2>Who is this booking for?</h2>
     <p class="note">Enter your name, phone and address once — the app remembers it, so you never type it again.</p>
 
-    <label for="fName">Name *</label>
-    <input id="fName" type="text" placeholder="Customer name" autocomplete="name">
+    <label for="fFirst">Full name *</label>
+    <div class="namerow">
+      <input id="fFirst" type="text" placeholder="First name" autocomplete="given-name">
+      <input id="fMiddle" type="text" placeholder="Middle name" autocomplete="additional-name">
+      <input id="fLast" type="text" placeholder="Last name" autocomplete="family-name">
+    </div>
+    <input id="fName" type="hidden" value="">
 
     <label for="fPhone">Phone</label>
     <input id="fPhone" type="tel" inputmode="tel" placeholder="10 digit mobile number" autocomplete="tel">
@@ -5719,7 +5739,7 @@ $("pfSettingsAll").addEventListener("click", function(){ if (window.openSettings
 $("pfEdit").addEventListener("click", openSetup);
 $("pfEditBtn").addEventListener("click", openSetup);
 $("skipProf").addEventListener("click", function(){
-  var n = $("fName").value.trim(), ph = $("fPhone").value.trim();
+  var n = fullNameFromFields(), ph = $("fPhone").value.trim();
   var parts = addrParts();
   var ad = joinAddr(parts);
   var em = ($("fEmail").value || "").trim();
@@ -5756,6 +5776,29 @@ function joinAddr(p){
   if (p.pin) bits.push(p.pin);
   return bits.join(", ");
 }
+/* join first + middle + last into one full name */
+function fullNameFromFields(){
+  var parts = [];
+  ["fFirst","fMiddle","fLast"].forEach(function(id){
+    var el = $(id);
+    if (el && el.value.trim()) parts.push(el.value.trim());
+  });
+  if (!parts.length && $("fName")) return $("fName").value.trim();
+  return parts.join(" ");
+}
+
+/* split an existing full name back into the three boxes */
+function splitNameToFields(full){
+  var parts = (full || "").trim().split(/\s+/).filter(Boolean);
+  var first = parts.shift() || "";
+  var last = parts.length > 1 ? parts.pop() : "";
+  var middle = parts.join(" ");
+  if ($("fFirst")) $("fFirst").value = first;
+  if ($("fMiddle")) $("fMiddle").value = middle;
+  if ($("fLast")) $("fLast").value = last;
+  if ($("fName")) $("fName").value = full || "";
+}
+
 function fillAddrFields(p){
   if (!p) return;
   if ($("fHouse")) $("fHouse").value = p.house || "";
@@ -5845,6 +5888,17 @@ function autoLocate(){
 }
 
 $("geo").addEventListener("click", autoLocate);
+
+/* when the customer sheet opens, split the saved name into first / middle / last */
+(function(){
+  var origOpen = window.openSetup;
+  if (typeof origOpen === "function"){
+    window.openSetup = function(){
+      origOpen.apply(null, arguments);
+      try { splitNameToFields(PROF.name || ""); } catch(e){}
+    };
+  }
+})();
 
 $("saveProf").addEventListener("click", function(){
   var n = $("fName").value.trim(), ph = $("fPhone").value.trim();
@@ -7576,8 +7630,12 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     else if (hh >= 12 && hh < 17) g = "Good afternoon";
     else if (hh >= 17 && hh < 21) g = "Good evening";
     else g = "Good night";
-    var nm = (typeof PROF !== "undefined" && PROF.name) ? PROF.name.split(" ")[0] : "there";
-    var el = $("hsHello"); if (el) el.textContent = g + ", " + nm;
+    var nm = (typeof PROF !== "undefined" && PROF.name) ? PROF.name.trim() : "there";
+    var el = $("hsHello");
+    if (el){
+      /* animated reveal: greeting words slide in, name gets a shine */
+      el.innerHTML = '<span class="gw">' + g + ',</span> <span class="gw gname" style="animation-delay:.16s">' + nm + '</span>';
+    }
     var dt = $("hsDate");
     if (dt) dt.textContent = d.toLocaleDateString("en-IN", { weekday:"short", day:"numeric", month:"short" });
   }
