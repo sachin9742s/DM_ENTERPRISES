@@ -3661,6 +3661,13 @@
   #bbOk h1, #bbOk .bb-ok h1, .bb-ok.show h1{color:#2B010B !important}
   #bbOk .bb-note{color:#8A6B57 !important}
 
+
+  .bb-reg{
+    display:flex; align-items:center; gap:6px; margin:8px 0 0; padding:7px 10px; border-radius:10px;
+    background:#EAF9EF; border:1px solid #B7E9C8; color:#1B8F4D; font-size:10px; font-weight:700;
+  }
+  .bb-reg svg{width:13px; height:13px; stroke:#1B8F4D; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+
 </style>
 </head>
 <body>
@@ -4065,6 +4072,10 @@
         <span class="bb-cc">+91</span>
         <input id="bbPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number" autocomplete="tel-national">
       </div>
+      <p class="bb-reg" id="bbReg" style="display:none">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span id="bbRegTxt">Registered number</span>
+      </p>
 
       <button class="bb-btn" id="bbContinue" type="button">Continue</button>
       <p class="bb-terms">By continuing you agree to receive order updates on WhatsApp.</p>
@@ -4074,7 +4085,7 @@
 
     <div id="bbStep2" style="display:none">
       <h1>Verify your number</h1>
-      <p class="bb-note">We sent a 6 digit OTP to <b id="bbNum">+91</b></p>
+      <p class="bb-note">Code for <b id="bbNum">+91</b> — shown below (no SMS is sent)</p>
       <div class="bb-otp" id="bbOtp"></div>
       <p class="bb-demo" id="bbDemo"></p>
       <button class="bb-paste" id="bbPaste" type="button">
@@ -6061,13 +6072,23 @@ function animateMoney(el, to){
     }, 1000);
   }
 
+  /* lock the number to the one already registered on this phone */
+  function lockToRegistered(){
+    if (typeof PROF === "undefined" || !PROF.phone) return;
+    var inp = $("bbPhone");
+    if (inp){ inp.value = PROF.phone; inp.readOnly = true; inp.style.opacity = ".75"; }
+    var reg = $("bbReg");
+    if (reg){ reg.style.display = "flex"; var t = $("bbRegTxt"); if (t) t.textContent = "Registered number · +91 " + PROF.phone; }
+    mobile = PROF.phone;
+  }
+
   function sendOtp(){
     if (!/^[6-9]\d{9}$/.test(mobile)){ st("bbStatus", "Enter a valid 10 digit mobile number"); return false; }
     code = String(100000 + Math.floor(Math.random() * 900000));
     expires = Date.now() + OTP_TTL;
     tries = 0;
     $("bbNum").textContent = "+91 " + mobile;
-    $("bbDemo").innerHTML = "Demo mode — OTP: <b>" + code + "</b> · valid 3 minutes";
+    $("bbDemo").innerHTML = "Demo mode — OTP: <b>" + code + "</b> · valid 3 minutes<br><small style=\"opacity:.75\">No SMS is sent. This code is shown on screen only — nobody receives a message.</small>";
     var pcEl = $("bbPasteCode"); if (pcEl) pcEl.textContent = code;
     var pcBtn = $("bbPaste"); if (pcBtn) pcBtn.style.display = "flex";
     startTimer();
@@ -6075,6 +6096,9 @@ function animateMoney(el, to){
     if (first) setTimeout(function(){ first.focus(); }, 120);
     return true;
   }
+
+  setTimeout(lockToRegistered, 600);
+  setTimeout(lockToRegistered, 2000);
 
   $("bbContinue").addEventListener("click", function(){
     mobile = ($("bbPhone").value || "").replace(/\D/g, "");
