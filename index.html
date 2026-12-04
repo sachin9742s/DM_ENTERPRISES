@@ -3668,6 +3668,68 @@
   }
   .bb-reg svg{width:13px; height:13px; stroke:#1B8F4D; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 
+
+  /* ================= FreshMart-style list cards + home blocks ================= */
+  .grid{display:flex !important; flex-direction:column !important; gap:10px !important}
+  .pcard{
+    display:grid !important; grid-template-columns:78px 1fr auto; grid-template-areas:
+      "img name add"
+      "img sel  add"
+      "img row  add";
+    align-items:center; gap:2px 12px; padding:10px !important; border-radius:16px !important;
+    background:#FFFFFF !important; border:1px solid rgba(62,7,23,.08) !important;
+    box-shadow:0 8px 20px rgba(0,0,0,.14) !important;
+  }
+  .pcard .pimg, .pcard .ptile{
+    grid-area:img; width:78px !important; height:78px !important; border-radius:12px !important; object-fit:contain !important;
+    background:#F6F3EE !important; padding:6px;
+  }
+  .pcard .pname{grid-area:name; font-size:12.5px !important; font-weight:700 !important; color:#1A0B10 !important; margin:0 !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .pcard .psel{
+    grid-area:sel; width:auto !important; justify-self:start; font-size:9.5px !important; padding:2px 6px !important;
+    border-radius:6px !important; background:#F3EDE6 !important; border:1px solid rgba(62,7,23,.08) !important;
+    color:#6B4636 !important; margin:0 !important;
+  }
+  .pcard .prow{grid-area:row; display:flex; align-items:baseline; gap:5px; margin:0 !important}
+  .pcard .pprice{font-size:13px !important; font-weight:800 !important; color:#8A1338 !important}
+  .pcard .punit{font-size:8.5px !important; color:#9A8A7E !important}
+  .pcard .pact{grid-area:add; display:flex; align-items:center; justify-content:flex-end}
+  .pcard .addbtn{
+    width:auto !important; height:auto !important; padding:8px 12px !important; border-radius:999px !important;
+    font-size:9.5px !important; font-weight:800 !important; background:#FFF1E3 !important; color:#8A1338 !important;
+    border:1px solid rgba(138,19,56,.22) !important; box-shadow:none !important; white-space:nowrap;
+  }
+  .pcard .addbtn svg{display:none}
+  .pcard.has{border-color:rgba(138,19,56,.4) !important}
+
+  /* dark theme list cards */
+  body:not(.light) .pcard{background:rgba(255,255,255,.06) !important; border-color:rgba(255,107,0,.18) !important; box-shadow:0 10px 22px rgba(0,0,0,.35) !important}
+  body:not(.light) .pcard .pname{color:#FFF4E6 !important}
+  body:not(.light) .pcard .pimg, body:not(.light) .pcard .ptile{background:#FFF9F0 !important}
+  body:not(.light) .pcard .psel{background:rgba(255,255,255,.08) !important; border-color:rgba(255,255,255,.14) !important; color:#E8D9C8 !important}
+  body:not(.light) .pcard .pprice{color:#FFB07A !important}
+  body:not(.light) .pcard .addbtn{background:rgba(255,107,0,.18) !important; color:#FFB07A !important; border-color:rgba(255,107,0,.4) !important}
+
+  /* feature chips row (home) */
+  .fchips{display:flex; gap:8px; overflow-x:auto; margin:0 0 16px; padding-bottom:2px; scrollbar-width:none}
+  .fchips::-webkit-scrollbar{display:none}
+  .fchip{
+    flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:9px 12px; border-radius:12px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,107,0,.16);
+  }
+  .fchip .fc-ic{width:26px; height:26px; border-radius:8px; background:rgba(255,107,0,.16); display:grid; place-items:center; flex-shrink:0}
+  .fchip .fc-ic svg{width:14px; height:14px; stroke:#FFB07A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .fchip b{display:block; font-size:9.5px; color:#FFF4E6; font-weight:700; white-space:nowrap}
+  .fchip span{display:block; font-size:7.5px; color:#C9A48F; white-space:nowrap}
+  body.light .fchip{background:#fff !important; border-color:rgba(62,7,23,.10) !important}
+  body.light .fchip b{color:#1A0B10 !important}
+  body.light .fchip span{color:#8A6B57 !important}
+  body.light .fchip .fc-ic{background:#FFE9C9 !important}
+  body.light .fchip .fc-ic svg{stroke:#8A1338 !important}
+
+  /* category count line */
+  .cat-card .cc-n{position:absolute; left:8px; bottom:24px; font-size:7.5px; color:rgba(255,255,255,.75); font-weight:600}
+
 </style>
 </head>
 <body>
@@ -3724,6 +3786,14 @@
       <div><b>Fresh harvest</b><span>100% natural · grade-A</span></div>
     </div>
   </section>
+
+  <div class="fchips" data-page="home">
+    <div class="fchip"><span class="fc-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.4 6.7 19.1l1.1-5.8L3.5 9.2l5.9-.8z"/></svg></span><div><b>Peak quality</b><span>Grade-A stock</span></div></div>
+    <div class="fchip"><span class="fc-ic"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/></svg></span><div><b>New arrivals</b><span>Fresh stock</span></div></div>
+    <div class="fchip"><span class="fc-ic"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><div><b>Best price</b><span>By weight</span></div></div>
+    <div class="fchip"><span class="fc-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10h3l2 3v4h-5z"/></svg></span><div><b>Same-day</b><span>Local delivery</span></div></div>
+    <div class="fchip"><span class="fc-ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><div><b>WhatsApp</b><span>Order in 1 tap</span></div></div>
+  </div>
 
   <div class="cats" data-page="home">
     <div class="cats-head">
