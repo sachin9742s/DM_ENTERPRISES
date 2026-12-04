@@ -3909,10 +3909,7 @@
   /* animated greeting */
   .hs-hello .gw{display:inline-block; opacity:0; transform:translateY(10px); animation:gwIn .5s cubic-bezier(.22,1,.36,1) forwards}
   @keyframes gwIn{to{opacity:1; transform:none}}
-  .hs-hello .gname{display:inline-block; background:linear-gradient(100deg,#FFF4E6 0%,#FFB07A 40%,#FFF4E6 80%);
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-    background-size:220% 100%; animation:gwIn .5s .18s cubic-bezier(.22,1,.36,1) forwards, gshine 3.2s 1.2s linear infinite}
-  @keyframes gshine{0%{background-position:120% 0}100%{background-position:-40% 0}}
+
 
 
   /* ================= greeting: new type + smooth reveal ================= */
@@ -3926,19 +3923,36 @@
   .hs-hello .gname{
     display:block; font-family:"Playfair Display", Georgia, "Times New Roman", serif; font-style:italic;
     font-size:clamp(26px, 8.4vw, 34px); line-height:1.08; letter-spacing:-.02em; font-weight:700;
-    background:linear-gradient(100deg,#FFF4E6 0%,#FFC79B 38%,#FFF4E6 72%,#FFB07A 100%);
-    background-size:240% 100%;
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    color:#FFF4E6;
+    text-shadow:0 2px 18px rgba(255,176,122,.22);
     opacity:0; transform:translateY(12px);
-    animation:gIn .6s .12s cubic-bezier(.22,1,.36,1) forwards, gShine 6s 1s linear infinite;
+    animation:gIn .6s .12s cubic-bezier(.22,1,.36,1) forwards;
     clip-path:inset(0 100% 0 0);
   }
   @keyframes gIn{to{opacity:1; transform:none; clip-path:inset(0 0 0 0)}}
   @keyframes gShine{0%{background-position:140% 0}100%{background-position:-60% 0}}
 
   body.light .hs-hello .gline{color:#8A6B57 !important}
-  body.light .hs-hello .gname{background:linear-gradient(100deg,#3E0717 0%,#8A1338 42%,#3E0717 74%,#A66B2E 100%);
-    background-size:240% 100%; -webkit-background-clip:text; background-clip:text}
+  body.light .hs-hello .gname{color:#3E0717 !important; text-shadow:none}
+
+
+  /* ================= spider-web play area over the name ================= */
+  .webwrap{position:relative; padding-top:18px; touch-action:pan-y;
+    -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+  .webwrap .hs-hello{-webkit-user-select:none; user-select:none}
+  .webline{position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:1}
+  .webline path{fill:none; stroke:rgba(255,244,230,.55); stroke-width:1.2; stroke-linecap:round; stroke-dasharray:3 3}
+  .spider{
+    position:absolute; left:50%; top:0; width:22px; height:22px; margin-left:-11px; z-index:3; pointer-events:none;
+    transform:translate3d(0,0,0); will-change:transform;
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));
+  }
+  .spider svg{width:100%; height:100%; fill:#1A0B10; stroke:#FFB07A; stroke-width:1.1; stroke-linecap:round}
+  .hs-hello{position:relative; z-index:2}
+  .hs-hello .ch{display:inline-block; will-change:transform; transition:transform .16s ease-out}
+  .hs-hello .gname .ch{transition:transform .28s cubic-bezier(.34,1.5,.5,1)}
+  body.light .webline path{stroke:rgba(62,7,23,.35)}
+  body.light .spider svg{fill:#3E0717; stroke:#8A1338}
 
 </style>
 </head>
@@ -3968,9 +3982,22 @@
     <button class="hs-av" id="hsAvatar" type="button" aria-label="Profile"><span id="hsAvTxt">R</span></button>
   </div>
 
-  <div class="hs-greet" data-page="home">
+  <div class="hs-greet" data-page="home" id="greetZone">
     <p class="hs-date" id="hsDate">Today</p>
-    <h1 class="hs-hello" id="hsHello">Good morning, Ramesh</h1>
+    <div class="webwrap" id="webWrap">
+      <svg class="webline" id="webLine" aria-hidden="true">
+        <path id="webPath" d="" />
+      </svg>
+      <div class="spider" id="spider" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <ellipse cx="12" cy="13.5" rx="3.6" ry="4.4"/>
+          <circle cx="12" cy="8.2" r="2.2"/>
+          <path d="M8.6 10.5 4.5 8M8.4 13 3.8 13M8.7 15.5 4.8 18.6"/>
+          <path d="M15.4 10.5 19.5 8M15.6 13 20.2 13M15.3 15.5 19.2 18.6"/>
+        </svg>
+      </div>
+      <h1 class="hs-hello" id="hsHello">Good morning, Ramesh</h1>
+    </div>
   </div>
 
   <section class="hero2" data-page="home">
@@ -4304,7 +4331,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v189.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v194.0</footer>
 </div>
 
 <div id="login">
@@ -7648,6 +7675,12 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
 /* ---------- new home screen logic ---------- */
 (function(){
+  function wrapChars(s){
+    return s.split("").map(function(c){
+      return c === " " ? '<span class="ch">&nbsp;</span>' : '<span class="ch">' + c + '</span>';
+    }).join("");
+  }
+
   function greet(){
     var d = new Date();
     var hh = d.getHours();
@@ -7663,7 +7696,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       var key = g + "|" + nm;
       if (el.dataset.key !== key){
         el.dataset.key = key;
-        el.innerHTML = '<span class="gline">' + g + ',</span><span class="gname">' + nm + '</span>';
+        el.innerHTML = '<span class="gline">' + g + ',</span><span class="gname">' + wrapChars(nm) + '</span>';
       }
     }
     var dt = $("hsDate");
@@ -8275,6 +8308,89 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     try { done = localStorage.getItem(KEY) === "1"; } catch(e){}
     if (!done) openPerm();
   }, 1800);
+})();
+
+
+/* ---------- spider-web play: touch the name, letters + spider react ---------- */
+(function(){
+  var zone = $("greetZone"), wrap = $("webWrap"), spider = $("spider"), path = $("webPath"), hello = $("hsHello");
+  if (!zone || !wrap || !spider || !path) return;
+
+  var px = 0, py = 0, sx = 0, sy = 0, tx = 0, ty = 0, active = false;
+
+  function rel(e){
+    var r = wrap.getBoundingClientRect();
+    var p = (e.touches && e.touches[0]) || e;
+    return { x: p.clientX - r.left, y: p.clientY - r.top };
+  }
+
+  function moveLetters(mx, my, power){
+    if (!hello) return;
+    var chars = hello.querySelectorAll(".ch");
+    for (var i = 0; i < chars.length; i++){
+      var c = chars[i], r = c.getBoundingClientRect();
+      var cx = r.left + r.width / 2 - wrap.getBoundingClientRect().left;
+      var cy = r.top + r.height / 2 - wrap.getBoundingClientRect().top;
+      var dx = cx - mx, dy = cy - my;
+      var d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var force = Math.max(0, 1 - d / 70) * power;
+      var ox = (dx / d) * force * 4;
+      var oy = (dy / d) * force * 4;
+      var rot = (dx / d) * force * 5;
+      c.style.transform = "translate(" + ox.toFixed(2) + "px," + oy.toFixed(2) + "px) rotate(" + rot.toFixed(2) + "deg)";
+    }
+  }
+
+  function releaseLetters(){
+    if (!hello) return;
+    hello.querySelectorAll(".ch").forEach(function(c){ c.style.transform = ""; });
+  }
+
+  function loop(){
+    sx += (tx - sx) * 0.16;
+    sy += (ty - sy) * 0.16;
+    spider.style.transform = "translate3d(" + (sx - wrap.clientWidth / 2 + 11) + "px," + sy + "px,0) rotate(" + ((sx - tx) * 0.6).toFixed(1) + "deg)";
+    /* thread from spider down to the touch point */
+    var mid = (sy + ty) / 2;
+    path.setAttribute("d", "M" + (sx + 11) + " 6 Q" + (sx + (tx - sx) * 0.35) + " " + (mid + 8) + " " + (tx + 11) + " " + ty);
+    if (active) moveLetters(tx, ty, 1);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  function start(e){
+    active = true;
+    var p = rel(e);
+    tx = p.x; ty = p.y;
+    wrap.classList.add("playing");
+  }
+  function move(e){
+    if (!active) return;
+    var p = rel(e);
+    tx = p.x; ty = p.y;
+    if (e.cancelable) e.preventDefault();
+  }
+  function end(){
+    active = false;
+    releaseLetters();
+    wrap.classList.remove("playing");
+    /* spider swings back to its resting spot */
+    tx = wrap.clientWidth / 2 - 11;
+    ty = 0;
+  }
+
+  wrap.addEventListener("pointerdown", start);
+  wrap.addEventListener("pointermove", move);
+  wrap.addEventListener("pointerup", end);
+  wrap.addEventListener("pointercancel", end);
+  wrap.addEventListener("pointerleave", function(){ if (active) end(); });
+  wrap.addEventListener("touchstart", function(e){ start(e); }, { passive: true });
+  wrap.addEventListener("touchmove", function(e){ move(e); }, { passive: false });
+  wrap.addEventListener("touchend", end);
+
+  /* resting position */
+  tx = wrap.clientWidth / 2 - 11; ty = 0; sx = tx; sy = ty;
+  setTimeout(function(){ tx = wrap.clientWidth / 2 - 11; ty = 0; }, 300);
 })();
 
 </script>
