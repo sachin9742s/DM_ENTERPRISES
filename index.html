@@ -7040,6 +7040,48 @@
   }
   body[data-pg="items"] .pcard .addbtn::after{content:none !important; display:none !important}
 
+
+  /* ================= profile photo + crop ================= */
+  .av-edit{
+    position:absolute; right:-2px; bottom:-2px; width:22px; height:22px; border-radius:50%;
+    background:#6A0D2A; border:2px solid #FFF4E6; display:grid; place-items:center; cursor:pointer;
+    box-shadow:0 4px 10px -4px rgba(106,13,42,.9);
+  }
+  .av-edit svg{width:11px; height:11px; stroke:#FFF4E6; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+  .av-wrap{position:relative; display:inline-block}
+
+  /* crop overlay */
+  #cropBox{
+    position:fixed; inset:0; z-index:400; display:none; flex-direction:column;
+    background:#0E0708; color:#FFF4E6;
+  }
+  #cropBox.show{display:flex}
+  .cr-head{display:flex; align-items:center; justify-content:space-between; padding:16px 18px 10px}
+  .cr-head b{font-size:14px; font-weight:800}
+  .cr-head button{background:none; border:0; color:#FFF4E6; font:inherit; font-size:12px; font-weight:700; cursor:pointer; padding:6px}
+  .cr-head .cr-save{background:#6A0D2A; padding:8px 16px; border-radius:99px; color:#FFF4E6}
+  .cr-stage{
+    flex:1; position:relative; display:grid; place-items:center; overflow:hidden; touch-action:none;
+  }
+  .cr-mask{
+    position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(circle at 50% 50%, transparent 0 129px, rgba(0,0,0,.72) 130px);
+  }
+  .cr-ring{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:258px; height:258px; border-radius:50%; border:2px solid rgba(255,244,230,.9);
+    pointer-events:none;
+  }
+  #crCanvas{display:block; cursor:grab}
+  #crCanvas:active{cursor:grabbing}
+  .cr-foot{padding:14px 20px calc(20px + env(safe-area-inset-bottom)); display:flex; align-items:center; gap:14px}
+  .cr-foot label{font-size:10px; color:#B79C82; font-weight:700; letter-spacing:.1em; text-transform:uppercase}
+  .cr-foot input[type=range]{flex:1; accent-color:#6A0D2A}
+  .cr-foot button{
+    width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,244,230,.3);
+    background:rgba(255,255,255,.08); color:#FFF4E6; font:inherit; font-size:15px; cursor:pointer;
+  }
+
 </style>
 </head>
 <body>
@@ -7633,7 +7675,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v378.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v381.0</footer>
 </div>
 
 <div id="login">
@@ -13794,8 +13836,177 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   grid.addEventListener("touchcancel", function(){ clearTimeout(timer); }, { passive: true });
 })();
 
+
+/* ---------- profile photo: pick, crop, save ---------- */
+(function(){
+  var fileIn = document.getElementById("avFile");
+  var box = document.getElementById("cropBox");
+  var canvas = document.getElementById("crCanvas");
+  var zoom = document.getElementById("crZoom");
+  if (!fileIn || !box || !canvas) return;
+
+  var ctx = canvas.getContext("2d");
+  var img = null, scale = 1, minScale = 1, ox = 0, oy = 0, rot = 0;
+  var dragging = false, lastX = 0, lastY = 0;
+  var SIZE = 258;
+
+  function applyAvatar(url){
+    document.querySelectorAll(".pf-av, .g2-av, .pfAv").forEach(function(el){
+      if (!el) return;
+      if (url){
+        el.style.backgroundImage = "url(" + url + ")";
+        el.style.backgroundSize = "cover";
+        el.style.backgroundPosition = "center";
+        el.textContent = "";
+      }
+    });
+  }
+
+  function loadSaved(){
+    try { var s = localStorage.getItem("ss_avatar"); if (s) applyAvatar(s); } catch(e){}
+  }
+
+  function draw(){
+    if (!img) return;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,SIZE,SIZE);
+    ctx.save();
+    ctx.translate(SIZE/2 + ox, SIZE/2 + oy);
+    ctx.rotate(rot * Math.PI/180);
+    ctx.scale(scale, scale);
+    ctx.drawImage(img, -img.width/2, -img.height/2);
+    ctx.restore();
+  }
+
+  function fit(){
+    if (!img) return;
+    minScale = Math.max(SIZE / img.width, SIZE / img.height);
+    scale = minScale;
+    ox = 0; oy = 0;
+    if (zoom){ zoom.min = 1; zoom.max = 3; zoom.value = 1; }
+    draw();
+  }
+
+  function openWith(file){
+    var r = new FileReader();
+    r.onload = function(e){
+      img = new Image();
+      img.onload = function(){
+        box.classList.add("show");
+        document.body.style.overflow = "hidden";
+        fit();
+      };
+      img.src = e.target.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  /* file picker */
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("#pfAv, .pf-av, .pf-cam, .g2-av, #avEdit");
+    if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    fileIn.value = "";
+    fileIn.click();
+  }, true);
+
+  fileIn.addEventListener("change", function(){
+    if (fileIn.files && fileIn.files[0]) openWith(fileIn.files[0]);
+  });
+
+  /* the profile page already has its own picker — route it through the crop screen */
+  var pfFile = document.getElementById("pfFile");
+  if (pfFile){
+    pfFile.addEventListener("change", function(e){
+      e.stopImmediatePropagation();
+      if (pfFile.files && pfFile.files[0]) openWith(pfFile.files[0]);
+    }, true);
+  }
+
+  /* drag to pan */
+  function down(x,y){ dragging = true; lastX = x; lastY = y; }
+  function move(x,y){
+    if (!dragging) return;
+    ox += (x - lastX); oy += (y - lastY);
+    lastX = x; lastY = y;
+    draw();
+  }
+  function up(){ dragging = false; }
+
+  canvas.addEventListener("pointerdown", function(e){ down(e.clientX, e.clientY); canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", function(e){ move(e.clientX, e.clientY); });
+  canvas.addEventListener("pointerup", up);
+  canvas.addEventListener("pointercancel", up);
+  canvas.addEventListener("touchstart", function(e){ var t=e.touches[0]; down(t.clientX,t.clientY); }, {passive:true});
+  canvas.addEventListener("touchmove", function(e){ var t=e.touches[0]; move(t.clientX,t.clientY); e.preventDefault(); }, {passive:false});
+  canvas.addEventListener("touchend", up);
+
+  /* zoom */
+  if (zoom) zoom.addEventListener("input", function(){
+    if (!img) return;
+    scale = minScale * parseFloat(zoom.value);
+    draw();
+  });
+
+  /* rotate */
+  var rb = document.getElementById("crRotate");
+  if (rb) rb.addEventListener("click", function(){ rot = (rot + 90) % 360; fit(); });
+
+  /* save */
+  var save = document.getElementById("crSave");
+  if (save) save.addEventListener("click", function(){
+    var out = document.createElement("canvas");
+    out.width = 320; out.height = 320;
+    var o = out.getContext("2d");
+    o.fillStyle = "#FFF4E6"; o.fillRect(0,0,320,320);
+    o.save();
+    o.translate(160 + ox*(320/SIZE), 160 + oy*(320/SIZE));
+    o.rotate(rot * Math.PI/180);
+    o.scale(scale*(320/SIZE), scale*(320/SIZE));
+    o.drawImage(img, -img.width/2, -img.height/2);
+    o.restore();
+    var url = out.toDataURL("image/jpeg", 0.86);
+    try { localStorage.setItem("ss_avatar", url); } catch(e){}
+    applyAvatar(url);
+    close();
+    if (typeof toast === "function") toast("Profile photo updated");
+  });
+
+  function close(){
+    box.classList.remove("show");
+    document.body.style.overflow = "";
+    img = null; rot = 0; ox = 0; oy = 0;
+  }
+  var cancel = document.getElementById("crCancel");
+  if (cancel) cancel.addEventListener("click", close);
+
+  loadSaved();
+  window.addEventListener("focus", loadSaved);
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") loadSaved(); });
+  setInterval(loadSaved, 4000);
+})();
+
 </script>
 
 
-</div></body>
+</div>
+<div id="cropBox">
+  <div class="cr-head">
+    <button type="button" id="crCancel">Cancel</button>
+    <b>Adjust photo</b>
+    <button type="button" class="cr-save" id="crSave">Save</button>
+  </div>
+  <div class="cr-stage" id="crStage">
+    <canvas id="crCanvas" width="258" height="258"></canvas>
+    <span class="cr-ring"></span>
+    <span class="cr-mask"></span>
+  </div>
+  <div class="cr-foot">
+    <label>Zoom</label>
+    <input type="range" id="crZoom" min="1" max="3" step="0.01" value="1">
+    <button type="button" id="crRotate" aria-label="Rotate">⟳</button>
+  </div>
+</div>
+<input type="file" id="avFile" accept="image/*" style="display:none">
+</body>
 </html>
