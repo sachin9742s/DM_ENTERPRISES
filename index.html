@@ -4143,6 +4143,44 @@
   body.light .kebab{background:#fff; border-color:rgba(62,7,23,.12)}
   body.light .kebab i{background:#8A1338}
 
+
+  /* hero favourite + rating */
+  .h2-fav{
+    position:absolute; left:12px; top:14px; z-index:4; width:32px; height:32px; border-radius:50%; cursor:pointer; padding:0;
+    display:grid; place-items:center; background:rgba(20,12,6,.5); border:1px solid rgba(255,244,230,.28);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  }
+  .h2-fav svg{width:15px; height:15px; stroke:#FFF4E6; fill:none; stroke-width:1.9; stroke-linejoin:round}
+  .h2-fav.on svg{fill:#FF6B7A; stroke:#FF6B7A}
+  .h2-info{display:flex; align-items:center; gap:10px; margin:14px 0 0}
+  .h2-rate{display:inline-flex; align-items:center; gap:4px; padding:5px 9px; border-radius:99px;
+    background:rgba(20,12,6,.5); border:1px solid rgba(255,244,230,.22);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+  .h2-rate svg{width:11px; height:11px; stroke:#FFD39B; fill:#FFD39B}
+  .h2-rate b{font-size:10px; color:#FFF4E6; font-weight:800}
+  .h2-rate small{font-size:8.5px; color:rgba(255,244,230,.65)}
+  .h2-from{font-size:9.5px; color:rgba(255,244,230,.75); font-weight:600}
+  .h2-from b{color:#FFD39B; font-weight:800; font-size:11px}
+
+  /* discover nearby */
+  .near{margin:0 0 26px}
+  .near-head{display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 12px}
+  .near-head h3{margin:0; font-size:16px; font-weight:800; color:#FFF4E6; letter-spacing:-.01em}
+  .near-head span{font-size:10px; color:#FFB07A; font-weight:700}
+  .near-row{display:flex; gap:10px; overflow-x:auto; padding-bottom:3px; scrollbar-width:none}
+  .near-row::-webkit-scrollbar{display:none}
+  .near-card{position:relative; flex:0 0 132px; height:132px; border-radius:16px; overflow:hidden; cursor:pointer; padding:0; border:1px solid rgba(255,244,230,.14)}
+  .near-card img{width:100%; height:100%; object-fit:cover}
+  .near-card .nc-ov{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 38%, rgba(0,0,0,.82) 100%)}
+  .near-card .nc-fav{position:absolute; right:7px; top:7px; width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(20,12,6,.45); border:1px solid rgba(255,244,230,.3); padding:0}
+  .near-card .nc-fav svg{width:11px; height:11px; stroke:#FFF4E6; fill:none; stroke-width:2}
+  .near-card .nc-lb{position:absolute; left:9px; bottom:9px; right:9px; text-align:left}
+  .near-card .nc-lb b{display:block; font-size:10.5px; color:#fff; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .near-card .nc-lb span{display:block; font-size:8.5px; color:rgba(255,255,255,.75); margin-top:1px}
+  body.light .near-head h3{color:#1A0B10 !important}
+  body.light .near-head span{color:#8A1338 !important}
+
 </style>
 </head>
 <body>
@@ -4197,7 +4235,14 @@
         <svg viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
       </button>
     </div>
+    <button class="h2-fav" id="heroFav" type="button" aria-label="Save">
+      <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg>
+    </button>
     <span class="h2-tag">Same-day delivery</span>
+    <div class="h2-info">
+      <span class="h2-rate"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z"/></svg><b>4.9</b><small>(128)</small></span>
+      <span class="h2-from">From <b id="h2From">₹63</b> · 25g</span>
+    </div>
   </section>
 
   <div class="cats" data-page="home">
@@ -4206,6 +4251,11 @@
       <button class="cats-all" id="catsAll" type="button">All items →</button>
     </div>
     <div class="cats-row" id="catsRow"></div>
+  </div>
+
+  <div class="near" data-page="home">
+    <div class="near-head"><h3>Discover nearby</h3><span id="nearAll">See all →</span></div>
+    <div class="near-row" id="nearRow"></div>
   </div>
 
   <div class="stackwrap" data-page="home">
@@ -8971,6 +9021,54 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       }
     });
   });
+})();
+
+
+/* ---------- discover nearby + hero favourite ---------- */
+(function(){
+  var row = $("nearRow");
+  if (row && typeof ITEMS !== "undefined"){
+    var picks = ["W240","PISTA","WALNUT","TILL","JH","KESAR"];
+    var list = picks.map(function(n){ return ITEMS.filter(function(it){ return it.name === n; })[0]; }).filter(Boolean).slice(0, 6);
+    row.innerHTML = list.map(function(it){
+      var img = (window.IMG && IMG[it.name]) || "";
+      var i = (pack && pack[it.name]) || 0;
+      var p = it.p[i] != null ? it.p[i] : it.p[0];
+      return '<button class="near-card" type="button" data-open="' + it.name + '">' +
+        (img ? '<img src="' + img + '" alt="">' : '') +
+        '<span class="nc-ov"></span>' +
+        '<span class="nc-fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg></span>' +
+        '<span class="nc-lb"><b>' + it.name + '</b><span>' + W[i] + ' · ' + money(p) + '</span></span>' +
+        '</button>';
+    }).join("");
+    row.querySelectorAll("[data-open]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var it = ITEMS.filter(function(x){ return x.name === b.dataset.open; })[0];
+        if (it && typeof openItem === "function") openItem(it);
+      });
+    });
+  }
+  if ($("nearAll")) $("nearAll").addEventListener("click", function(){ showPage("items"); });
+
+  /* hero favourite */
+  var fav = $("heroFav");
+  if (fav){
+    try { fav.classList.toggle("on", localStorage.getItem("ss_hero_fav") === "1"); } catch(e){}
+    fav.addEventListener("click", function(e){
+      e.stopPropagation();
+      fav.classList.toggle("on");
+      try { localStorage.setItem("ss_hero_fav", fav.classList.contains("on") ? "1" : "0"); } catch(err){}
+    });
+  }
+
+  /* hero "from" price = cheapest pack of the hero item */
+  var from = $("h2From");
+  if (from && typeof ITEMS !== "undefined"){
+    var first = ITEMS[0];
+    var low = null;
+    ITEMS.forEach(function(it){ it.p.forEach(function(v){ if (v != null && (low === null || v < low)) low = v; }); });
+    if (low !== null) from.textContent = money(low);
+  }
 })();
 
 </script>
