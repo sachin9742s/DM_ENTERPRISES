@@ -4681,6 +4681,22 @@
   body.light .ai-help p, body.light .ai-help ol{color:#5C4536 !important}
   body.light .aih-model code{color:#8A1338 !important; background:#FFE9C9 !important}
 
+  /* target page is visible the moment it is switched to (no rAF dependency) */
+  .st-page.in-right, .st-page.in-left{transform:translateX(0) !important; opacity:1 !important; pointer-events:auto !important}
+  .st-page.out-left{transform:translateX(-100%) !important; opacity:0 !important; pointer-events:none !important}
+  .st-page.out-right{transform:translateX(100%) !important; opacity:0 !important; pointer-events:none !important}
+
+  /* ================= settings: single scrolling page (all sections reachable) ================= */
+  .st-viewport{position:relative !important; overflow-y:auto !important; overflow-x:hidden !important}
+  .st-page{
+    position:static !important; transform:none !important; opacity:1 !important;
+    visibility:visible !important; pointer-events:auto !important;
+    display:block !important; margin:0 0 22px !important;
+  }
+  .st-page#stMain{margin-bottom:8px !important}
+  .st-page:not(#stMain) .st-back{display:none !important}
+  .st-page .st-group-title:first-child{margin-top:6px}
+
 </style>
 </head>
 <body>
@@ -5128,7 +5144,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v294.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v307.0</footer>
 </div>
 
 <div id="login">
@@ -7660,6 +7676,7 @@ function showSigning(done){
   function persist(){ try { localStorage.setItem("ss_settings", JSON.stringify(S)); } catch(e){} }
 
   function stShow(id, dir){
+    window.stShow = stShow;
     document.querySelectorAll(".st-page").forEach(function(p){
       if (p.id === id){
         p.classList.remove("out-left","out-right");
@@ -10269,16 +10286,8 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   }
   paint();
 
-  if ($("stAi")) $("stAi").addEventListener("click", function(e){
-    e.stopPropagation();
-    e.preventDefault();
-    setTimeout(function(){
-      document.querySelectorAll(".st-page").forEach(function(p){
-        if (p.id === "stAiPage"){ p.classList.remove("out-right","out-left","in-left","in-right"); }
-        else { p.classList.add("out-left"); p.classList.remove("out-right","in-left","in-right"); }
-      });
-      var t = $("stTitle"); if (t) t.textContent = "AI assistant";
-    }, 30);
+  if ($("stAi")) $("stAi").addEventListener("click", function(){
+    if (window.stShow) window.stShow("stAiPage", "fwd");
   });
 
   if ($("aiSave")) $("aiSave").addEventListener("click", function(){
@@ -10407,6 +10416,119 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
   var oldPaint = window.__aiPaint;
   window.__aiPaintHelp = paintHelp;
+})();
+
+
+
+
+
+/* ---------- settings: make every control respond to real phone taps ---------- */
+(function(){
+  function wire(){
+    var box = document.getElementById("settings");
+    if (!box || box.dataset.tapwired) return;
+    box.dataset.tapwired = "1";
+
+    var sx = 0, sy = 0, moved = false;
+    box.addEventListener("touchstart", function(e){
+      var t = e.touches[0]; sx = t.clientX; sy = t.clientY; moved = false;
+    }, { passive: true });
+    box.addEventListener("touchmove", function(e){
+      var t = e.touches[0];
+      if (Math.abs(t.clientX - sx) > 12 || Math.abs(t.clientY - sy) > 12) moved = true;
+    }, { passive: true });
+    box.addEventListener("touchend", function(e){
+      if (moved) return;
+      var el = e.target.closest ? e.target.closest("button, .st-row, .st-sw, label, .pill") : null;
+      if (!el) return;
+      /* let switches handle their own input natively */
+      if (el.tagName === "INPUT") return;
+      if (el.classList.contains("st-sw") || el.closest(".st-sw")){
+        var inp = el.querySelector ? el.querySelector("input") : null;
+        if (inp){ inp.checked = !inp.checked; inp.dispatchEvent(new Event("change", {bubbles:true})); }
+        e.preventDefault();
+        return;
+      }
+      setTimeout(function(){ el.click(); }, 0);
+    }, { passive: false });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
+  else setTimeout(wire, 0);
+  setTimeout(wire, 1500);
+})();
+
+
+/* ---------- settings navigation (authoritative) ---------- */
+(function(){
+  function show(id){
+    var el = document.getElementById(id);
+    if (el && el.scrollIntoView){ el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+  window.ssShowSettings = show;
+
+  /* delegated back handling — works even if nodes are re-rendered */
+  function backHit(e){
+    var t = e.target;
+    if (!t || !t.closest) return false;
+    return !!t.closest("#stBack, .st-back");
+  }
+  document.addEventListener("click", function(e){ if (backHit(e)){ e.preventDefault(); show("stMain"); } }, true);
+  document.addEventListener("touchend", function(e){ if (backHit(e)){ e.preventDefault(); show("stMain"); } }, { capture: true, passive: false });
+
+  function bind(){
+    /* replace any earlier listeners */
+    var rows = document.querySelectorAll("#stMain .st-row[data-page]");
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i], c = r.cloneNode(true);
+      r.parentNode.replaceChild(c, r);
+      (function(node){
+        node.addEventListener("click", function(){
+          show(node.dataset.page === "appearance" ? "stAppearance" : "stShop");
+        });
+      })(c);
+    }
+    var am = document.getElementById("stAppMode");
+    if (am){
+      var amc = am.cloneNode(true);
+      am.parentNode.replaceChild(amc, am);
+      amc.addEventListener("click", function(){ show("stAppearance"); });
+    }
+    var bk = document.getElementById("stBack");
+    if (bk){
+      var bkc = bk.cloneNode(true);
+      bk.parentNode.replaceChild(bkc, bk);
+      bkc.addEventListener("click", function(){ show("stMain"); });
+    }
+    var ai = document.getElementById("stAi");
+    if (ai){
+      var ac = ai.cloneNode(true);
+      ai.parentNode.replaceChild(ac, ai);
+      ac.addEventListener("click", function(){ show("stAiPage"); });
+    }
+    var backs = document.querySelectorAll(".st-back");
+    for (var j = 0; j < backs.length; j++){
+      var b = backs[j], bc = b.cloneNode(true);
+      b.parentNode.replaceChild(bc, b);
+      bc.addEventListener("click", function(){ show("stMain"); });
+    }
+    if (!window.__stInited){ window.__stInited = 1; show("stMain"); }
+  }
+
+  /* run whenever settings opens */
+  var origOpen = window.openSettings;
+  if (typeof origOpen === "function"){
+    window.openSettings = function(){
+      var r = origOpen.apply(null, arguments);
+      setTimeout(function(){ bind(); }, 60);
+      return r;
+    };
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t && t.id === "pfSettingsAll") setTimeout(bind, 120);
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else setTimeout(bind, 100);
 })();
 
 </script>
