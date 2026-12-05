@@ -9654,6 +9654,150 @@
     font-weight:800 !important; text-decoration:underline;
   }
 
+
+  /* ================= Permission screen — cream/tan, readable ================= */
+  #permBox{
+    background:rgba(61,43,31,.55) !important;
+    backdrop-filter:blur(6px) !important;
+  }
+  #permBox .perm-sheet{
+    background:#F5EFE6 !important;
+    border-radius:26px 26px 0 0 !important;
+    padding:0 18px calc(20px + env(safe-area-inset-bottom)) !important;
+  }
+  #permBox .perm-ic{
+    width:54px !important; height:54px !important;
+    margin:20px auto 14px !important;
+    border-radius:16px !important;
+    background:linear-gradient(150deg,#A67C52,#8B6F47) !important;
+    display:grid !important; place-items:center !important;
+    box-shadow:0 12px 26px -14px rgba(139,111,71,.9) !important;
+  }
+  #permBox .perm-ic svg{
+    width:24px !important; height:24px !important;
+    stroke:#FFF9F0 !important; fill:none !important; stroke-width:1.9 !important;
+  }
+  #permBox h2{
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:22px !important; font-weight:700 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    text-align:center !important; margin:0 0 7px !important;
+    letter-spacing:0 !important;
+  }
+  #permBox .perm-sub{
+    font-size:10.5px !important; line-height:1.6 !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    text-align:center !important; margin:0 0 18px !important;
+  }
+
+  /* permission rows */
+  #permBox .perm-list{display:flex !important; flex-direction:column !important; gap:9px !important}
+  #permBox .perm-row{
+    display:flex !important; align-items:center !important; gap:12px !important;
+    background:#FFFFFF !important;
+    border:1px solid rgba(61,43,31,.12) !important;
+    border-radius:14px !important;
+    padding:13px 14px !important;
+    margin:0 !important;
+  }
+  #permBox .perm-ico{
+    width:36px !important; height:36px !important; flex-shrink:0;
+    border-radius:11px !important;
+    background:#F3EDE2 !important;
+    display:grid !important; place-items:center !important;
+  }
+  #permBox .perm-ico svg{
+    width:16px !important; height:16px !important;
+    stroke:#8B6F47 !important; fill:none !important; stroke-width:1.8 !important;
+  }
+  #permBox .perm-txt{flex:1 !important; min-width:0 !important}
+  #permBox .perm-txt b{
+    display:block !important;
+    font-size:11.5px !important; font-weight:800 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    line-height:1.3;
+  }
+  #permBox .perm-txt small{
+    display:block !important;
+    font-size:9px !important; font-weight:500 !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    line-height:1.4; margin-top:1px;
+  }
+  #permBox .perm-state{
+    flex-shrink:0 !important;
+    font-size:8px !important; font-weight:800 !important;
+    letter-spacing:.08em; text-transform:uppercase;
+    padding:5px 9px !important; border-radius:99px !important;
+    background:#F3EDE2 !important;
+    color:#8B6F47 !important; -webkit-text-fill-color:#8B6F47 !important;
+  }
+  #permBox .perm-state.on,
+  #permBox .perm-state.granted{
+    background:#DCEFDF !important;
+    color:#2F7D4F !important; -webkit-text-fill-color:#2F7D4F !important;
+  }
+
+  /* allow all */
+  #permBox .perm-go,
+  #permBox #permAllow{
+    width:100% !important;
+    background:#3D2B1F !important;
+    color:#F5EFE6 !important; -webkit-text-fill-color:#F5EFE6 !important;
+    border:0 !important; border-radius:99px !important;
+    padding:16px !important;
+    font:inherit !important; font-size:13px !important; font-weight:700 !important;
+    margin:18px 0 10px !important;
+    box-shadow:0 14px 30px -18px rgba(61,43,31,.9) !important;
+  }
+
+  /* skip / not now */
+  #permBox .perm-skip,
+  #permBox #permSkip,
+  #permBox .perm-manual{
+    width:100% !important;
+    background:transparent !important;
+    border:0 !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    font:inherit !important; font-size:11.5px !important; font-weight:600 !important;
+    padding:11px !important;
+    text-decoration:underline;
+  }
+  #permBox img, #permBox canvas{max-width:100% !important; height:auto !important}
+
+  /* permission sheet sits above the customer-details form */
+  #permBox{z-index:340 !important}
+  #setup{z-index:300 !important}
+
+  /* perm buttons: icon must be sized */
+  #permBox .perm-manual{
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    gap:7px !important;
+    background:#FFFFFF !important;
+    border:1px solid rgba(61,43,31,.14) !important;
+    border-radius:12px !important;
+    padding:13px !important;
+    width:100% !important;
+    font:inherit !important; font-size:11.5px !important; font-weight:700 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    text-decoration:none !important;
+    margin:0 0 8px !important;
+  }
+  #permBox .perm-manual svg{
+    width:15px !important; height:15px !important;
+    flex:0 0 auto !important;
+    stroke:#8B6F47 !important; fill:none !important; stroke-width:1.8 !important;
+    max-width:15px !important; max-height:15px !important;
+  }
+  #permBox .perm-skip{
+    background:transparent !important; border:0 !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    font-size:11.5px !important; font-weight:600 !important;
+    padding:10px !important; width:100% !important;
+    text-decoration:underline !important;
+  }
+  /* any stray svg inside the perm sheet must stay small */
+  #permBox .perm-sheet > svg{display:none !important}
+
 </style>
 </head>
 <body>
@@ -10265,7 +10409,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v435.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v438.0</footer>
 </div>
 
 <div id="login">
