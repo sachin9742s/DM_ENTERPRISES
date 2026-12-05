@@ -5144,7 +5144,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v307.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v310.0</footer>
 </div>
 
 <div id="login">
@@ -10529,6 +10529,68 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   }, true);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
   else setTimeout(bind, 100);
+})();
+
+
+/* ---------- account page quick toggles ---------- */
+(function(){
+  function sync(){
+    var map = [["pfDark","setDark"],["pfSound","setSound"],["pfVibe","setVibe"]];
+    map.forEach(function(pair){
+      var a = document.getElementById(pair[0]), b = document.getElementById(pair[1]);
+      if (a && b) b.checked = a.checked;
+    });
+  }
+  function wire(){
+    [["pfDark","setDark"],["pfSound","setSound"],["pfVibe","setVibe"]].forEach(function(pair){
+      var inp = document.getElementById(pair[0]);
+      if (!inp || inp.dataset.wired) return;
+      inp.dataset.wired = "1";
+      inp.addEventListener("change", function(){
+        var other = document.getElementById(pair[1]);
+        if (other){ other.checked = inp.checked; other.dispatchEvent(new Event("change", {bubbles:true})); }
+      });
+    });
+
+    /* tapping anywhere on the row toggles its switch */
+    document.querySelectorAll('[data-page="profile"] .st-row').forEach(function(row){
+      if (row.dataset.rowwired) return;
+      var inp = row.querySelector("input[type=checkbox]");
+      if (!inp) return;
+      row.dataset.rowwired = "1";
+      row.style.cursor = "pointer";
+      row.addEventListener("click", function(e){
+        if (e.target === inp) return;
+        inp.checked = !inp.checked;
+        inp.dispatchEvent(new Event("change", {bubbles:true}));
+      });
+    });
+    sync();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
+  else setTimeout(wire, 0);
+  setTimeout(wire, 800);
+  setTimeout(wire, 2000);
+})();
+
+
+/* ---------- delegated switch handling (survives re-renders) ---------- */
+(function(){
+  if (window.__swDelegated) return;
+  window.__swDelegated = 1;
+  function handle(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var sw = t.closest(".st-sw");
+    if (!sw) return;
+    var inp = sw.querySelector("input[type=checkbox]");
+    if (!inp) return;
+    if (e.type === "touchend"){ e.preventDefault(); e.stopPropagation(); }
+    inp.checked = !inp.checked;
+    inp.dispatchEvent(new Event("change", {bubbles:true}));
+    if (window.syncProfileToggles) window.syncProfileToggles();
+  }
+  document.addEventListener("touchend", handle, { passive: false, capture: true });
 })();
 
 </script>
