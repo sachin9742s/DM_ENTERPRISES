@@ -4918,7 +4918,7 @@
     <span class="ft-ver" title="App build version">
       <span class="fv-dot"></span>
       <span class="fv-lbl">Build</span>
-      <b class="fv-num">v254.0</b>
+      <b class="fv-num">v255.0</b>
     </span>
   </footer>
 </div>
@@ -5738,6 +5738,9 @@ function paint(it){
 function step(it, delta){
   var idx = pack[it.name], w = W[idx], rate = it.p[idx];
   var line = lineOf(it.name, w);
+  /* unique DM sounds on every quantity change */
+  if (delta > 0){ if (window.ssSound) window.ssSound(line ? "qty" : "add"); }
+  else { if (window.ssSound) window.ssSound("minus"); }
   if (!line){
     if (delta <= 0) return;
     bill.push({name: it.name, w: w, rate: rate, qty: 1});
