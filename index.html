@@ -4858,6 +4858,56 @@
   body.light .oi-segs i.on{background:#128C4A}
   body.light .oi-state{color:#128C4A !important}
 
+
+  /* ================= reference layout: circular nav + AI picks ================= */
+  .lnav.lgnav{
+    justify-content:space-between !important;
+    padding:6px 10px !important;
+    border-radius:999px !important;
+    background:rgba(255,255,255,.07) !important;
+    border:1px solid rgba(255,255,255,.14) !important;
+  }
+  .lnav.lgnav button{
+    width:44px !important; height:44px !important; padding:0 !important;
+    border-radius:50% !important; flex:0 0 auto;
+    background:rgba(255,255,255,.06) !important;
+    color:#C9A48F !important;
+  }
+  .lnav.lgnav button svg{width:19px !important; height:19px !important; stroke:currentColor !important}
+  .lnav.lgnav button.on{
+    background:#8F001A !important; color:#FFF4E6 !important;
+    width:52px !important; height:52px !important;
+    box-shadow:0 10px 22px -10px rgba(143,0,26,.95) !important;
+  }
+  .lnav.lgnav button.on svg{stroke:#FFF4E6 !important}
+  .lnav.lgnav button span{display:none !important}
+
+  /* AI personalized picks */
+  .aipicks{margin:0 0 24px}
+  .aipicks-head{display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 11px}
+  .aipicks-head h3{margin:0; font-size:16px; font-weight:800; color:#FFF4E6; letter-spacing:-.01em}
+  .aipicks-head span{font-size:10px; color:#FFB07A; font-weight:700}
+  .aipicks-row{display:flex; gap:10px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
+  .aipicks-row::-webkit-scrollbar{display:none}
+  .aipick{
+    position:relative; flex:0 0 140px; width:140px; height:158px; border-radius:20px; overflow:hidden;
+    cursor:pointer; padding:0; border:1px solid rgba(255,255,255,.10); background:#1A0D08;
+  }
+  .aipick img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .aipick .ap-grad{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(10,5,3,.88) 100%)}
+  .aipick .ap-plus{
+    position:absolute; right:8px; top:8px; width:26px; height:26px; border-radius:50%; border:0; cursor:pointer;
+    display:grid; place-items:center; background:rgba(255,255,255,.92); color:#141414; font-size:16px; font-weight:700; line-height:1; padding:0;
+  }
+  .aipick .ap-nm{position:absolute; left:11px; right:11px; bottom:10px; text-align:left;
+    font-size:11px; font-weight:800; color:#fff; line-height:1.25; text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .aipick .ap-pr{position:absolute; left:11px; bottom:32px; font-size:10px; font-weight:700; color:#FFD9A8}
+
+  body.light .aipicks-head h3{color:#1A1206 !important}
+  body.light .lnav.lgnav{background:#FFFFFF !important; border-color:rgba(20,20,20,.08) !important}
+  body.light .lnav.lgnav button{background:#F3F1EC !important; color:#7A6152 !important}
+  body.light .lnav.lgnav button.on{background:#8F001A !important; color:#FFF4E6 !important}
+
 </style>
 </head>
 <body>
@@ -4926,6 +4976,11 @@
       <button class="cats-all" id="catsAll" type="button">All items →</button>
     </div>
     <div class="cats-row" id="catsRow"></div>
+  </div>
+
+  <div class="aipicks" data-page="home">
+    <div class="aipicks-head"><h3>AI personalised picks</h3><span id="apSeeAll">See more</span></div>
+    <div class="aipicks-row" id="apRow"></div>
   </div>
 
   <div class="pw" data-page="home">
@@ -5334,7 +5389,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v332.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v333.0</footer>
 </div>
 
 <div id="login">
@@ -11112,6 +11167,40 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     else if (a === "wa" && window.waOpen) window.waOpen("917975261497", "Hello DM Enterprises, I would like to ask about an item.");
     else if (a === "dir") window.open("https://www.google.com/maps/search/?api=1&query=DM+Enterprises+Peenya+Bengaluru", "_blank");
   });
+})();
+
+
+/* ---------- AI personalised picks ---------- */
+(function(){
+  var row = document.getElementById("apRow");
+  if (!row || typeof ITEMS === "undefined") return;
+  var picks = ["W320","BADAM","SALTED PISTA","WALNUT","GRAPES","CHIYA SEEDS"];
+  var list = picks.map(function(n){ return ITEMS.filter(function(i){ return i.name === n; })[0]; }).filter(Boolean).slice(0,6);
+  row.innerHTML = list.map(function(it){
+    var img = (window.IMG && IMG[it.name]) || "";
+    var i = (pack && pack[it.name]) || 0;
+    var p = it.p[i] != null ? it.p[i] : it.p[0];
+    return '<div class="aipick" data-nm="' + it.name + '">' +
+      (img ? '<img src="' + img + '" alt="" loading="lazy">' : '') +
+      '<span class="ap-grad"></span>' +
+      '<button class="ap-plus" type="button" aria-label="Add">+</button>' +
+      '<span class="ap-pr">' + money(p) + '</span>' +
+      '<span class="ap-nm">' + it.name + '</span>' +
+      '</div>';
+  }).join("");
+  row.querySelectorAll(".aipick").forEach(function(c){
+    var nm = c.dataset.nm;
+    c.querySelector(".ap-plus").addEventListener("click", function(e){
+      e.stopPropagation();
+      var it = ITEMS.filter(function(x){ return x.name === nm; })[0];
+      if (it && typeof step === "function"){ step(it, 1); if (window.ssSound) window.ssSound("add"); }
+    });
+    c.addEventListener("click", function(){
+      var it = ITEMS.filter(function(x){ return x.name === nm; })[0];
+      if (it && typeof openItem === "function") openItem(it);
+    });
+  });
+  if (document.getElementById("apSeeAll")) document.getElementById("apSeeAll").addEventListener("click", function(){ showPage("items"); });
 })();
 
 </script>
