@@ -4967,6 +4967,89 @@
   body:not(.light)[data-pg="items"] .pcard .addbtn{background:#FF8A3D !important; color:#140800 !important}
   body:not(.light)[data-pg="items"] .pcard .addbtn::before{color:#140800}
 
+
+  /* ================= BuildCore-style dark theme ================= */
+  body:not(.light){
+    background:
+      radial-gradient(80% 40% at 0% 0%, rgba(255,197,49,.10) 0%, rgba(255,197,49,0) 55%),
+      radial-gradient(70% 38% at 100% 6%, rgba(255,150,40,.08) 0%, rgba(255,150,40,0) 52%),
+      linear-gradient(180deg,#0A0806 0%,#0C0907 40%,#080605 100%) !important;
+    color:#F5EFE6;
+  }
+
+  /* golden accent replaces orange across the dark theme */
+  body:not(.light) .hs-cta,
+  body:not(.light) .ed-btn,
+  body:not(.light) .addbtn,
+  body:not(.light) .ordbtn,
+  body:not(.light) .pill:not(.ghost),
+  body:not(.light) #ordGo,
+  body:not(.light) .qstep,
+  body:not(.light) .navai::before{
+    background:linear-gradient(160deg,#FFC531,#F5A800) !important;
+    color:#14100A !important;
+    border-color:rgba(255,197,49,.4) !important;
+  }
+  body:not(.light) .addbtn::before,
+  body:not(.light) .ed-btn,
+  body:not(.light) .hs-cta{color:#14100A !important}
+
+  /* prices, accents, links → gold */
+  body:not(.light) .pprice,
+  body:not(.light) .pw-pr b,
+  body:not(.light) .near-head span,
+  body:not(.light) .pw-head span,
+  body:not(.light) .aipicks-head span,
+  body:not(.light) .iprice-now,
+  body:not(.light) .os-rc,
+  body:not(.light) .os-rc svg,
+  body:not(.light) .achip svg,
+  body:not(.light) .st-val{color:#FFC531 !important; stroke:#FFC531 !important}
+
+  /* glass cards, deeper + thinner borders */
+  body:not(.light) .pcard,
+  body:not(.light) .hs-card,
+  body:not(.light) .sc,
+  body:not(.light) .pw-card,
+  body:not(.light) .dash-card,
+  body:not(.light) .edhero,
+  body:not(.light) .storecard,
+  body:not(.light) .bigtime,
+  body:not(.light) .osum{
+    background:linear-gradient(158deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.022) 100%) !important;
+    border:1px solid rgba(255,255,255,.08) !important;
+  }
+
+  /* section badges with dot (reference style) */
+  body:not(.light) .sectitle h2,
+  body:not(.light) .pw-head h3,
+  body:not(.light) .aipicks-head h3,
+  body:not(.light) .near-head h3{
+    letter-spacing:-.02em !important;
+  }
+
+  /* gold-tinted active states */
+  body:not(.light) .lnav.lgnav button.on{
+    background:#FFC531 !important; color:#14100A !important;
+    box-shadow:0 10px 24px -10px rgba(255,197,49,.9) !important;
+  }
+  body:not(.light) .lnav.lgnav button.on svg{stroke:#14100A !important}
+
+  /* chips */
+  body:not(.light) .chip.on,
+  body:not(.light) .chiprow .chip.on{
+    background:#FFC531 !important; color:#14100A !important; border-color:#FFC531 !important;
+  }
+
+  /* nav bar glass */
+  body:not(.light) .lnav.lgnav{
+    background:rgba(16,12,9,.92) !important;
+    border-color:rgba(255,255,255,.10) !important;
+  }
+
+  /* headline accent word helper */
+  .gold{color:#FFC531 !important}
+
 </style>
 </head>
 <body>
@@ -5016,7 +5099,7 @@
     </div>
     <div class="ed-right">
       <p class="ed-eyebrow">Premium dry fruits</p>
-      <h1 class="ed-title">Dry<br>fruits</h1>
+      <h1 class="ed-title">Dry<br><span class="gold">fruits</span></h1>
       <p class="ed-sub">HERO THEME</p>
       <p class="ed-desc">Handpicked almonds, cashews, pistachios and spices — packed the day you order, priced by weight.</p>
       <button class="ed-btn" id="goItems2" type="button">Shop now</button>
@@ -5448,7 +5531,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v334.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v335.0</footer>
 </div>
 
 <div id="login">
