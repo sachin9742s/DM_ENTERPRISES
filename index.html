@@ -5107,6 +5107,55 @@
   body:not(.light)[data-pg="items"] .pcard .addbtn{background:rgba(255,255,255,.08) !important; color:#FFF4E6 !important; border-color:rgba(255,255,255,.14) !important}
   body:not(.light)[data-pg="items"] .pcard .addbtn::before{color:#FFC531}
 
+
+  /* ================= "from farm to pack" story (reference) ================= */
+  .story{
+    position:relative; overflow:hidden; border-radius:24px; padding:20px 18px 22px; margin:0 0 24px;
+    background:linear-gradient(160deg,#12402C 0%,#0E3423 55%,#0A2719 100%);
+    border:1px solid rgba(255,197,49,.18);
+  }
+  .story .st-badge{
+    display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:99px; margin-bottom:12px;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16);
+    font-size:8px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#E8E0D0;
+  }
+  .story .st-badge i{width:5px; height:5px; border-radius:50%; background:#FFC531; display:block}
+  .story h3{
+    margin:0 0 4px; font-family:Georgia,"Playfair Display",serif; font-size:24px; font-weight:700;
+    line-height:1.15; letter-spacing:-.02em; color:#F6F1E6;
+  }
+  .story h3 em{font-style:italic; color:#FFC531}
+  .story .st-sub{margin:0 0 16px; font-size:10.5px; line-height:1.5; color:rgba(246,241,230,.62)}
+  .story .st-steps{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .st-step{
+    display:flex; align-items:center; gap:9px; padding:11px 12px; border-radius:14px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.10);
+  }
+  .st-step b{font-family:ui-monospace,Menlo,monospace; font-size:15px; font-weight:800; color:#FFC531; line-height:1}
+  .st-step span{font-size:10.5px; font-weight:700; color:#F6F1E6; line-height:1.2}
+  .st-step small{display:block; font-size:8px; color:rgba(246,241,230,.55); font-weight:500; margin-top:2px}
+  .story .st-glow{
+    position:absolute; right:-40px; top:-40px; width:150px; height:150px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,197,49,.30) 0%, rgba(255,197,49,0) 70%); pointer-events:none;
+  }
+
+  /* hero product glow */
+  body:not(.light) .ed-left::after{
+    content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:150px; height:150px; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,197,49,.28) 0%, rgba(255,197,49,0) 70%);
+  }
+  .ed-title{font-family:Georgia,"Playfair Display",serif !important}
+  .ed-title .gold{font-style:italic}
+
+  /* fix stacking cards overlap */
+  .stackwrap{position:relative}
+  .stack{display:flex; flex-direction:column; gap:16px; padding-bottom:6px; min-height:520px}
+  .sc{position:sticky !important; min-height:158px}
+  .sc[data-i="0"]{top:82px; z-index:1}
+  .sc[data-i="1"]{top:96px; z-index:2}
+  .sc[data-i="2"]{top:110px; z-index:3}
+
 </style>
 </head>
 <body>
@@ -5213,6 +5262,19 @@
         <p>Order on WhatsApp before 6 PM and we deliver the same evening around Peenya, Bengaluru.</p>
         <div class="sc-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10h3l2 3v4h-5z"/></svg></div>
       </article>
+    </div>
+  </div>
+
+  <div class="story" data-page="home">
+    <span class="st-glow"></span>
+    <span class="st-badge"><i></i>Our process</span>
+    <h3>From farm<br>to <em>pack</em></h3>
+    <p class="st-sub">Sourced directly from growers, sorted by hand and packed the day you order.</p>
+    <div class="st-steps">
+      <div class="st-step"><b>01</b><span>Sourced<small>Direct from growers</small></span></div>
+      <div class="st-step"><b>02</b><span>Sorted<small>Hand graded</small></span></div>
+      <div class="st-step"><b>03</b><span>Packed<small>Same day</small></span></div>
+      <div class="st-step"><b>04</b><span>Delivered<small>Around Peenya</small></span></div>
     </div>
   </div>
 
@@ -5588,7 +5650,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v337.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v339.0</footer>
 </div>
 
 <div id="login">
