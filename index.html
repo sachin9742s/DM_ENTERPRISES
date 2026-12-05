@@ -4037,6 +4037,31 @@
   body.light .perm-manual{background:#FFF1E3 !important; border-color:#E8CFA6 !important; color:#8A1338 !important}
   body.light .perm-manual svg{stroke:#8A1338 !important}
 
+
+  /* ================= 4. STACKING CARDS on scroll ================= */
+  .stackwrap{margin:0 0 26px}
+  .stack-lbl{margin:0 0 10px; font-size:8.5px; letter-spacing:.22em; text-transform:uppercase; color:#C9A48F; font-weight:800}
+  .stack{position:relative; display:flex; flex-direction:column; gap:14px; padding-bottom:10px}
+  .sc{
+    position:sticky; top:86px; border-radius:20px; padding:16px 16px 15px; overflow:hidden;
+    background:linear-gradient(158deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 60%, rgba(255,255,255,.02) 100%), #1A0D08;
+    border:1px solid rgba(255,176,122,.24);
+    box-shadow:0 22px 44px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.16);
+    transform-origin:50% 0; will-change:transform;
+  }
+  .sc .sc-n{font-family:ui-monospace,Menlo,monospace; font-size:9px; font-weight:800; letter-spacing:.16em; color:#FFB07A; opacity:.85}
+  .sc h3{margin:6px 0 6px; font-size:15.5px; font-weight:800; color:#FFF4E6; letter-spacing:-.01em}
+  .sc p{margin:0; font-size:11.5px; line-height:1.55; color:#C9A48F; max-width:250px}
+  .sc .sc-ic{position:absolute; right:14px; top:14px; width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+    background:rgba(255,107,0,.16); border:1px solid rgba(255,107,0,.3)}
+  .sc .sc-ic svg{width:18px; height:18px; stroke:#FFB07A; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  body.light .sc{background:#fff !important; border-color:rgba(62,7,23,.10) !important; box-shadow:0 18px 36px -24px rgba(62,7,23,.35) !important}
+  body.light .sc h3{color:#1A0B10 !important}
+  body.light .sc p{color:#6B4636 !important}
+  body.light .sc .sc-ic{background:#FFE9C9 !important; border-color:#E8CFA6 !important}
+  body.light .sc .sc-ic svg{stroke:#8A1338 !important}
+  body.light .stack-lbl{color:#8A6B57 !important}
+
 </style>
 </head>
 <body>
@@ -4100,6 +4125,30 @@
       <button class="cats-all" id="catsAll" type="button">All items →</button>
     </div>
     <div class="cats-row" id="catsRow"></div>
+  </div>
+
+  <div class="stackwrap" data-page="home">
+    <p class="stack-lbl">Why DM Enterprises</p>
+    <div class="stack" id="stackCards">
+      <article class="sc" data-i="0">
+        <span class="sc-n">01</span>
+        <h3>Fresh, grade-A stock</h3>
+        <p>Handpicked almonds, cashews, pistachios and spices — packed the day you order.</p>
+        <div class="sc-ic"><svg viewBox="0 0 24 24"><path d="M12 3c4 2 6 5 6 9a6 6 0 0 1-12 0c0-4 2-7 6-9z"/><path d="M12 9v6"/></svg></div>
+      </article>
+      <article class="sc" data-i="1">
+        <span class="sc-n">02</span>
+        <h3>Priced by weight</h3>
+        <p>No hidden packets — pay exactly for 25g, 100g, 500g or 1kg. Bigger pack, bigger saving.</p>
+        <div class="sc-ic"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M6 8h12"/><path d="M5 12h14"/></svg></div>
+      </article>
+      <article class="sc" data-i="2">
+        <span class="sc-n">03</span>
+        <h3>Same-day, Peenya</h3>
+        <p>Order on WhatsApp before 6 PM and we deliver the same evening around Peenya, Bengaluru.</p>
+        <div class="sc-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10h3l2 3v4h-5z"/></svg></div>
+      </article>
+    </div>
   </div>
 
   <div class="trust" data-page="home">
@@ -8686,6 +8735,32 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   });
   paint();
   setInterval(paint, 2500);
+})();
+
+
+/* ---------- 4. stacking cards: each lands on the last ---------- */
+(function(){
+  var cards = document.querySelectorAll("#stackCards .sc");
+  if (!cards.length) return;
+
+  function update(){
+    for (var i = 0; i < cards.length; i++){
+      var c = cards[i];
+      var r = c.getBoundingClientRect();
+      var next = cards[i + 1];
+      if (!next){ c.style.transform = ""; continue; }
+      var nr = next.getBoundingClientRect();
+      /* how much the next card has covered this one (0 → 1) */
+      var cover = Math.min(1, Math.max(0, (r.top + r.height - nr.top) / r.height));
+      var scale = 1 - cover * 0.06;
+      var ty = cover * -6;
+      c.style.transform = "translateY(" + ty.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
+      c.style.opacity = (1 - cover * 0.25).toFixed(2);
+    }
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 })();
 
 </script>
