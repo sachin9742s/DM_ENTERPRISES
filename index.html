@@ -9402,6 +9402,82 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   });
 })();
 
+
+/* ---------- sound effects (Web Audio, no files needed) ---------- */
+(function(){
+  var ctx = null;
+  function ac(){
+    if (!ctx){
+      try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return null; }
+    }
+    if (ctx.state === "suspended") { try { ctx.resume(); } catch(e){} }
+    return ctx;
+  }
+
+  function soundEnabled(){
+    try {
+      if (typeof S !== "undefined" && S && typeof S.sound === "boolean") return S.sound;
+      if (typeof draft !== "undefined" && draft && typeof draft.sound === "boolean") return draft.sound;
+      var el = $("setSound");
+      if (el) return el.checked;
+    } catch(e){}
+    return true;
+  }
+
+  function tone(freq, start, dur, type, gain){
+    var a = ac(); if (!a) return;
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, a.currentTime + start);
+    g.gain.setValueAtTime(0.0001, a.currentTime + start);
+    g.gain.exponentialRampToValueAtTime(gain || 0.16, a.currentTime + start + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + start + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(a.currentTime + start);
+    o.stop(a.currentTime + start + dur + 0.02);
+  }
+
+  window.ssSound = function(kind){
+    if (!soundEnabled()) return;
+    if (kind === "add"){
+      /* short pop */
+      tone(880, 0, 0.07, "sine", 0.12);
+      tone(1320, 0.04, 0.06, "sine", 0.08);
+    } else if (kind === "placed"){
+      /* success chime: C-E-G-C */
+      tone(523.25, 0, 0.16, "sine", 0.13);
+      tone(659.25, 0.12, 0.16, "sine", 0.13);
+      tone(783.99, 0.24, 0.18, "sine", 0.13);
+      tone(1046.5, 0.38, 0.30, "sine", 0.12);
+    } else if (kind === "tap"){
+      tone(660, 0, 0.045, "triangle", 0.07);
+    }
+  };
+
+  /* unlock audio on the first tap so mobile browsers allow it */
+  document.addEventListener("pointerdown", function once(){
+    ac();
+    document.removeEventListener("pointerdown", once);
+  }, { once: true });
+
+  /* add-to-cart sound: hook the ADD buttons */
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".addbtn") : null;
+    if (b && window.ssSound) window.ssSound("add");
+  }, true);
+
+  /* order placed sound: watch for the success state */
+  var box = $("stBox");
+  if (box){
+    var wasOk = false;
+    setInterval(function(){
+      var ok = box.querySelector(".stsheet") && box.querySelector(".stsheet").classList.contains("ok");
+      if (ok && !wasOk){ wasOk = true; if (window.ssSound) window.ssSound("placed"); }
+      if (!ok) wasOk = false;
+    }, 200);
+  }
+})();
+
 </script>
 
 
