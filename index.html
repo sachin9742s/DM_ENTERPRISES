@@ -8318,6 +8318,196 @@
   body[data-pg="items"] .basketbar b{white-space:nowrap !important; font-size:12px !important}
   body[data-pg="items"] .basketbar button{flex:0 0 auto !important; padding:9px 13px !important; font-size:10px !important}
 
+
+  /* ================= cart: déjà Brew layout ================= */
+  body[data-pg="cart"] .billrow{
+    display:grid !important;
+    grid-template-columns:46px 1fr auto auto;
+    align-items:center; gap:10px;
+    padding:12px 0 !important;
+    border-bottom:1px solid rgba(61,43,31,.08) !important;
+  }
+  body[data-pg="cart"] .billrow .ico{
+    width:46px !important; height:46px !important; border-radius:12px !important;
+    background:#F3EDE2 !important; color:#8B6F47 !important;
+    -webkit-text-fill-color:#8B6F47 !important;
+    font-size:13px !important; font-weight:800;
+    display:grid !important; place-items:center;
+  }
+  body[data-pg="cart"] .billrow .mid{grid-column:2}
+  body[data-pg="cart"] .billrow .nm{
+    font-size:12.5px !important; font-weight:800 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    display:block; line-height:1.25;
+  }
+  body[data-pg="cart"] .billrow .meta{
+    font-size:9px !important; color:#8A7561 !important;
+    -webkit-text-fill-color:#8A7561 !important; display:block; margin-top:2px;
+  }
+  body[data-pg="cart"] .billrow .right{
+    display:flex !important; align-items:center !important; gap:8px !important;
+    grid-column:3 / span 2;
+  }
+  body[data-pg="cart"] .billrow .amt{
+    font-size:12.5px !important; font-weight:800 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+  }
+  body[data-pg="cart"] .billrow .del{
+    width:34px !important; height:34px !important; border-radius:10px !important;
+    background:#8B6F47 !important; border:0 !important;
+    color:transparent !important; -webkit-text-fill-color:transparent !important;
+    font-size:0 !important; position:relative; padding:0 !important;
+    display:grid !important; place-items:center;
+  }
+  body[data-pg="cart"] .billrow .del::before{
+    content:""; width:14px; height:14px;
+    background:none;
+    border:1.8px solid #FFF9F0; border-radius:2px;
+    clip-path:polygon(20% 25%, 80% 25%, 78% 90%, 22% 90%);
+  }
+  body[data-pg="cart"] .billrow .del::after{
+    content:""; position:absolute; width:8px; height:2px; top:7px;
+    background:#FFF9F0; border-radius:2px;
+  }
+
+  /* coupon bar */
+  .cpn-bar{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    margin:14px 0 10px !important; padding:13px 16px !important;
+    border-radius:12px !important; border:1px dashed rgba(139,111,71,.55) !important;
+    background:#FBF6EC !important; cursor:pointer;
+  }
+  .cpn-bar span{
+    font-size:10px !important; font-weight:700 !important;
+    color:#8B6F47 !important; -webkit-text-fill-color:#8B6F47 !important;
+    letter-spacing:.04em;
+  }
+  .cpn-bar i{
+    font-style:normal; font-size:14px; color:#8B6F47;
+    -webkit-text-fill-color:#8B6F47;
+  }
+
+  /* totals */
+  body[data-pg="cart"] .totline{
+    background:transparent !important; border:0 !important;
+    padding:7px 0 !important;
+  }
+  body[data-pg="cart"] .totline span{
+    font-size:10.5px !important; color:#8A7561 !important;
+    -webkit-text-fill-color:#8A7561 !important; font-weight:600 !important;
+  }
+  body[data-pg="cart"] .totline b{
+    font-size:11.5px !important; color:#3D2B1F !important;
+    -webkit-text-fill-color:#3D2B1F !important; font-weight:700 !important;
+  }
+  body[data-pg="cart"] .tot-grand{
+    border-top:1px solid rgba(61,43,31,.14) !important;
+    margin-top:6px !important; padding-top:12px !important;
+  }
+  body[data-pg="cart"] .tot-grand span{
+    font-size:13px !important; font-weight:800 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+  }
+  body[data-pg="cart"] .tot-grand b{
+    font-size:19px !important; font-weight:800 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+  }
+
+  /* PAY NOW button */
+  body[data-pg="cart"] .ordbtn,
+  body[data-pg="cart"] #ordBtn{
+    background:linear-gradient(150deg,#A67C52,#8B6F47) !important;
+    color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important;
+    border-radius:12px !important;
+    padding:16px !important;
+    font-size:13px !important; font-weight:800 !important;
+    letter-spacing:.14em !important; text-transform:uppercase;
+    box-shadow:0 14px 30px -16px rgba(139,111,71,.9) !important;
+  }
+  body[data-pg="cart"] #ordBtn *{color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important}
+
+  /* ===== cart row: clean single-line layout ===== */
+  body[data-pg="cart"] .billrow{
+    display:flex !important; align-items:center !important; flex-wrap:wrap !important;
+    gap:10px !important; padding:13px 0 !important;
+    border-bottom:1px solid rgba(61,43,31,.08) !important;
+  }
+  body[data-pg="cart"] .billrow .ico{
+    width:44px !important; height:44px !important; border-radius:12px !important; flex-shrink:0;
+    background:#F3EDE2 !important; color:#8B6F47 !important;
+    -webkit-text-fill-color:#8B6F47 !important; font-size:12px !important; font-weight:800;
+    display:grid !important; place-items:center;
+  }
+  body[data-pg="cart"] .billrow .mid{
+    flex:1 1 100px !important; min-width:90px !important;
+  }
+  body[data-pg="cart"] .billrow .right{
+    display:flex !important; align-items:center !important; gap:8px !important;
+    flex:0 0 auto !important; margin-left:auto !important;
+  }
+  body[data-pg="cart"] .billrow .amt{
+    font-size:12.5px !important; font-weight:800 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    min-width:52px; text-align:right;
+  }
+  body[data-pg="cart"] .billrow .qstep{
+    background:#8B6F47 !important; border:0 !important;
+    height:30px !important; min-height:30px !important; min-width:86px !important;
+    border-radius:99px !important; padding:0 4px !important;
+    display:inline-flex !important; align-items:center !important; justify-content:space-between !important;
+  }
+  body[data-pg="cart"] .billrow .qstep button{
+    width:22px !important; height:26px !important; font-size:13px !important;
+    color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important;
+  }
+  body[data-pg="cart"] .billrow .qstep .qval{
+    color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important;
+    font-size:11px !important; min-width:16px; text-align:center;
+  }
+  body[data-pg="cart"] .billrow .del{
+    width:32px !important; height:32px !important; border-radius:10px !important;
+    background:#8B6F47 !important; border:0 !important; flex-shrink:0;
+    color:transparent !important; -webkit-text-fill-color:transparent !important;
+    font-size:0 !important; padding:0 !important;
+    display:grid !important; place-items:center; position:relative;
+  }
+  body[data-pg="cart"] .billrow .del::before{
+    content:"🗑"; font-size:13px; line-height:1;
+    -webkit-text-fill-color:#FFF9F0; color:#FFF9F0;
+  }
+
+  /* ===== cart row: force single line ===== */
+  body[data-pg="cart"] .billrow{
+    display:flex !important; align-items:center !important;
+    flex-wrap:nowrap !important; gap:8px !important;
+    padding:12px 0 !important;
+  }
+  body[data-pg="cart"] .billrow .mid{
+    flex:1 1 0 !important; min-width:0 !important; overflow:hidden;
+  }
+  body[data-pg="cart"] .billrow .nm,
+  body[data-pg="cart"] .billrow .meta{
+    white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important;
+  }
+  body[data-pg="cart"] .billrow .right{
+    display:flex !important; align-items:center !important; gap:7px !important;
+    flex:0 0 auto !important; margin:0 !important;
+  }
+  body[data-pg="cart"] .billrow .amt{min-width:0 !important; font-size:12px !important}
+  body[data-pg="cart"] .billrow .qstep{min-width:78px !important; height:28px !important; min-height:28px !important}
+  body[data-pg="cart"] .billrow .del{width:30px !important; height:30px !important}
+
+  /* cart .right: never wrap */
+  body[data-pg="cart"] .billrow .right{
+    flex-wrap:nowrap !important;
+    white-space:nowrap !important;
+    gap:6px !important;
+  }
+  body[data-pg="cart"] .billrow .right > *{flex:0 0 auto !important}
+  body[data-pg="cart"] .billrow{
+    flex-wrap:nowrap !important;
+  }
+
 </style>
 </head>
 <body>
@@ -8923,7 +9113,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v399.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v403.0</footer>
 </div>
 
 <div id="login">
