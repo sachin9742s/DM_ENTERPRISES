@@ -7620,6 +7620,319 @@
     color:#6A0D2A !important; -webkit-text-fill-color:#6A0D2A !important; font-weight:800 !important;
   }
 
+
+  /* ============================================================
+     BREWLY GREEN — final palette
+     Deep green #1B4332 · Mid #2D6A4F · Cream #FBF6EF
+     ============================================================ */
+  :root{
+    --bw-g1:#1B4332; --bw-g2:#2D6A4F; --bw-g3:#40916C;
+    --bw-mint:#D8F3DC; --bw-cream:#FBF6EF; --bw-ink:#14261C;
+    --bw-muted:#6B7F72; --bw-line:rgba(27,67,50,.13);
+  }
+
+  html, body{background:#FBF6EF !important}
+  body:not(.light), body.light{
+    background:
+      radial-gradient(70% 40% at 100% 0%, rgba(27,67,50,.10) 0%, rgba(27,67,50,0) 60%),
+      linear-gradient(180deg,#FBF6EF 0%,#F4EFE4 100%) !important;
+    color:var(--bw-ink) !important;
+  }
+
+  /* brand + top */
+  .brand{color:var(--bw-g1) !important; -webkit-text-fill-color:var(--bw-g1) !important}
+  .brandsub{color:var(--bw-muted) !important; -webkit-text-fill-color:var(--bw-muted) !important}
+  .top{background:linear-gradient(180deg,#FBF6EF 74%,rgba(251,246,239,0)) !important}
+  .menubtn{background:#FFFFFF !important; border-color:var(--bw-line) !important; color:var(--bw-g1) !important}
+  .menubtn i{background:var(--bw-g1) !important}
+
+  /* headings */
+  .sectitle h2, #gridTitle, .sectitle, .pf-name, #isName, .bill-h,
+  .card h2, .card h3, .st-group-title, .ai-hello, .hs-hello{
+    font-family:Georgia,"Playfair Display",serif !important;
+    color:var(--bw-ink) !important; -webkit-text-fill-color:var(--bw-ink) !important;
+    background:none !important;
+  }
+  .hs-hello b, .hs-hello .gline{color:var(--bw-ink) !important; -webkit-text-fill-color:var(--bw-ink) !important}
+
+  /* cards */
+  .pcard, .card, .st-group, .ord-item, .sc, .pw-card, .dash-card,
+  .storecard, .bigtime, .osum{
+    background:#FFFFFF !important;
+    border:1px solid var(--bw-line) !important;
+    box-shadow:0 10px 26px -20px rgba(27,67,50,.45) !important;
+    border-radius:18px !important;
+  }
+
+  /* text */
+  .pname, .pw-nm, .sc-nm, .bt-val, .os-nm, .ord-item b,
+  .st-label b, .pf-name, .billrow .nm{
+    color:var(--bw-ink) !important; -webkit-text-fill-color:var(--bw-ink) !important;
+  }
+  .punit, .pw-meta, .sc-meta, .bt-lbl, .bt-sub, .os-meta,
+  .st-label small, .pf-sub, .note, .tag, #count, .hs-date, .hs-meta{
+    color:var(--bw-muted) !important; -webkit-text-fill-color:var(--bw-muted) !important;
+  }
+  .pprice, .pw-pr b, .os-amt, .iprice-now, .billrow .amt, .st-val{
+    color:var(--bw-g2) !important; -webkit-text-fill-color:var(--bw-g2) !important;
+    font-weight:800 !important;
+  }
+
+  /* buttons → green */
+  .addbtn, .ordbtn, #ordBtn, .pill:not(.ghost), .hs-cta, .ed-btn,
+  .pin-save, .st-done, .qstep, .pcard .addbtn, .pcard .qstep{
+    background:linear-gradient(150deg,#2D6A4F,#1B4332) !important;
+    color:#FBF6EF !important;
+    border:0 !important;
+    box-shadow:0 12px 26px -14px rgba(27,67,50,.85) !important;
+  }
+  .addbtn::before, .pcard .addbtn::before{color:#FBF6EF !important}
+  .qstep button, .qstep .qval{color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  .pill.ghost{
+    background:#FFFFFF !important; color:var(--bw-g1) !important;
+    border:1.4px solid rgba(27,67,50,.28) !important;
+    -webkit-text-fill-color:var(--bw-g1) !important;
+  }
+  .pill.ghost *{color:var(--bw-g1) !important; -webkit-text-fill-color:var(--bw-g1) !important; stroke:var(--bw-g1) !important}
+
+  /* chips */
+  .chip, .sizechip{
+    background:#FFFFFF !important; border:1px solid var(--bw-line) !important;
+    color:var(--bw-muted) !important; -webkit-text-fill-color:var(--bw-muted) !important;
+  }
+  .chip.on, .sizechip.on, .chiprow .chip.on{
+    background:var(--bw-g1) !important; border-color:var(--bw-g1) !important;
+    color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important;
+  }
+
+  /* nav */
+  .lnav.lgnav{
+    background:rgba(255,255,255,.97) !important;
+    border:1px solid var(--bw-line) !important;
+  }
+  .lnav.lgnav button{background:#EEF5EE !important; color:var(--bw-muted) !important}
+  .lnav.lgnav button svg{stroke:var(--bw-muted) !important}
+  .lnav.lgnav button.on{
+    background:var(--bw-g1) !important; color:#FBF6EF !important;
+    box-shadow:0 10px 22px -10px rgba(27,67,50,.95) !important;
+  }
+  .lnav.lgnav button.on svg{stroke:#FBF6EF !important}
+  .navai{
+    background:linear-gradient(120deg, rgba(27,67,50,.12), rgba(64,145,108,.18)) !important;
+    border:1px solid rgba(27,67,50,.25) !important;
+  }
+  .navai::before{
+    background:radial-gradient(circle at 32% 28%, #D8F3DC 0%, #74C69D 45%, #1B4332 100%) !important;
+    box-shadow:0 0 14px rgba(27,67,50,.7), inset 0 0 8px rgba(255,255,255,.5) !important;
+  }
+  .navai::after{color:var(--bw-g1) !important}
+
+  /* basket bar */
+  .basketbar{background:var(--bw-g1) !important}
+  .basketbar b, .basketbar span, .basketbar small{color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  .basketbar svg{stroke:#FBF6EF !important}
+  .basketbar button{background:#D8F3DC !important; color:var(--bw-g1) !important}
+
+  /* cart */
+  .billrow .ico{background:#EEF5EE !important; color:var(--bw-g2) !important}
+  .billrow .del{background:none !important; color:var(--bw-muted) !important; border:0 !important}
+  .totline, .totals{background:#F2F8F3 !important; border:1px solid rgba(27,67,50,.14) !important}
+  .totline span, .totals span{color:var(--bw-muted) !important; -webkit-text-fill-color:var(--bw-muted) !important}
+  .totline b, .totals b{color:var(--bw-g1) !important; -webkit-text-fill-color:var(--bw-g1) !important}
+  footer{color:var(--bw-muted) !important}
+
+  /* search */
+  .search{background:#FFFFFF !important; border:1px solid var(--bw-line) !important}
+  .search input{color:var(--bw-ink) !important; -webkit-text-fill-color:var(--bw-ink) !important}
+  .search input::placeholder{color:var(--bw-muted) !important}
+  .search > svg{stroke:var(--bw-g1) !important}
+  .mic{background:#EEF5EE !important; border-color:var(--bw-line) !important}
+  .mic svg{stroke:var(--bw-g1) !important}
+  .q-chev{background:#FFFFFF !important; border-color:var(--bw-line) !important}
+  .q-chev svg{stroke:var(--bw-g1) !important}
+
+  /* sheets */
+  .sheet, .aisheet{background:#FBF6EF !important; border-top:1px solid var(--bw-line) !important}
+  .igrab{background:rgba(27,67,50,.18) !important}
+  #itemBox .isheet{background:#F3EFE3 !important}
+  #itemBox #isName{color:var(--bw-ink) !important; -webkit-text-fill-color:var(--bw-ink) !important}
+  #itemBox .imeta{color:var(--bw-g2) !important}
+  #itemBox .ipricerow{background:var(--bw-g1) !important}
+  #itemBox .iprice-now{color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  #itemBox .iadd, #itemBox #isAdd{background:#FFFFFF !important; color:var(--bw-g1) !important; -webkit-text-fill-color:var(--bw-g1) !important}
+  .ifloat{background:#FFFFFF !important}
+  .ifloat svg{stroke:var(--bw-g1) !important}
+  .ichips .achip{background:#FFFFFF !important; border-color:var(--bw-line) !important; color:var(--bw-g1) !important}
+  .ichips .achip svg{stroke:var(--bw-g1) !important}
+
+  /* order sheet */
+  #ordBox .ord-h2{color:var(--bw-ink) !important; -webkit-text-fill-color:var(--bw-ink) !important}
+  #ordBox .ord-total{background:#E8F3EA !important}
+  #ordBox .ord-total span{color:var(--bw-muted) !important; -webkit-text-fill-color:var(--bw-muted) !important}
+  #ordBox .ord-total b{color:var(--bw-g1) !important; -webkit-text-fill-color:var(--bw-g1) !important}
+  #ordBox .morph-pill, #ordBox #ordGo{background:var(--bw-g1) !important}
+  #ordBox .mp-txt, #ordBox .mp-txt b{color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  #ordBox .mp-ic svg, #ordBox .mp-chev svg{stroke:#FBF6EF !important}
+  #ordBox .ord-mini-btn{border-color:rgba(27,67,50,.18) !important}
+  #ordBox .ord-mini-btn svg{stroke:var(--bw-g1) !important}
+
+  /* settings + profile */
+  #settings{background:#FBF6EF !important}
+  #settings .st-group{background:#FFFFFF !important}
+  #settings .st-ico{background:#EEF5EE !important}
+  #settings .st-ico svg{stroke:var(--bw-g1) !important}
+  #settings .st-sw input:checked + i{background:var(--bw-g1) !important}
+  #settings .st-group-title{color:var(--bw-g1) !important; -webkit-text-fill-color:var(--bw-g1) !important}
+  #settings .st-label{color:var(--bw-ink) !important; -webkit-text-fill-color:var(--bw-ink) !important}
+  #settings .st-label small{color:var(--bw-muted) !important; -webkit-text-fill-color:var(--bw-muted) !important}
+  #settings .st-val{color:var(--bw-g2) !important; -webkit-text-fill-color:var(--bw-g2) !important}
+  #settings #stSave{background:var(--bw-g1) !important; color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  #settings #stDiscard{background:#FFFFFF !important; color:var(--bw-g1) !important; -webkit-text-fill-color:var(--bw-g1) !important}
+
+  body[data-pg="profile"] .pf-av{
+    background:linear-gradient(150deg,#2D6A4F,#1B4332) !important; color:#FBF6EF !important;
+  }
+  body[data-pg="profile"] .pf-cam{background:var(--bw-g3) !important}
+  body[data-pg="profile"] .pf-edit{background:#EEF5EE !important; color:var(--bw-g1) !important; -webkit-text-fill-color:var(--bw-g1) !important}
+  .pf-stat b{color:var(--bw-g1) !important; -webkit-text-fill-color:var(--bw-g1) !important}
+  .pf-stats{background:#F4F9F4 !important; border-color:rgba(27,67,50,.10) !important}
+  body[data-pg="profile"] .pf-settings .st-ico{background:#EEF5EE !important}
+  body[data-pg="profile"] .pf-settings .st-ico svg{stroke:var(--bw-g1) !important}
+  body[data-pg="profile"] .pf-settings .st-sw input:checked + i{background:var(--bw-g1) !important}
+  body[data-pg="profile"] .pf-rows svg{stroke:var(--bw-g1) !important}
+
+  /* shop */
+  body[data-pg="shop"] .storecard .sc-av{background:linear-gradient(150deg,#2D6A4F,#1B4332) !important; color:#FBF6EF !important}
+  body[data-pg="shop"] .achip{background:#FFFFFF !important; border-color:var(--bw-line) !important; color:var(--bw-g1) !important}
+  body[data-pg="shop"] .achip svg{stroke:var(--bw-g1) !important}
+  body[data-pg="shop"] .irow svg{stroke:var(--bw-g1) !important}
+  body[data-pg="shop"] .irow a{color:var(--bw-g1) !important; -webkit-text-fill-color:var(--bw-g1) !important}
+  body[data-pg="shop"] .card.info h2 span{color:var(--bw-g2) !important; -webkit-text-fill-color:var(--bw-g2) !important}
+
+  /* special offer card */
+  .bw-offer{
+    position:relative; overflow:hidden; display:flex; align-items:center; gap:12px;
+    padding:16px; border-radius:20px; margin:14px 0 0;
+    background:linear-gradient(150deg,#1B4332,#2D6A4F); color:#FBF6EF;
+  }
+  .bw-offer .bo-txt{flex:1; min-width:0}
+  .bw-offer .bo-lbl{font-size:8px; letter-spacing:.2em; text-transform:uppercase; color:#B7E4C7; font-weight:800; display:block; margin-bottom:5px}
+  .bw-offer h4{margin:0 0 4px; font-size:15px; font-weight:800; line-height:1.25; color:#fff}
+  .bw-offer p{margin:0 0 10px; font-size:9px; color:rgba(255,255,255,.78); line-height:1.4}
+  .bw-offer .bo-btn{padding:8px 15px; border-radius:99px; border:0; cursor:pointer;
+    background:#D8F3DC; color:#1B4332; font:inherit; font-size:10px; font-weight:800}
+  .bw-offer .bo-img{width:84px; height:84px; border-radius:14px; overflow:hidden; flex-shrink:0; background:#245038}
+  .bw-offer .bo-img img{width:100%; height:100%; object-fit:cover; display:block}
+
+
+  /* ===== BREWLY GREEN — page-scoped, wins over earlier layers ===== */
+  body[data-pg] .brand{color:#1B4332 !important; -webkit-text-fill-color:#1B4332 !important}
+  body[data-pg] .brandsub{color:#6B7F72 !important; -webkit-text-fill-color:#6B7F72 !important}
+  body[data-pg] .menubtn{background:#FFFFFF !important; color:#1B4332 !important; border-color:rgba(27,67,50,.14) !important}
+  body[data-pg] .menubtn i{background:#1B4332 !important}
+
+  /* items */
+  body[data-pg="items"] .pcard{background:#FFFFFF !important; border-color:rgba(27,67,50,.12) !important}
+  body[data-pg="items"] .pcard .pname{color:#14261C !important; -webkit-text-fill-color:#14261C !important}
+  body[data-pg="items"] .pcard .pprice{color:#2D6A4F !important; -webkit-text-fill-color:#2D6A4F !important}
+  body[data-pg="items"] .pcard .punit,
+  body[data-pg="items"] .pcard .psel{color:#6B7F72 !important; -webkit-text-fill-color:#6B7F72 !important}
+  body[data-pg="items"] .pcard .addbtn,
+  body[data-pg="items"] .pcard .qstep{
+    background:linear-gradient(150deg,#2D6A4F,#1B4332) !important; border:0 !important;
+  }
+  body[data-pg="items"] .pcard .addbtn::before,
+  body[data-pg="items"] .pcard .qstep button,
+  body[data-pg="items"] .pcard .qstep .qval{color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  body[data-pg="items"] .sizechip{background:#FFFFFF !important; border-color:rgba(27,67,50,.16) !important; color:#6B7F72 !important}
+  body[data-pg="items"] .sizechip.on{background:#1B4332 !important; border-color:#1B4332 !important; color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  body[data-pg="items"] .chip{background:#FFFFFF !important; border-color:rgba(27,67,50,.16) !important; color:#6B7F72 !important}
+  body[data-pg="items"] .chip.on{background:#1B4332 !important; border-color:#1B4332 !important; color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  body[data-pg="items"] #gridTitle{color:#14261C !important; -webkit-text-fill-color:#14261C !important}
+  body[data-pg="items"] .basketbar{background:#1B4332 !important}
+  body[data-pg="items"] .basketbar b,
+  body[data-pg="items"] .basketbar span,
+  body[data-pg="items"] .basketbar small{color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  body[data-pg="items"] .basketbar svg{stroke:#FBF6EF !important}
+  body[data-pg="items"] .basketbar button{background:#D8F3DC !important; color:#1B4332 !important}
+
+  /* cart */
+  body[data-pg="cart"] .qstep{background:linear-gradient(150deg,#2D6A4F,#1B4332) !important; border:0 !important}
+  body[data-pg="cart"] .qstep button,
+  body[data-pg="cart"] .qstep .qval{color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  body[data-pg="cart"] .billrow .amt{color:#2D6A4F !important; -webkit-text-fill-color:#2D6A4F !important}
+  body[data-pg="cart"] .billrow .ico{background:#EEF5EE !important; color:#2D6A4F !important}
+  body[data-pg="cart"] .totline{background:#F2F8F3 !important; border-color:rgba(27,67,50,.16) !important}
+  body[data-pg="cart"] .totline span{color:#6B7F72 !important; -webkit-text-fill-color:#6B7F72 !important}
+  body[data-pg="cart"] .totline b{color:#1B4332 !important; -webkit-text-fill-color:#1B4332 !important}
+  body[data-pg="cart"] .ordbtn,
+  body[data-pg="cart"] #ordBtn{background:linear-gradient(150deg,#2D6A4F,#1B4332) !important;
+    color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  body[data-pg="cart"] #ordBtn *{color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important}
+  body[data-pg="cart"] .card button:not(#ordBtn):not(.qstep button):not(.del){
+    background:#FFFFFF !important; color:#1B4332 !important;
+    -webkit-text-fill-color:#1B4332 !important; border:1.4px solid rgba(27,67,50,.28) !important;
+  }
+  body[data-pg="cart"] .card button:not(#ordBtn):not(.qstep button):not(.del) *{
+    color:#1B4332 !important; -webkit-text-fill-color:#1B4332 !important; stroke:#1B4332 !important;
+  }
+
+  /* nav */
+  body[data-pg] .lnav.lgnav button{background:#EEF5EE !important; color:#6B7F72 !important}
+  body[data-pg] .lnav.lgnav button svg{stroke:#6B7F72 !important}
+  body[data-pg] .lnav.lgnav button.on{
+    background:#1B4332 !important; color:#FBF6EF !important;
+    box-shadow:0 10px 22px -10px rgba(27,67,50,.95) !important;
+  }
+  body[data-pg] .lnav.lgnav button.on svg{stroke:#FBF6EF !important}
+
+  /* profile */
+  body[data-pg="profile"] .pf-av{background:linear-gradient(150deg,#2D6A4F,#1B4332) !important; color:#FBF6EF !important}
+  body[data-pg="profile"] .pf-cam{background:#40916C !important}
+  body[data-pg="profile"] .pf-edit{background:#EEF5EE !important; color:#1B4332 !important; -webkit-text-fill-color:#1B4332 !important}
+  body[data-pg="profile"] .pf-stat b{color:#1B4332 !important; -webkit-text-fill-color:#1B4332 !important}
+  body[data-pg="profile"] .pf-stats{background:#F4F9F4 !important; border-color:rgba(27,67,50,.10) !important}
+  body[data-pg="profile"] .pf-rows svg{stroke:#1B4332 !important}
+  body[data-pg="profile"] .pf-settings .st-ico{background:#EEF5EE !important}
+  body[data-pg="profile"] .pf-settings .st-ico svg{stroke:#1B4332 !important}
+  body[data-pg="profile"] .pf-settings .st-sw input:checked + i{background:#1B4332 !important}
+
+  /* shop */
+  body[data-pg="shop"] .storecard .sc-av{background:linear-gradient(150deg,#2D6A4F,#1B4332) !important; color:#FBF6EF !important}
+  body[data-pg="shop"] .achip{background:#FFFFFF !important; border-color:rgba(27,67,50,.2) !important; color:#1B4332 !important; -webkit-text-fill-color:#1B4332 !important}
+  body[data-pg="shop"] .achip svg{stroke:#1B4332 !important}
+  body[data-pg="shop"] .irow svg{stroke:#1B4332 !important}
+  body[data-pg="shop"] .irow a{color:#1B4332 !important; -webkit-text-fill-color:#1B4332 !important}
+
+  /* ===== final green: cart steppers + basket text + counts ===== */
+  body[data-pg="cart"] .billrow .qstep,
+  body[data-pg="cart"] .qstep,
+  body[data-pg="cart"] .billrow .qstep button,
+  body[data-pg="cart"] .qstep button{
+    background:linear-gradient(150deg,#2D6A4F,#1B4332) !important;
+    color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important; border:0 !important;
+  }
+  body[data-pg="cart"] .billrow .qstep .qval,
+  body[data-pg="cart"] .qstep .qval{
+    color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important;
+  }
+
+  /* basket bar text light */
+  body[data-pg="items"] .basketbar b,
+  body[data-pg="items"] .basketbar span,
+  body[data-pg="items"] .basketbar small,
+  body[data-pg="items"] .basketbar div{
+    color:#FBF6EF !important; -webkit-text-fill-color:#FBF6EF !important;
+  }
+  body[data-pg="items"] .basketbar button{
+    color:#1B4332 !important; -webkit-text-fill-color:#1B4332 !important;
+    background:#D8F3DC !important;
+  }
+
+  /* cart "2 ITEMS" count → green */
+  body[data-pg="cart"] .card span,
+  body[data-pg="cart"] .card .cnt{ color:#2D6A4F !important; -webkit-text-fill-color:#2D6A4F !important }
+
 </style>
 </head>
 <body>
@@ -8220,7 +8533,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v389.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v392.0</footer>
 </div>
 
 <div id="login">
