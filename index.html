@@ -8143,6 +8143,181 @@
   body[data-pg="cart"] .card span{color:#8B6F47 !important; -webkit-text-fill-color:#8B6F47 !important}
   body[data-pg="cart"] .totline b{color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important}
 
+
+  /* ================= items page — "Delicious choices" layout ================= */
+  body[data-pg="items"] .ip-hero{
+    padding:6px 0 14px;
+  }
+  body[data-pg="items"] .ip-hi{
+    margin:0 0 2px; font-size:11px; color:#8A7561; -webkit-text-fill-color:#8A7561;
+    font-weight:600;
+  }
+  body[data-pg="items"] .ip-q{
+    margin:0; font-family:Georgia,"Playfair Display",serif;
+    font-size:25px; line-height:1.15; letter-spacing:-.02em;
+    color:#3D2B1F; -webkit-text-fill-color:#3D2B1F; font-weight:700;
+  }
+
+  /* category tiles */
+  body[data-pg="items"] .ip-cats{
+    display:flex; gap:9px; overflow-x:auto; padding:12px 0 4px; scrollbar-width:none;
+  }
+  body[data-pg="items"] .ip-cats::-webkit-scrollbar{display:none}
+  body[data-pg="items"] .ip-cat{
+    flex:0 0 auto; width:62px; text-align:center; background:none; border:0; padding:0; cursor:pointer; font:inherit;
+  }
+  body[data-pg="items"] .ip-cat .ic{
+    width:58px; height:58px; border-radius:14px; overflow:hidden; margin:0 auto 6px;
+    background:#FFFFFF; border:1px solid rgba(61,43,31,.12);
+    display:grid; place-items:center;
+  }
+  body[data-pg="items"] .ip-cat .ic img{width:100%; height:100%; object-fit:cover; display:block}
+  body[data-pg="items"] .ip-cat .ic svg{width:22px; height:22px; stroke:#8B6F47; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+  body[data-pg="items"] .ip-cat span{
+    display:block; font-size:8.5px; font-weight:700; color:#8A7561;
+    -webkit-text-fill-color:#8A7561; line-height:1.2;
+  }
+  body[data-pg="items"] .ip-cat.on .ic{background:#8B6F47; border-color:#8B6F47}
+  body[data-pg="items"] .ip-cat.on .ic svg{stroke:#FFF9F0}
+  body[data-pg="items"] .ip-cat.on span{color:#3D2B1F; -webkit-text-fill-color:#3D2B1F; font-weight:800}
+
+  /* section head */
+  body[data-pg="items"] .ip-head{
+    display:flex; align-items:baseline; justify-content:space-between; margin:16px 0 10px;
+  }
+  body[data-pg="items"] .ip-head h2{
+    margin:0; font-family:Georgia,serif; font-size:19px; font-weight:700;
+    color:#3D2B1F; -webkit-text-fill-color:#3D2B1F; letter-spacing:-.01em;
+  }
+  body[data-pg="items"] .ip-head button{
+    background:none; border:0; cursor:pointer; font:inherit;
+    font-size:9.5px; font-weight:700; color:#8A7561; -webkit-text-fill-color:#8A7561;
+  }
+
+  /* dish cards — 2 col */
+  body[data-pg="items"] #grid{
+    display:grid !important; grid-template-columns:1fr 1fr !important; gap:11px !important;
+  }
+  body[data-pg="items"] .pcard{
+    display:flex !important; flex-direction:column !important; align-items:stretch !important;
+    padding:0 !important; border-radius:16px !important; overflow:hidden;
+    background:#FFFFFF !important; border:1px solid rgba(61,43,31,.10) !important;
+    box-shadow:0 8px 20px -18px rgba(61,43,31,.45) !important;
+    position:relative;
+  }
+  body[data-pg="items"] .pcard .pimg,
+  body[data-pg="items"] .pcard .ptile{
+    width:100% !important; height:104px !important; border-radius:0 !important;
+    object-fit:cover; background:#F3EDE2 !important; margin:0 !important;
+  }
+  body[data-pg="items"] .pcard .pname{
+    font-size:11px !important; font-weight:800 !important; color:#3D2B1F !important;
+    -webkit-text-fill-color:#3D2B1F !important; line-height:1.3; margin:9px 10px 2px !important;
+    text-transform:none !important; letter-spacing:0 !important;
+  }
+  body[data-pg="items"] .pcard .psel{
+    background:none !important; border:0 !important; padding:0 !important;
+    margin:0 10px 8px !important; font-size:8.5px !important; color:#8A7561 !important;
+    -webkit-text-fill-color:#8A7561 !important;
+  }
+  body[data-pg="items"] .pcard .prow{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    margin:auto 10px 10px !important; gap:6px !important;
+  }
+  body[data-pg="items"] .pcard .pprice{
+    font-size:13px !important; font-weight:800 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+  }
+  body[data-pg="items"] .pcard .punit{display:none !important}
+  body[data-pg="items"] .pcard .pact{position:static !important; margin:0 10px 10px !important; display:flex; justify-content:flex-end}
+
+  /* circular + button */
+  body[data-pg="items"] .pcard .addbtn{
+    width:28px !important; height:28px !important; min-width:28px; padding:0 !important;
+    border-radius:50% !important; border:0 !important;
+    background:#8B6F47 !important; display:grid !important; place-items:center; font-size:0 !important;
+    box-shadow:0 6px 14px -8px rgba(139,111,71,.9) !important;
+  }
+  body[data-pg="items"] .pcard .addbtn::before{
+    content:"+" !important; font-size:17px !important; font-weight:400 !important; line-height:1;
+    color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important;
+    width:auto !important; height:auto !important; border:0 !important; transform:none !important; margin:0 !important;
+  }
+  body[data-pg="items"] .pcard .addbtn::after{content:none !important}
+  body[data-pg="items"] .pcard .qstep{
+    background:#8B6F47 !important; border:0 !important; height:28px !important; min-height:28px !important;
+    border-radius:99px !important; min-width:82px !important; padding:0 4px !important;
+    display:inline-flex !important; align-items:center !important; justify-content:space-between !important;
+  }
+  body[data-pg="items"] .pcard .qstep button{width:20px !important; height:26px !important; font-size:12px !important; color:#FFF9F0 !important}
+  body[data-pg="items"] .pcard .qstep .qval{color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important; font-size:10px !important; min-width:14px}
+
+  /* basket bar → "View cart" pill */
+  body[data-pg="items"] .basketbar{
+    background:#8B6F47 !important; border-radius:20px !important;
+    padding:14px 16px !important;
+  }
+  body[data-pg="items"] .basketbar b,
+  body[data-pg="items"] .basketbar span,
+  body[data-pg="items"] .basketbar small{
+    color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important;
+  }
+  body[data-pg="items"] .basketbar svg{stroke:#FFF9F0 !important}
+  body[data-pg="items"] .basketbar button{
+    background:#FFF9F0 !important; color:#8B6F47 !important; -webkit-text-fill-color:#8B6F47 !important;
+    border-radius:99px !important; font-weight:800 !important;
+  }
+
+  /* basket bar tidy */
+  body[data-pg="items"] .basketbar{
+    display:flex !important; align-items:center !important; gap:10px !important;
+    padding:13px 15px !important;
+  }
+  body[data-pg="items"] .basketbar > *{min-width:0}
+  body[data-pg="items"] .basketbar span,
+  body[data-pg="items"] .basketbar small{
+    white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important;
+  }
+  body[data-pg="items"] .basketbar b{white-space:nowrap !important}
+  body[data-pg="items"] .basketbar button{flex-shrink:0 !important; padding:9px 14px !important; font-size:10px !important}
+
+  /* hide the old duplicate chip row (we now have tiles) */
+  body[data-pg="items"] .chiprow,
+  body[data-pg="items"] .chips-row,
+  body[data-pg="items"] .chips{display:none !important}
+
+  /* basket bar: single line, no truncation */
+  body[data-pg="items"] .basketbar{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    gap:8px !important; padding:14px 15px !important; flex-wrap:nowrap !important;
+  }
+  body[data-pg="items"] .basketbar > div,
+  body[data-pg="items"] .basketbar > span:first-child{flex:0 0 auto !important}
+  body[data-pg="items"] .basketbar b,
+  body[data-pg="items"] .basketbar span,
+  body[data-pg="items"] .basketbar small{
+    white-space:nowrap !important; font-size:11px !important;
+  }
+  body[data-pg="items"] .basketbar small{display:none !important}
+  body[data-pg="items"] .basketbar button{flex:0 0 auto !important}
+
+  /* hide old tabs row (tiles replace it) */
+  body[data-pg="items"] .ttabs,
+  body[data-pg="items"] #chipsbar{display:none !important}
+
+  /* basket bar: compact, no truncation */
+  body[data-pg="items"] .basketbar{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    gap:10px !important; padding:13px 15px !important; flex-wrap:nowrap !important;
+  }
+  body[data-pg="items"] .basketbar small{display:none !important}
+  body[data-pg="items"] .basketbar span{
+    display:block !important; white-space:nowrap !important; overflow:visible !important;
+    text-overflow:clip !important; font-size:10px !important;
+  }
+  body[data-pg="items"] .basketbar b{white-space:nowrap !important; font-size:12px !important}
+  body[data-pg="items"] .basketbar button{flex:0 0 auto !important; padding:9px 13px !important; font-size:10px !important}
+
 </style>
 </head>
 <body>
@@ -8623,7 +8798,12 @@
     <div id="custBody"></div>
   </section>
 
-  <div class="searchrow" data-page="items">
+  <div class="ip-hero" data-page="items">
+      <p class="ip-hi" id="ipHi">Good afternoon,</p>
+      <h1 class="ip-q">What are you craving?</h1>
+      <div class="ip-cats" id="ipCats"></div>
+    </div>
+    <div class="searchrow" data-page="items">
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9bba6" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
     <input type="search" id="q" placeholder="Search item… badam, jeera, till" autocomplete="off">
@@ -8743,7 +8923,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v394.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v399.0</footer>
 </div>
 
 <div id="login">
@@ -15083,6 +15263,46 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   if (sw) sw.addEventListener("click", function(){ showPage("items"); });
   var sa = document.getElementById("pfStatAddr");
   if (sa) sa.addEventListener("click", function(){ if (window.ssOpenSetup) window.ssOpenSetup(); });
+})();
+
+
+/* ---------- items page: greeting + category tiles ---------- */
+(function(){
+  var hi = document.getElementById("ipHi");
+  if (hi){
+    var hh = new Date().getHours();
+    var g = hh < 12 ? "Good morning," : hh < 17 ? "Good afternoon," : hh < 21 ? "Good evening," : "Good night,";
+    var nm = "";
+    try { if (typeof PROF !== "undefined" && PROF && PROF.name) nm = String(PROF.name).trim().split(" ")[0]; } catch(e){}
+    hi.textContent = g + (nm ? " " + nm : "");
+  }
+
+  var row = document.getElementById("ipCats");
+  if (!row || typeof CATS === "undefined") return;
+
+  var icons = {
+    all:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+    dry:'<path d="M12 3c4 2 6 5 6 9a6 6 0 0 1-12 0c0-4 2-7 6-9z"/><path d="M12 9v6"/>',
+    seeds:'<path d="M12 3v18"/><path d="M6 8h12"/><path d="M5 12h14"/>',
+    spices:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+    masala:'<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M8 7V4h8v3"/>'
+  };
+  var cover = { dry:"W320", seeds:"CHIYA SEEDS", spices:"JEERA", masala:"GARAM MASALA" };
+
+  row.innerHTML = CATS.map(function(c){
+    var im = (c.id !== "all" && window.IMG && IMG[cover[c.id]]) ? IMG[cover[c.id]] : "";
+    return '<button class="ip-cat' + (c.id === "all" ? " on" : "") + '" type="button" data-cat="' + c.id + '">' +
+      '<span class="ic">' + (im ? '<img src="' + im + '" alt="">' : '<svg viewBox="0 0 24 24">' + (icons[c.id] || icons.all) + '</svg>') + '</span>' +
+      '<span>' + c.label.replace(" & more","") + '</span></button>';
+  }).join("");
+
+  row.querySelectorAll(".ip-cat").forEach(function(b){
+    b.addEventListener("click", function(){
+      row.querySelectorAll(".ip-cat").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
+    });
+  });
 })();
 
 </script>
