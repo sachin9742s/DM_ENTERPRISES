@@ -4008,6 +4008,146 @@
   body:not(.light) .lt-chip.on{background:#FF6B00; border-color:#FF6B00; color:#1A0B10}
 
 
+
+  /* ================= fix: basket bar only where it belongs ================= */
+  /* hide on cart / account / shop / dashboard — keep on home + items */
+  body:not([data-pg="items"]) .basketbar{display:none !important}
+
+  /* never let it cover page content */
+  body[data-pg="items"] .shell{padding-bottom:120px}
+
+  /* cart page: keep the footer + buttons clear of the tab bar */
+  body[data-pg="cart"] .shell{padding-bottom:110px}
+
+
+  /* ================= RESTORED: kebab popover ================= */
+  .sectitle{position:relative}
+  .st-right{display:flex; align-items:center; gap:9px}
+  .kebab{width:28px; height:28px; border-radius:9px; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:2.5px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+    cursor:pointer; padding:0; transition:background .2s}
+  .kebab i{width:3px; height:3px; border-radius:50%; background:#FFB07A; display:block; transition:opacity .2s}
+  .kebab.open{background:rgba(255,107,0,.24); border-color:rgba(255,107,0,.5)}
+  .kebab.open i{opacity:0}
+  .kpop{position:absolute; right:0; top:38px; z-index:40; width:186px; padding:6px; border-radius:16px;
+    background:rgba(26,13,8,.97); border:1px solid rgba(255,176,122,.28);
+    -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px);
+    box-shadow:0 22px 46px -24px rgba(0,0,0,.95);
+    opacity:0; transform:scale(.6); transform-origin:100% 0; pointer-events:none;
+    transition:opacity .2s, transform .28s cubic-bezier(.34,1.4,.5,1)}
+  .kpop.show{opacity:1; transform:scale(1); pointer-events:auto}
+  .kp{display:flex; align-items:center; gap:9px; width:100%; padding:9px; border-radius:11px; border:0;
+    background:none; font:inherit; font-size:11px; font-weight:600; color:#FFF4E6; cursor:pointer; text-align:left;
+    opacity:0; transform:translateY(-8px) scale(.85)}
+  .kpop.show .kp{animation:kpFly .34s cubic-bezier(.34,1.4,.5,1) forwards}
+  .kpop.show .kp:nth-child(1){animation-delay:.02s}
+  .kpop.show .kp:nth-child(2){animation-delay:.07s}
+  .kpop.show .kp:nth-child(3){animation-delay:.12s}
+  .kpop.show .kp:nth-child(4){animation-delay:.17s}
+  @keyframes kpFly{to{opacity:1; transform:none}}
+  .kp:active{background:rgba(255,107,0,.18)}
+  .kp-ic{width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:rgba(255,107,0,.16); flex-shrink:0}
+  .kp-ic svg{width:13px; height:13px; stroke:#FFB07A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  body.light .kpop{background:#fff; border-color:rgba(62,7,23,.12)}
+  body.light .kp{color:#1A0B10}
+  body.light .kp-ic{background:#FFE9C9}
+  body.light .kp-ic svg{stroke:#8A1338}
+  body.light .kebab{background:#fff; border-color:rgba(62,7,23,.12)}
+  body.light .kebab i{background:#8A1338}
+
+  /* ================= RESTORED: kebab nav popover ================= */
+  .menubtn.kebabnav{flex-direction:column; gap:3px; justify-content:center; align-items:center; display:flex}
+  .menubtn.kebabnav i{width:4px; height:4px; border-radius:50%; background:currentColor; display:block; transition:opacity .2s}
+  .menubtn.kebabnav.open i{opacity:0}
+  .navpop{position:fixed; left:10px; top:74px; bottom:96px; z-index:200; width:212px; padding:12px 10px;
+    border-radius:26px; display:flex; flex-direction:column; gap:2px; overflow-y:auto;
+    background:linear-gradient(165deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.07) 34%, rgba(255,255,255,.03) 68%, rgba(255,255,255,.12) 100%), rgba(24,12,7,.72);
+    border:1px solid rgba(255,176,122,.28);
+    -webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.4);
+    opacity:0; transform:translateX(-30px) scale(.96); transform-origin:0 0; pointer-events:none;
+    transition:opacity .25s, transform .38s cubic-bezier(.22,1,.36,1)}
+  .navpop.show{opacity:1; transform:none; pointer-events:auto}
+  .np-row{display:flex; align-items:center; gap:10px; width:100%; padding:10px 9px; border:0; border-radius:12px;
+    background:none; font:inherit; font-size:12px; font-weight:600; color:#FFF4E6; cursor:pointer; text-align:left;
+    opacity:0; transform:translateY(-10px) scale(.8)}
+  .navpop.show .np-row{animation:npFly .32s cubic-bezier(.34,1.4,.5,1) forwards}
+  .navpop.show .np-row:nth-child(1){animation-delay:.02s}
+  .navpop.show .np-row:nth-child(2){animation-delay:.055s}
+  .navpop.show .np-row:nth-child(3){animation-delay:.09s}
+  .navpop.show .np-row:nth-child(4){animation-delay:.125s}
+  .navpop.show .np-row:nth-child(5){animation-delay:.16s}
+  .navpop.show .np-row:nth-child(6){animation-delay:.195s}
+  @keyframes npFly{to{opacity:1; transform:none}}
+  .np-row:active{background:rgba(255,107,0,.18)}
+  .np-row.on{background:rgba(255,107,0,.16)}
+  .np-ic{width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:rgba(255,107,0,.16); flex-shrink:0}
+  .np-ic svg{width:13px; height:13px; stroke:#FFB07A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .np-sep{height:1px; background:rgba(255,255,255,.10); margin:6px 4px}
+  .np-lbl{margin:2px 0 5px 6px; font-size:7.5px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,244,230,.5); font-weight:800}
+  .np-spaces{display:flex; flex-wrap:wrap; gap:5px; padding:0 4px 4px; margin-top:auto}
+  .np-sp{display:flex; align-items:center; gap:5px; padding:6px 9px; border-radius:99px; border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.05); color:#E8D9C8; font:inherit; font-size:9.5px; font-weight:600; cursor:pointer}
+  .np-sp i{width:5px; height:5px; border-radius:50%}
+  body.light .navpop{background:#fff; border-color:rgba(62,7,23,.12)}
+  body.light .np-row{color:#1A0B10}
+  body.light .np-ic{background:#FFE9C9}
+  body.light .np-ic svg{stroke:#8A1338}
+  body.light .np-sp{background:#FFF7EC; border-color:rgba(62,7,23,.10); color:#5C4536}
+
+  /* ================= RESTORED: location picker ================= */
+  .pinsheet{text-align:left}
+  .loc-head{display:flex; align-items:center; justify-content:space-between; margin:0 0 12px}
+  .loc-head h2{margin:0; font-size:17px; font-weight:800; color:#FFF4E6}
+  .loc-x{width:28px; height:28px; border-radius:50%; border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.07); color:#FFF4E6; font-size:11px; cursor:pointer; padding:0}
+  .loc-gps{display:flex; align-items:center; gap:10px; width:100%; padding:11px; border-radius:14px; cursor:pointer;
+    background:rgba(255,107,0,.12); border:1px solid rgba(255,107,0,.32); margin-bottom:12px; font:inherit; text-align:left}
+  .lg-ic{width:30px; height:30px; border-radius:9px; display:grid; place-items:center; background:rgba(255,107,0,.22); flex-shrink:0}
+  .lg-ic svg{width:15px; height:15px; stroke:#FFB07A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .lg-txt{flex:1; min-width:0}
+  .lg-txt b{display:block; font-size:11.5px; color:#FFF4E6; font-weight:700}
+  .lg-txt small{display:block; font-size:9px; color:#C9A48F; margin-top:2px}
+  .lg-arrow{width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.10); display:grid; place-items:center}
+  .lg-arrow svg{width:11px; height:11px; stroke:#FFF4E6; fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+  .loc-map{position:relative; height:250px; border-radius:18px; overflow:hidden; margin-bottom:10px;
+    background:#12100E; border:1px solid rgba(255,176,122,.22)}
+  .loc-map .leaflet-container{height:100%; width:100%; background:#12100E}
+  .loc-center{position:absolute; left:50%; top:50%; transform:translate(-50%,-100%); z-index:500; pointer-events:none;
+    display:flex; flex-direction:column; align-items:center}
+  .loc-center svg{width:30px; height:30px; stroke:#FF6B00; fill:#FF6B00; filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+  .loc-center i{width:10px; height:4px; border-radius:50%; background:rgba(0,0,0,.45); margin-top:-3px; filter:blur(1px)}
+  .loc-addr{padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.10); margin-bottom:10px}
+  .loc-addr b{display:block; font-size:11.5px; color:#FFF4E6; font-weight:700; line-height:1.4}
+  .loc-addr span{display:block; font-size:9px; color:#C9A48F; margin-top:3px; font-family:ui-monospace,Menlo,monospace}
+  .pinmap-fallback{position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:16px; text-align:center}
+  .pinmap-fallback svg{width:26px; height:26px; stroke:#FFB07A; fill:none; stroke-width:1.8}
+  .pinmap-fallback p{margin:0; font-size:10.5px; color:#C9A48F}
+  .pin-input{width:100%; padding:12px; border-radius:12px; font:inherit; font-size:11.5px; margin-bottom:12px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); color:#FFF4E6; outline:none}
+  .pin-save{width:100%; height:48px; border:0; border-radius:14px; cursor:pointer; font:inherit; font-size:13px; font-weight:800;
+    background:linear-gradient(160deg,#FF8A3D,#E64A00); color:#140800; margin-bottom:8px}
+  .lt-row{display:flex; gap:7px; margin:0 0 10px}
+  .lt-chip{flex:1; display:flex; align-items:center; justify-content:center; gap:5px; padding:9px 6px; border-radius:11px;
+    font:inherit; font-size:10.5px; font-weight:700; cursor:pointer; color:#8A6B57; background:#FFFFFF; border:1px solid #E6D9CC}
+  .lt-chip svg{width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .lt-chip.on{background:#8F001A; border-color:#8F001A; color:#FFF4E6}
+  body:not(.light) .lt-chip{background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.16); color:#C9A48F}
+  body:not(.light) .lt-chip.on{background:#FF6B00; border-color:#FF6B00; color:#1A0B10}
+  body.light .loc-head h2{color:#1A0B10 !important}
+  body.light .loc-addr{background:#fff !important; border-color:rgba(62,7,23,.10) !important}
+  body.light .loc-addr b{color:#1A0B10 !important}
+
+  /* ================= RESTORED: skeleton loaders ================= */
+  .sk-card{display:flex; gap:12px; padding:10px; border-radius:16px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08)}
+  .sk-card .skb{background:linear-gradient(90deg, rgba(255,255,255,.06) 25%, rgba(255,255,255,.14) 37%, rgba(255,255,255,.06) 63%);
+    background-size:400% 100%; animation:skShimmer 1.4s ease-in-out infinite; border-radius:10px}
+  .sk-card .skb.img{width:78px; height:78px; flex-shrink:0}
+  .sk-card .skb.l1{width:120px; height:11px; margin-bottom:7px}
+  .sk-card .skb.l2{width:74px; height:9px; margin-bottom:7px}
+  .sk-card .skb.l3{width:56px; height:12px}
+  @keyframes skShimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+
 </style>
 </head>
 <body>
@@ -4452,7 +4592,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v256.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v259.0</footer>
 </div>
 
 <div id="login">
