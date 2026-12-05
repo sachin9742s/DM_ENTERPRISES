@@ -5050,6 +5050,63 @@
   /* headline accent word helper */
   .gold{color:#FFC531 !important}
 
+
+  /* ================= items page — FreshMart "Fresh Picks" list ================= */
+  body[data-pg="items"] #grid{
+    display:flex !important; flex-direction:column !important; gap:10px !important;
+  }
+  body[data-pg="items"] .pcard{
+    display:grid !important; grid-template-columns:104px 1fr auto; align-items:center;
+    gap:0 13px !important; padding:10px 12px 10px 10px !important; border-radius:18px !important;
+    background:#FFFFFF !important; border:1px solid rgba(20,20,20,.055) !important;
+    box-shadow:0 6px 16px -14px rgba(20,20,20,.30) !important;
+  }
+  body[data-pg="items"] .pcard .pimg,
+  body[data-pg="items"] .pcard .ptile{
+    grid-row:1 / span 3; width:104px !important; height:104px !important; border-radius:14px !important;
+    object-fit:cover; background:#EFF6EC; margin:0 !important;
+  }
+  body[data-pg="items"] .pcard .pname{
+    grid-column:2; font-size:13px !important; font-weight:800 !important; color:#141414 !important;
+    line-height:1.3; margin:0 !important; white-space:normal !important;
+  }
+  body[data-pg="items"] .pcard .psel{
+    grid-column:2; background:none !important; border:0 !important; padding:0 !important;
+    margin:2px 0 0 !important; font-size:9.5px !important; color:#9A9A9A !important;
+  }
+  body[data-pg="items"] .pcard .prow{
+    grid-column:2; display:flex !important; align-items:baseline !important; gap:5px !important;
+    margin:6px 0 0 !important;
+  }
+  body[data-pg="items"] .pcard .pprice{font-size:14px !important; font-weight:800 !important; color:#141414 !important}
+  body[data-pg="items"] .pcard .punit{font-size:9px !important; color:#9A9A9A !important; display:inline !important}
+  body[data-pg="items"] .pcard .pact{grid-column:3; grid-row:1 / span 3; align-self:center; position:static !important}
+
+  /* "+ Add to Cart" pill */
+  body[data-pg="items"] .pcard .addbtn{
+    width:auto !important; height:76px !important; min-width:56px; padding:6px 9px !important;
+    border-radius:14px !important; background:#F4F4F1 !important; color:#3A3A3A !important;
+    border:1px solid rgba(20,20,20,.05) !important; box-shadow:none !important;
+    display:flex !important; flex-direction:column !important; align-items:center; justify-content:center; gap:5px;
+    font-size:8.5px !important; font-weight:700 !important; line-height:1.15; text-align:center;
+    writing-mode:horizontal-tb;
+  }
+  body[data-pg="items"] .pcard .addbtn::before{
+    content:"+"; font-size:17px; font-weight:600; line-height:1; color:#141414;
+  }
+  body[data-pg="items"] .pcard .qstep{
+    height:76px !important; border-radius:14px !important; flex-direction:column; width:56px;
+    background:#141414 !important; padding:6px 0;
+  }
+  body[data-pg="items"] .pcard .qstep button{width:100% !important; height:22px !important; font-size:14px; color:#fff !important}
+  body[data-pg="items"] .pcard .qstep .qval{font-size:11px !important; color:#fff !important; min-width:0}
+
+  body:not(.light)[data-pg="items"] .pcard{background:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.09) !important}
+  body:not(.light)[data-pg="items"] .pcard .pname,
+  body:not(.light)[data-pg="items"] .pcard .pprice{color:#FFF4E6 !important}
+  body:not(.light)[data-pg="items"] .pcard .addbtn{background:rgba(255,255,255,.08) !important; color:#FFF4E6 !important; border-color:rgba(255,255,255,.14) !important}
+  body:not(.light)[data-pg="items"] .pcard .addbtn::before{color:#FFC531}
+
 </style>
 </head>
 <body>
@@ -5470,7 +5527,7 @@
   <div class="rail" id="rail" data-page="home"></div>
 
   <div class="sectitle" data-page="items">
-    <h2 id="gridTitle">All items</h2>
+    <h2 id="gridTitle">Today's Fresh Picks</h2>
     <div class="st-right">
       <span id="count">48 items</span>
       <button class="kebab" id="kebabBtn" type="button" aria-label="More actions">
@@ -5531,7 +5588,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v335.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v337.0</footer>
 </div>
 
 <div id="login">
@@ -6490,7 +6547,7 @@ function renderGrid(){
   });
   if (!shown) g.innerHTML = '<div class="empty">No item found. Check spelling or category.</div>';
   var gt = $("gridTitle");
-  if (gt) gt.textContent = activeCat === "all" ? "All items" : (CATS.filter(function(c){ return c.id === activeCat; })[0] || {label:"Items"}).label;
+  if (gt) gt.textContent = activeCat === "all" ? "Today's Fresh Picks" : (CATS.filter(function(c){ return c.id === activeCat; })[0] || {label:"Items"}).label;
   if (typeof watchCards === "function") watchCards();
   $("count").textContent = shown + (shown === 1 ? " item" : " items");
   var tg = $("tag"); if (tg) tg.textContent = "Price list · " + ITEMS.length;
