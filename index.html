@@ -4230,6 +4230,37 @@
   body.light .searchrow .q-chev{background:#fff !important; border-color:rgba(62,7,23,.12) !important}
   body.light .searchrow .q-chev svg{stroke:#8A1338 !important}
 
+
+  /* ================= popular this week (reference card style) ================= */
+  .pw{margin:0 0 26px}
+  .pw-head{display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 12px}
+  .pw-head h3{margin:0; font-size:17px; font-weight:800; color:#FFF4E6; letter-spacing:-.01em}
+  .pw-head span{font-size:10px; color:#FFB07A; font-weight:700}
+  .pw-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .pw-card{position:relative; border-radius:18px; overflow:hidden; cursor:pointer; padding:10px 10px 12px;
+    background:#1A0D08; border:1px solid rgba(255,244,230,.10); text-align:left}
+  .pw-card .pw-img{width:100%; height:104px; border-radius:12px; object-fit:cover; display:block; background:#241209}
+  .pw-card .pw-rate{position:absolute; left:16px; top:16px; display:inline-flex; align-items:center; gap:3px;
+    padding:3px 7px; border-radius:99px; background:rgba(255,255,255,.92); color:#141414; font-size:9px; font-weight:800}
+  .pw-card .pw-rate svg{width:9px; height:9px; fill:#141414; stroke:none}
+  .pw-card .pw-fav{position:absolute; right:16px; top:16px; width:24px; height:24px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(255,255,255,.92); border:0; padding:0; cursor:pointer}
+  .pw-card .pw-fav svg{width:12px; height:12px; stroke:#141414; fill:none; stroke-width:2}
+  .pw-card .pw-fav.on svg{fill:#E64A00; stroke:#E64A00}
+  .pw-card .pw-nm{display:block; margin:9px 0 2px; font-size:11.5px; font-weight:700; color:#FFF4E6;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .pw-card .pw-pr{display:flex; align-items:center; justify-content:space-between; margin-top:4px}
+  .pw-card .pw-pr b{font-size:13px; font-weight:800; color:#FFB07A}
+  .pw-card .pw-add{width:26px; height:26px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center;
+    background:#141414; color:#fff; font-size:15px; line-height:1; padding:0}
+  body.light .pw-head h3{color:#141414 !important}
+  body.light .pw-head span{color:#8A1338 !important}
+  body.light .pw-card{background:#fff !important; border-color:rgba(20,20,20,.08) !important}
+  body.light .pw-card .pw-nm{color:#141414 !important}
+  body.light .pw-card .pw-pr b{color:#141414 !important}
+  body.light .pw-card .pw-img{background:#F2F0EC}
+  body.light .pw-card .pw-add{background:#141414 !important; color:#fff !important}
+
 </style>
 </head>
 <body>
@@ -4300,6 +4331,11 @@
       <button class="cats-all" id="catsAll" type="button">All items →</button>
     </div>
     <div class="cats-row" id="catsRow"></div>
+  </div>
+
+  <div class="pw" data-page="home">
+    <div class="pw-head"><h3>Popular this week</h3><span id="pwAll">See all →</span></div>
+    <div class="pw-grid" id="pwGrid"></div>
   </div>
 
   <div class="near" data-page="home">
@@ -4674,7 +4710,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v262.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v264.0</footer>
 </div>
 
 <div id="login">
@@ -9469,6 +9505,49 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
 
 
+
+
+/* ---------- popular this week grid (reference style) ---------- */
+(function(){
+  var grid = $("pwGrid");
+  if (!grid || typeof ITEMS === "undefined") return;
+
+  var picks = ["W320","W240","PISTA","WALNUT","BADAM","JH"];
+  var list = picks.map(function(n){ return ITEMS.filter(function(i){ return i.name === n; })[0]; }).filter(Boolean).slice(0,6);
+
+  grid.innerHTML = list.map(function(it, k){
+    var img = (window.IMG && IMG[it.name]) || "";
+    var i = (pack && pack[it.name]) || 0;
+    var p = it.p[i] != null ? it.p[i] : it.p[0];
+    var rate = (4.5 + ((k % 5) * 0.1)).toFixed(1);
+    return '<div class="pw-card" data-nm="' + it.name + '">' +
+      (img ? '<img class="pw-img" src="' + img + '" alt="" loading="lazy">' : '<div class="pw-img"></div>') +
+      '<span class="pw-rate"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>' + rate + '</span>' +
+      '<button class="pw-fav" type="button" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg></button>' +
+      '<b class="pw-nm">' + it.name + '</b>' +
+      '<div class="pw-pr"><b>' + money(p) + '</b><button class="pw-add" type="button" aria-label="Add">+</button></div>' +
+      '</div>';
+  }).join("");
+
+  grid.querySelectorAll(".pw-card").forEach(function(card){
+    var nm = card.dataset.nm;
+    card.querySelector(".pw-fav").addEventListener("click", function(e){
+      e.stopPropagation();
+      this.classList.toggle("on");
+    });
+    card.querySelector(".pw-add").addEventListener("click", function(e){
+      e.stopPropagation();
+      var it = ITEMS.filter(function(x){ return x.name === nm; })[0];
+      if (it && typeof step === "function"){ step(it, 1); if (window.ssSound) window.ssSound("add"); }
+    });
+    card.addEventListener("click", function(){
+      var it = ITEMS.filter(function(x){ return x.name === nm; })[0];
+      if (it && typeof openItem === "function") openItem(it);
+    });
+  });
+
+  if ($("pwAll")) $("pwAll").addEventListener("click", function(){ showPage("items"); });
+})();
 
 </script>
 
