@@ -3968,6 +3968,31 @@
   body.light .hm-time svg, body.light .hm-wx svg{stroke:#8A1338 !important}
   body.light .hm-sep{background:rgba(62,7,23,.25)}
 
+
+  /* ================= dashboard orders ================= */
+  .ord-list2{display:flex; flex-direction:column; gap:8px}
+  .ord-item{
+    display:flex; align-items:center; gap:10px; padding:10px; border-radius:12px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09);
+  }
+  .ord-item .oi-ic{width:30px; height:30px; border-radius:9px; display:grid; place-items:center; flex-shrink:0;
+    background:rgba(74,222,128,.16); border:1px solid rgba(74,222,128,.3)}
+  .ord-item .oi-ic svg{width:15px; height:15px; stroke:#4ADE80; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+  .ord-item .oi-mid{flex:1; min-width:0}
+  .ord-item .oi-mid b{display:block; font-size:11.5px; color:#FFF4E6; font-weight:700}
+  .ord-item .oi-mid span{display:block; font-size:9px; color:#C9A48F; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ord-item .oi-amt{font-size:12px; font-weight:800; color:#FFB07A; white-space:nowrap}
+  .ord-item .oi-loc{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); padding:0; flex-shrink:0}
+  .ord-item .oi-loc svg{width:13px; height:13px; stroke:#FFB07A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .ord-clear{width:100%; margin-top:10px; padding:9px; border-radius:10px; background:rgba(255,107,122,.12);
+    border:1px solid rgba(255,107,122,.3); color:#FF6B7A; font:inherit; font-size:10.5px; font-weight:700; cursor:pointer}
+  .ord-empty{padding:14px; text-align:center; font-size:10.5px; color:#C9A48F}
+  body.light .ord-item{background:#fff !important; border-color:rgba(62,7,23,.10) !important}
+  body.light .ord-item .oi-mid b{color:#1A0B10 !important}
+  body.light .ord-item .oi-mid span{color:#8A6B57 !important}
+  body.light .ord-item .oi-amt{color:#8A1338 !important}
+
 </style>
 </head>
 <body>
@@ -4233,6 +4258,15 @@
       </div>
     </div>
 
+    <div class="dash-card sk" id="ordersCard">
+      <div class="dc-head">
+        <h3>Orders booked</h3>
+        <span class="dc-val" id="ordersCount">0</span>
+      </div>
+      <div class="ord-list2" id="ordersList"></div>
+      <button class="ord-clear" id="ordersClear" type="button" style="display:none">Clear history</button>
+    </div>
+
     <div class="dash-card sk">
       <div class="dc-head"><h3>Bill · last 7 days</h3><span class="dc-val" id="dashWeekTotal">₹0</span></div>
       <div class="bars" id="dashBars"></div>
@@ -4342,7 +4376,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v208.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v210.0</footer>
 </div>
 
 <div id="login">
@@ -7868,6 +7902,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     $("stNo").style.display = "none";
     $("stDone").style.display = "block";
     saveLast({ status: ok ? "placed" : "not", total: tot, time: tstr });
+    try { if (window.ssSaveOrder) window.ssSaveOrder(ok); } catch(e){}
     paintCartStatus();
     if (ok && bill && bill.length){
       setTimeout(function(){
@@ -8454,6 +8489,102 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   }
   loadWeather();
   setInterval(loadWeather, 15 * 60 * 1000);
+})();
+
+
+/* ---------- order history + separate WhatsApp messages ---------- */
+(function(){
+  var KEY = "ss_orders";
+
+  function readOrders(){ try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e){ return []; } }
+  function writeOrders(a){ try { localStorage.setItem(KEY, JSON.stringify(a.slice(0, 60))); } catch(e){} }
+
+  window.ssSaveOrder = function(ok){
+    var tot = 0, items = [];
+    try {
+      bill.forEach(function(l){ tot += l.rate * l.qty; items.push(l.name + " " + l.w + " x" + l.qty); });
+    } catch(e){}
+    if (!items.length) return null;
+    var d = new Date();
+    var o = {
+      id: "DM" + String(Date.now()).slice(-6),
+      t: d.getTime(),
+      when: d.toLocaleDateString("en-IN", { day:"numeric", month:"short" }) + " · " + d.toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit" }),
+      total: tot, n: items.length, items: items.join(", "),
+      status: ok ? "placed" : "not",
+      lat: (typeof PROF !== "undefined") ? PROF.lat : null,
+      lng: (typeof PROF !== "undefined") ? PROF.lng : null,
+      addr: (typeof PROF !== "undefined") ? PROF.addr : ""
+    };
+    var a = readOrders(); a.unshift(o); writeOrders(a);
+    renderOrders();
+    return o;
+  };
+
+  function renderOrders(){
+    var box = $("ordersList"), cnt = $("ordersCount"), clr = $("ordersClear");
+    if (!box) return;
+    var a = readOrders();
+    if (cnt) cnt.textContent = a.length;
+    if (clr) clr.style.display = a.length ? "block" : "none";
+    var kpi = document.querySelector('.kpi[data-k="sales"] .kpi-val');
+    if (!a.length){
+      box.innerHTML = '<div class="ord-empty">No orders yet — confirm an order on the Cart page</div>';
+      return;
+    }
+    box.innerHTML = a.slice(0, 8).map(function(o){
+      return '<div class="ord-item">' +
+        '<span class="oi-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>' +
+        '<span class="oi-mid"><b>' + o.id + ' · ' + o.n + ' item' + (o.n > 1 ? "s" : "") + '</b>' +
+        '<span>' + o.when + ' · ' + o.items + '</span></span>' +
+        '<span class="oi-amt">' + money(o.total) + '</span>' +
+        (o.lat ? '<button class="oi-loc" type="button" data-lat="' + o.lat + '" data-lng="' + o.lng + '" aria-label="Send location"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button>' : '') +
+        '</div>';
+    }).join("");
+    box.querySelectorAll("[data-lat]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var lat = b.dataset.lat, lng = b.dataset.lng;
+        var msg = "📍 *Location*\nhttps://www.google.com/maps?q=" + lat + "," + lng +
+                  "\nMappls: https://maps.mappls.com/?lat=" + lat + "&lng=" + lng + "&z=17";
+        window.open("https://wa.me/" + (typeof WA_NUMBER !== "undefined" ? WA_NUMBER : "917975261497") + "?text=" + encodeURIComponent(msg), "_blank");
+      });
+    });
+  }
+  window.ssRenderOrders = renderOrders;
+  renderOrders();
+  setInterval(renderOrders, 4000);
+
+  if ($("ordersClear")) $("ordersClear").addEventListener("click", function(){
+    if (!confirm("Clear order history?")) return;
+    writeOrders([]); renderOrders();
+  });
+
+  /* ---- send order and location as two separate WhatsApp messages ---- */
+  window.ssSendSplit = function(){
+    var tot = 0;
+    try { bill.forEach(function(l){ tot += l.rate * l.qty; }); } catch(e){}
+    var lines = ["*SS DRY FRUITS & SPICES*", "Order from the app", ""];
+    bill.forEach(function(l, i){
+      lines.push((i + 1) + ". " + l.name + " (" + l.w + ") × " + l.qty + " = " + money(l.rate * l.qty));
+    });
+    lines.push("", "*TOTAL: " + money(tot) + "*");
+    if (typeof PROF !== "undefined" && PROF.name) lines.push("Name: " + PROF.name);
+    if (typeof PROF !== "undefined" && PROF.phone) lines.push("Phone: " + PROF.phone);
+    var num = (typeof WA_NUMBER !== "undefined" ? WA_NUMBER : "917975261497");
+    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+
+    /* second message: location only */
+    var lat = (typeof PROF !== "undefined") ? PROF.lat : null;
+    var lng = (typeof PROF !== "undefined") ? PROF.lng : null;
+    if (lat && lng){
+      var loc = "📍 *Delivery location*\n" + ((typeof PROF !== "undefined" && PROF.addr) ? PROF.addr + "\n" : "") +
+                "Google Maps: https://www.google.com/maps?q=" + lat + "," + lng +
+                "\nMappls: https://maps.mappls.com/?lat=" + lat + "&lng=" + lng + "&z=17";
+      setTimeout(function(){
+        window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(loc), "_blank");
+      }, 1800);
+    }
+  };
 })();
 
 </script>
