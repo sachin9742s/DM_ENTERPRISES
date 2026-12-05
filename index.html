@@ -4358,6 +4358,25 @@
     animation:fsUp .5s .3s cubic-bezier(.22,1,.36,1) both;
   }
 
+
+  /* ================= organic theme wipe ================= */
+  .theme-veil{
+    position:fixed; inset:0; z-index:9999; pointer-events:none; overflow:hidden;
+    opacity:1; transition:opacity .4s ease;
+  }
+  .theme-veil.fade{opacity:0}
+  .theme-veil .veil-blob{
+    position:absolute; display:block; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%;
+    transform:scale(0); will-change:transform, filter;
+    filter:blur(6px);
+    animation:blobGrow .62s cubic-bezier(.3,0,.2,1) forwards;
+  }
+  .theme-veil.grow .veil-blob{animation-play-state:running}
+  @keyframes blobGrow{
+    0%{transform:scale(0)}
+    100%{transform:scale(calc(var(--s) * 260))}
+  }
+
 </style>
 </head>
 <body>
@@ -7386,26 +7405,45 @@ function showSigning(done){
   /* ink-blob reveal between dark and light (video style) */
   function themeVeil(toLight, x, y){
     if (document.body.classList.contains("light") === !!toLight) return;
-    var v = document.createElement("div");
-    v.className = "theme-veil";
-    v.style.background = toLight ? "#F3EFE7" : "#0E1016";
     var cx = (x === undefined) ? window.innerWidth / 2 : x;
     var cy = (y === undefined) ? window.innerHeight * 0.35 : y;
-    var r = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy)) * 1.25;
-    v.style.clipPath = "circle(0px at " + cx + "px " + cy + "px)";
+    var base = toLight ? "#F3EFE7" : "#0E1016";
+    var ink  = toLight ? "#FFFFFF" : "#1A1208";
+
+    var v = document.createElement("div");
+    v.className = "theme-veil";
+    v.style.background = base;
+
+    /* organic ink blobs that grow from the tap point */
+    var spots = [
+      { dx:   0, dy:   0, s: 1.00, d: 0.00 },
+      { dx: -34, dy:  18, s: 0.82, d: 0.05 },
+      { dx:  38, dy: -22, s: 0.78, d: 0.09 },
+      { dx:  12, dy:  40, s: 0.66, d: 0.13 },
+      { dx: -22, dy: -38, s: 0.60, d: 0.17 }
+    ];
+    spots.forEach(function(o, i){
+      var b = document.createElement("i");
+      b.className = "veil-blob";
+      b.style.left = (cx + o.dx) + "px";
+      b.style.top  = (cy + o.dy) + "px";
+      b.style.background = "radial-gradient(circle, " + ink + " 0%, " + ink + " 62%, rgba(0,0,0,0) 72%)";
+      b.style.setProperty("--s", o.s);
+      b.style.animationDelay = o.d + "s";
+      v.appendChild(b);
+    });
+
     document.body.appendChild(v);
     document.body.classList.add("mode-switching");
-    requestAnimationFrame(function(){
-      v.style.transition = "clip-path .68s cubic-bezier(.35,0,.25,1)";
-      v.style.clipPath = "circle(" + r + "px at " + cx + "px " + cy + "px)";
-    });
+
+    requestAnimationFrame(function(){ v.classList.add("grow"); });
+
     setTimeout(function(){
       document.body.classList.toggle("light", !!toLight);
       document.body.classList.remove("mode-switching");
-      v.style.transition = "opacity .3s ease";
-      v.style.opacity = "0";
-      setTimeout(function(){ v.remove(); }, 320);
-    }, 600);
+      v.classList.add("fade");
+      setTimeout(function(){ v.remove(); }, 420);
+    }, 620);
   }
   window.ssThemeVeil = themeVeil;
 
