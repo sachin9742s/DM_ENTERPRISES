@@ -7454,6 +7454,172 @@
     padding:12px !important; width:100%;
   }
 
+
+  /* ================= Flavore profile ================= */
+  body[data-pg="profile"] .card.profile{
+    background:#FFFFFF !important;
+    border:1px solid rgba(106,13,42,.10) !important;
+    border-radius:20px !important;
+    padding:18px 16px 16px !important;
+    box-shadow:0 12px 28px -22px rgba(106,13,42,.5) !important;
+  }
+  body[data-pg="profile"] .pf-top{
+    display:flex !important; align-items:center !important; gap:13px !important;
+  }
+  body[data-pg="profile"] .pf-av{
+    width:58px !important; height:58px !important; border-radius:50% !important;
+    background:linear-gradient(150deg,#8A1236,#6A0D2A) !important;
+    color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important;
+    font-size:20px !important; font-weight:800 !important;
+    border:0 !important;
+    box-shadow:0 10px 24px -14px rgba(106,13,42,.9) !important;
+  }
+  body[data-pg="profile"] .pf-cam{
+    width:22px !important; height:22px !important; border-radius:50% !important;
+    background:#FF6B00 !important; border:2px solid #FFFFFF !important;
+    display:grid !important; place-items:center !important;
+    right:-3px !important; bottom:-3px !important;
+  }
+  body[data-pg="profile"] .pf-cam svg{
+    width:11px !important; height:11px !important; stroke:#FFFFFF !important; fill:none !important;
+  }
+  body[data-pg="profile"] .pf-id{flex:1; min-width:0}
+  body[data-pg="profile"] .pf-name{
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:18px !important; font-weight:700 !important;
+    color:#2B0A14 !important; -webkit-text-fill-color:#2B0A14 !important;
+    line-height:1.2 !important;
+  }
+  body[data-pg="profile"] .pf-sub{
+    font-size:10px !important; color:#8A6B57 !important;
+    -webkit-text-fill-color:#8A6B57 !important; margin-top:3px !important;
+  }
+  body[data-pg="profile"] .pf-edit{
+    background:#FFF1E6 !important; color:#FF6B00 !important;
+    -webkit-text-fill-color:#FF6B00 !important;
+    border:0 !important; border-radius:99px !important;
+    padding:8px 14px !important; font-size:10px !important; font-weight:800 !important;
+  }
+
+  /* stats row */
+  .pf-stats{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    margin:16px 0 4px !important; padding:14px 6px !important;
+    background:#FBF6EF !important; border-radius:16px !important;
+    border:1px solid rgba(106,13,42,.08) !important;
+  }
+  .pf-stat{
+    flex:1; background:none !important; border:0 !important; cursor:pointer;
+    display:flex !important; flex-direction:column !important; align-items:center !important; gap:2px;
+    padding:0 !important;
+  }
+  .pf-stat b{
+    font-size:17px !important; font-weight:800 !important;
+    color:#6A0D2A !important; -webkit-text-fill-color:#6A0D2A !important;
+    line-height:1.1;
+  }
+  .pf-stat span{
+    font-size:8.5px !important; font-weight:700 !important;
+    color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important;
+    letter-spacing:.06em; text-transform:uppercase;
+  }
+  .pf-stat-div{width:1px; height:26px; background:rgba(106,13,42,.12); flex-shrink:0}
+
+  /* detail rows */
+  body[data-pg="profile"] .pf-rows{
+    margin:12px 0 0 !important;
+  }
+  body[data-pg="profile"] .pf-rows > div{
+    display:flex !important; align-items:center !important; gap:10px !important;
+    padding:11px 2px !important;
+    border-bottom:1px solid rgba(106,13,42,.07) !important;
+  }
+  body[data-pg="profile"] .pf-rows > div:last-child{border-bottom:0 !important}
+  body[data-pg="profile"] .pf-k{
+    font-size:8px !important; letter-spacing:.16em !important; text-transform:uppercase !important;
+    color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important;
+    font-weight:800 !important; width:64px; flex-shrink:0;
+  }
+  body[data-pg="profile"] .pf-v{
+    font-size:11px !important; color:#2B0A14 !important;
+    -webkit-text-fill-color:#2B0A14 !important; font-weight:600; line-height:1.45;
+  }
+  body[data-pg="profile"] .pf-rows svg{stroke:#6A0D2A !important; flex-shrink:0}
+
+  /* preferences card */
+  body[data-pg="profile"] .card.pf-settings{
+    background:#FFFFFF !important;
+    border:1px solid rgba(106,13,42,.10) !important;
+    border-radius:20px !important;
+    margin-top:12px !important;
+  }
+  body[data-pg="profile"] .card.pf-settings h2{
+    color:#2B0A14 !important; -webkit-text-fill-color:#2B0A14 !important;
+    font-family:Georgia,serif !important; font-size:16px !important;
+  }
+  body[data-pg="profile"] .card.pf-settings h2 span{
+    color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important;
+    font-size:8px !important; letter-spacing:.14em; text-transform:uppercase;
+  }
+  body[data-pg="profile"] .pf-settings .st-row{
+    border-bottom:1px solid rgba(106,13,42,.07) !important;
+    padding:12px 0 !important;
+  }
+  body[data-pg="profile"] .pf-settings .st-label{
+    color:#2B0A14 !important; -webkit-text-fill-color:#2B0A14 !important;
+    font-size:12px !important; font-weight:700 !important;
+  }
+  body[data-pg="profile"] .pf-settings .st-label small{
+    color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important;
+    font-size:8.5px !important; font-weight:500 !important;
+  }
+  body[data-pg="profile"] .pf-settings .st-ico{
+    background:#FFF1E6 !important; border-radius:10px !important;
+  }
+  body[data-pg="profile"] .pf-settings .st-ico svg{stroke:#FF6B00 !important}
+  body[data-pg="profile"] .pf-settings .st-sw i{background:#E7D6C4 !important}
+  body[data-pg="profile"] .pf-settings .st-sw input:checked + i{background:#FF6B00 !important}
+
+  /* ---- profile detail values readable ---- */
+  body[data-pg="profile"] .pf-rows .pf-v,
+  body[data-pg="profile"] .pf-v,
+  body[data-pg="profile"] #pfRows .pf-v{
+    color:#2B0A14 !important; -webkit-text-fill-color:#2B0A14 !important;
+    font-weight:700 !important; font-size:11.5px !important;
+  }
+  body[data-pg="profile"] .pf-v a,
+  body[data-pg="profile"] .pf-link{
+    color:#6A0D2A !important; -webkit-text-fill-color:#6A0D2A !important;
+    font-weight:800 !important;
+  }
+  body[data-pg="profile"] #pfRows div{
+    display:flex !important; align-items:flex-start !important; gap:10px !important;
+  }
+  body[data-pg="profile"] #pfRows .pf-k{
+    color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important;
+    font-size:8px !important; letter-spacing:.16em !important;
+    font-weight:800 !important; width:64px; flex-shrink:0; padding-top:2px;
+  }
+  body[data-pg="profile"] #pfRows svg{
+    stroke:#6A0D2A !important; fill:none !important; flex-shrink:0;
+  }
+
+  /* ---- force profile row values dark ---- */
+  body[data-pg="profile"] #pfRows > div > span:not(.pf-k),
+  body[data-pg="profile"] #pfRows > div > div,
+  body[data-pg="profile"] #pfRows > div > b,
+  body[data-pg="profile"] #pfRows > div > a{
+    color:#2B0A14 !important; -webkit-text-fill-color:#2B0A14 !important;
+    font-weight:700 !important; font-size:11.5px !important; line-height:1.45;
+  }
+  body[data-pg="profile"] #pfRows > div > span:not(.pf-k) *{
+    color:#2B0A14 !important; -webkit-text-fill-color:#2B0A14 !important;
+  }
+  body[data-pg="profile"] #pfRows .pf-link,
+  body[data-pg="profile"] #pfRows a{
+    color:#6A0D2A !important; -webkit-text-fill-color:#6A0D2A !important; font-weight:800 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -7813,6 +7979,13 @@
       </div>
       <button class="pf-edit" id="pfEdit" type="button">Edit</button>
     </div>
+    <div class="pf-stats">
+      <button class="pf-stat" type="button" id="pfStatOrders"><b id="pfOrdersN">0</b><span>Orders</span></button>
+      <span class="pf-stat-div"></span>
+      <button class="pf-stat" type="button" id="pfStatWish"><b id="pfWishN">0</b><span>Wishlist</span></button>
+      <span class="pf-stat-div"></span>
+      <button class="pf-stat" type="button" id="pfStatAddr"><b id="pfAddrN">1</b><span>Address</span></button>
+    </div>
     <div class="pf-rows" id="pfRows"></div>
     <button class="pill ghost" id="pfEditBtn" type="button">Change my details</button>
   </section>
@@ -8047,7 +8220,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v386.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v389.0</footer>
 </div>
 
 <div id="login">
@@ -14362,6 +14535,31 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   window.addEventListener("focus", loadSaved);
   document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") loadSaved(); });
   setInterval(loadSaved, 4000);
+})();
+
+
+/* ---------- profile stats ---------- */
+(function(){
+  function fill(){
+    try {
+      var o = JSON.parse(localStorage.getItem("ss_orders") || "[]");
+      var el = document.getElementById("pfOrdersN");
+      if (el) el.textContent = o.length;
+    } catch(e){}
+    try {
+      var w = JSON.parse(localStorage.getItem("ss_wish") || "[]");
+      var el2 = document.getElementById("pfWishN");
+      if (el2) el2.textContent = w.length;
+    } catch(e){}
+  }
+  fill();
+  setInterval(fill, 3000);
+  var so = document.getElementById("pfStatOrders");
+  if (so) so.addEventListener("click", function(){ showPage("dashboard"); });
+  var sw = document.getElementById("pfStatWish");
+  if (sw) sw.addEventListener("click", function(){ showPage("items"); });
+  var sa = document.getElementById("pfStatAddr");
+  if (sa) sa.addEventListener("click", function(){ if (window.ssOpenSetup) window.ssOpenSetup(); });
 })();
 
 </script>
