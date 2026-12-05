@@ -7355,6 +7355,105 @@
   }
   #itemBox .iphotowrap{margin-top:74px !important}
 
+
+  /* ================= "Your order" confirm sheet ================= */
+  #ordBox .ordsheet{
+    background:#FFFFFF !important;
+    border-radius:26px 26px 0 0 !important;
+    padding:0 18px calc(18px + env(safe-area-inset-bottom)) !important;
+  }
+  #ordBox .igrab{background:rgba(106,13,42,.16) !important; margin:10px auto 0 !important}
+
+  #ordBox .ord-h2{
+    text-align:center !important;
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:17px !important; font-weight:700 !important;
+    color:#2B0A14 !important; -webkit-text-fill-color:#2B0A14 !important;
+    margin:14px 0 16px !important; letter-spacing:0 !important;
+  }
+
+  /* item rows */
+  #ordBox .ord-list{margin:0 0 14px !important}
+  #ordBox .ord-row, #ordBox .ol-row{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    padding:7px 0 !important; gap:10px;
+    font-size:12px !important; color:#2B0A14 !important;
+    -webkit-text-fill-color:#2B0A14 !important;
+    border:0 !important;
+  }
+  #ordBox .ord-row b, #ordBox .ol-row b{
+    color:#2B0A14 !important; -webkit-text-fill-color:#2B0A14 !important; font-weight:800 !important;
+  }
+  #ordBox .ord-row span, #ordBox .ol-row span{
+    color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important; font-weight:600;
+  }
+
+  /* TOTAL row — soft pink */
+  #ordBox .ord-total{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    background:#FCE4E8 !important;
+    border-radius:14px !important;
+    padding:16px 18px !important;
+    margin:0 0 14px !important;
+    border:0 !important;
+  }
+  #ordBox .ord-total span{
+    font-size:10.5px !important; font-weight:800 !important; letter-spacing:.16em !important;
+    text-transform:uppercase !important;
+    color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important;
+  }
+  #ordBox .ord-total b{
+    font-size:20px !important; font-weight:800 !important;
+    color:#6A0D2A !important; -webkit-text-fill-color:#6A0D2A !important;
+  }
+
+  /* confirm pill */
+  #ordBox .morph-pill, #ordBox #ordGo{
+    background:#6A0D2A !important;
+    border-radius:99px !important;
+    padding:17px 20px !important;
+    display:flex !important; align-items:center !important; gap:12px !important;
+    box-shadow:0 14px 30px -16px rgba(106,13,42,.9) !important;
+    border:0 !important;
+  }
+  #ordBox .mp-ic svg{stroke:#FFF4E6 !important; fill:none !important; width:17px; height:17px}
+  #ordBox .mp-txt{
+    flex:1; text-align:left;
+    color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important;
+    font-size:13px !important; font-weight:700 !important;
+  }
+  #ordBox .mp-txt b{color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important}
+  #ordBox .mp-chev svg{stroke:#FFF4E6 !important; fill:none !important; width:15px; height:15px}
+
+  /* mini icon bar */
+  #ordBox .ord-mini{
+    display:flex !important; align-items:center !important; justify-content:center !important; gap:12px !important;
+    background:#FAF6F0 !important;
+    border-radius:16px !important;
+    padding:14px !important;
+    margin:14px 0 6px !important;
+    border:0 !important;
+  }
+  #ordBox .ord-mini-btn{
+    width:38px !important; height:38px !important; border-radius:50% !important;
+    background:#FFFFFF !important;
+    border:1px solid rgba(106,13,42,.16) !important;
+    display:grid !important; place-items:center !important;
+    box-shadow:0 4px 10px -6px rgba(106,13,42,.4) !important;
+  }
+  #ordBox .ord-mini-btn svg{
+    width:15px !important; height:15px !important;
+    stroke:#6A0D2A !important; fill:none !important; stroke-width:1.9 !important;
+  }
+
+  /* close */
+  #ordBox .ord-close{
+    background:none !important; border:0 !important;
+    color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important;
+    font-size:12px !important; font-weight:600 !important;
+    padding:12px !important; width:100%;
+  }
+
 </style>
 </head>
 <body>
@@ -7948,7 +8047,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v385.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v386.0</footer>
 </div>
 
 <div id="login">
