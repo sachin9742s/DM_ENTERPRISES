@@ -4100,6 +4100,49 @@
   .pring .fg{stroke:#4ADE80; stroke-dasharray:44; stroke-dashoffset:44; animation:pringFill 1.2s ease forwards}
   @keyframes pringFill{to{stroke-dashoffset:0}}
 
+
+  /* ================= 2. kebab popover — dots fly out into icons ================= */
+  .sectitle{position:relative}
+  .st-right{display:flex; align-items:center; gap:9px}
+  .kebab{
+    width:28px; height:28px; border-radius:9px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2.5px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); cursor:pointer; padding:0;
+    transition:background .2s, transform .2s;
+  }
+  .kebab i{width:3px; height:3px; border-radius:50%; background:#FFB07A; display:block; transition:transform .28s cubic-bezier(.34,1.4,.5,1), opacity .2s}
+  .kebab.open{background:rgba(255,107,0,.24); border-color:rgba(255,107,0,.5)}
+  .kebab.open i{opacity:0}
+
+  .kpop{
+    position:absolute; right:0; top:38px; z-index:40; width:186px; padding:6px; border-radius:16px;
+    background:rgba(26,13,8,.96); border:1px solid rgba(255,176,122,.28);
+    -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px);
+    box-shadow:0 22px 46px -24px rgba(0,0,0,.95);
+    opacity:0; transform:scale(.6); transform-origin:100% 0; pointer-events:none;
+    transition:opacity .2s, transform .28s cubic-bezier(.34,1.4,.5,1);
+  }
+  .kpop.show{opacity:1; transform:scale(1); pointer-events:auto}
+  .kp{
+    display:flex; align-items:center; gap:9px; width:100%; padding:9px 9px; border-radius:11px; border:0; background:none;
+    font:inherit; font-size:11px; font-weight:600; color:#FFF4E6; cursor:pointer; text-align:left;
+    opacity:0; transform:translateY(-8px) scale(.85);
+  }
+  .kpop.show .kp{animation:kpFly .34s cubic-bezier(.34,1.4,.5,1) forwards}
+  .kpop.show .kp:nth-child(1){animation-delay:.02s}
+  .kpop.show .kp:nth-child(2){animation-delay:.07s}
+  .kpop.show .kp:nth-child(3){animation-delay:.12s}
+  .kpop.show .kp:nth-child(4){animation-delay:.17s}
+  @keyframes kpFly{to{opacity:1; transform:none}}
+  .kp:active{background:rgba(255,107,0,.18)}
+  .kp-ic{width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:rgba(255,107,0,.16); flex-shrink:0}
+  .kp-ic svg{width:13px; height:13px; stroke:#FFB07A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  body.light .kpop{background:#fff; border-color:rgba(62,7,23,.12)}
+  body.light .kp{color:#1A0B10}
+  body.light .kp-ic{background:#FFE9C9}
+  body.light .kp-ic svg{stroke:#8A1338}
+  body.light .kebab{background:#fff; border-color:rgba(62,7,23,.12)}
+  body.light .kebab i{background:#8A1338}
+
 </style>
 </head>
 <body>
@@ -4470,7 +4513,30 @@
 
   <div class="sectitle" data-page="items">
     <h2 id="gridTitle">All items</h2>
-    <span id="count">48 items</span>
+    <div class="st-right">
+      <span id="count">48 items</span>
+      <button class="kebab" id="kebabBtn" type="button" aria-label="More actions">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+    <div class="kpop" id="kebabPop">
+      <button class="kp" type="button" data-act="share">
+        <span class="kp-ic"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.7l7.2-4.2M8.4 13.3l7.2 4.2"/></svg></span>
+        Share price list
+      </button>
+      <button class="kp" type="button" data-act="copy">
+        <span class="kp-ic"><svg viewBox="0 0 24 24"><rect x="8" y="3.5" width="11" height="14" rx="2"/><path d="M5 7.5v11A2 2 0 0 0 7 20.5h8"/></svg></span>
+        Copy all prices
+      </button>
+      <button class="kp" type="button" data-act="call">
+        <span class="kp-ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></span>
+        Call the shop
+      </button>
+      <button class="kp" type="button" data-act="top">
+        <span class="kp-ic"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></span>
+        Back to top
+      </button>
+    </div>
   </div>
   <div class="grid" id="grid" data-page="items"></div>
 
@@ -8855,6 +8921,56 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       setTimeout(function(){ ai.classList.remove("aishim"); ai.innerHTML = old; }, 1400);
     }, true);
   }
+})();
+
+
+/* ---------- 2. kebab popover: dots fly out into icons ---------- */
+(function(){
+  var btn = $("kebabBtn"), pop = $("kebabPop");
+  if (!btn || !pop) return;
+
+  function close(){ pop.classList.remove("show"); btn.classList.remove("open"); }
+
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = pop.classList.contains("show");
+    if (open){ close(); return; }
+    pop.classList.add("show"); btn.classList.add("open");
+  });
+
+  document.addEventListener("click", function(e){
+    if (!pop.classList.contains("show")) return;
+    if (pop.contains(e.target) || btn.contains(e.target)) return;
+    close();
+  });
+
+  pop.querySelectorAll(".kp").forEach(function(b){
+    b.addEventListener("click", function(){
+      var act = b.dataset.act;
+      close();
+      if (act === "share"){
+        var lines = ["*SS DRY FRUITS & SPICES — price list*", ""];
+        ITEMS.slice(0, 20).forEach(function(it){
+          var i = (pack && pack[it.name]) || 0;
+          var p = it.p[i] != null ? it.p[i] : it.p[0];
+          lines.push(it.name + " (" + W[i] + ") — " + money(p));
+        });
+        window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+      } else if (act === "copy"){
+        var t = ITEMS.map(function(it){
+          var i = (pack && pack[it.name]) || 0;
+          var p = it.p[i] != null ? it.p[i] : it.p[0];
+          return it.name + " (" + W[i] + ") — " + money(p);
+        }).join("\n");
+        try { navigator.clipboard.writeText(t); toast("All prices copied"); }
+        catch(e){ toast("Could not copy"); }
+      } else if (act === "call"){
+        window.location.href = "tel:+917411291014";
+      } else if (act === "top"){
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  });
 })();
 
 </script>
