@@ -4240,6 +4240,30 @@
   body.light .trs b{color:#1A0B10 !important}
   body.light .trk-item{color:#2B010B !important; border-color:rgba(62,7,23,.08) !important}
 
+
+  /* ================= pin picker ================= */
+  .geobtn.pinbtn{margin-top:8px}
+  .pinsheet{text-align:center}
+  .pinsheet h2{margin:0 0 4px; font-size:18px}
+  .pin-sub{margin:0 0 12px; font-size:10.5px; color:#C9A48F}
+  .pinmap{position:relative; height:230px; border-radius:16px; overflow:hidden; margin-bottom:10px;
+    background:#12100E; border:1px solid rgba(255,176,122,.22)}
+  .pinmap .leaflet-container{height:100%; width:100%; background:#12100E}
+  .pinmap-fallback{position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:16px; text-align:center}
+  .pinmap-fallback svg{width:26px; height:26px; stroke:#FFB07A; fill:none; stroke-width:1.8}
+  .pinmap-fallback p{margin:0; font-size:10.5px; color:#C9A48F}
+  .pin-coords{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 11px; border-radius:11px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.10); margin-bottom:10px}
+  .pin-coords span{font-family:ui-monospace,Menlo,monospace; font-size:10px; color:#FFD9B8}
+  .pin-clear{background:none; border:0; color:#FF6B7A; font:inherit; font-size:9.5px; font-weight:700; cursor:pointer}
+  .pin-lbl{display:block; text-align:left; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:#8A6B57; font-weight:800; margin:0 0 6px}
+  .pin-input{width:100%; padding:12px; border-radius:12px; font:inherit; font-size:11.5px; margin-bottom:12px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); color:#FFF4E6; outline:none}
+  .pin-save{width:100%; height:48px; border:0; border-radius:14px; cursor:pointer; font:inherit; font-size:13px; font-weight:800;
+    background:linear-gradient(160deg,#FF8A3D,#E64A00); color:#140800; margin-bottom:8px}
+  .pin-close{width:100%; height:42px; border:0; border-radius:12px; background:rgba(255,255,255,.07);
+    color:#C9A48F; font:inherit; font-size:11.5px; font-weight:600; cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -5088,6 +5112,32 @@
   </div>
 </div>
 
+<div class="overlay" id="pinBox">
+  <div class="sheet pinsheet">
+    <div class="igrab"></div>
+    <h2>Set your pin</h2>
+    <p class="pin-sub">Tap on the map to drop your delivery pin</p>
+
+    <div class="pinmap" id="pinMap">
+      <div class="pinmap-fallback" id="pinFallback">
+        <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <p>Map load aagalilla — kelage link paste maadi</p>
+      </div>
+    </div>
+
+    <div class="pin-coords">
+      <span id="pinCoords">No pin set</span>
+      <button class="pin-clear" id="pinClear" type="button">Clear</button>
+    </div>
+
+    <label class="pin-lbl" for="pinInput">Or paste a Google Maps link / coordinates</label>
+    <input class="pin-input" id="pinInput" type="text" placeholder="13.0285, 77.5212  or  https://maps.google.com/?q=...">
+
+    <button class="pin-save" id="pinSave" type="button">Save pin</button>
+    <button class="pin-close" id="pinClose" type="button">Close</button>
+  </div>
+</div>
+
 <div class="overlay" id="ordBox">
   <div class="sheet ordsheet">
     <div class="igrab"></div>
@@ -5190,6 +5240,10 @@
     <a class="mapcheck" id="fMapCheck" target="_blank" rel="noopener" style="display:none">Open this location in Google Maps →</a>
 
     <button class="geobtn" id="geo" type="button">Refresh my location (GPS)</button>
+    <button class="geobtn pinbtn" id="pinBtn" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      Set pin on map
+    </button>
 
     <div class="maplinks" id="mapLinks" style="display:none">
       <p class="ml-lbl">Open my location in</p>
@@ -9245,6 +9299,112 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       return o;
     };
   }
+})();
+
+
+/* ---------- pin picker: tap map or paste a link ---------- */
+(function(){
+  var box = $("pinBox");
+  if (!box) return;
+  var mapEl = $("pinMap"), fallback = $("pinFallback"), coordEl = $("pinCoords");
+  var input = $("pinInput");
+  var map = null, marker = null;
+  var picked = { lat: null, lng: null };
+
+  function showCoords(){
+    if (!coordEl) return;
+    coordEl.textContent = (picked.lat && picked.lng)
+      ? picked.lat.toFixed(6) + ", " + picked.lng.toFixed(6)
+      : "No pin set";
+  }
+
+  function setPin(lat, lng, move){
+    picked.lat = Math.round(lat * 1e6) / 1e6;
+    picked.lng = Math.round(lng * 1e6) / 1e6;
+    showCoords();
+    if (map && move){
+      if (!marker){
+        marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+        marker.on("dragend", function(e){
+          var p = e.target.getLatLng(); setPin(p.lat, p.lng, false);
+        });
+      } else marker.setLatLng([lat, lng]);
+      map.setView([lat, lng], map.getZoom() < 15 ? 16 : map.getZoom());
+    }
+  }
+
+  function loadLeaflet(){
+    if (window.L){ initMap(); return; }
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    document.head.appendChild(css);
+    var s = document.createElement("script");
+    s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    s.onload = initMap;
+    s.onerror = function(){ if (fallback) fallback.style.display = "flex"; };
+    document.head.appendChild(s);
+  }
+
+  function initMap(){
+    if (!mapEl || map) return;
+    try {
+      var lat = (typeof PROF !== "undefined" && PROF.lat) ? PROF.lat : 13.0285;
+      var lng = (typeof PROF !== "undefined" && PROF.lng) ? PROF.lng : 77.5212;
+      map = L.map(mapEl, { zoomControl: true, attributionControl: false }).setView([lat, lng], 16);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+      map.on("click", function(e){ setPin(e.latlng.lat, e.latlng.lng, true); });
+      if (typeof PROF !== "undefined" && PROF.lat && PROF.lng){
+        picked.lat = PROF.lat; picked.lng = PROF.lng;
+        marker = L.marker([PROF.lat, PROF.lng], { draggable: true }).addTo(map);
+        marker.on("dragend", function(e){ var p = e.target.getLatLng(); setPin(p.lat, p.lng, false); });
+        showCoords();
+      }
+    } catch(err){ if (fallback) fallback.style.display = "flex"; }
+  }
+
+  function parseInput(){
+    var v = (input && input.value || "").trim();
+    if (!v) return null;
+    var m = v.match(/(-?\d{1,3}\.\d{3,})[^\d-]+(-?\d{1,3}\.\d{3,})/);
+    if (m) return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
+    m = v.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+    if (m) return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
+    return null;
+  }
+
+  window.ssOpenPin = function(){
+    box.classList.add("show");
+    document.body.style.overflow = "hidden";
+    picked.lat = (typeof PROF !== "undefined" && PROF.lat) ? PROF.lat : null;
+    picked.lng = (typeof PROF !== "undefined" && PROF.lng) ? PROF.lng : null;
+    showCoords();
+    setTimeout(function(){ loadLeaflet(); if (map) setTimeout(function(){ map.invalidateSize(); }, 250); }, 120);
+  };
+
+  if ($("pinBtn")) $("pinBtn").addEventListener("click", window.ssOpenPin);
+  if ($("pinClose")) $("pinClose").addEventListener("click", function(){
+    box.classList.remove("show"); document.body.style.overflow = "";
+  });
+  if ($("pinClear")) $("pinClear").addEventListener("click", function(){
+    picked.lat = null; picked.lng = null; showCoords();
+    if (marker && map){ map.removeLayer(marker); marker = null; }
+  });
+  if (input) input.addEventListener("input", function(){
+    var p = parseInput();
+    if (p) setPin(p.lat, p.lng, true);
+  });
+  if ($("pinSave")) $("pinSave").addEventListener("click", function(){
+    if (!picked.lat || !picked.lng){ toast("Set a pin first — tap the map or paste a link"); return; }
+    try {
+      PROF.lat = picked.lat; PROF.lng = picked.lng; PROF.acc = 15;
+      saveProf(); paintCust();
+      if (typeof window.ssMapLinks === "function") window.ssMapLinks();
+      if (typeof addressFromGeo === "function") addressFromGeo();
+    } catch(e){}
+    box.classList.remove("show"); document.body.style.overflow = "";
+    toast("Pin saved ✓");
+  });
 })();
 
 </script>
