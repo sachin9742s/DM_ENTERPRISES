@@ -4388,17 +4388,19 @@
   .menubtn.kebabnav.open i{opacity:0}
 
   .navpop{
-    position:fixed; left:14px; top:64px; z-index:200; width:206px; padding:7px; border-radius:18px;
-    background:rgba(24,12,7,.97); border:1px solid rgba(255,176,122,.26);
-    -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px);
-    box-shadow:0 26px 54px -26px rgba(0,0,0,.95);
-    opacity:0; transform:scale(.55); transform-origin:12% 0; pointer-events:none;
-    transition:opacity .2s, transform .3s cubic-bezier(.34,1.4,.5,1);
+    position:fixed; left:10px; top:74px; bottom:96px; z-index:200; width:212px; padding:12px 10px;
+    border-radius:26px; display:flex; flex-direction:column; gap:2px; overflow-y:auto;
+    background:linear-gradient(165deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.07) 34%, rgba(255,255,255,.03) 68%, rgba(255,255,255,.12) 100%), rgba(24,12,7,.72);
+    border:1px solid rgba(255,176,122,.28);
+    -webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.4);
+    opacity:0; transform:translateX(-30px) scale(.96); transform-origin:0 0; pointer-events:none;
+    transition:opacity .25s, transform .38s cubic-bezier(.22,1,.36,1);
   }
-  .navpop.show{opacity:1; transform:scale(1); pointer-events:auto}
+  .navpop.show{opacity:1; transform:none; pointer-events:auto}
   .np-row{
-    display:flex; align-items:center; gap:10px; width:100%; padding:9px; border:0; border-radius:11px; background:none;
-    font:inherit; font-size:11.5px; font-weight:600; color:#FFF4E6; cursor:pointer; text-align:left;
+    display:flex; align-items:center; gap:10px; width:100%; padding:10px 9px; border:0; border-radius:12px; background:none;
+    font:inherit; font-size:12px; font-weight:600; color:#FFF4E6; cursor:pointer; text-align:left;
     opacity:0; transform:translateY(-10px) scale(.8);
   }
   .navpop.show .np-row{animation:npFly .32s cubic-bezier(.34,1.4,.5,1) forwards}
@@ -4415,7 +4417,7 @@
   .np-ic svg{width:13px; height:13px; stroke:#FFB07A; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
   .np-sep{height:1px; background:rgba(255,255,255,.10); margin:6px 4px}
   .np-lbl{margin:2px 0 5px 6px; font-size:7.5px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,244,230,.5); font-weight:800}
-  .np-spaces{display:flex; flex-wrap:wrap; gap:5px; padding:0 4px 4px}
+  .np-spaces{display:flex; flex-wrap:wrap; gap:5px; padding:0 4px 4px; margin-top:auto}
   .np-sp{display:flex; align-items:center; gap:5px; padding:6px 9px; border-radius:99px; border:1px solid rgba(255,255,255,.12);
     background:rgba(255,255,255,.05); color:#E8D9C8; font:inherit; font-size:9.5px; font-weight:600; cursor:pointer}
   .np-sp i{width:5px; height:5px; border-radius:50%}
@@ -4442,9 +4444,7 @@
     </div>
     <button class="menubtn kebabnav" id="menuBtn" type="button" aria-label="Menu">
       <i></i><i></i><i></i>
-    </button>      <p class="np-lbl">Spaces</p>
-      <div class="np-spaces" id="npSpaces"></div>
-    </div>
+    </button>
   </div>
 
 
