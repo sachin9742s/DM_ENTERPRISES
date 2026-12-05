@@ -4405,6 +4405,68 @@
   body:not(.light)[data-pg="items"] .pcard .pimg,
   body:not(.light)[data-pg="items"] .pcard .ptile{background:#241209}
 
+
+  /* ================= HOME: warm-yellow reference look (light mode) ================= */
+  body.light[data-pg="home"]{
+    background:linear-gradient(180deg,#FFC531 0%, #FFC531 190px, #F6F5F2 190px, #F6F5F2 100%) !important;
+  }
+  body.light[data-pg="home"] .top{
+    background:transparent !important; -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  body.light[data-pg="home"] .brand,
+  body.light[data-pg="home"] .brandsub{color:#1A1206 !important}
+  body.light[data-pg="home"] .menubtn{background:rgba(255,255,255,.55) !important; border-color:rgba(20,20,20,.10) !important; color:#1A1206 !important}
+
+  /* "Home ⌄" pill */
+  .homepill{
+    display:none; margin:2px auto 12px; padding:7px 14px; border-radius:99px; width:max-content;
+    background:#FFFFFF; border:1px solid rgba(20,20,20,.06); color:#1A1206; font:inherit; font-size:11px; font-weight:700;
+    align-items:center; gap:6px; box-shadow:0 6px 16px -10px rgba(20,20,20,.35); cursor:pointer;
+  }
+  .homepill svg{width:12px; height:12px; stroke:#1A1206; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+  body.light[data-pg="home"] .homepill{display:inline-flex}
+
+  /* greeting on yellow */
+  body.light[data-pg="home"] .hs-date{color:rgba(26,18,6,.62) !important}
+  body.light[data-pg="home"] .hs-hello{color:#1A1206 !important}
+  body.light[data-pg="home"] .hs-hello .gline{color:rgba(26,18,6,.66) !important}
+  body.light[data-pg="home"] .hs-meta{color:rgba(26,18,6,.66) !important}
+  body.light[data-pg="home"] .hs-meta svg{stroke:rgba(26,18,6,.66) !important}
+  body.light[data-pg="home"] .hm-time b,
+  body.light[data-pg="home"] #hsWxTxt{color:rgba(26,18,6,.75) !important}
+
+  /* category circles */
+  .circles{display:flex; gap:10px; overflow-x:auto; padding:2px 0 6px; margin:0 0 18px; scrollbar-width:none}
+  .circles::-webkit-scrollbar{display:none}
+  .circle{flex:0 0 auto; width:64px; text-align:center; background:none; border:0; padding:0; cursor:pointer; font:inherit}
+  .circle .cc{width:58px; height:58px; border-radius:50%; display:grid; place-items:center; margin:0 auto 6px;
+    background:#FFFFFF; border:1px solid rgba(20,20,20,.06); box-shadow:0 8px 18px -12px rgba(20,20,20,.35)}
+  .circle .cc svg{width:22px; height:22px; stroke:#1A1206; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+  .circle span{display:block; font-size:9px; font-weight:600; color:#3A3128; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .circle.on .cc{background:#1A1206; border-color:#1A1206}
+  .circle.on .cc svg{stroke:#FFC531}
+  .circle.on span{color:#1A1206; font-weight:800}
+  body:not(.light) .circle .cc{background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.14)}
+  body:not(.light) .circle .cc svg{stroke:#FFB07A}
+  body:not(.light) .circle span{color:#C9A48F}
+
+  /* promo card (PRIME style) */
+  .promo{position:relative; overflow:hidden; border-radius:20px; padding:14px 16px; margin:0 0 22px;
+    background:linear-gradient(135deg,#6D3BF5 0%,#8B5CF6 55%,#A78BFA 100%); color:#fff}
+  .promo .pr-badge{display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:6px;
+    background:rgba(255,255,255,.22); font-size:8px; font-weight:800; letter-spacing:.1em}
+  .promo h4{margin:8px 0 3px; font-size:14px; font-weight:800; letter-spacing:-.01em}
+  .promo p{margin:0; font-size:10px; color:rgba(255,255,255,.85)}
+  .promo .pr-orb{position:absolute; right:-18px; bottom:-22px; width:96px; height:96px; border-radius:50%;
+    background:rgba(255,255,255,.18)}
+
+  /* hero text must stay light on the photo, even in light mode */
+  body.light .h2-title{color:#FFF4E6 !important}
+  body.light .h2-title em{color:#FFC531 !important}
+  body.light .h2-eyebrow{color:rgba(255,244,230,.8) !important}
+  body.light .h2-desc{color:rgba(255,244,230,.78) !important}
+  body.light .h2-tag{color:#FFF4E6 !important; background:rgba(20,12,6,.42) !important; border-color:rgba(255,244,230,.25) !important}
+
 </style>
 </head>
 <body>
@@ -4423,6 +4485,14 @@
 
 
   <div class="catrow" id="homeCats" data-page="home"></div>
+
+  <button class="homepill" data-page="home" id="homePill" type="button">
+    <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>
+    Home
+    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+
+  <div class="circles" data-page="home" id="circlesRow"></div>
 
   <div class="hs-top" data-page="home">
     <button class="hs-loc" id="hsLocBtn" type="button">
@@ -4468,6 +4538,13 @@
       <span class="h2-from">From <b id="h2From">₹63</b> · 25g</span>
     </div>
   </section>
+
+  <div class="promo" data-page="home">
+    <span class="pr-badge">DM PRIME</span>
+    <h4>Free delivery over ₹500</h4>
+    <p>Same-day drop around Peenya, Bengaluru</p>
+    <span class="pr-orb"></span>
+  </div>
 
   <div class="cats" data-page="home">
     <div class="cats-head">
@@ -4854,7 +4931,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v267.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v270.0</footer>
 </div>
 
 <div id="login">
@@ -9691,6 +9768,34 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   });
 
   if ($("pwAll")) $("pwAll").addEventListener("click", function(){ showPage("items"); });
+})();
+
+
+/* ---------- home category circles ---------- */
+(function(){
+  var row = $("circlesRow");
+  if (!row || typeof CATS === "undefined") return;
+  var icons = {
+    all: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+    dry: '<path d="M12 3c4 2 6 5 6 9a6 6 0 0 1-12 0c0-4 2-7 6-9z"/><path d="M12 9v6"/>',
+    seeds: '<path d="M12 3v18"/><path d="M6 8h12"/><path d="M5 12h14"/>',
+    spices: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+    masala: '<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M8 7V4h8v3"/>'
+  };
+  row.innerHTML = CATS.map(function(c){
+    return '<button class="circle' + (c.id === "all" ? " on" : "") + '" type="button" data-cat="' + c.id + '">' +
+      '<span class="cc"><svg viewBox="0 0 24 24">' + (icons[c.id] || icons.all) + '</svg></span>' +
+      '<span>' + c.label + '</span></button>';
+  }).join("");
+  row.querySelectorAll(".circle").forEach(function(b){
+    b.addEventListener("click", function(){
+      row.querySelectorAll(".circle").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
+      showPage("items");
+    });
+  });
+  if ($("homePill")) $("homePill").addEventListener("click", function(){ window.scrollTo({top:0,behavior:"smooth"}); });
 })();
 
 </script>
