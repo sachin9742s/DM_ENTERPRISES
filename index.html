@@ -4457,6 +4457,18 @@
   .searchrow .q-chev svg{width:13px !important; height:13px !important}
   .searchrow .q-chev.on svg{transform:rotate(180deg)}
 
+
+  /* quantity stepper in bill rows */
+  .qstep{display:inline-flex; align-items:center; gap:0; margin:0 8px 0 0; border-radius:99px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); overflow:hidden}
+  .qstep button{width:24px; height:24px; border:0; background:none; color:#FFB07A; font-size:14px; font-weight:700;
+    cursor:pointer; padding:0; line-height:1; display:grid; place-items:center}
+  .qstep button:active{background:rgba(255,107,0,.25)}
+  .qstep .qval{min-width:18px; text-align:center; font-size:10.5px; font-weight:800; color:#FFF4E6}
+  body.light .qstep{background:#FFF7EC; border-color:#E8CFA6}
+  body.light .qstep .qval{color:#1A0B10}
+  body.light .qstep button{color:#8A1338}
+
 </style>
 </head>
 <body>
@@ -5771,11 +5783,28 @@ function renderBill(){
     var d = document.createElement("div");
     d.className = "billrow";
     d.innerHTML = '<span class="ico"></span><span class="mid"><span class="nm"></span><span class="meta"></span></span>' +
-                  '<span class="right"><span class="amt"></span><button class="del" type="button">Remove</button></span>';
+                  '<span class="right"><span class="amt"></span>' +
+                  '<span class="qstep"><button class="qminus" type="button" aria-label="Less">−</button>' +
+                  '<b class="qval"></b><button class="qplus" type="button" aria-label="More">+</button></span>' +
+                  '<button class="del" type="button">Remove</button></span>';
     d.querySelector(".ico").textContent = initial(l.name);
     d.querySelector(".nm").textContent = l.name;
     d.querySelector(".meta").textContent = l.w + " · " + num(l.qty) + " × " + money(l.rate) + (l.note ? " · " + l.note : "");
     d.querySelector(".amt").textContent = money(amt);
+    d.querySelector(".qval").textContent = l.qty;
+    d.querySelector(".qplus").addEventListener("click", function(e){
+      e.stopPropagation();
+      if (window.ssSound) window.ssSound("qty");
+      l.qty += 1;
+      save(); renderBill(); if (typeof updateBasket === "function") updateBasket();
+    });
+    d.querySelector(".qminus").addEventListener("click", function(e){
+      e.stopPropagation();
+      if (window.ssSound) window.ssSound("minus");
+      if (l.qty > 1){ l.qty -= 1; }
+      else { bill.splice(i, 1); }
+      save(); renderBill(); if (typeof updateBasket === "function") updateBasket();
+    });
     d.querySelector(".del").addEventListener("click", function(){
       bill.splice(i, 1);
       save();
@@ -9645,6 +9674,15 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       });
       pluck(261.63, 0.02, 0.55, 0.07, "sine");       /* C4 pad under */
       click(0.0, 0.05);
+    } else if (kind === "qty"){
+      /* quantity up: bright two-step wooden tick */
+      pluck(783.99, 0.00, 0.10, 0.13, "triangle");   /* G5 */
+      pluck(987.77, 0.045, 0.12, 0.10, "triangle");  /* B5 */
+    } else if (kind === "minus"){
+      /* quantity down / remove: soft downward wooden drop */
+      pluck(440.00, 0.00, 0.14, 0.12, "triangle");   /* A4 */
+      pluck(329.63, 0.055, 0.20, 0.10, "sine");      /* E4 */
+      click(0.01, 0.05);
     } else if (kind === "tap"){
       pluck(659.25, 0, 0.07, 0.07, "triangle");
     }
