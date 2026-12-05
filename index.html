@@ -5255,8 +5255,7 @@
 
   /* home page removed */
 
-  /* old home sections stay hidden — new home lives in #homeNew */
-  [data-page="home"]:not(#homeNew){display:none !important}
+
 
 
   /* ================= NEW HOME — AquaSpice-style editorial ================= */
@@ -5353,199 +5352,6 @@
     background:rgba(255,197,49,.12); color:#FFC531; display:grid; place-items:center; cursor:pointer; padding:0; font-size:13px; font-weight:700}
 
 
-  /* ================= HOME v2 — SpiceCraft style ================= */
-  .h2{background:#FBF7F1; margin:0 -16px; padding:0 16px 24px}
-  body[data-pg="home"]{background:#FBF7F1 !important}
-
-  .h2-hero{position:relative; padding:14px 0 16px}
-  .h2-eye{margin:0 0 8px; font-size:8px; letter-spacing:.26em; text-transform:uppercase; color:#8F001A; font-weight:800}
-  .h2-title{margin:0 0 9px; font-family:Georgia,"Playfair Display",serif; font-weight:700;
-    font-size:33px; line-height:1.05; letter-spacing:-.02em; color:#171310}
-  .h2-title em{font-style:italic; color:#C1121F}
-  .h2-desc{margin:0 0 14px; font-size:11px; line-height:1.6; color:#6B5B4E; max-width:280px}
-  .h2-cta{display:flex; gap:9px; align-items:center; flex-wrap:wrap}
-  .h2-btn{padding:11px 18px; border-radius:99px; border:0; cursor:pointer; font:inherit; font-size:11px; font-weight:800;
-    background:#C1121F; color:#fff; box-shadow:0 10px 22px -12px rgba(193,18,31,.85)}
-  .h2-btn.ghost{background:transparent; color:#171310; border:1.4px solid #171310; box-shadow:none}
-
-  .h2-heroimg{margin:14px 0 0; border-radius:20px; overflow:hidden; position:relative; height:180px; background:#241209}
-  .h2-heroimg img{width:100%; height:100%; object-fit:cover; display:block}
-  .h2-heroimg::after{content:""; position:absolute; inset:0;
-    background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(10,5,3,.55) 100%)}
-
-  .h2-trust{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:14px 0 0}
-  .h2-trust div{text-align:center; padding:10px 4px}
-  .h2-trust svg{width:17px; height:17px; stroke:#C1121F; fill:none; stroke-width:1.7;
-    stroke-linecap:round; stroke-linejoin:round; margin:0 auto 5px; display:block}
-  .h2-trust span{font-size:8px; font-weight:700; color:#6B5B4E; line-height:1.3; display:block}
-
-  .h2-sec{margin:24px 0 0}
-  .h2-sec-head{display:flex; align-items:flex-end; justify-content:space-between; margin:0 0 11px}
-  .h2-lbl{font-size:7.5px; letter-spacing:.24em; text-transform:uppercase; color:#C1121F; font-weight:800; display:block; margin-bottom:4px}
-  .h2-sec-head h3{margin:0; font-family:Georgia,serif; font-size:20px; font-weight:700; color:#171310; letter-spacing:-.01em}
-  .h2-link{font-size:9px; font-weight:700; color:#6B5B4E; background:none; border:0; cursor:pointer; padding:0}
-
-  /* collection tiles */
-  .h2-coll{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
-  .h2-coll::-webkit-scrollbar{display:none}
-  .h2-tile{flex:0 0 88px; width:88px; border:0; background:none; padding:0; cursor:pointer; font:inherit}
-  .h2-tile .tt{width:88px; height:76px; border-radius:14px; overflow:hidden; background:#EDE4D8; margin-bottom:6px;
-    border:1px solid rgba(23,19,16,.06)}
-  .h2-tile .tt img{width:100%; height:100%; object-fit:cover; display:block}
-  .h2-tile span{display:block; font-size:8.5px; font-weight:700; color:#3A3028; line-height:1.25; text-align:center}
-
-  /* product cards */
-  .h2-prods{display:flex; gap:9px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
-  .h2-prods::-webkit-scrollbar{display:none}
-  .h2-prod{flex:0 0 112px; width:112px; border:0; background:none; padding:0; cursor:pointer; font:inherit; text-align:left}
-  .h2-prod .pp{width:112px; height:112px; border-radius:14px; overflow:hidden; background:#F1E9DC; margin-bottom:7px;
-    border:1px solid rgba(23,19,16,.06)}
-  .h2-prod .pp img{width:100%; height:100%; object-fit:cover; display:block}
-  .h2-prod b{display:block; font-size:9.5px; font-weight:800; color:#171310; line-height:1.3; text-transform:uppercase; letter-spacing:.02em}
-  .h2-stars{display:flex; align-items:center; gap:3px; margin:3px 0 5px}
-  .h2-stars i{color:#E8A33D; font-size:8px; letter-spacing:.5px; font-style:normal}
-  .h2-stars small{font-size:7.5px; color:#8C7B6C}
-  .h2-prod .prow2{display:flex; align-items:center; justify-content:space-between}
-  .h2-prod .pr2{font-size:11.5px; font-weight:800; color:#C1121F}
-  .h2-prod .ad2{width:22px; height:22px; border-radius:50%; border:0; background:#C1121F; color:#fff;
-    display:grid; place-items:center; font-size:13px; font-weight:700; cursor:pointer; padding:0}
-
-  /* story band */
-  .h2-story{margin:26px -16px 0; padding:24px 16px; background:#1A1410; color:#F5EFE6; text-align:center}
-  .h2-story .h2-lbl{color:#E8A33D}
-  .h2-story h3{margin:0 0 9px; font-family:Georgia,serif; font-size:23px; font-weight:700; line-height:1.15; letter-spacing:-.01em}
-  .h2-story h3 em{font-style:italic; color:#E8A33D}
-  .h2-story p{margin:0 0 16px; font-size:10.5px; line-height:1.65; color:#B9A896}
-  .h2-sicons{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
-  .h2-sicons div{text-align:center}
-  .h2-sicons svg{width:17px; height:17px; stroke:#E8A33D; fill:none; stroke-width:1.7;
-    stroke-linecap:round; stroke-linejoin:round; margin:0 auto 5px; display:block}
-  .h2-sicons span{font-size:8px; font-weight:700; color:#B9A896; line-height:1.3; display:block}
-
-  /* testimonials */
-  .h2-tests{display:flex; gap:9px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
-  .h2-tests::-webkit-scrollbar{display:none}
-  .h2-test{flex:0 0 210px; padding:13px; border-radius:16px; background:#fff; border:1px solid rgba(23,19,16,.07)}
-  .h2-test .av{width:30px; height:30px; border-radius:50%; background:#C1121F; color:#fff; display:grid; place-items:center;
-    font-size:11px; font-weight:800; margin-bottom:8px}
-  .h2-test .st{color:#E8A33D; font-size:8.5px; letter-spacing:.6px; margin-bottom:5px}
-  .h2-test p{margin:0 0 8px; font-size:9.5px; line-height:1.55; color:#4A3E33; font-style:italic}
-  .h2-test b{display:block; font-size:9px; color:#171310; font-weight:800}
-  .h2-test small{display:block; font-size:8px; color:#8C7B6C}
-
-  /* offer band */
-  .h2-offer{margin:24px -16px 0; padding:20px 16px; background:#C1121F; color:#fff}
-  .h2-offer h3{margin:0 0 6px; font-family:Georgia,serif; font-size:19px; font-weight:700; line-height:1.2}
-  .h2-offer p{margin:0 0 12px; font-size:9.5px; color:rgba(255,255,255,.85); line-height:1.5}
-  .h2-offer .orow{display:flex; gap:7px}
-  .h2-offer input{flex:1; height:40px; border-radius:99px; border:0; padding:0 15px; font:inherit; font-size:10.5px; outline:none}
-  .h2-offer button{height:40px; padding:0 17px; border-radius:99px; border:0; background:#1A1410; color:#fff;
-    font:inherit; font-size:10.5px; font-weight:800; cursor:pointer}
-
-  /* new version banner */
-  .h2-new{
-    display:flex; align-items:center; gap:9px; margin:0 0 12px; padding:10px 13px; border-radius:14px;
-    background:#171310; color:#F5EFE6;
-  }
-  .h2-new .dot{width:7px; height:7px; border-radius:50%; background:#4ADE80; box-shadow:0 0 0 4px rgba(74,222,128,.18); flex-shrink:0}
-  .h2-new b{font-size:10px; font-weight:800; letter-spacing:.02em}
-  .h2-new span{font-size:8.5px; color:#B9A896; margin-left:auto}
-
-  /* home v2 contrast overrides (beat global dark rules) */
-  body[data-pg="home"] .h2-title{color:#171310 !important}
-  body[data-pg="home"] .h2-title em{color:#C1121F !important}
-  body[data-pg="home"] .h2-desc{color:#6B5B4E !important}
-  body[data-pg="home"] .h2-eye{color:#8F001A !important}
-  body[data-pg="home"] .h2-sec-head h3{color:#171310 !important}
-  body[data-pg="home"] .h2-lbl{color:#C1121F !important}
-  body[data-pg="home"] .h2-tile span{color:#3A3028 !important}
-  body[data-pg="home"] .h2-prod b{color:#171310 !important}
-  body[data-pg="home"] .h2-prod .pr2{color:#C1121F !important}
-  body[data-pg="home"] .h2-link{color:#6B5B4E !important}
-  body[data-pg="home"] .h2-btn.ghost{color:#171310 !important; border-color:#171310 !important}
-  body[data-pg="home"] .h2-story h3{color:#F5EFE6 !important}
-  body[data-pg="home"] .h2-story h3 em{color:#E8A33D !important}
-  body[data-pg="home"] .h2-story p{color:#B9A896 !important}
-  body[data-pg="home"] .h2-story .h2-lbl{color:#E8A33D !important}
-  body[data-pg="home"] .h2-test b{color:#171310 !important}
-  body[data-pg="home"] .h2-test p{color:#4A3E33 !important}
-  body[data-pg="home"] .h2-offer h3{color:#FFFFFF !important}
-  body[data-pg="home"] .h2-new b{color:#F5EFE6 !important}
-  body[data-pg="home"] .top{background:linear-gradient(180deg,#FBF7F1 70%,rgba(251,247,241,0)) !important;
-    -webkit-backdrop-filter:none; backdrop-filter:none}
-  body[data-pg="home"] .brand,
-  body[data-pg="home"] .brandsub{color:#171310 !important}
-  body[data-pg="home"] .menubtn{background:#FFFFFF !important; border-color:rgba(23,19,16,.10) !important; color:#171310 !important}
-
-
-  /* ================= Brewly green theme ================= */
-  :root{--grn:#1B4332; --grn2:#2D6A4F; --grn3:#40916C; --grn-lite:#D8F3DC;}
-
-  /* primary buttons → deep green */
-  .h2-btn, .hn-btn, .addbtn, .ordbtn, .pill:not(.ghost),
-  .qstep, #ordGo, .h2-prod .ad2, .hn-card .bc-add,
-  body:not(.light) .ed-btn, body:not(.light) .hs-cta{
-    background:linear-gradient(160deg,#2D6A4F,#1B4332) !important;
-    color:#FFFFFF !important;
-    border-color:#2D6A4F !important;
-    box-shadow:0 10px 24px -12px rgba(27,67,50,.85) !important;
-  }
-  .h2-btn.ghost{background:transparent !important; color:#1B4332 !important; border:1.4px solid #1B4332 !important; box-shadow:none !important}
-
-  /* accents → green */
-  .h2-title em, .h2-lbl, .h2-eye,
-  .h2-prod .pr2, .hn-title em, .gold{color:#2D6A4F !important}
-  body[data-pg="home"] .h2-lbl,
-  body[data-pg="home"] .h2-eye{color:#2D6A4F !important}
-  body[data-pg="home"] .h2-prod .pr2{color:#1B4332 !important}
-
-  /* nav active circle → green */
-  .lnav.lgnav button.on{background:#1B4332 !important; color:#FFFFFF !important;
-    box-shadow:0 10px 22px -10px rgba(27,67,50,.95) !important}
-  .lnav.lgnav button.on svg{stroke:#FFFFFF !important}
-  body.light .lnav.lgnav button.on{background:#1B4332 !important; color:#fff !important}
-
-  /* chips */
-  .sizechip.on, .chip.on, .chiprow .chip.on{
-    background:#1B4332 !important; border-color:#1B4332 !important; color:#FFFFFF !important;
-  }
-
-  /* prices gold→green */
-  body:not(.light) .pprice, body:not(.light) .pw-pr b, body:not(.light) .iprice-now{color:#74C69D !important}
-
-  /* story band → green */
-  .h2-story{background:#12291E !important}
-  .h2-story .h2-lbl, .h2-story h3 em, .h2-sicons svg{color:#74C69D !important; stroke:#74C69D !important}
-
-  /* offer band → green */
-  .h2-offer{background:#1B4332 !important}
-  .h2-offer button{background:#D8F3DC !important; color:#1B4332 !important}
-
-  /* special offer card */
-  .h2-offer-card{
-    position:relative; overflow:hidden; display:flex; align-items:center; gap:12px;
-    padding:16px; border-radius:20px; margin:14px 0 0; background:#1B4332; color:#fff;
-  }
-  .h2-offer-card .oc-txt{flex:1; min-width:0}
-  .h2-offer-card .oc-lbl{font-size:8px; letter-spacing:.2em; text-transform:uppercase; color:#B7E4C7; font-weight:800; display:block; margin-bottom:5px}
-  .h2-offer-card h4{margin:0 0 4px; font-size:15px; font-weight:800; line-height:1.25; color:#fff}
-  .h2-offer-card p{margin:0 0 10px; font-size:9px; color:rgba(255,255,255,.75); line-height:1.4}
-  .h2-offer-card .oc-btn{padding:8px 15px; border-radius:99px; border:0; cursor:pointer;
-    background:#D8F3DC; color:#1B4332; font:inherit; font-size:10px; font-weight:800}
-  .h2-offer-card .oc-img{width:88px; height:88px; border-radius:14px; overflow:hidden; flex-shrink:0; background:#245038}
-  .h2-offer-card .oc-img img{width:100%; height:100%; object-fit:cover; display:block}
-
-  /* category circles on home */
-  .h2-cats{display:flex; gap:10px; overflow-x:auto; padding:2px 0 4px; margin:16px 0 0; scrollbar-width:none}
-  .h2-cats::-webkit-scrollbar{display:none}
-  .h2-cat{flex:0 0 auto; width:64px; text-align:center; background:none; border:0; padding:0; cursor:pointer; font:inherit}
-  .h2-cat .ci{width:56px; height:56px; border-radius:50%; margin:0 auto 6px; display:grid; place-items:center;
-    background:#E8F3EC; border:1px solid rgba(27,67,50,.10)}
-  .h2-cat .ci svg{width:22px; height:22px; stroke:#1B4332; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
-  .h2-cat span{display:block; font-size:8.5px; font-weight:700; color:#3A3028; line-height:1.2}
-  .h2-cat.on .ci{background:#1B4332}
-  .h2-cat.on .ci svg{stroke:#B7E4C7}
-
 </style>
 </head>
 <body>
@@ -5585,91 +5391,6 @@
         <path id="webPath" d="" />
       </svg>
       <h1 class="hs-hello" id="hsHello">Good morning, Ramesh</h1>
-    </div>
-  </div>
-
-  <div class="h2" id="homeNew" data-page="home">
-    <div class="h2-new"><span class="dot"></span><b>New version installed</b><span>v348</span></div>
-
-    <div class="h2-hero">
-      <p class="h2-eye">Premium natural dry fruits</p>
-      <h1 class="h2-title">Bold flavours<br>from <em>nature</em></h1>
-      <p class="h2-desc">Handpicked, sun-dried dry fruits and spices that bring authentic taste, aroma and life to your cooking.</p>
-      <div class="h2-cta">
-        <button class="h2-btn" id="h2Shop" type="button">Shop now →</button>
-        <button class="h2-btn ghost" id="h2Coll" type="button">Explore collections</button>
-      </div>
-      <div class="h2-heroimg" id="h2HeroImg"></div>
-      <div class="h2-trust">
-        <div><svg viewBox="0 0 24 24"><path d="M12 3c4 2 6 5 6 9a6 6 0 0 1-12 0c0-4 2-7 6-9z"/><path d="M12 9v6"/></svg><span>100%<br>Natural</span></div>
-        <div><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><span>No<br>additives</span></div>
-        <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M4 12v4a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2z"/><path d="M20 12v4a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"/></svg><span>Farm<br>sourced</span></div>
-      </div>
-    </div>
-
-    <div class="h2-offer-card" id="h2Offer">
-      <div class="oc-txt">
-        <span class="oc-lbl">Special offer</span>
-        <h4>Get 10% off<br>on your first order</h4>
-        <p>Use code <b>DM10</b> when you confirm on WhatsApp</p>
-        <button class="oc-btn" id="h2OfferBtn" type="button">Shop now →</button>
-      </div>
-      <div class="oc-img" id="h2OfferImg"></div>
-    </div>
-
-    <div class="h2-cats" id="h2Cats"></div>
-
-    <div class="h2-sec">
-      <div class="h2-sec-head">
-        <div><span class="h2-lbl">Explore our range</span><h3>Shop by collection</h3></div>
-        <button class="h2-link" id="h2AllColl" type="button">View all →</button>
-      </div>
-      <div class="h2-coll" id="h2CollRow"></div>
-    </div>
-
-    <div class="h2-sec">
-      <div class="h2-sec-head">
-        <div><span class="h2-lbl">Our best sellers</span><h3>Most loved picks</h3></div>
-        <button class="h2-link" id="h2AllBest" type="button">View all →</button>
-      </div>
-      <div class="h2-prods" id="h2ProdRow"></div>
-    </div>
-
-    <div class="h2-story">
-      <span class="h2-lbl">Our story</span>
-      <h3>A passion for<br><em>authentic</em> taste</h3>
-      <p>From the growers we know by name to your kitchen in Peenya, we preserve the natural essence of every pack and deliver unmatched freshness.</p>
-      <div class="h2-sicons">
-        <div><svg viewBox="0 0 24 24"><path d="M12 3c4 2 6 5 6 9a6 6 0 0 1-12 0c0-4 2-7 6-9z"/><path d="M12 9v6"/></svg><span>Ethically<br>sourced</span></div>
-        <div><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5 6 .8-4.4 4.2 1.1 6-5.2-3-5.2 3 1.1-6L3.5 9.3l6-.8z"/></svg><span>Premium<br>quality</span></div>
-        <div><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18"/><path d="M12 8v12"/></svg><span>Sustainably<br>packed</span></div>
-      </div>
-    </div>
-
-    <div class="h2-sec">
-      <div class="h2-sec-head">
-        <div><span class="h2-lbl">What our customers say</span><h3>Trusted by home cooks</h3></div>
-      </div>
-      <div class="h2-tests">
-        <div class="h2-test"><span class="av">A</span><div class="st">★★★★★</div>
-          <p>"Incredible freshness and aroma. These dry fruits have totally elevated my cooking."</p>
-          <b>Ayesha R.</b><small>Home cook</small></div>
-        <div class="h2-test"><span class="av">I</span><div class="st">★★★★★</div>
-          <p>"The quality is outstanding. Every pack is perfectly fresh and full of flavour."</p>
-          <b>Imran K.</b><small>Regular customer</small></div>
-        <div class="h2-test"><span class="av">S</span><div class="st">★★★★★</div>
-          <p>"Fast delivery, premium packing, and the best almonds I have ever used."</p>
-          <b>Sana M.</b><small>Food blogger</small></div>
-      </div>
-    </div>
-
-    <div class="h2-offer">
-      <h3>Get new arrivals &amp;<br>exclusive offers</h3>
-      <p>Join our list for fresh stock alerts, seasonal offers and festive combos.</p>
-      <div class="orow">
-        <input id="h2Email" type="email" placeholder="Enter your email address">
-        <button id="h2Sub" type="button">Subscribe</button>
-      </div>
     </div>
   </div>
 
@@ -6135,7 +5856,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v350.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v341.0</footer>
 </div>
 
 <div id="login">
@@ -12000,7 +11721,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     bub.querySelectorAll(".hn-bub").forEach(function(b){
       b.addEventListener("click", function(){
         try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
-        showPage("items");
+        showPage("home");
       });
     });
   }
@@ -12045,105 +11766,10 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 })();
 
 
-/* ---------- home v2 ---------- */
-(function(){
-  function im(n){ return (window.IMG && IMG[n]) || ""; }
-  function card(n){ return ITEMS.filter(function(i){ return i.name === n; })[0]; }
-
-  var hero = document.getElementById("h2HeroImg");
-  if (hero){ var hc = im("W320") || im("BADAM"); if (hc) hero.innerHTML = '<img src="' + hc + '" alt="">'; }
-
-  var coll = document.getElementById("h2CollRow");
-  if (coll && typeof CATS !== "undefined"){
-    var cover = { dry:"W320", seeds:"CHIYA SEEDS", spices:"JEERA", masala:"GARAM MASALA" };
-    coll.innerHTML = CATS.filter(function(c){ return c.id !== "all"; }).map(function(c){
-      var x = im(cover[c.id] || "W320");
-      return '<button class="h2-tile" type="button" data-cat="' + c.id + '">' +
-        '<span class="tt">' + (x ? '<img src="' + x + '" alt="">' : '') + '</span><span>' + c.label + '</span></button>';
-    }).join("");
-    coll.querySelectorAll(".h2-tile").forEach(function(b){
-      b.addEventListener("click", function(){
-        try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
-        showPage("items");
-      });
-    });
-  }
-
-  var prods = document.getElementById("h2ProdRow");
-  if (prods){
-    var picks = ["W320","BADAM","SALTED PISTA","WALNUT","JEERA"].map(card).filter(Boolean);
-    prods.innerHTML = picks.map(function(it, k){
-      var x = im(it.name), i = (pack && pack[it.name]) || 0;
-      var p = it.p[i] != null ? it.p[i] : it.p[0];
-      var stars = "★★★★★";
-      var rev = (124 + k * 37) + "";
-      return '<div class="h2-prod" data-nm="' + it.name + '">' +
-        '<div class="pp">' + (x ? '<img src="' + x + '" alt="" loading="lazy">' : '') + '</div>' +
-        '<b>' + it.name + '</b>' +
-        '<div class="h2-stars"><i>' + stars + '</i><small>(' + rev + ')</small></div>' +
-        '<div class="prow2"><span class="pr2">' + money(p) + '</span>' +
-        '<button class="ad2" type="button" aria-label="Add">+</button></div></div>';
-    }).join("");
-    prods.querySelectorAll(".h2-prod").forEach(function(c){
-      var nm = c.dataset.nm;
-      c.querySelector(".ad2").addEventListener("click", function(e){
-        e.stopPropagation();
-        var it = card(nm);
-        if (it && typeof step === "function"){ step(it, 1); if (window.ssSound) window.ssSound("add"); }
-      });
-      c.addEventListener("click", function(){
-        var it = card(nm);
-        if (it && typeof openItem === "function") openItem(it);
-      });
-    });
-  }
-
-  ["h2Shop","h2Coll","h2AllColl","h2AllBest"].forEach(function(id){
-    var b = document.getElementById(id);
-    if (b) b.addEventListener("click", function(){ showPage("items"); });
-  });
-
-  var sub = document.getElementById("h2Sub");
-  if (sub) sub.addEventListener("click", function(){
-    var e = document.getElementById("h2Email");
-    if (e && e.value.trim()){ try { localStorage.setItem("ss_email", e.value.trim()); } catch(err){} e.value = ""; }
-    if (typeof toast === "function") toast("Thanks — you are on the list");
-  });
-})();
 
 
-/* ---------- offer card + category circles ---------- */
-(function(){
-  function im(n){ return (window.IMG && IMG[n]) || ""; }
-  var oi = document.getElementById("h2OfferImg");
-  if (oi){ var x = im("BADAM") || im("W320"); if (x) oi.innerHTML = '<img src="' + x + '" alt="">'; }
-  var ob = document.getElementById("h2OfferBtn");
-  if (ob) ob.addEventListener("click", function(){ showPage("items"); });
 
-  var row = document.getElementById("h2Cats");
-  if (row && typeof CATS !== "undefined"){
-    var icons = {
-      all:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
-      dry:'<path d="M12 3c4 2 6 5 6 9a6 6 0 0 1-12 0c0-4 2-7 6-9z"/><path d="M12 9v6"/>',
-      seeds:'<path d="M12 3v18"/><path d="M6 8h12"/><path d="M5 12h14"/>',
-      spices:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
-      masala:'<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M8 7V4h8v3"/>'
-    };
-    row.innerHTML = CATS.map(function(c){
-      return '<button class="h2-cat' + (c.id === "all" ? " on" : "") + '" type="button" data-cat="' + c.id + '">' +
-        '<span class="ci"><svg viewBox="0 0 24 24">' + (icons[c.id] || icons.all) + '</svg></span>' +
-        '<span>' + c.label + '</span></button>';
-    }).join("");
-    row.querySelectorAll(".h2-cat").forEach(function(b){
-      b.addEventListener("click", function(){
-        row.querySelectorAll(".h2-cat").forEach(function(y){ y.classList.remove("on"); });
-        b.classList.add("on");
-        try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
-        showPage("items");
-      });
-    });
-  }
-})();
+
 
 </script>
 
