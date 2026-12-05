@@ -4062,6 +4062,44 @@
   body.light .sc .sc-ic svg{stroke:#8A1338 !important}
   body.light .stack-lbl{color:#8A6B57 !important}
 
+  /* ================= loader styles ================= */
+  /* 1. skeleton cards */
+  .sk-card{display:flex; gap:12px; padding:10px; border-radius:16px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08)}
+  .sk-card .skb{background:linear-gradient(90deg, rgba(255,255,255,.06) 25%, rgba(255,255,255,.14) 37%, rgba(255,255,255,.06) 63%);
+    background-size:400% 100%; animation:skShimmer 1.4s ease-in-out infinite; border-radius:10px}
+  .sk-card .skb.img{width:78px; height:78px; flex-shrink:0}
+  .sk-card .skb.l1{width:120px; height:11px; margin-bottom:7px}
+  .sk-card .skb.l2{width:74px; height:9px; margin-bottom:7px}
+  .sk-card .skb.l3{width:56px; height:12px}
+  @keyframes skShimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+
+  /* 2. spinner */
+  .spin{width:16px; height:16px; border-radius:50%; border:2px solid rgba(255,255,255,.2); border-top-color:#FF8A3D; animation:spinIt .7s linear infinite; display:inline-block}
+  @keyframes spinIt{to{transform:rotate(360deg)}}
+
+  /* 3. typing dots */
+  .tdots{display:inline-flex; gap:3px; align-items:center}
+  .tdots i{width:4px; height:4px; border-radius:50%; background:#FFB07A; animation:td 1s ease-in-out infinite}
+  .tdots i:nth-child(2){animation-delay:.15s}
+  .tdots i:nth-child(3){animation-delay:.3s}
+  @keyframes td{0%,100%{opacity:.3; transform:translateY(0)}50%{opacity:1; transform:translateY(-3px)}}
+
+  /* 4. progress bar */
+  .pbar{position:fixed; left:0; top:0; height:3px; width:0%; z-index:300; background:linear-gradient(90deg,#FF8A3D,#E64A00);
+    box-shadow:0 0 12px rgba(255,107,0,.8); transition:width .35s ease, opacity .3s; opacity:0}
+  .pbar.on{opacity:1}
+
+  /* 5. AI shimmer */
+  .aishim{background:linear-gradient(90deg, rgba(255,176,122,.10) 25%, rgba(255,176,122,.28) 37%, rgba(255,176,122,.10) 63%);
+    background-size:400% 100%; animation:skShimmer 1.5s ease-in-out infinite; color:transparent !important; border-radius:8px}
+
+  /* 6. progress ring */
+  .pring{width:18px; height:18px; transform:rotate(-90deg)}
+  .pring circle{fill:none; stroke-width:2.6; stroke-linecap:round}
+  .pring .bg{stroke:rgba(255,255,255,.18)}
+  .pring .fg{stroke:#4ADE80; stroke-dasharray:44; stroke-dashoffset:44; animation:pringFill 1.2s ease forwards}
+  @keyframes pringFill{to{stroke-dashoffset:0}}
+
 </style>
 </head>
 <body>
@@ -4555,6 +4593,7 @@
   <div class="sg-bar"><i></i></div>
 </div>
 
+<div class="pbar" id="pbar"></div>
 <div id="boot">
   <div class="splash-mark">DM</div>
   <p class="splash-name">DM ENTERPRISES</p>
@@ -8761,6 +8800,61 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
   update();
+})();
+
+
+/* ---------- loader styles: skeleton · spinner · typing dots · progress · shimmer · ring ---------- */
+(function(){
+  /* progress bar helpers */
+  var bar = $("pbar");
+  function prog(v){
+    if (!bar) return;
+    if (v === 0){ bar.classList.remove("on"); bar.style.width = "0%"; return; }
+    bar.classList.add("on");
+    bar.style.width = v + "%";
+    if (v >= 100){ setTimeout(function(){ bar.classList.remove("on"); bar.style.width = "0%"; }, 420); }
+  }
+  window.ssProg = prog;
+
+  /* 1. skeleton grid on first paint of the items page */
+  var grid = $("grid");
+  if (grid){
+    var painted = false;
+    var iv = setInterval(function(){
+      if (!grid || painted) return;
+      if (!grid.children.length){
+        grid.innerHTML = Array(4).join('<div class="sk-card"><div class="skb img"></div>' +
+          '<div style="flex:1"><div class="skb l1"></div><div class="skb l2"></div><div class="skb l3"></div></div></div>');
+      } else {
+        painted = true; clearInterval(iv);
+      }
+    }, 120);
+    setTimeout(function(){ clearInterval(iv); }, 2500);
+  }
+
+  /* 2. progress bar while sending the WhatsApp order */
+  var origSplit = window.ssSendSplit;
+  if (typeof origSplit === "function"){
+    window.ssSendSplit = function(){
+      prog(15);
+      setTimeout(function(){ prog(55); }, 500);
+      setTimeout(function(){ prog(85); }, 1400);
+      var r = origSplit.apply(null, arguments);
+      setTimeout(function(){ prog(100); }, 2000);
+      return r;
+    };
+  }
+
+  /* 3. AI shimmer + typing dots in the ask box */
+  var ask = $("hsAsk"), ai = $("hsAi");
+  if (ai){
+    ai.addEventListener("click", function(){
+      var old = ai.innerHTML;
+      ai.classList.add("aishim");
+      ai.innerHTML = '<span class="tdots"><i></i><i></i><i></i></span>';
+      setTimeout(function(){ ai.classList.remove("aishim"); ai.innerHTML = old; }, 1400);
+    }, true);
+  }
 })();
 
 </script>
