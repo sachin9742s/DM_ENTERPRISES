@@ -5774,6 +5774,54 @@ function billText(){
   return lines.join("\n");
 }
 var WA_NUMBER = "917975261497";
+
+/* open the WhatsApp APP directly (no api.whatsapp.com interstitial page) */
+function waOpen(number, text){
+  var num = String(number || WA_NUMBER).replace(/\D/g, "");
+  var t = encodeURIComponent(text || "");
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var pkg = "com.whatsapp";
+  try { if (localStorage.getItem("ss_wa_biz") === "1") pkg = "com.whatsapp.w4b"; } catch(e){}
+
+  var appUrl = "whatsapp://send?phone=" + num + "&text=" + t;
+  var intentUrl = "intent://send?phone=" + num + "&text=" + t +
+                  "#Intent;scheme=whatsapp;package=" + pkg + ";end";
+
+  var left = false;
+  function onHide(){ if (document.hidden || document.visibilityState === "hidden") left = true; }
+  document.addEventListener("visibilitychange", onHide);
+  window.addEventListener("blur", onHide);
+
+  function click(url){
+    try {
+      var a = document.createElement("a");
+      a.href = url; a.rel = "noopener"; a.style.display = "none";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ a.remove(); }, 800);
+      return true;
+    } catch(e){ return false; }
+  }
+
+  /* 1) direct app scheme */
+  click(appUrl);
+
+  /* 2) Android intent with package */
+  setTimeout(function(){
+    if (left || document.hidden) return;
+    if (isAndroid) click(intentUrl);
+  }, 700);
+
+  /* 3) last resort: wa.me (only if nothing opened) */
+  setTimeout(function(){
+    if (left || document.hidden) return;
+    window.location.href = "https://wa.me/" + num + "?text=" + t;
+  }, 1700);
+
+  setTimeout(function(){
+    document.removeEventListener("visibilitychange", onHide);
+    window.removeEventListener("blur", onHide);
+  }, 5000);
+}
 var WA_NUMBERS = [
   { num: "917975261497", label: "+91 79752 61497", tag: "WhatsApp orders" },
   { num: "917411291014", label: "+91 74112 91014", tag: "Shop line 1" },
@@ -8233,7 +8281,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     var txt = "Hello DM Enterprises, I need: " + (v || "some items. Please help.");
     try {
       var a = document.createElement("a");
-      a.href = "https://wa.me/917975261497?text=" + encodeURIComponent(txt);
+      a.href = "whatsapp://send?phone=917975261497&text=" + encodeURIComponent(txt);
       a.target = "_blank"; a.rel = "noopener";
       document.body.appendChild(a); a.click(); a.remove();
     } catch(e){ toast("Could not open WhatsApp"); }
@@ -8970,7 +9018,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
         var lat = b.dataset.lat, lng = b.dataset.lng;
         var msg = "📍 *Location*\nhttps://www.google.com/maps?q=" + lat + "," + lng +
                   "\nMappls: https://maps.mappls.com/?lat=" + lat + "&lng=" + lng + "&z=17";
-        window.open("https://wa.me/" + (typeof WA_NUMBER !== "undefined" ? WA_NUMBER : "917975261497") + "?text=" + encodeURIComponent(msg), "_blank");
+        waOpen((typeof WA_NUMBER !== "undefined" ? WA_NUMBER : "917975261497"), msg);
       });
     });
   }
@@ -8995,7 +9043,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     if (typeof PROF !== "undefined" && PROF.name) lines.push("Name: " + PROF.name);
     if (typeof PROF !== "undefined" && PROF.phone) lines.push("Phone: " + PROF.phone);
     var num = (typeof WA_NUMBER !== "undefined" ? WA_NUMBER : "917975261497");
-    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+    waOpen(num, lines.join("\n"));
 
     /* second message: location only */
     var lat = (typeof PROF !== "undefined") ? PROF.lat : null;
@@ -9007,7 +9055,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
                 ((typeof PROF !== "undefined" && PROF.addr) ? PROF.addr + "\n" : "") +
                 "geo:" + lat + "," + lng + "?q=" + lat + "," + lng + "(" + encodeURIComponent(nm) + ")";
       setTimeout(function(){
-        window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(loc), "_blank");
+        waOpen(num, loc);
       }, 1800);
     }
   };
@@ -9150,7 +9198,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
           var p = it.p[i] != null ? it.p[i] : it.p[0];
           lines.push(it.name + " (" + W[i] + ") — " + money(p));
         });
-        window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+        waOpen("", lines.join("\n"));
       } else if (act === "copy"){
         var t = ITEMS.map(function(it){
           var i = (pack && pack[it.name]) || 0;
