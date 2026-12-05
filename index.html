@@ -4148,6 +4148,53 @@
   .sk-card .skb.l3{width:56px; height:12px}
   @keyframes skShimmer{0%{background-position:100% 0}100%{background-position:0 0}}
 
+
+  /* ================= RESTORED: discover nearby ================= */
+  .near{margin:0 0 26px}
+  .near-head{display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 12px}
+  .near-head h3{margin:0; font-size:16px; font-weight:800; color:#FFF4E6; letter-spacing:-.01em}
+  .near-head span{font-size:10px; color:#FFB07A; font-weight:700}
+  .near-row{display:flex; gap:10px; overflow-x:auto; padding-bottom:3px; scrollbar-width:none}
+  .near-row::-webkit-scrollbar{display:none}
+  .near-card{position:relative; flex:0 0 132px; width:132px; height:132px; border-radius:16px; overflow:hidden;
+    cursor:pointer; padding:0; border:1px solid rgba(255,244,230,.14); background:#1A0D08}
+  .near-card img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+  .near-card .nc-ov{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 38%, rgba(0,0,0,.82) 100%)}
+  .near-card .nc-fav{position:absolute; right:7px; top:7px; width:22px; height:22px; border-radius:50%;
+    display:grid; place-items:center; background:rgba(20,12,6,.45); border:1px solid rgba(255,244,230,.3); padding:0}
+  .near-card .nc-fav svg{width:11px; height:11px; stroke:#FFF4E6; fill:none; stroke-width:2}
+  .near-card .nc-lb{position:absolute; left:9px; bottom:9px; right:9px; text-align:left}
+  .near-card .nc-lb b{display:block; font-size:10.5px; color:#fff; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .near-card .nc-lb span{display:block; font-size:8.5px; color:rgba(255,255,255,.75); margin-top:1px}
+  body.light .near-head h3{color:#1A0B10 !important}
+  body.light .near-head span{color:#8A1338 !important}
+
+
+  /* ================= RESTORED: stacking cards ================= */
+  .stackwrap{margin:0 0 26px}
+  .stack-lbl{margin:0 0 10px; font-size:8.5px; letter-spacing:.22em; text-transform:uppercase; color:#C9A48F; font-weight:800}
+  .stack{position:relative; display:flex; flex-direction:column; gap:14px; padding-bottom:10px}
+  .sc{position:sticky; border-radius:20px; padding:18px 16px 17px; overflow:hidden; min-height:150px;
+    background:linear-gradient(158deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 60%, rgba(255,255,255,.02) 100%), #1A0D08;
+    border:1px solid rgba(255,176,122,.24);
+    box-shadow:0 22px 44px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.16);
+    transform-origin:50% 0; will-change:transform}
+  .sc[data-i="0"]{top:82px; z-index:1}
+  .sc[data-i="1"]{top:94px; z-index:2}
+  .sc[data-i="2"]{top:106px; z-index:3}
+  .sc .sc-n{font-family:ui-monospace,Menlo,monospace; font-size:9px; font-weight:800; letter-spacing:.16em; color:#FFB07A; opacity:.85}
+  .sc h3{margin:6px 0 6px; font-size:15.5px; font-weight:800; color:#FFF4E6; letter-spacing:-.01em}
+  .sc p{margin:0; font-size:11.5px; line-height:1.55; color:#C9A48F; max-width:250px}
+  .sc .sc-ic{position:absolute; right:14px; top:14px; width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+    background:rgba(255,107,0,.16); border:1px solid rgba(255,107,0,.3)}
+  .sc .sc-ic svg{width:18px; height:18px; stroke:#FFB07A; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  body.light .sc{background:#fff !important; border-color:rgba(62,7,23,.10) !important; box-shadow:0 18px 36px -24px rgba(62,7,23,.35) !important}
+  body.light .sc h3{color:#1A0B10 !important}
+  body.light .sc p{color:#6B4636 !important}
+  body.light .sc .sc-ic{background:#FFE9C9 !important; border-color:#E8CFA6 !important}
+  body.light .sc .sc-ic svg{stroke:#8A1338 !important}
+  body.light .stack-lbl{color:#8A6B57 !important}
+
 </style>
 </head>
 <body>
@@ -4592,7 +4639,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v259.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v261.0</footer>
 </div>
 
 <div id="login">
