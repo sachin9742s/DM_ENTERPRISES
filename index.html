@@ -9889,6 +9889,65 @@
   /* hide an empty Preferences heading (dark mode / appearance removed) */
   #settings .st-group-title:empty{display:none !important}
 
+  /* theme dots + text size → tan theme */
+  #settings .dots-row{
+    display:flex !important; gap:12px !important; padding:16px !important;
+    align-items:center !important; justify-content:flex-start !important;
+  }
+  #settings .dots-row > *{
+    width:34px !important; height:34px !important; border-radius:50% !important;
+    border:2px solid transparent !important; flex-shrink:0;
+    box-shadow:inset 0 -3px 8px rgba(0,0,0,.18) !important;
+  }
+  #settings .dots-row > *.on,
+  #settings .dots-row > *[aria-checked="true"]{
+    border-color:#3D2B1F !important;
+    box-shadow:0 0 0 3px rgba(61,43,31,.18), inset 0 -3px 8px rgba(0,0,0,.18) !important;
+  }
+  #settings .size-row{
+    display:grid !important; grid-template-columns:1fr 1fr 1fr !important;
+    gap:9px !important; padding:14px !important;
+  }
+  #settings .schip{
+    background:#FFFFFF !important;
+    border:1px solid rgba(61,43,31,.14) !important;
+    border-radius:12px !important;
+    padding:14px !important;
+    font:inherit !important; font-weight:700 !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    cursor:pointer;
+  }
+  #settings .schip.on{
+    background:#3D2B1F !important; border-color:#3D2B1F !important;
+    color:#F5EFE6 !important; -webkit-text-fill-color:#F5EFE6 !important;
+  }
+  /* settings page: keep danger zone clear of the save bar */
+  #settings .st-viewport, #settings .st-scroll{
+    padding-bottom:110px !important;
+  }
+  #settings .st-page{ padding-bottom:110px !important }
+
+  /* theme dots: tan/brown palette to match the app */
+  #settings .dots-row > *:nth-child(1){
+    background:radial-gradient(circle at 34% 28%, #D9A57C, #A67C52 60%, #8B6F47) !important;
+  }
+  #settings .dots-row > *:nth-child(2){
+    background:radial-gradient(circle at 34% 28%, #C4A882, #9C7C58 60%, #7A5C3A) !important;
+  }
+  #settings .dots-row > *:nth-child(3){
+    background:radial-gradient(circle at 34% 28%, #A88B6B, #7A5C3A 60%, #5C4126) !important;
+  }
+  #settings .dots-row > *:nth-child(4){
+    background:radial-gradient(circle at 34% 28%, #8B6F47, #5C4126 60%, #3D2B1F) !important;
+  }
+  #settings .dots-row > *:nth-child(5){
+    background:radial-gradient(circle at 34% 28%, #6B4E30, #3D2B1F 60%, #241A12) !important;
+  }
+  #settings .dots-row > *.on{
+    border-color:#3D2B1F !important;
+    box-shadow:0 0 0 3px rgba(61,43,31,.22) !important;
+  }
+
 </style>
 </head>
 <body>
@@ -10491,7 +10550,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v449.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v452.0</footer>
 </div>
 
 <div id="login">
@@ -11059,6 +11118,20 @@
           <span class="st-label">Dark mode<small>Easy on the eyes at night</small></span>
           <span class="st-val" id="stValDark">On</span>
           <label class="st-sw"><input type="checkbox" id="setDark" checked><i></i></label>
+        </div>
+      </div>
+
+      <div class="st-group-title">Theme colour</div>
+      <div class="st-group">
+        <div class="dots-row" id="themeDots"></div>
+      </div>
+
+      <div class="st-group-title">Text size</div>
+      <div class="st-group">
+        <div class="size-row">
+          <button class="schip" type="button" data-size="0.94">Aa</button>
+          <button class="schip on" type="button" data-size="1">Aa</button>
+          <button class="schip" type="button" data-size="1.08">Aa</button>
         </div>
       </div>
 
