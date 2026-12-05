@@ -4377,6 +4377,57 @@
     100%{transform:scale(calc(var(--s) * 260))}
   }
 
+
+  /* ================= rail → expand sidebar ================= */
+  .gside{
+    width:66px !important;
+    transition:transform .42s cubic-bezier(.22,1,.36,1), opacity .3s, width .38s cubic-bezier(.22,1,.36,1), padding .3s !important;
+    padding:12px 8px !important;
+    overflow:hidden;
+  }
+  .gside.expanded{width:216px !important; padding:12px 10px !important}
+
+  /* collapsed: hide text, centre icons */
+  .gside .gs-brand,
+  .gside .gs-lb,
+  .gside .gs-spaces,
+  .gside .gs-store,
+  .gside .gs-user,
+  .gside .gs-dot,
+  .gside .gs-x{display:none}
+  .gside.expanded .gs-brand,
+  .gside.expanded .gs-spaces,
+  .gside.expanded .gs-store,
+  .gside.expanded .gs-user{display:block}
+  .gside.expanded .gs-lb{display:inline}
+  .gside.expanded .gs-x{display:grid}
+  .gside.expanded .gs-dot{display:grid}
+
+  .gside .gs-head{justify-content:center; padding-bottom:10px}
+  .gside.expanded .gs-head{justify-content:flex-start}
+  .gside .gs-avatar{margin:0}
+  .gside.expanded .gs-avatar{margin:0}
+
+  .gside .gs-row{justify-content:center; padding:9px 0; gap:0}
+  .gside.expanded .gs-row{justify-content:flex-start; padding:8px 9px; gap:10px}
+  .gside .gs-ic{width:30px; height:30px; border-radius:10px}
+  .gside.expanded .gs-ic{width:24px; height:24px; border-radius:8px}
+  .gside .gs-ic svg{width:15px; height:15px}
+  .gside.expanded .gs-ic svg{width:13px; height:13px}
+
+  /* expand chevron */
+  .gs-expand{
+    width:24px; height:24px; border-radius:50%; border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.10); display:grid; place-items:center; cursor:pointer; padding:0; margin-left:auto;
+  }
+  .gs-expand svg{width:12px; height:12px; stroke:#FFF4E6; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; transition:transform .3s}
+  .gside.expanded .gs-expand svg{transform:rotate(180deg)}
+  .gside .gs-expand{margin:0 auto}
+
+  /* status dots on the rail (like the video) */
+  .gs-rail-dot{position:absolute; right:6px; top:50%; margin-top:-3px; width:5px; height:5px; border-radius:50%; background:#FF6B00; opacity:0}
+  .gside:not(.expanded) .gs-row.on .gs-rail-dot{opacity:1}
+
 </style>
 </head>
 <body>
@@ -4924,6 +4975,9 @@
   <div class="gs-head">
     <span class="gs-avatar">DM</span>
     <div class="gs-brand"><b>DM Enterprises</b><span>Dry fruits &amp; spices</span></div>
+    <button class="gs-expand" id="gsExpand" type="button" aria-label="Expand">
+      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
     <button class="gs-x" id="sideClose" type="button" aria-label="Close">✕</button>
   </div>
 
@@ -9566,6 +9620,27 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       if (ok && !wasOk){ wasOk = true; if (window.ssSound) window.ssSound("placed"); }
       if (!ok) wasOk = false;
     }, 200);
+  }
+})();
+
+
+/* ---------- sidebar: rail -> expand ---------- */
+(function(){
+  var side = $("sidebar"), ex = $("gsExpand");
+  if (!side || !ex) return;
+
+  ex.addEventListener("click", function(e){
+    e.stopPropagation();
+    side.classList.toggle("expanded");
+  });
+
+  /* opening the sidebar always starts collapsed */
+  var origOpen = window.openSide;
+  if (typeof origOpen === "function"){
+    window.openSide = function(){
+      side.classList.remove("expanded");
+      return origOpen.apply(null, arguments);
+    };
   }
 })();
 
