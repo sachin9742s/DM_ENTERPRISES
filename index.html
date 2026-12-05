@@ -5713,6 +5713,142 @@
     -webkit-text-fill-color:#5C0A1E !important; border:1px solid rgba(92,10,30,.2) !important;
   }
 
+
+  /* ================= Coffee Shop style: orange order buttons ================= */
+  :root{--or:#E8722C; --or2:#FF8A3D; --or-deep:#C2410C;}
+
+  /* items: circular orange arrow button */
+  body:not(.light) .pcard .addbtn,
+  body.light .pcard .addbtn,
+  .pcard .addbtn{
+    width:34px !important; height:34px !important; min-width:34px; padding:0 !important;
+    border-radius:50% !important;
+    background:linear-gradient(150deg,#FF9A4D,#E8722C) !important;
+    border:0 !important; color:#1A0E06 !important;
+    display:grid !important; place-items:center;
+    box-shadow:0 8px 18px -8px rgba(232,114,44,.85) !important;
+    font-size:0 !important;
+  }
+  .pcard .addbtn::before{
+    content:"" !important;
+    width:9px; height:9px; border-top:2.2px solid #1A0E06; border-right:2.2px solid #1A0E06;
+    transform:rotate(45deg); margin-left:-3px;
+  }
+  .pcard .addbtn::after{
+    content:"" !important; position:absolute; width:0; height:0;
+  }
+
+  /* cart stepper → orange */
+  body:not(.light) .pcard .qstep, body.light .pcard .qstep, .pcard .qstep{
+    background:linear-gradient(150deg,#FF9A4D,#E8722C) !important;
+    border:0 !important; color:#1A0E06 !important;
+  }
+  .pcard .qstep button{color:#1A0E06 !important}
+  .pcard .qstep .qval{color:#1A0E06 !important}
+
+  /* prices → orange */
+  body:not(.light) .pcard .pprice, body.light .pcard .pprice{color:#E8722C !important}
+  body:not(.light) .billrow .amt{color:#E8722C !important}
+
+  /* cart confirm button → orange with arrow */
+  body:not(.light) .ordbtn, body.light .ordbtn, #ordBtn, .ordbtn{
+    background:linear-gradient(150deg,#FF9A4D,#E8722C) !important;
+    color:#1A0E06 !important; border:0 !important; border-radius:99px !important;
+    box-shadow:0 14px 30px -14px rgba(232,114,44,.9) !important;
+    font-weight:800 !important;
+  }
+  #ordBtn::after{
+    content:"→"; margin-left:8px; font-size:15px; font-weight:800;
+  }
+
+  /* cart steppers in bill → orange */
+  body:not(.light) .qstep, body.light .qstep{
+    background:linear-gradient(150deg,#FF9A4D,#E8722C) !important;
+    border:0 !important;
+  }
+  body:not(.light) .qstep button, body.light .qstep button,
+  body:not(.light) .qstep .qval, body.light .qstep .qval{color:#1A0E06 !important}
+
+  /* nav centre button elevated + orange */
+  body:not(.light) .lnav.lgnav button.on,
+  body.light .lnav.lgnav button.on{
+    background:linear-gradient(150deg,#FF9A4D,#E8722C) !important;
+    color:#1A0E06 !important;
+    box-shadow:0 12px 26px -10px rgba(232,114,44,.95) !important;
+    transform:translateY(-6px) scale(1.06);
+  }
+  body:not(.light) .lnav.lgnav button.on svg,
+  body.light .lnav.lgnav button.on svg{stroke:#1A0E06 !important}
+
+  /* basket bar → orange */
+  body:not(.light) .basketbar{background:linear-gradient(150deg,#FF9A4D,#E8722C) !important}
+  body:not(.light) .basketbar b,
+  body:not(.light) .basketbar span,
+  body:not(.light) .basketbar small{color:#1A0E06 !important}
+  body:not(.light) .basketbar svg{stroke:#1A0E06 !important}
+  body:not(.light) .basketbar button{background:#1A0E06 !important; color:#FFD9B8 !important}
+
+  /* add-to-cart pill in item sheet → orange */
+  body:not(.light) #isAdd, body:not(.light) .iadd,
+  body.light #isAdd, body.light .iadd{
+    background:linear-gradient(150deg,#FF9A4D,#E8722C) !important; color:#1A0E06 !important;
+  }
+
+  /* size chips selected → orange */
+  body:not(.light) .isizes .on, body.light .isizes .on,
+  body:not(.light) .sizechip.on, body.light .sizechip.on{
+    background:linear-gradient(150deg,#FF9A4D,#E8722C) !important;
+    border-color:#E8722C !important; color:#1A0E06 !important;
+  }
+
+  /* promo card orange */
+  .h2-offer-card{background:linear-gradient(150deg,#E8722C,#C2410C) !important}
+
+  /* ---- Coffee Shop: force orange on order button + cart steppers ---- */
+  body:not(.light) .ordbtn,
+  body:not(.light) #ordBtn,
+  body.light .ordbtn,
+  body.light #ordBtn,
+  .ordbtn, #ordBtn{
+    background:linear-gradient(150deg,#FF9A4D,#E8722C) !important;
+    color:#1A0E06 !important;
+    border:0 !important;
+    box-shadow:0 14px 30px -14px rgba(232,114,44,.95) !important;
+    -webkit-text-fill-color:#1A0E06 !important;
+  }
+  body:not(.light) #ordBtn *,
+  body.light #ordBtn *{color:#1A0E06 !important; -webkit-text-fill-color:#1A0E06 !important; stroke:#1A0E06 !important}
+
+  /* bill steppers */
+  body:not(.light) .billrow .qstep,
+  body.light .billrow .qstep,
+  body:not(.light) .qstep,
+  body.light .qstep{
+    background:linear-gradient(150deg,#FF9A4D,#E8722C) !important;
+    border:0 !important;
+    box-shadow:0 6px 14px -8px rgba(232,114,44,.8) !important;
+  }
+  body:not(.light) .qstep button,
+  body.light .qstep button,
+  body:not(.light) .qstep .qval,
+  body.light .qstep .qval{color:#1A0E06 !important; -webkit-text-fill-color:#1A0E06 !important}
+
+  /* total row → soft orange tint */
+  body:not(.light) .totline, body.light .totline,
+  body:not(.light) .totals, body.light .totals{
+    background:#FFF3E8 !important; border:1px solid rgba(232,114,44,.28) !important;
+  }
+  body:not(.light) .totline span, body.light .totline span{color:#9A6B45 !important; -webkit-text-fill-color:#9A6B45 !important}
+  body:not(.light) .totline b, body.light .totline b{color:#C2410C !important; -webkit-text-fill-color:#C2410C !important}
+
+  /* ghost pills readable */
+  body:not(.light) .pill.ghost, body.light .pill.ghost{
+    background:#FFFFFF !important; border:1.4px solid rgba(232,114,44,.35) !important;
+  }
+  body:not(.light) .pill.ghost *, body.light .pill.ghost *{
+    color:#C2410C !important; -webkit-text-fill-color:#C2410C !important; stroke:#C2410C !important;
+  }
+
 </style>
 </head>
 <body>
@@ -6217,7 +6353,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v355.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v357.0</footer>
 </div>
 
 <div id="login">
