@@ -6246,8 +6246,11 @@ function moveBlob(){
 }
 function setNavActive(key){
   if (!$("nav")) return;
+  /* page keys → nav button keys */
+  var MAP = { cart: "bill", profile: "me", dashboard: "home" };
+  var navKey = MAP[key] || key;
   document.querySelectorAll("#nav button").forEach(function(b){
-    b.classList.toggle("on", b.dataset.go === key);
+    b.classList.toggle("on", b.dataset.go === navKey);
   });
   moveBlob();
 }
