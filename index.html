@@ -8921,6 +8921,156 @@
   #onboard .ob-logo-svg{width:100%; height:100%; display:block}
   #onboard .ob-bg{opacity:.16 !important; filter:blur(2px) saturate(.7)}
 
+
+  /* ================= Customer details form — Swiggy/Zomato style ================= */
+  #setup .sheet{
+    background:#F5EFE6 !important;
+    border-radius:26px 26px 0 0 !important;
+    padding:0 18px calc(20px + env(safe-area-inset-bottom)) !important;
+  }
+  #setup .eyebrow{
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    font-size:8px !important; letter-spacing:.22em !important; text-transform:uppercase;
+    font-weight:800 !important; margin:16px 0 6px !important;
+  }
+  #setup h2{
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:22px !important; font-weight:700 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    margin:0 0 6px !important; line-height:1.2;
+  }
+  #setup .note{
+    font-size:10px !important; color:#8A7561 !important;
+    -webkit-text-fill-color:#8A7561 !important; line-height:1.55; margin:0 0 18px !important;
+  }
+
+  /* labels */
+  #setup label{
+    display:block !important;
+    font-size:8px !important; letter-spacing:.18em !important; text-transform:uppercase;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    font-weight:800 !important; margin:16px 0 7px !important;
+  }
+
+  /* inputs */
+  #setup input[type=text],
+  #setup input[type=tel],
+  #setup input[type=email],
+  #setup input:not([type]){
+    width:100% !important;
+    background:#FFFFFF !important;
+    border:1px solid rgba(61,43,31,.14) !important;
+    border-radius:12px !important;
+    padding:13px 14px !important;
+    font:inherit !important; font-size:12px !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    outline:none !important;
+    margin:0 0 9px !important;
+    box-shadow:none !important;
+    transition:border-color .16s, box-shadow .16s;
+  }
+  #setup input::placeholder{
+    color:#A89684 !important; -webkit-text-fill-color:#A89684 !important;
+    font-size:11.5px !important;
+  }
+  #setup input:focus{
+    border-color:#8B6F47 !important;
+    box-shadow:0 0 0 3px rgba(139,111,71,.14) !important;
+  }
+
+  /* 3-column name row */
+  #setup .namerow{
+    display:grid !important;
+    grid-template-columns:1fr 1fr 1fr !important;
+    gap:8px !important;
+    margin:0 0 4px !important;
+  }
+  #setup .namerow input{margin:0 !important}
+
+  /* address grid */
+  #setup .addr-grid{display:block !important}
+
+  /* location type chips */
+  #setup .lt-row{
+    display:flex !important; gap:8px !important; margin:0 0 10px !important; flex-wrap:wrap;
+  }
+  #setup .lt-chip{
+    display:inline-flex !important; align-items:center !important; gap:6px;
+    background:#FFFFFF !important;
+    border:1px solid rgba(61,43,31,.16) !important;
+    border-radius:99px !important;
+    padding:9px 16px !important;
+    font:inherit !important; font-size:10.5px !important; font-weight:700 !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    cursor:pointer;
+  }
+  #setup .lt-chip svg{
+    width:13px !important; height:13px !important;
+    stroke:#8A7561 !important; fill:none !important; stroke-width:1.9 !important;
+  }
+  #setup .lt-chip.on{
+    background:#3D2B1F !important; border-color:#3D2B1F !important;
+    color:#F5EFE6 !important; -webkit-text-fill-color:#F5EFE6 !important;
+  }
+  #setup .lt-chip.on svg{stroke:#F5EFE6 !important}
+
+  /* city + pincode side by side */
+  #setup .addr-grid #fCity{
+    width:calc(58% - 5px) !important; display:inline-block !important; margin-right:8px !important;
+  }
+  #setup .addr-grid #fPin{
+    width:calc(42% - 5px) !important; display:inline-block !important;
+  }
+
+  /* map link */
+  #setup .mapcheck{
+    display:inline-block !important;
+    font-size:10px !important; font-weight:700 !important;
+    color:#8B6F47 !important; -webkit-text-fill-color:#8B6F47 !important;
+    text-decoration:underline; margin:4px 0 14px !important;
+  }
+
+  /* GPS / pin buttons */
+  #setup .geobtn{
+    width:100% !important;
+    background:#FFFFFF !important;
+    border:1px solid rgba(61,43,31,.16) !important;
+    border-radius:12px !important;
+    padding:13px !important;
+    font:inherit !important; font-size:11.5px !important; font-weight:700 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    display:flex !important; align-items:center !important; justify-content:center !important; gap:8px;
+    margin:0 0 9px !important; cursor:pointer;
+  }
+  #setup .geobtn svg{
+    width:15px !important; height:15px !important;
+    stroke:#8B6F47 !important; fill:none !important; stroke-width:1.9 !important;
+  }
+
+  /* save button */
+  #setup .pill, #setup #setupSave{
+    width:100% !important;
+    background:#3D2B1F !important;
+    color:#F5EFE6 !important; -webkit-text-fill-color:#F5EFE6 !important;
+    border:0 !important; border-radius:99px !important;
+    padding:16px !important; font-size:13px !important; font-weight:700 !important;
+    margin-top:8px !important;
+    box-shadow:0 14px 30px -18px rgba(61,43,31,.9) !important;
+  }
+
+  /* city + pincode on one row */
+  #setup .addr-grid{
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:9px !important;
+  }
+  #setup .addr-grid > .lt-row,
+  #setup .addr-grid > #fHouse,
+  #setup .addr-grid > #fArea,
+  #setup .addr-grid > #fLand{grid-column:1 / -1 !important}
+  #setup .addr-grid > #fCity{grid-column:1 !important; width:100% !important; margin:0 !important}
+  #setup .addr-grid > #fPin{grid-column:2 !important; width:100% !important; margin:0 !important}
+
 </style>
 </head>
 <body>
@@ -9534,7 +9684,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v415.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v417.0</footer>
 </div>
 
 <div id="login">
