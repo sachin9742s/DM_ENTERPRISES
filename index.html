@@ -8666,6 +8666,123 @@
     color:#F5EFE6 !important; -webkit-text-fill-color:#F5EFE6 !important;
   }
 
+
+  /* ================= Your Cart — reference match ================= */
+  .promo-bar{
+    display:none; align-items:center; gap:10px;
+    margin:16px 0 14px; padding:13px 15px;
+    background:#EFE7DA; border-radius:12px; cursor:pointer;
+  }
+  .promo-bar.show{display:flex}
+  .promo-bar .pb-ic svg{width:15px; height:15px; stroke:#8A7561; fill:none; stroke-width:1.8}
+  .promo-bar .pb-txt{flex:1; font-size:10.5px; color:#8A7561; font-weight:600}
+  .promo-bar .pb-arw{font-size:14px; color:#3E2B23; font-weight:700}
+
+  body[data-pg="cart"] .totalbox{
+    display:block !important;
+    background:transparent !important; border:0 !important;
+    padding:0 !important; margin:4px 0 0 !important;
+  }
+  body[data-pg="cart"] .tb-row{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    padding:7px 0 !important;
+  }
+  body[data-pg="cart"] .tb-row span{
+    font-size:11px !important; color:#8A7561 !important;
+    -webkit-text-fill-color:#8A7561 !important; font-weight:500 !important;
+  }
+  body[data-pg="cart"] .tb-row b{
+    font-size:11.5px !important; color:#3E2B23 !important;
+    -webkit-text-fill-color:#3E2B23 !important; font-weight:700 !important;
+  }
+  body[data-pg="cart"] .tb-grand{
+    border-top:1px solid rgba(62,43,35,.14) !important;
+    margin-top:10px !important; padding-top:14px !important;
+  }
+  body[data-pg="cart"] .tb-grand span{
+    font-size:15px !important; font-weight:800 !important;
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+  }
+  body[data-pg="cart"] .tb-grand b{
+    font-size:19px !important; font-weight:800 !important;
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+  }
+
+  /* checkout button */
+  body[data-pg="cart"] #ordBtn{
+    background:#3E2B23 !important;
+    color:#F5EFE6 !important; -webkit-text-fill-color:#F5EFE6 !important;
+    border-radius:99px !important;
+    padding:17px !important; margin-top:18px !important;
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    font-size:13px !important; font-weight:700 !important;
+    box-shadow:0 14px 30px -18px rgba(62,43,35,.9) !important;
+  }
+  body[data-pg="cart"] #ordBtn .gl-lbl{
+    color:#F5EFE6 !important; -webkit-text-fill-color:#F5EFE6 !important;
+    font-size:13px !important; font-weight:700 !important;
+  }
+
+  /* back arrow + centered title */
+  body[data-pg="cart"] #billCard h2{
+    text-align:center !important;
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:17px !important; font-weight:700 !important;
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+    margin:0 0 16px !important;
+  }
+  body[data-pg="cart"] #billCard h2 span{
+    display:none !important;
+  }
+
+  /* Add to Cart pill with price */
+  #itemBox .iadd, #itemBox #isAdd{
+    background:#3E2B23 !important; color:#F5EFE6 !important;
+    -webkit-text-fill-color:#F5EFE6 !important;
+    border-radius:99px !important; padding:16px !important;
+    width:100% !important; font-size:13px !important; font-weight:700 !important;
+  }
+
+  /* ===== cart final polish ===== */
+  body[data-pg="cart"] #billCard h2,
+  body[data-pg="cart"] .bill-h{
+    text-align:center !important;
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:17px !important; font-weight:700 !important;
+    margin:0 0 16px !important;
+  }
+  body[data-pg="cart"] #billCard h2 span{display:none !important}
+
+  /* totals box: no pink tint */
+  body[data-pg="cart"] .totalbox{
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+    padding:0 !important;
+  }
+  body[data-pg="cart"] .tb-row span{
+    letter-spacing:0 !important; text-transform:none !important;
+    font-size:11.5px !important;
+  }
+  body[data-pg="cart"] .tb-grand span{
+    letter-spacing:0 !important; text-transform:none !important;
+    font-size:15px !important;
+  }
+
+  /* remove the duplicate arrow icon in checkout */
+  body[data-pg="cart"] #ordBtn svg{display:none !important}
+
+  /* totals: pure white card, no tint */
+  body[data-pg="cart"] .totalbox{
+    background:#FFFFFF !important; border:1px solid rgba(62,43,35,.10) !important;
+    border-radius:14px !important; padding:14px 16px !important; box-shadow:none !important;
+  }
+  body[data-pg="cart"] .tb-row span,
+  body[data-pg="cart"] .tb-grand span{color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important}
+  body[data-pg="cart"] .tb-grand span{color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important}
+  body[data-pg="cart"] .tb-row b{color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important}
+
 </style>
 </head>
 <body>
@@ -9239,16 +9356,24 @@
     <div class="grid" id="grid" data-page="items"></div>
 
   <section class="card" id="billCard" data-page="cart">
-    <h2>Bill <span id="billCount">no items</span></h2>
+    <h2>Your Cart <span id="billCount">no items</span></h2>
     <div id="bill"></div>
+
+    <div class="promo-bar" id="promoBar">
+      <span class="pb-ic"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6a1 1 0 0 1 0 1.4z"/><circle cx="7.5" cy="7.5" r="1.4"/></svg></span>
+      <span class="pb-txt">Add promo code</span>
+      <span class="pb-arw">→</span>
+    </div>
+
     <div class="totalbox" id="totalBox" style="display:none">
-      <span>Total</span><b id="total">₹0</b>
+      <div class="tb-row"><span>Subtotal</span><b id="subTotal">₹0</b></div>
+      <div class="tb-row"><span>Tax (5%)</span><b id="taxAmt">₹0</b></div>
+      <div class="tb-row tb-grand"><span>Total</span><b id="total">₹0</b></div>
     </div>
     <div class="ord-status" id="ordStatus" style="display:none"></div>
 
     <button class="gl confirm-gl" id="ordBtn" type="button" style="display:none">
-      <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
-      <span class="gl-lbl">Confirm your order</span>
+      <span class="gl-lbl">Checkout</span>
     </button>
     <p class="wahint" id="wahint" style="display:none">If WhatsApp does not open, tap <b>Copy bill</b> and paste it in WhatsApp.</p>
     <button class="gl" id="trackBtn" style="display:none">
@@ -9271,7 +9396,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v405.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v408.0</footer>
 </div>
 
 <div id="login">
@@ -15651,6 +15776,26 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
     });
   });
+})();
+
+
+/* ---------- cart: subtotal + tax + promo ---------- */
+(function(){
+  function refresh(){
+    var el = document.getElementById("subTotal");
+    if (!el) return;
+    var sub = 0;
+    try { (bill || []).forEach(function(l){ sub += l.rate * l.qty; }); } catch(e){}
+    var tax = Math.round(sub * 0.05 * 100) / 100;
+    var tot = Math.round((sub + tax) * 100) / 100;
+    el.textContent = money(sub);
+    var t = document.getElementById("taxAmt"); if (t) t.textContent = money(tax);
+    var g = document.getElementById("total"); if (g) g.textContent = money(tot);
+    var pb = document.getElementById("promoBar");
+    if (pb) pb.classList.toggle("show", sub > 0);
+  }
+  setInterval(refresh, 800);
+  document.addEventListener("click", function(){ setTimeout(refresh, 200); }, true);
 })();
 
 </script>
