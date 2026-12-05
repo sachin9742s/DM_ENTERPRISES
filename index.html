@@ -5254,12 +5254,103 @@
   }
 
   /* home page removed */
-  #nav button[data-go="home"]{display:none !important}
-  .np-row[data-go="home"]{display:none !important}
 
-  /* home page sections hidden */
-  [data-page="home"]{display:none !important}
-  body[data-pg="home"]{background:#0A0806}
+  /* old home sections stay hidden — new home lives in #homeNew */
+  [data-page="home"]:not(#homeNew){display:none !important}
+
+
+  /* ================= NEW HOME — AquaSpice-style editorial ================= */
+  .hnew{padding:0 0 8px}
+  body[data-pg="home"]{
+    background:
+      radial-gradient(90% 50% at 15% 0%, rgba(255,140,40,.22) 0%, rgba(255,140,40,0) 58%),
+      radial-gradient(80% 45% at 100% 10%, rgba(143,0,26,.35) 0%, rgba(143,0,26,0) 60%),
+      linear-gradient(180deg,#160B06 0%,#1A0C07 38%,#120806 100%) !important;
+  }
+
+  /* hero */
+  .hn-hero{position:relative; padding:6px 0 22px}
+  .hn-eyebrow{margin:0 0 10px; font-size:8px; letter-spacing:.28em; text-transform:uppercase; color:#FFC531; font-weight:800}
+  .hn-title{
+    margin:0 0 10px; font-family:Georgia,"Playfair Display",serif; font-weight:400;
+    font-size:38px; line-height:1.02; letter-spacing:-.02em; color:#FFF7EC;
+  }
+  .hn-title em{font-style:italic; color:#FFC531}
+  .hn-desc{margin:0 0 16px; font-size:11.5px; line-height:1.6; color:#C7B29E; max-width:270px}
+  .hn-cta{display:flex; align-items:center; gap:12px}
+  .hn-btn{
+    display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:99px; border:0; cursor:pointer;
+    background:linear-gradient(150deg,#FF8A3D,#E64A00); color:#160800; font:inherit; font-size:11.5px; font-weight:800;
+    box-shadow:0 12px 26px -14px rgba(230,74,0,.9);
+  }
+  .hn-btn svg{width:13px; height:13px; stroke:#160800; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .hn-story{display:inline-flex; align-items:center; gap:7px; background:none; border:0; cursor:pointer;
+    font:inherit; font-size:11px; font-weight:700; color:#F0DCC6; padding:0}
+  .hn-story i{width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
+    border:1px solid rgba(255,255,255,.25)}
+  .hn-story i svg{width:9px; height:9px; fill:#F0DCC6; stroke:none}
+
+  /* hero product row */
+  .hn-jars{display:flex; gap:9px; margin:18px 0 0; align-items:flex-end}
+  .hn-jar{flex:1; border-radius:18px; overflow:hidden; border:1px solid rgba(255,197,49,.18); background:rgba(255,255,255,.04)}
+  .hn-jar img{width:100%; height:104px; object-fit:cover; display:block}
+  .hn-jar:nth-child(2) img{height:126px}
+
+  /* essence bubbles */
+  .hn-sec{margin:26px 0 0}
+  .hn-sec-head{display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 12px}
+  .hn-lbl{font-size:8px; letter-spacing:.24em; text-transform:uppercase; color:#FFC531; font-weight:800}
+  .hn-sec-head h3{margin:4px 0 0; font-family:Georgia,serif; font-size:21px; font-weight:400; color:#FFF7EC; letter-spacing:-.01em}
+  .hn-all{font-size:9.5px; color:#F0DCC6; font-weight:700; background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16); padding:5px 11px; border-radius:99px; cursor:pointer}
+
+  .hn-bubbles{display:flex; gap:10px; overflow-x:auto; padding:2px 0 6px; scrollbar-width:none}
+  .hn-bubbles::-webkit-scrollbar{display:none}
+  .hn-bub{flex:0 0 auto; width:92px; text-align:center; background:none; border:0; padding:0; cursor:pointer; font:inherit}
+  .hn-bub .bb{
+    width:88px; height:88px; border-radius:50%; overflow:hidden; margin:0 auto 7px;
+    border:1px solid rgba(255,197,49,.30); box-shadow:0 12px 26px -16px rgba(0,0,0,.9);
+    background:radial-gradient(circle at 35% 30%, rgba(255,197,49,.28), rgba(20,10,6,.9));
+    display:grid; place-items:center;
+  }
+  .hn-bub .bb img{width:100%; height:100%; object-fit:cover}
+  .hn-bub span{display:block; font-size:9.5px; font-weight:700; color:#F0DCC6; line-height:1.25}
+
+  /* story block */
+  .hn-storybox{
+    position:relative; overflow:hidden; border-radius:22px; padding:20px 18px; margin:26px 0 0;
+    background:linear-gradient(160deg,#2A1207 0%,#1C0C06 60%,#140805 100%);
+    border:1px solid rgba(255,197,49,.16);
+  }
+  .hn-storybox h3{margin:6px 0 8px; font-family:Georgia,serif; font-size:23px; font-weight:400; line-height:1.15;
+    letter-spacing:-.02em; color:#FFF7EC}
+  .hn-storybox h3 em{font-style:italic; color:#FFC531}
+  .hn-storybox p{margin:0 0 14px; font-size:10.5px; line-height:1.65; color:#C7B29E}
+  .hn-read{display:inline-flex; align-items:center; gap:7px; padding:9px 16px; border-radius:99px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); color:#F0DCC6;
+    font:inherit; font-size:10.5px; font-weight:700; cursor:pointer}
+  .hn-read svg{width:12px; height:12px; stroke:#FFC531; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+
+  /* trust strip */
+  .hn-trust{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:20px 0 0; padding:14px 10px;
+    border-radius:18px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09)}
+  .hn-trust div{text-align:center}
+  .hn-trust svg{width:17px; height:17px; stroke:#FFC531; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; margin:0 auto 5px; display:block}
+  .hn-trust span{font-size:7.5px; font-weight:700; color:#C7B29E; line-height:1.3; display:block}
+
+  /* bestsellers */
+  .hn-best{display:flex; gap:10px; overflow-x:auto; padding:2px 0 6px; scrollbar-width:none; margin:0 0 4px}
+  .hn-best::-webkit-scrollbar{display:none}
+  .hn-card{flex:0 0 118px; width:118px; text-align:left; background:none; border:0; padding:0; cursor:pointer; font:inherit}
+  .hn-card .bc-img{width:118px; height:118px; border-radius:16px; overflow:hidden; background:#241209;
+    border:1px solid rgba(255,255,255,.08); margin-bottom:8px}
+  .hn-card .bc-img img{width:100%; height:100%; object-fit:cover; display:block}
+  .hn-card b{display:block; font-size:10.5px; font-weight:800; color:#FFF7EC; line-height:1.3}
+  .hn-card small{display:block; font-size:8.5px; color:#C7B29E; margin:2px 0 6px; line-height:1.3}
+  .hn-card .bc-row{display:flex; align-items:center; justify-content:space-between}
+  .hn-card .bc-pr{font-size:11px; font-weight:800; color:#FFC531}
+  .hn-card .bc-add{width:24px; height:24px; border-radius:50%; border:1px solid rgba(255,197,49,.5);
+    background:rgba(255,197,49,.12); color:#FFC531; display:grid; place-items:center; cursor:pointer; padding:0; font-size:13px; font-weight:700}
 
 </style>
 </head>
@@ -5300,6 +5391,52 @@
         <path id="webPath" d="" />
       </svg>
       <h1 class="hs-hello" id="hsHello">Good morning, Ramesh</h1>
+    </div>
+  </div>
+
+  <div class="hnew" id="homeNew" data-page="home">
+    <div class="hn-hero">
+      <p class="hn-eyebrow">Dry fruits · Seeds · Spices</p>
+      <h1 class="hn-title">Handpicked<br>from a <em>deeper</em><br>pantry</h1>
+      <p class="hn-desc">Rare, pure and vibrant dry fruits and spices, chosen by hand at Peenya and packed the day you order.</p>
+      <div class="hn-cta">
+        <button class="hn-btn" id="hnExplore" type="button">Explore collection
+          <svg viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="hn-story" id="hnStory" type="button"><i><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></i>Our story</button>
+      </div>
+      <div class="hn-jars" id="hnJars"></div>
+    </div>
+
+    <div class="hn-sec">
+      <div class="hn-sec-head">
+        <div><span class="hn-lbl">Dive into flavours</span><h3>Explore by essence</h3></div>
+        <button class="hn-all" id="hnAll" type="button">View all →</button>
+      </div>
+      <div class="hn-bubbles" id="hnBubbles"></div>
+    </div>
+
+    <div class="hn-storybox">
+      <span class="hn-lbl">Our story</span>
+      <h3>Where the farm<br>and the <em>shop</em> meet</h3>
+      <p>A journey to the growers we know by name — harvested responsibly, sorted by hand and brought to your kitchen in Peenya.</p>
+      <button class="hn-read" id="hnRead" type="button">Read our journey
+        <svg viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div class="hn-trust">
+      <div><svg viewBox="0 0 24 24"><path d="M12 3c4 2 6 5 6 9a6 6 0 0 1-12 0c0-4 2-7 6-9z"/><path d="M12 9v6"/></svg><span>100%<br>Natural</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M4 12v4a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2z"/><path d="M20 12v4a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"/></svg><span>Sourced<br>directly</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><span>No<br>preservatives</span></div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18"/><path d="M12 8v12"/></svg><span>Packed<br>fresh</span></div>
+    </div>
+
+    <div class="hn-sec">
+      <div class="hn-sec-head">
+        <div><span class="hn-lbl">Bestsellers</span><h3>Nature's boldest blends</h3></div>
+      </div>
+      <div class="hn-best" id="hnBest"></div>
     </div>
   </div>
 
@@ -5765,7 +5902,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v342.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v345.0</footer>
 </div>
 
 <div id="login">
@@ -7107,7 +7244,7 @@ window.__closeSideGlobal = closeSide;
     box.querySelectorAll(".np-sp").forEach(function(b){
       b.addEventListener("click", function(){
         try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
-        closeSide(); showPage("items");
+        closeSide(); showPage("home");
       });
     });
   }
@@ -7134,8 +7271,8 @@ document.querySelectorAll(".srow").forEach(function(row){
     var act = row.dataset.act;
     closeSide();
     setTimeout(function(){
-      if (act === "home"){ showPage("items"); sideActive("home"); }
-      else if (act === "items"){ showPage("items"); sideActive("items"); }
+      if (act === "home"){ showPage("home"); sideActive("home"); }
+      else if (act === "items"){ showPage("home"); sideActive("items"); }
       else if (act === "cart"){ showPage("cart"); sideActive("cart"); }
       else if (act === "shop"){ showPage("shop"); sideActive("shop"); }
       else if (act === "cust"){ showPage("profile"); sideActive("cust"); }
@@ -8537,15 +8674,15 @@ function showSigning(done){
 renderChipsBar();
 renderRail();
 renderGrid(); renderBill(); paintCust();
-$("goItems").addEventListener("click", function(){ showPage("items"); });
+$("goItems").addEventListener("click", function(){ showPage("home"); });
 $("backBtn").addEventListener("click", goBack);
-if ($("goItems2")) $("goItems2").addEventListener("click", function(){ showPage("items"); });
+if ($("goItems2")) $("goItems2").addEventListener("click", function(){ showPage("home"); });
 if ($("hnewFeat")) $("hnewFeat").addEventListener("click", function(){
   var it = ITEMS.filter(function(x){ return IMG[x.name]; })[0];
   if (it) openItem(it);
 });
 setTimeout(function(){ try { buildMarquee(); paintHeroFeature(); } catch(e){} }, 60);
-showPage("items");
+showPage("home");
 watchCards();
 /* safety: if the observer never fires, reveal whatever is on screen */
 setTimeout(function(){
@@ -9256,11 +9393,11 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   setTimeout(paintStatus, 500);
 
   function go(fn){ try { fn(); } catch(e){} }
-  if ($("qaBrowse")) $("qaBrowse").addEventListener("click", function(){ showPage("items"); });
+  if ($("qaBrowse")) $("qaBrowse").addEventListener("click", function(){ showPage("home"); });
   if ($("qaCart")) $("qaCart").addEventListener("click", function(){ showPage("cart"); });
   if ($("qaDash")) $("qaDash").addEventListener("click", function(){ showPage("dashboard"); });
   if ($("qaShop")) $("qaShop").addEventListener("click", function(){ showPage("shop"); });
-  if ($("qaSee")) $("qaSee").addEventListener("click", function(){ showPage("items"); });
+  if ($("qaSee")) $("qaSee").addEventListener("click", function(){ showPage("home"); });
 
   /* order confirmed sheet — morph animation like the reference */
   function openOrd(){
@@ -9393,7 +9530,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     box.querySelectorAll(".hs-chip").forEach(function(b){
       b.addEventListener("click", function(){
         try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
-        showPage("items");
+        showPage("home");
       });
     });
   }
@@ -9421,8 +9558,8 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
   if ($("hsAvatar")) $("hsAvatar").addEventListener("click", function(){ showPage("profile"); });
   if ($("hsLocBtn")) $("hsLocBtn").addEventListener("click", function(){ if (typeof openSetup === "function") openSetup(); });
-  if ($("hsCta")) $("hsCta").addEventListener("click", function(){ showPage("items"); });
-  if ($("hsSeeAll")) $("hsSeeAll").addEventListener("click", function(){ showPage("items"); });
+  if ($("hsCta")) $("hsCta").addEventListener("click", function(){ showPage("home"); });
+  if ($("hsSeeAll")) $("hsSeeAll").addEventListener("click", function(){ showPage("home"); });
   if ($("hsNextView")) $("hsNextView").addEventListener("click", function(){ showPage("cart"); });
 
   /* ask box -> live search in items */
@@ -9430,7 +9567,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     if (e.key === "Enter"){
       var v = this.value.trim();
       if (!v) return;
-      showPage("items");
+      showPage("home");
       setTimeout(function(){
         var q = $("q");
         if (q){ q.value = v; q.dispatchEvent(new Event("input")); try { renderGrid(); } catch(err){} }
@@ -9688,12 +9825,12 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     row.querySelectorAll(".cat-card").forEach(function(b){
       b.addEventListener("click", function(){
         try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
-        showPage("items");
+        showPage("home");
       });
     });
   }
-  if ($("catsAll")) $("catsAll").addEventListener("click", function(){ try{ activeCat="all"; renderChipsBar(); renderGrid(); }catch(e){} showPage("items"); });
-  if ($("featAll")) $("featAll").addEventListener("click", function(){ showPage("items"); });
+  if ($("catsAll")) $("catsAll").addEventListener("click", function(){ try{ activeCat="all"; renderChipsBar(); renderGrid(); }catch(e){} showPage("home"); });
+  if ($("featAll")) $("featAll").addEventListener("click", function(){ showPage("home"); });
   if ($("h2Story")) $("h2Story").addEventListener("click", function(){ showPage("shop"); });
 
   /* featured products — biggest pack price + real saving vs smallest pack */
@@ -9773,7 +9910,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   chev.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); toggle(); });
   if ($("qpCart")) $("qpCart").addEventListener("click", function(){ showPage("cart"); toggle(false); });
   if ($("qpBill")) $("qpBill").addEventListener("click", function(){ showPage("cart"); toggle(false); });
-  if ($("qpFav")) $("qpFav").addEventListener("click", function(){ showPage("items"); toggle(false); });
+  if ($("qpFav")) $("qpFav").addEventListener("click", function(){ showPage("home"); toggle(false); });
 })();
 
 
@@ -9782,8 +9919,8 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   var side = $("sidebar");
   if (!side) return;
   function goAct(act){
-    if (act === "home") showPage("items");
-    else if (act === "items") showPage("items");
+    if (act === "home") showPage("home");
+    else if (act === "items") showPage("home");
     else if (act === "cart") showPage("cart");
     else if (act === "shop") showPage("shop");
     else if (act === "dash") showPage("dashboard");
@@ -9818,7 +9955,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   side.querySelectorAll(".gs-sp").forEach(function(b){
     b.addEventListener("click", function(){
       try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
-      showPage("items"); closeSide();
+      showPage("home"); closeSide();
     });
   });
   function closeSide(){
@@ -10428,7 +10565,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       });
     });
   }
-  if ($("nearAll")) $("nearAll").addEventListener("click", function(){ showPage("items"); });
+  if ($("nearAll")) $("nearAll").addEventListener("click", function(){ showPage("home"); });
 
   /* hero favourite */
   var fav = $("heroFav");
@@ -10741,7 +10878,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     });
   });
 
-  if ($("pwAll")) $("pwAll").addEventListener("click", function(){ showPage("items"); });
+  if ($("pwAll")) $("pwAll").addEventListener("click", function(){ showPage("home"); });
 })();
 
 
@@ -10761,7 +10898,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     setInterval(badge, 1500);
     fab.addEventListener("click", function(){ showPage("cart"); });
   }
-  if ($("goItems2")) $("goItems2").addEventListener("click", function(){ showPage("items"); });
+  if ($("goItems2")) $("goItems2").addEventListener("click", function(){ showPage("home"); });
 })();
 
 
@@ -11576,7 +11713,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       if (it && typeof openItem === "function") openItem(it);
     });
   });
-  if (document.getElementById("apSeeAll")) document.getElementById("apSeeAll").addEventListener("click", function(){ showPage("items"); });
+  if (document.getElementById("apSeeAll")) document.getElementById("apSeeAll").addEventListener("click", function(){ showPage("home"); });
 })();
 
 
@@ -11599,6 +11736,78 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       }
       c.style.display = has ? "" : "none";
     });
+  });
+})();
+
+
+/* ---------- new home page ---------- */
+(function(){
+  function img(name){ return (window.IMG && IMG[name]) || ""; }
+
+  /* hero jars */
+  var jars = document.getElementById("hnJars");
+  if (jars){
+    var jp = ["W320","BADAM","SALTED PISTA"].map(function(n){ return ITEMS.filter(function(i){ return i.name === n; })[0]; }).filter(Boolean);
+    jars.innerHTML = jp.map(function(it){
+      var im = img(it.name);
+      return '<div class="hn-jar">' + (im ? '<img src="' + im + '" alt="" loading="lazy">' : '') + '</div>';
+    }).join("");
+  }
+
+  /* essence bubbles */
+  var bub = document.getElementById("hnBubbles");
+  if (bub && typeof CATS !== "undefined"){
+    var cover = { dry:"W320", seeds:"CHIYA SEEDS", spices:"JEERA", masala:"GARAM MASALA" };
+    bub.innerHTML = CATS.filter(function(c){ return c.id !== "all"; }).map(function(c){
+      var im = img(cover[c.id] || "W320");
+      return '<button class="hn-bub" type="button" data-cat="' + c.id + '">' +
+        '<span class="bb">' + (im ? '<img src="' + im + '" alt="">' : '') + '</span>' +
+        '<span>' + c.label + '</span></button>';
+    }).join("");
+    bub.querySelectorAll(".hn-bub").forEach(function(b){
+      b.addEventListener("click", function(){
+        try { activeCat = b.dataset.cat; renderChipsBar(); renderGrid(); } catch(e){}
+        showPage("items");
+      });
+    });
+  }
+
+  /* bestsellers */
+  var best = document.getElementById("hnBest");
+  if (best){
+    var picks = ["W320","BADAM","SALTED PISTA","WALNUT"].map(function(n){ return ITEMS.filter(function(i){ return i.name === n; })[0]; }).filter(Boolean);
+    best.innerHTML = picks.map(function(it){
+      var im = img(it.name);
+      var i = (pack && pack[it.name]) || 0;
+      var p = it.p[i] != null ? it.p[i] : it.p[0];
+      return '<div class="hn-card" data-nm="' + it.name + '">' +
+        '<div class="bc-img">' + (im ? '<img src="' + im + '" alt="" loading="lazy">' : '') + '</div>' +
+        '<b>' + it.name + '</b><small>' + (W[i] || "") + ' pack</small>' +
+        '<div class="bc-row"><span class="bc-pr">' + money(p) + '</span>' +
+        '<button class="bc-add" type="button" aria-label="Add">+</button></div></div>';
+    }).join("");
+    best.querySelectorAll(".hn-card").forEach(function(c){
+      var nm = c.dataset.nm;
+      c.querySelector(".bc-add").addEventListener("click", function(e){
+        e.stopPropagation();
+        var it = ITEMS.filter(function(x){ return x.name === nm; })[0];
+        if (it && typeof step === "function"){ step(it, 1); if (window.ssSound) window.ssSound("add"); }
+      });
+      c.addEventListener("click", function(){
+        var it = ITEMS.filter(function(x){ return x.name === nm; })[0];
+        if (it && typeof openItem === "function") openItem(it);
+      });
+    });
+  }
+
+  ["hnExplore","hnAll"].forEach(function(id){
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", function(){ showPage("items"); });
+  });
+  var rd = document.getElementById("hnRead") || document.getElementById("hnStory");
+  if (rd) rd.addEventListener("click", function(){
+    var s = document.querySelector(".hn-storybox");
+    if (s) s.scrollIntoView({ behavior:"smooth", block:"center" });
   });
 })();
 
