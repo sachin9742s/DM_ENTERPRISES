@@ -6059,6 +6059,106 @@
   }
   body[data-pg="cart"] #ordBtn *{color:#241610 !important; -webkit-text-fill-color:#241610 !important}
 
+
+  /* ================= HOME — Roast Room design ================= */
+  body[data-pg="home"]{
+    background:#F7F1E8 !important;
+  }
+  .rr{padding:0 0 0}
+  .rr-eyebrow{display:block; font-size:8px; letter-spacing:.24em; text-transform:uppercase;
+    color:#8A5A3B; font-weight:800; text-align:center; margin:0 0 4px}
+
+  /* hero */
+  .rr-hero{position:relative; margin:0 -16px; border-radius:0 0 60% 60% / 0 0 32px 32px; overflow:hidden; height:210px; background:#3A1A22}
+  .rr-hero img{width:100%; height:100%; object-fit:cover; display:block; opacity:.92}
+  .rr-hero::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(100deg, rgba(58,26,34,.86) 0%, rgba(58,26,34,.55) 42%, rgba(58,26,34,.10) 72%)}
+  .rr-hero-txt{position:absolute; left:16px; bottom:26px; right:16px; z-index:2}
+  .rr-hero-txt h1{
+    margin:0 0 12px; font-family:Georgia,"Playfair Display",serif; font-weight:800;
+    font-size:27px; line-height:1.05; letter-spacing:.02em; text-transform:uppercase; color:#F7F1E8;
+  }
+  .rr-hero-txt h1 em{font-style:normal; display:block; font-size:33px; color:#F7F1E8}
+  .rr-btn{
+    display:inline-flex; align-items:center; gap:7px; padding:10px 18px; border-radius:99px; border:0; cursor:pointer;
+    background:#4A1F2E; color:#F7F1E8; font:inherit; font-size:10.5px; font-weight:700;
+    box-shadow:0 10px 22px -12px rgba(74,31,46,.9);
+  }
+  .rr-btn svg{width:12px; height:12px; stroke:#F7F1E8; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+
+  /* section headings */
+  .rr-head{text-align:center; margin:26px 0 14px}
+  .rr-head h2{
+    margin:0; font-family:Georgia,"Playfair Display",serif; font-size:19px; font-weight:800;
+    letter-spacing:.06em; text-transform:uppercase; color:#3A1A22;
+  }
+  .rr-head i{display:block; width:34px; height:2px; background:#B4432E; margin:7px auto 0; border-radius:2px}
+  .rr-head p{margin:7px 0 0; font-size:9.5px; color:#8A6B57}
+
+  /* popular cards (name over photo) */
+  .rr-pop{display:flex; gap:9px; overflow-x:auto; padding:0 0 4px; scrollbar-width:none}
+  .rr-pop::-webkit-scrollbar{display:none}
+  .rr-pcard{position:relative; flex:0 0 150px; width:150px; height:132px; border-radius:16px; overflow:hidden;
+    border:0; padding:0; cursor:pointer; background:#2A1418}
+  .rr-pcard img{width:100%; height:100%; object-fit:cover; display:block}
+  .rr-pcard::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(20,8,12,.85) 100%)}
+  .rr-pcard b{position:absolute; left:10px; right:10px; bottom:34px; z-index:2; text-align:left;
+    font-size:11px; font-weight:800; color:#fff; line-height:1.2}
+  .rr-pcard .rp-btn{position:absolute; left:10px; bottom:9px; z-index:2;
+    padding:4px 11px; border-radius:99px; background:#B4432E; color:#fff; font-size:8px; font-weight:800}
+
+  /* signature cards (4) */
+  .rr-sig{display:flex; gap:8px; overflow-x:auto; padding:0 0 4px; scrollbar-width:none}
+  .rr-sig::-webkit-scrollbar{display:none}
+  .rr-scard{flex:0 0 106px; width:106px; text-align:left; background:none; border:0; padding:0; cursor:pointer; font:inherit}
+  .rr-scard .si{width:106px; height:106px; border-radius:14px; overflow:hidden; background:#EDE3D6;
+    border:1px solid rgba(58,26,34,.08); margin-bottom:7px}
+  .rr-scard .si img{width:100%; height:100%; object-fit:cover; display:block}
+  .rr-scard b{display:block; font-size:9.5px; font-weight:800; color:#3A1A22; line-height:1.3}
+  .rr-scard .srow{display:flex; align-items:center; justify-content:space-between; margin-top:5px}
+  .rr-scard .spr{font-size:10.5px; font-weight:800; color:#B4432E}
+  .rr-scard .sord{padding:3px 9px; border-radius:99px; border:0; background:#B4432E; color:#fff;
+    font-size:7.5px; font-weight:800; cursor:pointer; letter-spacing:.04em}
+
+  /* journal cards */
+  .rr-jrn{display:flex; gap:8px; overflow-x:auto; padding:0 0 4px; scrollbar-width:none}
+  .rr-jrn::-webkit-scrollbar{display:none}
+  .rr-jcard{flex:0 0 148px; width:148px; text-align:left; background:none; border:0; padding:0; cursor:pointer; font:inherit}
+  .rr-jcard .ji{width:148px; height:92px; border-radius:14px; overflow:hidden; background:#EDE3D6;
+    border:1px solid rgba(58,26,34,.08); margin-bottom:7px}
+  .rr-jcard .ji img{width:100%; height:100%; object-fit:cover; display:block}
+  .rr-jcard .jrow{display:flex; align-items:center; justify-content:space-between; gap:6px}
+  .rr-jcard b{font-size:9.5px; font-weight:800; color:#3A1A22; line-height:1.25}
+  .rr-jcard .jread{padding:3px 8px; border-radius:99px; border:0; background:#B4432E; color:#fff;
+    font-size:7px; font-weight:800; cursor:pointer; flex-shrink:0}
+
+  /* footer band */
+  .rr-foot{margin:26px -16px 0; padding:26px 16px 30px; background:#3A1A22; text-align:center}
+  .rr-foot .fl{width:30px; height:30px; border-radius:50%; border:1px solid rgba(247,241,232,.5);
+    display:grid; place-items:center; margin:0 auto 10px}
+  .rr-foot .fl svg{width:15px; height:15px; stroke:#F7F1E8; fill:none; stroke-width:1.6}
+  .rr-foot h4{margin:0 0 12px; font-family:Georgia,serif; font-size:13px; font-weight:700;
+    letter-spacing:.24em; text-transform:uppercase; color:#F7F1E8}
+  .rr-foot .fnav{display:flex; justify-content:center; gap:14px; flex-wrap:wrap}
+  .rr-foot .fnav button{background:none; border:0; color:rgba(247,241,232,.75); font:inherit;
+    font-size:9px; font-weight:600; cursor:pointer; padding:0}
+
+  /* ---- Roast Room: light hero title ---- */
+  #homeRR .rr-hero-txt h1,
+  #homeRR .rr-hero-txt h1 em{
+    color:#F7F1E8 !important; -webkit-text-fill-color:#F7F1E8 !important;
+    background:none !important;
+  }
+  #homeRR .rr-head h2{color:#3A1A22 !important; -webkit-text-fill-color:#3A1A22 !important; background:none !important}
+  #homeRR .rr-head p{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+  #homeRR .rr-scard b{color:#3A1A22 !important; -webkit-text-fill-color:#3A1A22 !important}
+  #homeRR .rr-jcard b{color:#3A1A22 !important; -webkit-text-fill-color:#3A1A22 !important}
+  #homeRR .rr-pcard b{color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important}
+  #homeRR .rr-foot h4{color:#F7F1E8 !important; -webkit-text-fill-color:#F7F1E8 !important}
+  #homeRR .rr-foot .fnav button{color:rgba(247,241,232,.78) !important; -webkit-text-fill-color:rgba(247,241,232,.78) !important}
+  body[data-pg="home"] .hs-greet, body[data-pg="home"] .hs-top{display:none !important}
+
 </style>
 </head>
 <body>
@@ -6098,6 +6198,45 @@
         <path id="webPath" d="" />
       </svg>
       <h1 class="hs-hello" id="hsHello">Good morning, Ramesh</h1>
+    </div>
+  </div>
+
+  <div class="rr" id="homeRR" data-page="home">
+    <div class="rr-hero">
+      <div id="rrHeroImg"></div>
+      <div class="rr-hero-txt">
+        <h1>Handpicked<em>DRY FRUITS</em></h1>
+        <button class="rr-btn" id="rrExplore" type="button">Explore items
+          <svg viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="rr-head">
+      <h2>Popular picks</h2><i></i>
+      <p>Dry fruits worth slowing down for</p>
+    </div>
+    <div class="rr-pop" id="rrPop"></div>
+
+    <div class="rr-head">
+      <h2>Signature sips</h2><i></i>
+    </div>
+    <div class="rr-sig" id="rrSig"></div>
+
+    <div class="rr-head">
+      <h2>From the shop</h2><i></i>
+    </div>
+    <div class="rr-jrn" id="rrJrn"></div>
+
+    <div class="rr-foot">
+      <span class="fl"><svg viewBox="0 0 24 24"><path d="M12 3c4 2 6 5 6 9a6 6 0 0 1-12 0c0-4 2-7 6-9z"/><path d="M12 9v6"/></svg></span>
+      <h4>Fresh. Pure. Repeat.</h4>
+      <div class="fnav">
+        <button type="button" data-go="items">Items</button>
+        <button type="button" data-go="cart">Cart</button>
+        <button type="button" data-go="shop">Shop</button>
+        <button type="button" data-go="profile">Account</button>
+      </div>
     </div>
   </div>
 
@@ -6599,7 +6738,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v360.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v363.0</footer>
 </div>
 
 <div id="login">
@@ -12556,6 +12695,83 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   ["espShop","espCta"].forEach(function(id){
     var b = document.getElementById(id);
     if (b) b.addEventListener("click", function(){ showPage("items"); });
+  });
+})();
+
+
+/* ---------- Roast Room home ---------- */
+(function(){
+  function im(n){ return (window.IMG && IMG[n]) || ""; }
+  function it(n){ return ITEMS.filter(function(i){ return i.name === n; })[0]; }
+
+  var hero = document.getElementById("rrHeroImg");
+  if (hero){ var hx = im("BADAM") || im("W320"); if (hx) hero.innerHTML = '<img src="' + hx + '" alt="">'; }
+
+  var pop = document.getElementById("rrPop");
+  if (pop){
+    var p1 = ["W320","SALTED PISTA","WALNUT"].map(it).filter(Boolean);
+    pop.innerHTML = p1.map(function(x){
+      var p = im(x.name);
+      return '<button class="rr-pcard" type="button" data-nm="' + x.name + '">' +
+        (p ? '<img src="' + p + '" alt="">' : '') +
+        '<b>' + x.name + '</b><span class="rp-btn">Discover</span></button>';
+    }).join("");
+    pop.querySelectorAll(".rr-pcard").forEach(function(c){
+      c.addEventListener("click", function(){
+        var x = it(c.dataset.nm);
+        if (x && typeof openItem === "function") openItem(x);
+      });
+    });
+  }
+
+  var sig = document.getElementById("rrSig");
+  if (sig){
+    var p2 = ["BADAM","W240","GRAPES","JEERA"].map(it).filter(Boolean);
+    sig.innerHTML = p2.map(function(x){
+      var p = im(x.name), i = (pack && pack[x.name]) || 0;
+      var pr = x.p[i] != null ? x.p[i] : x.p[0];
+      return '<div class="rr-scard" data-nm="' + x.name + '">' +
+        '<div class="si">' + (p ? '<img src="' + p + '" alt="" loading="lazy">' : '') + '</div>' +
+        '<b>' + x.name + '</b>' +
+        '<div class="srow"><span class="spr">' + money(pr) + '</span>' +
+        '<button class="sord" type="button">ORDER</button></div></div>';
+    }).join("");
+    sig.querySelectorAll(".rr-scard").forEach(function(c){
+      var nm = c.dataset.nm;
+      c.querySelector(".sord").addEventListener("click", function(e){
+        e.stopPropagation();
+        var x = it(nm);
+        if (x && typeof step === "function"){ step(x, 1); if (window.ssSound) window.ssSound("add"); }
+      });
+      c.addEventListener("click", function(){
+        var x = it(nm);
+        if (x && typeof openItem === "function") openItem(x);
+      });
+    });
+  }
+
+  var jrn = document.getElementById("rrJrn");
+  if (jrn){
+    var p3 = ["WALNUT","CHIYA SEEDS","GARAM MASALA"].map(it).filter(Boolean);
+    var jt = ["How we pick every pack","Why seeds belong in your day","The spice that lifts any dish"];
+    jrn.innerHTML = p3.map(function(x, k){
+      var p = im(x.name);
+      return '<button class="rr-jcard" type="button" data-nm="' + x.name + '">' +
+        '<div class="ji">' + (p ? '<img src="' + p + '" alt="" loading="lazy">' : '') + '</div>' +
+        '<div class="jrow"><b>' + jt[k] + '</b><span class="jread">READ</span></div></button>';
+    }).join("");
+    jrn.querySelectorAll(".rr-jcard").forEach(function(c){
+      c.addEventListener("click", function(){
+        var x = it(c.dataset.nm);
+        if (x && typeof openItem === "function") openItem(x);
+      });
+    });
+  }
+
+  var ex = document.getElementById("rrExplore");
+  if (ex) ex.addEventListener("click", function(){ showPage("items"); });
+  document.querySelectorAll(".rr-foot .fnav button").forEach(function(b){
+    b.addEventListener("click", function(){ showPage(b.dataset.go); });
   });
 })();
 
