@@ -4639,6 +4639,29 @@
   .navwrap .navai{pointer-events:auto !important; cursor:pointer}
   body.menu-open .navwrap{opacity:.85}
 
+  /* AI sheet + overlays must sit above the tab bar */
+  #aiBox{z-index:200 !important}
+  #aiBox .aisheet{z-index:201}
+  .overlay{z-index:180}
+  .overlay#stBox .stsheet.ok{z-index:400 !important}
+
+  /* voice listening state */
+  .aisheet .ai-mic.listening{background:#2E2238 !important}
+  .aisheet .ai-mic.listening svg{stroke:#fff !important}
+  .ai-wave{display:none; align-items:center; justify-content:center; gap:3px; height:30px; margin:0 0 10px}
+  .ai-wave.on{display:flex}
+  .ai-wave i{width:3px; border-radius:2px; background:linear-gradient(180deg,#A9C8FF,#C6A8FF);
+    animation:wv 900ms ease-in-out infinite}
+  .ai-wave i:nth-child(1){height:8px; animation-delay:0ms}
+  .ai-wave i:nth-child(2){height:16px; animation-delay:90ms}
+  .ai-wave i:nth-child(3){height:24px; animation-delay:180ms}
+  .ai-wave i:nth-child(4){height:14px; animation-delay:270ms}
+  .ai-wave i:nth-child(5){height:22px; animation-delay:360ms}
+  .ai-wave i:nth-child(6){height:10px; animation-delay:450ms}
+  @keyframes wv{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+  .ai-listening-lbl{display:none; text-align:center; font-size:11px; color:#6E6280; margin:0 0 8px}
+  .ai-listening-lbl.on{display:block}
+
 </style>
 </head>
 <body>
@@ -5086,7 +5109,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v290.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v292.0</footer>
 </div>
 
 <div id="login">
@@ -5460,6 +5483,8 @@
 
     <div class="ai-log" id="aiLog"></div>
 
+    <p class="ai-listening-lbl" id="aiListening">Listening…</p>
+    <div class="ai-wave" id="aiWave"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="ai-row">
       <button class="ai-plus" type="button" aria-label="More">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
@@ -10152,7 +10177,53 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   document.querySelectorAll("#aiGrid .ai-card").forEach(function(b){
     b.addEventListener("click", function(){ send(b.dataset.q); });
   });
-  if ($("aiMic")) $("aiMic").addEventListener("click", function(){ send("What are the shop timings?"); });
+  /* ---------- voice input ---------- */
+  (function(){
+    var mic = $("aiMic"), wave = $("aiWave"), lbl = $("aiListening");
+    if (!mic) return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var rec = null, listening = false;
+
+    function setListening(on){
+      listening = on;
+      mic.classList.toggle("listening", on);
+      if (wave) wave.classList.toggle("on", on);
+      if (lbl) lbl.classList.toggle("on", on);
+    }
+
+    if (!SR){
+      mic.addEventListener("click", function(){
+        if (typeof toast === "function") toast("Voice search not supported here");
+      });
+      return;
+    }
+
+    mic.addEventListener("click", function(){
+      if (listening){ try { rec && rec.stop(); } catch(e){} setListening(false); return; }
+      rec = new SR();
+      rec.lang = "en-IN";
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+
+      rec.onstart = function(){ setListening(true); };
+      rec.onresult = function(e){
+        var txt = "";
+        for (var i = e.resultIndex; i < e.results.length; i++) txt += e.results[i][0].transcript;
+        if (input) input.value = txt.trim();
+        if (e.results[e.results.length - 1].isFinal){
+          var q = txt.trim();
+          setListening(false);
+          if (q) send(q);
+        }
+      };
+      rec.onerror = function(e){
+        setListening(false);
+        if (typeof toast === "function") toast(e.error === "not-allowed" ? "Microphone permission needed" : "Could not hear — try again");
+      };
+      rec.onend = function(){ setListening(false); };
+      try { rec.start(); } catch(e){ setListening(false); }
+    });
+  })();
 })();
 
 
