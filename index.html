@@ -5239,7 +5239,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v323.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v326.0</footer>
 </div>
 
 <div id="login">
@@ -10227,53 +10227,122 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   }
 
   function answer(q){
-    var s = q.toLowerCase().trim();
+    var s = q.toLowerCase().trim().replace(/[?!.]+$/g, "");
 
     /* greetings */
-    if (/^(hi|hello|hey|namaskara|namaste)/.test(s))
-      return "Namaskara! Dry fruits, seeds, spices or masale beku? Hesaru heli, rate heluttene.";
+    if (/^(hi|hello|hey|namaskara|namaste|good (morning|afternoon|evening))\b/.test(s))
+      return "Hello! I am the DM Enterprises assistant. Ask me about any item price, delivery, timings or how to order.";
+
+    /* thanks */
+    if (/thank|thanks|dhanyavada/.test(s))
+      return "You're welcome! Anything else you would like to know?";
+
+    /* who are you */
+    if (/who are you|your name|what can you do|help me/.test(s))
+      return "I am the DM Enterprises assistant. I can tell you item prices, pack sizes, delivery, shop timings, address and how to place an order on WhatsApp.";
 
     /* price */
-    if (/price|rate|eshtu|how much|cost/.test(s)){
-      var it = findItem(s.replace(/price|rate|eshtu|how much|cost|of|the|\?/g, " ").trim());
+    if (/price|rate|cost|how much|eshtu|rupee|₹/.test(s)){
+      var cleaned = s.replace(/price|rate|cost|how much|eshtu|rupee|of|the|for|please|tell|me|what|is|\?/g, " ").trim();
+      var it = findItem(cleaned) || findItem(s);
       if (it){
         var lines = it.p.map(function(v, i){ return v == null ? null : W[i] + " — " + money2(v); }).filter(Boolean);
-        return it.name + " rate:\n" + lines.join("\n");
+        return it.name + " is available in " + lines.length + " pack sizes: " + lines.join(", ") + ".";
       }
-      return "Yava item rate beku? Hesaru heli (udaharanegೆ: badam, jeera, pista).";
+      var any = findAnyItem(s);
+      if (any){
+        var l2 = any.p.map(function(v,i){ return v==null?null:W[i]+" — "+money2(v); }).filter(Boolean);
+        return any.name + ": " + l2.join(", ") + ".";
+      }
+      return "Which item would you like the price for? For example: badam, cashew, pista, jeera or walnut.";
     }
 
-    /* category listing */
+    /* cheapest / expensive */
+    if (/cheap|lowest|kammi|budget/.test(s)){
+      var low = null;
+      ITEMS.forEach(function(it){ it.p.forEach(function(v, i){ if (v != null && (low === null || v < low.v)) low = {v:v, n:it.name, w:W[i]}; }); });
+      return low ? ("The most affordable item is " + low.n + " — " + low.w + " for " + money2(low.v) + ".") : "I could not find the price list.";
+    }
+    if (/expensive|premium|best|highest/.test(s)){
+      var hi = null;
+      ITEMS.forEach(function(it){ it.p.forEach(function(v, i){ if (v != null && (hi === null || v > hi.v)) hi = {v:v, n:it.name, w:W[i]}; }); });
+      return hi ? ("Our premium pick is " + hi.n + " — " + hi.w + " for " + money2(hi.v) + ".") : "I could not find the price list.";
+    }
+
+    /* categories */
     if (/seed/.test(s)) return listCat("seeds");
     if (/spice/.test(s)) return listCat("spices");
     if (/masala/.test(s)) return listCat("masala");
-    if (/dry ?fruit|badam|almond|cashew|pista|walnut/.test(s)){
-      var it2 = findItem(s.replace(/dry ?fruit|badam|almond|cashew|pista|walnut|\?/g, " ").trim());
-      if (it2) return it2.name + " — " + W[pack[it2.name] || 0] + " · " + money2(it2.p[pack[it2.name] || 0]);
-      return listCat("dry");
+    /* a named item always wins over a category */
+    var named = findAnyItem(s);
+    if (named){
+      var i2 = pack[named.name] || 0;
+      return named.name + " is available — " + W[i2] + " for " + money2(named.p[i2]) + ".";
+    }
+    if (/dry ?fruit|nuts?|almond|badam|cashew|pista|walnut|kishmish|raisin/.test(s)) return listCat("dry");
+
+    /* delivery */
+    if (/deliver|shipping|same.?day|how long|when will/.test(s))
+      return "We deliver same day around Peenya, Bengaluru, for orders placed before 6 PM. Delivery is free on orders above 500 rupees.";
+    if (/free deliver|delivery charge|shipping fee/.test(s))
+      return "Delivery is free for orders above 500 rupees. Below that a small charge applies, confirmed on WhatsApp.";
+
+    /* timings */
+    if (/time|timing|open|close|hours|when.*open/.test(s))
+      return "We are open from 10 AM to 8 PM, Monday to Saturday. We are closed on Sunday.";
+
+    /* address */
+    if (/address|location|where|shop|store|elli|direction|map/.test(s))
+      return "Our shop is at No. 88, Behind Homag India Pvt Ltd, Tumkur Main Road, Peenya, Bengaluru 560022.";
+
+    /* contact */
+    if (/phone|call|number|contact|whatsapp/.test(s))
+      return "You can call us on 74112 91014 or 96201 76999. WhatsApp us on 79752 61497.";
+
+    /* payment */
+    if (/pay|payment|cash|upi|gpay|card/.test(s))
+      return "Payment is settled with the shop directly — cash or UPI. The app sends your order on WhatsApp, no online payment is taken here.";
+
+    /* ordering */
+    if (/order|how to|buy|purchase|book/.test(s))
+      return "To order: open the Items page, tap ADD on what you need, then open Cart and tap Confirm your order. Your list opens in WhatsApp and the shop confirms it.";
+
+    /* recommendation */
+    if (/recommend|suggest|combo|gift|best for/.test(s))
+      return "A popular gift combo is Almonds 500g, Cashews 500g and Pistachios 250g. For daily use, almonds and walnuts are our best sellers.";
+
+    /* stock */
+    if (/stock|available|have/.test(s)){
+      var a2 = findAnyItem(s);
+      if (a2) return "Yes, " + a2.name + " is available. Pack sizes start from " + W[0] + " at " + money2(a2.p[0]) + ".";
+      return "Most items are in stock daily. Tell me the item name and I will check the price for you.";
     }
 
-    /* shop info */
-    if (/time|timing|open|close|hours/.test(s))
-      return "Shop timings: 10:00 AM – 8:00 PM, Monday to Saturday.";
-    if (/address|location|where|elli/.test(s))
-      return "No. 88, Behind Homag India Pvt Ltd, Tumkur Main Road, Peenya, Bengaluru 560022.";
-    if (/phone|call|number|contact/.test(s))
-      return "Call +91 74112 91014 or +91 96201 76999. WhatsApp: +91 79752 61497.";
-    if (/deliver|shipping|same.?day/.test(s))
-      return "Same-day delivery around Peenya, Bengaluru — order before 6 PM.";
-    if (/order|how to|buy/.test(s))
-      return "Items page nalli item tap maadi → ADD → Cart → Confirm your order → WhatsApp ge kalsi.";
-
-    /* cheapest / best */
-    if (/cheap|lowest|kammi/.test(s)){
-      var low = null;
-      ITEMS.forEach(function(it){ it.p.forEach(function(v){ if (v != null && (low === null || v < low.v)) low = {v:v, n:it.name, w:W[it.p.indexOf(v)]}; }); });
-      return low ? ("Cheapest item: " + low.n + " (" + low.w + ") — " + money2(low.v)) : "Rate list sigalilla.";
+    /* fallback: try any item mentioned */
+    var f = findAnyItem(s);
+    if (f){
+      var i3 = pack[f.name] || 0;
+      return f.name + " — " + W[i3] + " for " + money2(f.p[i3]) + ".";
     }
 
-    /* fallback */
-    return "Idu nanage gotilla. Iteme hesaru heli (badam, jeera, pista…) illa 'timings', 'address', 'how to order' anta kelidiri.";
+    return "I can help with item prices, pack sizes, delivery, timings, address and ordering. Try asking: what is the price of badam?";
+  }
+
+  function findAnyItem(s){
+    var best = null, bestLen = 0;
+    ITEMS.forEach(function(it){
+      var n = it.name.toLowerCase();
+      if (n.length > bestLen && s.indexOf(n) !== -1){ best = it; bestLen = n.length; }
+    });
+    if (best) return best;
+    /* partial word match */
+    var words = s.split(/\s+/).filter(function(w){ return w.length > 3; });
+    for (var w = 0; w < words.length; w++){
+      for (var i = 0; i < ITEMS.length; i++){
+        if (ITEMS[i].name.toLowerCase().indexOf(words[w]) !== -1) return ITEMS[i];
+      }
+    }
+    return null;
   }
 
   function listCat(cat){
@@ -10304,9 +10373,12 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   window.ssOpenAI = function(){
     box.classList.add("show");
     document.body.style.overflow = "hidden";
-    var isOwner = document.body.classList.contains("mode-owner");
     var nm = "Customer";
-    if (isOwner && typeof PROF !== "undefined" && PROF.name) nm = PROF.name.split(" ")[0];
+    try {
+      if (typeof PROF !== "undefined" && PROF && PROF.name && String(PROF.name).trim()) {
+        nm = String(PROF.name).trim().split(" ")[0];
+      }
+    } catch(e){}
     var hh = $("aiHello");
     if (hh) hh.innerHTML = 'Hello, <b>' + nm + '</b>';
     if (log && !log.children.length) log.style.display = "none";
@@ -10803,15 +10875,31 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     if (!voiceOn || !("speechSynthesis" in window)) return;
     try {
       window.speechSynthesis.cancel();
-      var clean = String(text).replace(/[*_#]/g, "").replace(/\n+/g, ". ").slice(0, 320);
+      var clean = String(text)
+        .replace(/[*_#`]/g, "")
+        .replace(/[•·]/g, ", ")
+        .replace(/₹/g, " rupees ")
+        .replace(/\s*\n\s*/g, ". ")
+        .replace(/\.{2,}/g, ".")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 300);
+      if (!clean) return;
       var u = new SpeechSynthesisUtterance(clean);
       u.lang = "en-IN";
-      u.rate = 0.98;
-      u.pitch = 1.0;
+      u.rate = 0.94;
+      u.pitch = 1.02;
+      u.volume = 1;
       var vs = window.speechSynthesis.getVoices() || [];
-      for (var i = 0; i < vs.length; i++){
-        if (/en-IN|en_IN|India/i.test(vs[i].lang + " " + vs[i].name)) { u.voice = vs[i]; break; }
+      var pick = null;
+      /* prefer a natural Indian English voice */
+      var pref = [/en-IN/i, /en_IN/i, /India/i, /Google UK English Female/i, /Google US English/i, /en-GB/i, /en-US/i];
+      for (var p = 0; p < pref.length && !pick; p++){
+        for (var i = 0; i < vs.length; i++){
+          if (pref[p].test(vs[i].lang + " " + vs[i].name)) { pick = vs[i]; break; }
+        }
       }
+      if (pick) u.voice = pick;
       window.speechSynthesis.speak(u);
     } catch(e){}
   }
