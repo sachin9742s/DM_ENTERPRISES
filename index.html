@@ -7082,6 +7082,139 @@
     background:rgba(255,255,255,.08); color:#FFF4E6; font:inherit; font-size:15px; cursor:pointer;
   }
 
+
+  /* ================= SOLE product sheet ================= */
+  #itemBox .aisheet, #itemBox .isheet{
+    background:#F3E7D6 !important;
+    border-radius:26px 26px 0 0 !important;
+  }
+  #itemBox .igrab{background:rgba(106,13,42,.18) !important}
+
+  /* header: back + title + bell */
+  #itemBox .isheet-x{
+    position:absolute !important; left:14px !important; right:auto !important; top:14px !important;
+    width:34px !important; height:34px !important; border-radius:50% !important;
+    background:#FFFFFF !important; border:0 !important; color:#2B0A14 !important;
+    font-size:0 !important; display:grid !important; place-items:center !important;
+    box-shadow:0 6px 14px -8px rgba(43,10,20,.5) !important; z-index:5;
+  }
+  #itemBox .isheet-x::before{
+    content:""; width:8px; height:8px; border-left:2px solid #2B0A14; border-bottom:2px solid #2B0A14;
+    transform:rotate(45deg); margin-left:3px;
+  }
+
+  /* photo area on cream */
+  #itemBox .iphotowrap{
+    background:#F3E7D6 !important; border-radius:22px !important; overflow:hidden;
+    margin:56px 0 0 !important; height:220px;
+  }
+  #itemBox .iphotowrap .iphoto{
+    width:100% !important; height:100% !important; object-fit:contain !important;
+    background:#F3E7D6 !important; border-radius:0 !important;
+  }
+  #itemBox .ifloat{
+    background:#FFFFFF !important; box-shadow:0 6px 14px -8px rgba(43,10,20,.45) !important;
+  }
+  #itemBox .ifloat svg{stroke:#2B0A14 !important}
+  #itemBox .ifl-back{display:none !important}
+  #itemBox .icount{
+    background:rgba(43,10,20,.55) !important; font-size:9px !important;
+  }
+
+  /* title + size row */
+  #itemBox #isName{
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:26px !important; font-weight:700 !important; color:#2B0A14 !important;
+    -webkit-text-fill-color:#2B0A14 !important; letter-spacing:-.02em !important;
+    margin:16px 0 2px !important; line-height:1.1;
+  }
+  #itemBox .imeta{
+    font-size:10.5px !important; color:#7A5A4A !important;
+    -webkit-text-fill-color:#7A5A4A !important; margin:0 0 14px !important;
+  }
+  #itemBox .iserves{display:none !important}
+
+  /* tabs */
+  #itemBox .idesc, #itemBox .idet{position:relative}
+  #itemBox .idesc{
+    font-size:11px !important; line-height:1.7 !important; color:#5A4A40 !important;
+    -webkit-text-fill-color:#5A4A40 !important; margin:0 0 8px !important;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  #itemBox .iread{
+    background:none !important; border:0 !important; padding:0 !important;
+    color:#6A0D2A !important; -webkit-text-fill-color:#6A0D2A !important;
+    font-size:10px !important; font-weight:800; text-decoration:underline;
+  }
+
+  /* pack chips → SOLE pills */
+  #itemBox .isizes{display:flex !important; flex-wrap:wrap; gap:7px !important; margin:0 0 16px !important}
+  #itemBox .isizes > *{
+    border-radius:99px !important; padding:8px 15px !important;
+    background:#FFFFFF !important; border:1px solid rgba(43,10,20,.12) !important;
+    color:#5A4A40 !important; -webkit-text-fill-color:#5A4A40 !important;
+    font-size:10.5px !important; font-weight:700 !important;
+  }
+  #itemBox .isizes > .on,
+  #itemBox .isizes > [aria-checked="true"]{
+    background:#6A0D2A !important; border-color:#6A0D2A !important;
+    color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important;
+  }
+
+  /* section titles */
+  #itemBox .isec-title, #itemBox .isec-title2{
+    font-size:8px !important; letter-spacing:.2em !important; text-transform:uppercase !important;
+    color:#6A0D2A !important; -webkit-text-fill-color:#6A0D2A !important;
+    font-weight:800 !important; margin:0 0 8px !important;
+  }
+  #itemBox .isec-hint{color:#7A5A4A !important; font-size:9px !important}
+
+  /* price bar at the bottom */
+  #itemBox .ipricerow{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    gap:12px !important; margin:18px 0 0 !important;
+    padding:14px 16px !important; border-radius:99px !important;
+    background:#2B0A14 !important;
+  }
+  #itemBox .iprice-now{
+    color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important;
+    font-size:19px !important; font-weight:800 !important;
+  }
+  #itemBox .iprice-per{
+    color:#B79C82 !important; -webkit-text-fill-color:#B79C82 !important;
+    font-size:9px !important; margin-left:6px;
+  }
+  #itemBox .iqty{
+    display:flex !important; align-items:center !important; gap:10px !important;
+    margin:0 0 0 auto !important; background:none !important; border:0 !important; padding:0 !important;
+  }
+  #itemBox .iqbtn{
+    width:26px !important; height:26px !important; border-radius:50% !important;
+    background:rgba(255,244,230,.16) !important; border:0 !important;
+    color:#FFF4E6 !important; font-size:14px !important; line-height:1;
+  }
+  #itemBox #isQty{color:#FFF4E6 !important; font-size:13px !important; font-weight:800}
+
+  /* add to cart pill */
+  #itemBox .iadd, #itemBox #isAdd{
+    background:#FFFFFF !important; color:#2B0A14 !important;
+    -webkit-text-fill-color:#2B0A14 !important;
+    border:0 !important; border-radius:99px !important;
+    padding:13px 26px !important; font-size:12px !important; font-weight:800 !important;
+    box-shadow:0 10px 24px -14px rgba(43,10,20,.7) !important;
+  }
+
+  /* note field */
+  #itemBox .inote{
+    background:#FFFFFF !important; border:1px solid rgba(43,10,20,.12) !important;
+    color:#2B0A14 !important; -webkit-text-fill-color:#2B0A14 !important;
+    border-radius:14px !important; font-size:11px !important;
+  }
+  #itemBox .irows div, #itemBox .irows span{
+    color:#5A4A40 !important; -webkit-text-fill-color:#5A4A40 !important; font-size:10.5px !important;
+  }
+  #itemBox .irows b{color:#2B0A14 !important; -webkit-text-fill-color:#2B0A14 !important}
+
 </style>
 </head>
 <body>
@@ -7675,7 +7808,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v381.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v382.0</footer>
 </div>
 
 <div id="login">
