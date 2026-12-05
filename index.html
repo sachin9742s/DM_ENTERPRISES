@@ -9071,6 +9071,58 @@
   #setup .addr-grid > #fCity{grid-column:1 !important; width:100% !important; margin:0 !important}
   #setup .addr-grid > #fPin{grid-column:2 !important; width:100% !important; margin:0 !important}
 
+  /* pin map must sit above the customer-details sheet */
+  #pinBox{z-index:450 !important}
+  #setup{z-index:300 !important}
+  #pinBox .sheet, #pinBox .pinsheet{
+    background:#F5EFE6 !important;
+    border-radius:26px 26px 0 0 !important;
+  }
+
+  /* pin sheet → tan theme */
+  #pinBox .pinsheet, #pinBox .sheet{background:#F5EFE6 !important}
+  #pinBox h2, #pinBox .ps-title{
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:19px !important; font-weight:700 !important;
+  }
+  #pinBox .ps-close{background:#FFFFFF !important; color:#3D2B1F !important}
+  #pinBox .ps-close svg{stroke:#3D2B1F !important}
+  #pinBox .loc-gps{
+    background:#FFFFFF !important; border:1px solid rgba(139,111,71,.28) !important;
+  }
+  #pinBox .loc-gps .lg-ic{background:#F3EDE2 !important}
+  #pinBox .loc-gps .lg-ic svg{stroke:#8B6F47 !important}
+  #pinBox .loc-gps b{color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important}
+  #pinBox .loc-gps small{color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important}
+  #pinBox .loc-gps .lg-arw{stroke:#8B6F47 !important}
+  #pinBox #pinAddr{color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important; font-weight:700 !important}
+  #pinBox #pinCoords{color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important}
+  #pinBox .lt-chip{
+    background:#FFFFFF !important; border:1px solid rgba(61,43,31,.16) !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+  }
+  #pinBox .lt-chip.on{
+    background:#3D2B1F !important; border-color:#3D2B1F !important;
+    color:#F5EFE6 !important; -webkit-text-fill-color:#F5EFE6 !important;
+  }
+  #pinBox .lt-chip.on svg{stroke:#F5EFE6 !important}
+  #pinBox .lt-chip svg{stroke:#8A7561 !important}
+  #pinBox input{
+    background:#FFFFFF !important; border:1px solid rgba(61,43,31,.16) !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    border-radius:12px !important;
+  }
+  #pinBox input::placeholder{color:#A89684 !important}
+  #pinBox .pin-save{
+    background:#3D2B1F !important; color:#F5EFE6 !important;
+    -webkit-text-fill-color:#F5EFE6 !important;
+    border-radius:99px !important; font-weight:700 !important;
+  }
+  #pinBox .pin-fallback{background:#EFE7DA !important; color:#8A7561 !important}
+  #pinBox .pin-fallback *{color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important}
+  #pinBox .pin-fallback svg{stroke:#8B6F47 !important}
+
 </style>
 </head>
 <body>
@@ -9684,7 +9736,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v417.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v420.0</footer>
 </div>
 
 <div id="login">
@@ -16205,6 +16257,119 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
   window.addEventListener("load", function(){ setTimeout(show, 220); });
   setTimeout(show, 400);
+})();
+
+
+/* ---------- FIX: wire every button in the customer-details form ---------- */
+(function(){
+  function on(id, fn){
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (el.__wired) return;
+    el.__wired = true;
+    el.addEventListener("click", function(e){
+      e.preventDefault(); e.stopPropagation();
+      try { fn(e); } catch(err){ console.warn("btn", id, err); }
+    }, true);
+  }
+
+  /* Set pin on map */
+  on("pinBtn", function(){
+    if (typeof window.ssOpenPin === "function"){ window.ssOpenPin(); return; }
+    var lb = document.getElementById("locBox");
+    if (lb){ lb.classList.add("show"); document.body.style.overflow = "hidden"; return; }
+    if (typeof toast === "function") toast("Map needs internet");
+  });
+
+  /* Refresh my location (GPS) */
+  on("geo", function(){
+    if (!navigator.geolocation){
+      if (typeof toast === "function") toast("GPS not available on this device");
+      return;
+    }
+    var btn = document.getElementById("geo");
+    var old = btn ? btn.textContent : "";
+    if (btn) btn.textContent = "Locating…";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat = pos.coords.latitude, lng = pos.coords.longitude;
+      try {
+        if (typeof PROF !== "undefined"){ PROF.lat = lat; PROF.lng = lng; }
+        localStorage.setItem("ss_profile", JSON.stringify(PROF));
+      } catch(e){}
+      /* reverse geocode */
+      fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng + "&zoom=18&addressdetails=1",
+            { headers: { "Accept": "application/json" } })
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          var a = (j && j.address) || {};
+          var set = function(id, v){ var el = document.getElementById(id); if (el && v && !el.value) el.value = v; };
+          set("fHouse", a.house_number);
+          set("fArea", a.road || a.neighbourhood || a.suburb);
+          set("fLand", a.landmark);
+          set("fCity", a.city || a.town || a.village || a.county);
+          set("fPin", a.postcode);
+          var mc = document.getElementById("fMapCheck");
+          if (mc){
+            mc.href = "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lng;
+            mc.style.display = "inline-block";
+          }
+          if (typeof toast === "function") toast("Location filled from GPS");
+        })
+        .catch(function(){
+          var mc = document.getElementById("fMapCheck");
+          if (mc){
+            mc.href = "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lng;
+            mc.style.display = "inline-block";
+          }
+          if (typeof toast === "function") toast("GPS set — add area manually");
+        })
+        .then(function(){ if (btn) btn.textContent = old; });
+    }, function(){
+      if (btn) btn.textContent = old;
+      if (typeof toast === "function") toast("Allow location permission");
+    }, { enableHighAccuracy: true, timeout: 12000 });
+  });
+
+  /* Open this location in Google Maps */
+  on("fMapCheck", function(e){
+    var el = document.getElementById("fMapCheck");
+    if (el && el.href && el.href.indexOf("http") === 0){
+      window.open(el.href, "_blank");
+    } else {
+      var lat = (typeof PROF !== "undefined" && PROF.lat) || 13.0285;
+      var lng = (typeof PROF !== "undefined" && PROF.lng) || 77.5212;
+      window.open("https://www.google.com/maps/search/?api=1&query=" + lat + "," + lng, "_blank");
+    }
+  });
+
+  /* Home / Work / Other chips */
+  document.querySelectorAll("#setup .lt-chip").forEach(function(ch){
+    if (ch.__wired) return;
+    ch.__wired = true;
+    ch.addEventListener("click", function(e){
+      e.preventDefault(); e.stopPropagation();
+      document.querySelectorAll("#setup .lt-chip").forEach(function(x){ x.classList.remove("on"); });
+      ch.classList.add("on");
+      try { if (typeof PROF !== "undefined") PROF.addrType = ch.dataset.lt; } catch(err){}
+    }, true);
+  });
+
+  /* Save / close buttons in the form */
+  ["setupSave","saveSetup","fSave","setupDone"].forEach(function(id){
+    on(id, function(){
+      try { if (typeof saveSetup === "function"){ saveSetup(); return; } } catch(e){}
+      var s = document.getElementById("setup");
+      if (s) s.classList.remove("show");
+      document.body.style.overflow = "";
+    });
+  });
+  ["setupClose","fClose","closeSetup"].forEach(function(id){
+    on(id, function(){
+      var s = document.getElementById("setup");
+      if (s) s.classList.remove("show");
+      document.body.style.overflow = "";
+    });
+  });
 })();
 
 </script>
