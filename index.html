@@ -9373,6 +9373,112 @@
   .basketbar .bk-s{font-size:9px !important}
   .basketbar .bk-amt{font-size:14px !important}
 
+
+  /* ============================================================
+     SWIGGY-STYLE FIXED CART BAR — pinned above the bottom nav
+     ============================================================ */
+  body[data-pg="items"] .basketbar,
+  .basketbar{
+    position:fixed !important;
+    left:12px !important; right:12px !important;
+    bottom:96px !important;
+    width:auto !important;
+    z-index:120 !important;
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding:13px 16px !important;
+    background:linear-gradient(135deg,#7A5C3A 0%,#6B4E30 55%,#5C4126 100%) !important;
+    border-radius:16px !important;
+    border:1px solid rgba(201,162,39,.30) !important;
+    box-shadow:0 18px 38px -16px rgba(61,43,31,.95),
+               inset 0 1px 0 rgba(255,249,240,.12) !important;
+    overflow:hidden !important;
+    animation:bkUp .4s cubic-bezier(.22,1,.36,1) both;
+  }
+  body[data-pg="items"] .basketbar::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:1.5px;
+    background:linear-gradient(90deg,transparent,#C9A227 25%,#E6C766 50%,#C9A227 75%,transparent);
+  }
+  body[data-pg="items"] .basketbar .bk-ic{
+    flex:0 0 auto !important;
+    width:38px !important; height:38px !important; border-radius:11px !important;
+    background:rgba(255,249,240,.13) !important;
+    border:1px solid rgba(255,249,240,.15) !important;
+    display:grid !important; place-items:center !important;
+    position:relative !important;
+  }
+  body[data-pg="items"] .basketbar .bk-ic svg{
+    width:17px !important; height:17px !important;
+    stroke:#FFF9F0 !important; fill:none !important; stroke-width:1.9 !important;
+  }
+  body[data-pg="items"] .basketbar .bk-ic::after{
+    content:attr(data-count);
+    position:absolute; top:-5px; right:-5px;
+    min-width:16px; height:16px; padding:0 4px; border-radius:8px;
+    background:#C9A227; color:#3D2B1F;
+    font-size:9px; font-weight:800; line-height:16px; text-align:center;
+    border:1.5px solid #6B4E30;
+  }
+  body[data-pg="items"] .basketbar .bk-mid{
+    flex:1 1 auto !important; min-width:0 !important;
+    display:flex !important; flex-direction:column !important; gap:1px;
+  }
+  body[data-pg="items"] .basketbar .bk-t{
+    font-size:11.5px !important; font-weight:800 !important;
+    color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.25;
+  }
+  body[data-pg="items"] .basketbar .bk-s{
+    font-size:8.5px !important; font-weight:600 !important;
+    color:#E6C766 !important; -webkit-text-fill-color:#E6C766 !important;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  body[data-pg="items"] .basketbar .bk-amt{
+    flex:0 0 auto !important;
+    font-size:14px !important; font-weight:800 !important;
+    color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important;
+    font-variant-numeric:tabular-nums;
+  }
+  body[data-pg="items"] .basketbar .bk-btn{
+    flex:0 0 auto !important;
+    display:inline-flex !important; align-items:center !important; gap:5px;
+    background:#FFF9F0 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    border:0 !important; border-radius:99px !important;
+    padding:10px 15px !important;
+    font:inherit !important; font-size:10.5px !important; font-weight:800 !important;
+    white-space:nowrap !important; cursor:pointer;
+  }
+  body[data-pg="items"] .basketbar .bk-btn::after{
+    content:"›"; font-size:14px; font-weight:700; line-height:1;
+    color:#3D2B1F; -webkit-text-fill-color:#3D2B1F;
+  }
+  body[data-pg="items"] .basketbar .bk-btn:active{transform:scale(.96)}
+
+  /* keep page content clear of the fixed bar */
+  body[data-pg="items"] .shell{padding-bottom:190px !important}
+
+  /* basket bar: fixed + 2-row grid (no overlap) */
+  body[data-pg="items"] .basketbar{
+    display:grid !important;
+    grid-template-columns:40px 1fr auto !important;
+    grid-template-areas:"ic mid amt" "btn btn btn" !important;
+    align-items:center !important;
+    gap:9px 10px !important;
+    padding:12px 14px !important;
+  }
+  body[data-pg="items"] .basketbar .bk-ic{grid-area:ic !important; align-self:center !important}
+  body[data-pg="items"] .basketbar .bk-mid{grid-area:mid !important; overflow:hidden !important}
+  body[data-pg="items"] .basketbar .bk-amt{grid-area:amt !important; align-self:center !important; text-align:right !important}
+  body[data-pg="items"] .basketbar .bk-btn{
+    grid-area:btn !important;
+    width:100% !important;
+    justify-content:center !important;
+    padding:10px !important;
+    font-size:11.5px !important;
+  }
+
 </style>
 </head>
 <body>
@@ -9986,7 +10092,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v427.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v429.0</footer>
 </div>
 
 <div id="login">
