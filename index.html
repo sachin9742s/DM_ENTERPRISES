@@ -6942,6 +6942,42 @@
   body[data-pg="cart"] .shell{padding-bottom:150px !important}
   body[data-pg="items"] .shell{padding-bottom:160px !important}
 
+
+  /* ===== items: clear ADD control, 3 ways to add ===== */
+  body[data-pg="items"] .pcard .addbtn{
+    width:auto !important; height:34px !important; min-width:74px !important;
+    padding:0 12px 0 13px !important; border-radius:99px !important; border:0 !important;
+    background:linear-gradient(150deg,#8A1236,#6A0D2A) !important;
+    display:inline-flex !important; align-items:center !important; gap:6px;
+    font-size:0 !important;
+    box-shadow:0 8px 18px -8px rgba(106,13,42,.9) !important;
+  }
+  body[data-pg="items"] .pcard .addbtn::before{
+    content:"ADD" !important; font-size:10px !important; font-weight:800; letter-spacing:.08em;
+    color:#FFF4E6 !important; width:auto !important; height:auto !important;
+    border:0 !important; transform:none !important; margin:0 !important;
+  }
+  body[data-pg="items"] .pcard .addbtn::after{
+    content:"" !important; width:7px; height:7px; flex-shrink:0;
+    border-top:2px solid #FFF4E6; border-right:2px solid #FFF4E6;
+    transform:rotate(45deg); margin-left:-1px;
+  }
+  body[data-pg="items"] .pcard .qstep{
+    height:34px !important; min-height:34px !important; min-width:96px !important;
+  }
+  body[data-pg="items"] .pcard .qstep button{width:26px !important; height:32px !important; font-size:15px !important}
+  body[data-pg="items"] .pcard .qstep .qval{font-size:12px !important; min-width:20px !important}
+
+  /* card affordance */
+  body[data-pg="items"] .pcard{cursor:pointer; transition:transform .16s ease, box-shadow .16s ease}
+  body[data-pg="items"] .pcard:active{transform:scale(.985); box-shadow:0 4px 14px -12px rgba(106,13,42,.6) !important}
+
+  /* per-unit label tidy */
+  body[data-pg="items"] .pcard .punit{
+    display:inline !important; font-size:9px !important; color:#8B6B5A !important;
+    -webkit-text-fill-color:#8B6B5A !important; margin-left:6px;
+  }
+
 </style>
 </head>
 <body>
@@ -7535,7 +7571,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v374.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v375.0</footer>
 </div>
 
 <div id="login">
@@ -13665,6 +13701,35 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   document.addEventListener("visibilitychange", function(){
     if (document.visibilityState === "visible"){ render(); clock(); weather(); }
   });
+})();
+
+
+/* ---------- long-press a card to quick-add ---------- */
+(function(){
+  var grid = document.getElementById("grid");
+  if (!grid) return;
+  var timer = null, moved = false;
+
+  grid.addEventListener("touchstart", function(e){
+    var card = e.target.closest(".pcard");
+    if (!card || e.target.closest(".addbtn") || e.target.closest(".qstep")) return;
+    moved = false;
+    timer = setTimeout(function(){
+      if (moved) return;
+      var nm = card.querySelector(".pname") ? card.querySelector(".pname").textContent.trim() : "";
+      var it = (typeof ITEMS !== "undefined") ? ITEMS.filter(function(x){ return x.name === nm; })[0] : null;
+      if (it && typeof step === "function"){
+        step(it, 1);
+        if (window.ssSound) window.ssSound("add");
+        if (navigator.vibrate) navigator.vibrate(18);
+        if (typeof toast === "function") toast(nm + " added");
+      }
+    }, 520);
+  }, { passive: true });
+
+  grid.addEventListener("touchmove", function(){ moved = true; clearTimeout(timer); }, { passive: true });
+  grid.addEventListener("touchend", function(){ clearTimeout(timer); }, { passive: true });
+  grid.addEventListener("touchcancel", function(){ clearTimeout(timer); }, { passive: true });
 })();
 
 </script>
