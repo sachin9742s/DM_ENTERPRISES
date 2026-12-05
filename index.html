@@ -9612,6 +9612,48 @@
     color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
   }
 
+  /* initials visible when no photo */
+  .pf-av:not(.has-photo){
+    font-size:19px !important;
+    text-indent:0 !important;
+    color:#FFF9F0 !important;
+    -webkit-text-fill-color:#FFF9F0 !important;
+    background-image:none;
+  }
+  .pf-av.has-photo{
+    font-size:0 !important;
+    text-indent:-9999px !important;
+  }
+
+  /* profile rows use .pf-row > .k / .v (not .pf-k/.pf-v) */
+  body[data-pg="profile"] #pfRows .pf-row,
+  body[data-pg="profile"] .pf-row{
+    display:flex !important; align-items:flex-start !important; gap:11px !important;
+    padding:12px 0 !important;
+    border-bottom:1px solid rgba(61,43,31,.08) !important;
+  }
+  body[data-pg="profile"] .pf-row:last-child{border-bottom:0 !important}
+  body[data-pg="profile"] .pf-row > svg{
+    width:15px !important; height:15px !important; flex-shrink:0; margin-top:2px;
+    stroke:#8B6F47 !important; fill:none !important; stroke-width:1.8 !important;
+  }
+  body[data-pg="profile"] .pf-row > div{flex:1; min-width:0}
+  body[data-pg="profile"] .pf-row .k{
+    font-size:8px !important; letter-spacing:.16em !important; text-transform:uppercase !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    font-weight:800 !important; margin-bottom:2px;
+  }
+  body[data-pg="profile"] .pf-row .v{
+    font-size:11.5px !important; font-weight:700 !important;
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    line-height:1.45; word-break:break-word;
+  }
+  body[data-pg="profile"] .pf-row .v a,
+  body[data-pg="profile"] .pf-row .maplink{
+    color:#8B6F47 !important; -webkit-text-fill-color:#8B6F47 !important;
+    font-weight:800 !important; text-decoration:underline;
+  }
+
 </style>
 </head>
 <body>
@@ -10223,7 +10265,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v433.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v435.0</footer>
 </div>
 
 <div id="login">
@@ -11829,16 +11871,34 @@ function paintProfile(){
     ? (PROF.phone ? PROF.phone : "") + (PROF.email ? " · " + PROF.email : "")
     : "Name, phone and address — asked only once";
   var av = $("pfAv");
-  if (PROF.photo){
-    av.classList.add("has");
-    av.style.backgroundImage = "url('" + PROF.photo + "')";
-    av.textContent = "";
-  } else {
-    av.classList.remove("has");
+  var saved = null;
+  try { saved = localStorage.getItem("ss_avatar"); } catch(e){}
+  var photo = (PROF && PROF.photo) ? PROF.photo : saved;
+
+  function showInitials(){
+    av.classList.remove("has-photo","has");
     av.style.backgroundImage = "";
-    var bits = nm.trim().split(/\s+/);
-    av.textContent = ((bits[0] || "S")[0] || "S").toUpperCase() + ((bits[1] || "")[0] || "").toUpperCase();
-    if (!av.querySelector(".pf-cam")) av.innerHTML = av.textContent + '<span class="pf-cam"><svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2h7L17 8.5h3v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><circle cx="12" cy="13.5" r="3.2"/></svg></span>';
+    av.style.removeProperty("--av-url");
+    var bits = (nm || "Customer").trim().split(/\s+/);
+    var ini = ((bits[0] || "S")[0] || "S").toUpperCase() + ((bits[1] || "")[0] || "").toUpperCase();
+    av.innerHTML = ini + '<span class="pf-cam"><svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2h7L17 8.5h3v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><circle cx="12" cy="13.5" r="3.2"/></svg></span>';
+  }
+
+  if (photo){
+    /* only switch to photo once the image really decodes */
+    var probe = new Image();
+    probe.onload = function(){
+      av.style.setProperty("--av-url", "url(" + photo + ")");
+      av.classList.add("has-photo");
+      av.style.backgroundImage = "url(" + photo + ")";
+      av.style.backgroundSize = "cover";
+      av.style.backgroundPosition = "center";
+      av.innerHTML = '<span class="pf-cam"><svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2h7L17 8.5h3v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><circle cx="12" cy="13.5" r="3.2"/></svg></span>';
+    };
+    probe.onerror = showInitials;
+    probe.src = photo;
+  } else {
+    showInitials();
   }
   var rows = [];
   rows.push('<div class="pf-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg><div><div class="k">Name</div><div class="v">' + (PROF.name || "—") + '</div></div></div>');
