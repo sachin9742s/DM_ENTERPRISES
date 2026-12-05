@@ -9798,6 +9798,94 @@
   /* any stray svg inside the perm sheet must stay small */
   #permBox .perm-sheet > svg{display:none !important}
 
+  /* mode picker sheet */
+  .modebox{
+    position:fixed; inset:0; z-index:600;
+    display:flex; align-items:flex-end;
+    background:rgba(61,43,31,.55);
+    backdrop-filter:blur(6px);
+    animation:mbIn .22s ease both;
+  }
+  @keyframes mbIn{from{opacity:0}to{opacity:1}}
+  .modebox .mb-card{
+    width:100%;
+    background:#F5EFE6;
+    border-radius:26px 26px 0 0;
+    padding:22px 18px calc(20px + env(safe-area-inset-bottom));
+    animation:mbUp .3s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes mbUp{from{transform:translateY(40px)}to{transform:none}}
+  .modebox h3{
+    margin:0 0 5px; font-family:Georgia,"Playfair Display",serif;
+    font-size:20px; font-weight:700; color:#3D2B1F;
+    -webkit-text-fill-color:#3D2B1F; text-align:center;
+  }
+  .modebox p{
+    margin:0 0 16px; font-size:10.5px; color:#8A7561;
+    -webkit-text-fill-color:#8A7561; text-align:center; line-height:1.5;
+  }
+  .modebox button{
+    display:block; width:100%; text-align:left;
+    background:#FFFFFF; border:1px solid rgba(61,43,31,.12);
+    border-radius:14px; padding:14px 16px; margin:0 0 9px;
+    font:inherit; cursor:pointer;
+  }
+  .modebox button b{
+    display:block; font-size:12.5px; font-weight:800; color:#3D2B1F;
+    -webkit-text-fill-color:#3D2B1F; margin-bottom:2px;
+  }
+  .modebox button span{
+    display:block; font-size:9.5px; font-weight:500; color:#8A7561;
+    -webkit-text-fill-color:#8A7561; line-height:1.4;
+  }
+  .modebox button:active{background:#F3EDE2}
+  .modebox .mb-cancel{
+    text-align:center; background:transparent; border:0;
+    color:#8A7561; -webkit-text-fill-color:#8A7561;
+    font-size:11.5px; font-weight:600; padding:12px;
+    text-decoration:underline; margin:4px 0 0;
+  }
+
+  /* mode picker: force correct layout */
+  .modebox{
+    display:flex !important;
+    align-items:flex-end !important;
+    justify-content:center !important;
+    z-index:600 !important;
+  }
+  .modebox .mb-card{
+    display:block !important;
+    width:100% !important;
+    max-width:420px !important;
+  }
+  .modebox .mb-card > button:not(.mb-cancel){
+    display:block !important;
+    background:#FFFFFF !important;
+    border:1px solid rgba(61,43,31,.14) !important;
+    border-radius:14px !important;
+    padding:14px 16px !important;
+    margin:0 0 9px !important;
+    width:100% !important;
+    box-shadow:0 6px 16px -14px rgba(61,43,31,.5) !important;
+  }
+  .modebox .mb-card > button:not(.mb-cancel) b{
+    color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important;
+    font-size:12.5px !important; font-weight:800 !important;
+    display:block !important; margin-bottom:2px !important;
+  }
+  .modebox .mb-card > button:not(.mb-cancel) span{
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    font-size:9.5px !important; font-weight:500 !important;
+    display:block !important; line-height:1.4 !important;
+  }
+  .modebox .mb-cancel{
+    display:block !important; width:100% !important;
+    background:transparent !important; border:0 !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    font-size:11.5px !important; font-weight:600 !important;
+    padding:12px !important; text-decoration:underline !important;
+  }
+
 </style>
 </head>
 <body>
@@ -10409,7 +10497,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v439.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v441.0</footer>
 </div>
 
 <div id="login">
@@ -17118,6 +17206,65 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   upd();
   setInterval(upd, 700);
   document.addEventListener("click", function(){ setTimeout(upd, 150); }, true);
+})();
+
+
+/* ---------- FIX: App mode selector (Customer / Owner / Demo) ---------- */
+(function(){
+  function openMode(){
+    /* remove any old sheet */
+    document.querySelectorAll(".modebox").forEach(function(n){ n.remove(); });
+
+    var wrap = document.createElement("div");
+    wrap.className = "modebox";
+    wrap.setAttribute("role","dialog");
+    wrap.innerHTML =
+      '<div class="mb-card">' +
+        '<h3>App mode</h3>' +
+        '<p>Choose how this app should run on this phone.</p>' +
+        '<button data-m="customer" type="button"><b>Customer</b><span>Shop, cart and WhatsApp booking only</span></button>' +
+        '<button data-m="demo" type="button"><b>Demo</b><span>Test prices and photos safely, then publish</span></button>' +
+        '<button data-m="owner" type="button"><b>Owner</b><span>Full control — edit items, prices and photos</span></button>' +
+        '<button class="mb-cancel" type="button">Cancel</button>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    wrap.addEventListener("click", function(e){
+      var b = e.target.closest("button");
+      if (!b){ if (e.target === wrap) wrap.remove(); return; }
+      if (b.classList.contains("mb-cancel")){ wrap.remove(); return; }
+      var m = b.dataset.m;
+      if (!m){ wrap.remove(); return; }
+
+      if (m === "owner"){
+        var pin = prompt("Enter owner PIN", "");
+        if (pin !== "1986"){ if (typeof toast==="function") toast("Wrong PIN"); wrap.remove(); return; }
+      }
+      try {
+        if (typeof window.ssSetMode === "function") window.ssSetMode(m);
+        else localStorage.setItem("ss_app_mode", m);
+      } catch(err){}
+      wrap.remove();
+      try {
+        var v = document.getElementById("stModeVal");
+        if (v) v.textContent = m.charAt(0).toUpperCase() + m.slice(1);
+      } catch(err){}
+      if (m !== "customer" && typeof window.ssOpenPanel === "function") setTimeout(window.ssOpenPanel, 220);
+      if (typeof toast === "function") toast(m.charAt(0).toUpperCase() + m.slice(1) + " mode ✓");
+    });
+  }
+  window.ssPickMode = openMode;
+
+  /* wire the settings row — delegated so it survives re-renders */
+  document.addEventListener("click", function(e){
+    var row = e.target.closest("#stAppMode, [data-open-mode], #modeRow");
+    if (!row) return;
+    e.preventDefault(); e.stopPropagation();
+    setTimeout(openMode, 60);
+  }, true);
+
+  /* also expose a direct entry point */
+  window.ssOpenMode = openMode;
 })();
 
 </script>
