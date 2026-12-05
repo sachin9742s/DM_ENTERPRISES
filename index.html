@@ -7933,6 +7933,216 @@
   body[data-pg="cart"] .card span,
   body[data-pg="cart"] .card .cnt{ color:#2D6A4F !important; -webkit-text-fill-color:#2D6A4F !important }
 
+
+  /* ============================================================
+     TAN / WARM CREAM — "Delicious choices" palette
+     Cream #F5EFE6 · Tan #A67C52 · Brown #8B6F47 · Ink #3D2B1F
+     ============================================================ */
+  :root{
+    --tn-cream:#F5EFE6; --tn-cream2:#EFE7DA;
+    --tn-tan:#A67C52; --tn-tan2:#8B6F47; --tn-deep:#7A5C3A;
+    --tn-ink:#3D2B1F; --tn-muted:#8A7561; --tn-line:rgba(61,43,31,.12);
+  }
+
+  html, body{background:#F5EFE6 !important}
+  body:not(.light), body.light{
+    background:linear-gradient(180deg,#F5EFE6 0%,#EFE7DA 100%) !important;
+    color:var(--tn-ink) !important;
+  }
+
+  /* brand + top */
+  body[data-pg] .brand{color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important}
+  body[data-pg] .brandsub{color:var(--tn-muted) !important; -webkit-text-fill-color:var(--tn-muted) !important}
+  body[data-pg] .menubtn{background:#FFFFFF !important; border-color:var(--tn-line) !important; color:var(--tn-tan2) !important}
+  body[data-pg] .menubtn i{background:var(--tn-tan2) !important}
+
+  /* headings */
+  .sectitle h2, #gridTitle, .pf-name, #isName, .bill-h, .card h2, .card h3{
+    font-family:Georgia,"Playfair Display",serif !important;
+    color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important;
+  }
+
+  /* cards */
+  .pcard, .card, .st-group, .ord-item, .sc, .pw-card, .dash-card,
+  .storecard, .bigtime, .osum{
+    background:#FFFFFF !important;
+    border:1px solid var(--tn-line) !important;
+    border-radius:18px !important;
+    box-shadow:0 10px 26px -20px rgba(61,43,31,.40) !important;
+  }
+
+  /* text */
+  .pname, .pw-nm, .sc-nm, .bt-val, .os-nm, .ord-item b, .st-label b, .billrow .nm{
+    color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important;
+  }
+  .punit, .pw-meta, .sc-meta, .bt-lbl, .bt-sub, .os-meta,
+  .st-label small, .pf-sub, .note, .tag, #count, .hs-date, .hs-meta{
+    color:var(--tn-muted) !important; -webkit-text-fill-color:var(--tn-muted) !important;
+  }
+  .pprice, .pw-pr b, .os-amt, .iprice-now, .billrow .amt, .st-val{
+    color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important;
+    font-weight:800 !important;
+  }
+
+  /* buttons → tan */
+  .addbtn, .ordbtn, #ordBtn, .pill:not(.ghost), .hs-cta, .ed-btn,
+  .pin-save, .st-done, .qstep, .pcard .addbtn, .pcard .qstep{
+    background:linear-gradient(150deg,#A67C52,#8B6F47) !important;
+    color:#FFF9F0 !important; border:0 !important;
+    box-shadow:0 12px 26px -14px rgba(139,111,71,.85) !important;
+  }
+  .addbtn::before, .pcard .addbtn::before{color:#FFF9F0 !important}
+  .qstep button, .qstep .qval{color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important}
+  .pill.ghost{
+    background:#FFFFFF !important; color:var(--tn-tan2) !important;
+    border:1.4px solid rgba(139,111,71,.30) !important;
+    -webkit-text-fill-color:var(--tn-tan2) !important;
+  }
+  .pill.ghost *{color:var(--tn-tan2) !important; -webkit-text-fill-color:var(--tn-tan2) !important; stroke:var(--tn-tan2) !important}
+
+  /* chips */
+  .chip, .sizechip{
+    background:#FFFFFF !important; border:1px solid var(--tn-line) !important;
+    color:var(--tn-muted) !important; -webkit-text-fill-color:var(--tn-muted) !important;
+  }
+  .chip.on, .sizechip.on{
+    background:var(--tn-tan2) !important; border-color:var(--tn-tan2) !important;
+    color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important;
+  }
+
+  /* nav */
+  body[data-pg] .lnav.lgnav{background:rgba(255,255,255,.97) !important; border:1px solid var(--tn-line) !important}
+  body[data-pg] .lnav.lgnav button{background:#F3EDE2 !important; color:var(--tn-muted) !important}
+  body[data-pg] .lnav.lgnav button svg{stroke:var(--tn-muted) !important}
+  body[data-pg] .lnav.lgnav button.on{
+    background:var(--tn-tan2) !important; color:#FFF9F0 !important;
+    box-shadow:0 10px 22px -10px rgba(139,111,71,.95) !important;
+  }
+  body[data-pg] .lnav.lgnav button.on svg{stroke:#FFF9F0 !important}
+  .navai{
+    background:linear-gradient(120deg, rgba(166,124,82,.16), rgba(139,111,71,.22)) !important;
+    border:1px solid rgba(139,111,71,.30) !important;
+  }
+  .navai::before{
+    background:radial-gradient(circle at 32% 28%, #F0DFC6 0%, #C9A67C 45%, #8B6F47 100%) !important;
+    box-shadow:0 0 14px rgba(139,111,71,.6), inset 0 0 8px rgba(255,255,255,.5) !important;
+  }
+  .navai::after{color:var(--tn-tan2) !important}
+
+  /* basket / cart bar → tan pill */
+  .basketbar{background:var(--tn-tan2) !important; border-radius:20px !important}
+  body[data-pg="items"] .basketbar{background:var(--tn-tan2) !important}
+  .basketbar b, .basketbar span, .basketbar small,
+  body[data-pg="items"] .basketbar b,
+  body[data-pg="items"] .basketbar span,
+  body[data-pg="items"] .basketbar small{color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important}
+  .basketbar svg, body[data-pg="items"] .basketbar svg{stroke:#FFF9F0 !important}
+  .basketbar button, body[data-pg="items"] .basketbar button{
+    background:#FFF9F0 !important; color:var(--tn-tan2) !important; -webkit-text-fill-color:var(--tn-tan2) !important;
+  }
+
+  /* items page */
+  body[data-pg="items"] .pcard .pname{color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important}
+  body[data-pg="items"] .pcard .pprice{color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important}
+  body[data-pg="items"] .pcard .punit,
+  body[data-pg="items"] .pcard .psel{color:var(--tn-muted) !important; -webkit-text-fill-color:var(--tn-muted) !important}
+  body[data-pg="items"] .pcard .addbtn,
+  body[data-pg="items"] .pcard .qstep{background:linear-gradient(150deg,#A67C52,#8B6F47) !important}
+  body[data-pg="items"] .pcard .addbtn::before,
+  body[data-pg="items"] .pcard .qstep button,
+  body[data-pg="items"] .pcard .qstep .qval{color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important}
+  body[data-pg="items"] .sizechip.on{background:var(--tn-tan2) !important; border-color:var(--tn-tan2) !important; color:#FFF9F0 !important}
+  body[data-pg="items"] .chip.on{background:var(--tn-tan2) !important; border-color:var(--tn-tan2) !important; color:#FFF9F0 !important}
+  body[data-pg="items"] #gridTitle{color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important}
+
+  /* cart */
+  body[data-pg="cart"] .qstep{background:linear-gradient(150deg,#A67C52,#8B6F47) !important}
+  body[data-pg="cart"] .qstep button, body[data-pg="cart"] .qstep .qval{color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important}
+  body[data-pg="cart"] .billrow .amt{color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important}
+  body[data-pg="cart"] .billrow .ico{background:#F3EDE2 !important; color:var(--tn-tan2) !important}
+  body[data-pg="cart"] .totline{background:#F7F1E6 !important; border-color:rgba(139,111,71,.20) !important}
+  body[data-pg="cart"] .totline span{color:var(--tn-muted) !important; -webkit-text-fill-color:var(--tn-muted) !important}
+  body[data-pg="cart"] .totline b{color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important}
+  body[data-pg="cart"] .ordbtn, body[data-pg="cart"] #ordBtn{
+    background:linear-gradient(150deg,#A67C52,#8B6F47) !important;
+    color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important;
+  }
+  body[data-pg="cart"] #ordBtn *{color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important}
+  body[data-pg="cart"] .card button:not(#ordBtn):not(.qstep button):not(.del){
+    background:#FFFFFF !important; color:var(--tn-tan2) !important;
+    -webkit-text-fill-color:var(--tn-tan2) !important; border:1.4px solid rgba(139,111,71,.28) !important;
+  }
+  body[data-pg="cart"] .card button:not(#ordBtn):not(.qstep button):not(.del) *{
+    color:var(--tn-tan2) !important; -webkit-text-fill-color:var(--tn-tan2) !important; stroke:var(--tn-tan2) !important;
+  }
+
+  /* search */
+  .search{background:#FFFFFF !important; border:1px solid var(--tn-line) !important}
+  .search input{color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important}
+  .search input::placeholder{color:var(--tn-muted) !important}
+  .search > svg{stroke:var(--tn-tan2) !important}
+  .mic{background:#F3EDE2 !important}
+  .mic svg{stroke:var(--tn-tan2) !important}
+  .q-chev{background:#FFFFFF !important; border-color:var(--tn-line) !important}
+  .q-chev svg{stroke:var(--tn-tan2) !important}
+
+  /* sheets */
+  .sheet, .aisheet{background:#F5EFE6 !important}
+  .igrab{background:rgba(61,43,31,.18) !important}
+  #itemBox .isheet{background:#F0E8DB !important}
+  #itemBox .ipricerow{background:var(--tn-deep) !important}
+  #itemBox .iprice-now{color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important}
+  #itemBox .iadd, #itemBox #isAdd{background:#FFFFFF !important; color:var(--tn-tan2) !important; -webkit-text-fill-color:var(--tn-tan2) !important}
+  .ifloat svg{stroke:var(--tn-tan2) !important}
+  .ichips .achip{background:#FFFFFF !important; border-color:var(--tn-line) !important; color:var(--tn-tan2) !important}
+  .ichips .achip svg{stroke:var(--tn-tan2) !important}
+  #ordBox .ord-total{background:#F2E9DC !important}
+  #ordBox .ord-total b{color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important}
+  #ordBox .morph-pill, #ordBox #ordGo{background:var(--tn-tan2) !important}
+  #ordBox .mp-txt, #ordBox .mp-txt b{color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important}
+  #ordBox .mp-ic svg, #ordBox .mp-chev svg{stroke:#FFF9F0 !important}
+
+  /* settings + profile + shop */
+  #settings{background:#F5EFE6 !important}
+  #settings .st-ico{background:#F3EDE2 !important}
+  #settings .st-ico svg{stroke:var(--tn-tan2) !important}
+  #settings .st-sw input:checked + i{background:var(--tn-tan2) !important}
+  #settings .st-group-title{color:var(--tn-tan2) !important; -webkit-text-fill-color:var(--tn-tan2) !important}
+  #settings #stSave{background:var(--tn-tan2) !important; color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important}
+  body[data-pg="profile"] .pf-av{background:linear-gradient(150deg,#A67C52,#8B6F47) !important; color:#FFF9F0 !important}
+  body[data-pg="profile"] .pf-cam{background:var(--tn-tan) !important}
+  body[data-pg="profile"] .pf-edit{background:#F3EDE2 !important; color:var(--tn-tan2) !important; -webkit-text-fill-color:var(--tn-tan2) !important}
+  body[data-pg="profile"] .pf-stat b{color:var(--tn-ink) !important; -webkit-text-fill-color:var(--tn-ink) !important}
+  body[data-pg="profile"] .pf-stats{background:#F7F1E6 !important}
+  body[data-pg="profile"] .pf-rows svg{stroke:var(--tn-tan2) !important}
+  body[data-pg="profile"] .pf-settings .st-ico{background:#F3EDE2 !important}
+  body[data-pg="profile"] .pf-settings .st-ico svg{stroke:var(--tn-tan2) !important}
+  body[data-pg="profile"] .pf-settings .st-sw input:checked + i{background:var(--tn-tan2) !important}
+  body[data-pg="shop"] .storecard .sc-av{background:linear-gradient(150deg,#A67C52,#8B6F47) !important; color:#FFF9F0 !important}
+  body[data-pg="shop"] .achip{background:#FFFFFF !important; border-color:var(--tn-line) !important; color:var(--tn-tan2) !important; -webkit-text-fill-color:var(--tn-tan2) !important}
+  body[data-pg="shop"] .achip svg{stroke:var(--tn-tan2) !important}
+  body[data-pg="shop"] .irow svg{stroke:var(--tn-tan2) !important}
+  body[data-pg="shop"] .irow a{color:var(--tn-tan2) !important; -webkit-text-fill-color:var(--tn-tan2) !important}
+
+  /* ===== final: cart steppers → tan (beat green layer) ===== */
+  body[data-pg="cart"] .billrow .qstep,
+  body[data-pg="cart"] .qstep,
+  body[data-pg="cart"] .billrow .qstep button,
+  body[data-pg="cart"] .qstep button{
+    background:linear-gradient(150deg,#A67C52,#8B6F47) !important;
+    color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important; border:0 !important;
+  }
+  body[data-pg="cart"] .billrow .qstep .qval,
+  body[data-pg="cart"] .qstep .qval{
+    color:#FFF9F0 !important; -webkit-text-fill-color:#FFF9F0 !important;
+  }
+  body[data-pg="cart"] .billrow .ico{
+    background:#F3EDE2 !important; color:#8B6F47 !important;
+    -webkit-text-fill-color:#8B6F47 !important;
+  }
+  body[data-pg="cart"] .card span{color:#8B6F47 !important; -webkit-text-fill-color:#8B6F47 !important}
+  body[data-pg="cart"] .totline b{color:#3D2B1F !important; -webkit-text-fill-color:#3D2B1F !important}
+
 </style>
 </head>
 <body>
@@ -8533,7 +8743,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v392.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v394.0</footer>
 </div>
 
 <div id="login">
