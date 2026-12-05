@@ -4566,6 +4566,73 @@
   body.light .navai{background:linear-gradient(120deg, rgba(140,200,255,.5), rgba(190,150,255,.5), rgba(255,150,200,.5)) !important}
   body.light .navai::after{color:#1A1206}
 
+
+  /* ================= AI assistant: pastel orb design ================= */
+  .aisheet{
+    background:linear-gradient(170deg,#FBE9F2 0%,#F3E6FB 38%,#E8EEFE 72%,#EFF4FF 100%) !important;
+    border-radius:28px 28px 0 0 !important; max-height:88vh; display:flex; flex-direction:column;
+    padding:14px 16px calc(16px + env(safe-area-inset-bottom)) !important;
+  }
+  .aisheet .igrab{background:rgba(20,20,20,.18) !important}
+  .aisheet .ai-x{
+    position:absolute; left:14px; top:14px; width:30px; height:30px; border-radius:50%;
+    background:rgba(255,255,255,.7) !important; border:1px solid rgba(20,20,20,.06) !important;
+    color:#3A2A44 !important; font-size:14px; cursor:pointer; z-index:2;
+  }
+  .ai-orb{
+    width:86px; height:86px; border-radius:50%; margin:26px auto 14px;
+    background:radial-gradient(circle at 32% 28%, #CDE9FF 0%, #A9C8FF 34%, #C6A8FF 66%, #FFB7DA 100%);
+    box-shadow:0 20px 40px -18px rgba(160,140,255,.85), inset 0 0 22px rgba(255,255,255,.75);
+    animation:orbFloat 4s ease-in-out infinite;
+  }
+  @keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.03)}}
+  .ai-hello{margin:0; text-align:center; font-size:21px; font-weight:600; color:#3A2A44; letter-spacing:-.01em}
+  .ai-hello b{font-weight:800}
+  .ai-ask{margin:5px 0 18px; text-align:center; font-size:11.5px; color:#6E6280}
+  .ai-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:14px}
+  .ai-card{
+    position:relative; text-align:left; padding:12px 11px 11px; border-radius:16px; cursor:pointer; font:inherit;
+    background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 10px 22px -16px rgba(90,70,140,.5);
+  }
+  .ai-card .aic-ic{width:24px; height:24px; border-radius:8px; display:grid; place-items:center;
+    background:rgba(255,255,255,.9); border:1px solid rgba(20,20,20,.05); margin-bottom:8px}
+  .ai-card .aic-ic svg{width:13px; height:13px; stroke:#3A2A44; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .ai-card .aic-arrow{position:absolute; right:9px; top:10px; width:16px; height:16px; display:grid; place-items:center}
+  .ai-card .aic-arrow svg{width:11px; height:11px; stroke:#8A7C9E; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+  .ai-card b{display:block; font-size:10.5px; font-weight:800; color:#2E2238; margin-bottom:2px}
+  .ai-card small{display:block; font-size:8.5px; color:#7C6E8E; line-height:1.35}
+  .ai-card:active{transform:scale(.97)}
+
+  .aisheet .ai-log{max-height:180px; overflow-y:auto; display:flex; flex-direction:column; gap:7px; padding:0 0 10px}
+  .aisheet .ai-msg{border-radius:14px; font-size:11.5px; line-height:1.5; padding:9px 12px; max-width:86%}
+  .aisheet .ai-msg.bot{align-self:flex-start; background:rgba(255,255,255,.85); color:#2E2238; border:1px solid rgba(255,255,255,.9)}
+  .aisheet .ai-msg.me{align-self:flex-end; background:#2E2238; color:#fff}
+
+  .aisheet .ai-row{display:flex; align-items:center; gap:6px; padding:5px 5px 5px 12px; border-radius:99px;
+    background:rgba(255,255,255,.8); border:1px solid rgba(255,255,255,.95); box-shadow:0 12px 26px -18px rgba(90,70,140,.6)}
+  .aisheet .ai-plus{width:26px; height:26px; border-radius:50%; border:0; background:none; cursor:pointer; display:grid; place-items:center; padding:0}
+  .aisheet .ai-plus svg{width:14px; height:14px; stroke:#5A4A6E; fill:none; stroke-width:2.2; stroke-linecap:round}
+  .aisheet .ai-row input{flex:1; height:38px; border:0; background:none; font:inherit; font-size:11.5px; color:#2E2238; outline:none}
+  .aisheet .ai-mic,.aisheet .ai-send{width:32px; height:32px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center; padding:0}
+  .aisheet .ai-mic{background:rgba(20,20,20,.05)}
+  .aisheet .ai-mic svg{width:14px; height:14px; stroke:#5A4A6E; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .aisheet .ai-send{background:#2E2238}
+  .aisheet .ai-send svg{width:14px; height:14px; stroke:#fff; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+
+  /* force the pastel AI sheet above every other .sheet rule */
+  #aiBox .aisheet, #aiBox .sheet.aisheet{
+    background:linear-gradient(170deg,#FBE9F2 0%,#F3E6FB 38%,#E8EEFE 72%,#EFF4FF 100%) !important;
+  }
+  #aiBox .ai-card{background:rgba(255,255,255,.72) !important}
+  #aiBox .ai-hello{color:#3A2A44 !important}
+  #aiBox .ai-ask{color:#6E6280 !important}
+  #aiBox .ai-card b{color:#2E2238 !important}
+  #aiBox .ai-card small{color:#7C6E8E !important}
+  #aiBox .ai-row{background:rgba(255,255,255,.8) !important}
+  #aiBox .ai-row input{color:#2E2238 !important; background:none !important}
+  #aiBox .ai-msg.bot{background:rgba(255,255,255,.9) !important; color:#2E2238 !important}
+
 </style>
 </head>
 <body>
@@ -5013,7 +5080,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v285.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v288.0</footer>
 </div>
 
 <div id="login">
@@ -5356,25 +5423,51 @@
 <div class="overlay" id="aiBox">
   <div class="sheet aisheet">
     <div class="igrab"></div>
-    <div class="ai-head">
-      <span class="ai-av">✦</span>
-      <div><b>DM Assistant</b><small>Ask about items, rates, timings</small></div>
-      <button class="ai-x" id="aiClose" type="button" aria-label="Close">✕</button>
+    <button class="ai-x" id="aiClose" type="button" aria-label="Close">←</button>
+
+    <div class="ai-orb" id="aiOrb"></div>
+    <h2 class="ai-hello" id="aiHello">Hello, Ramesh</h2>
+    <p class="ai-ask">How can I assist you right now?</p>
+
+    <div class="ai-grid" id="aiGrid">
+      <button class="ai-card" type="button" data-q="What are the item rates?">
+        <span class="aic-ic"><svg viewBox="0 0 24 24"><path d="M4 18V9"/><path d="M10 18V5"/><path d="M16 18v-6"/><path d="M22 18V3"/></svg></span>
+        <span class="aic-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
+        <b>Item rates</b><small>Ask any item price</small>
+      </button>
+      <button class="ai-card" type="button" data-q="Suggest a combo">
+        <span class="aic-ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/></svg></span>
+        <span class="aic-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
+        <b>Suggest a combo</b><small>Gift or daily pack</small>
+      </button>
+      <button class="ai-card" type="button" data-q="Delivery info">
+        <span class="aic-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10h3l2 3v4h-5z"/></svg></span>
+        <span class="aic-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
+        <b>Delivery info</b><small>Same-day around Peenya</small>
+      </button>
+      <button class="ai-card" type="button" data-q="How to order">
+        <span class="aic-ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
+        <span class="aic-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
+        <b>How to order</b><small>Cart → WhatsApp</small>
+      </button>
     </div>
+
     <div class="ai-log" id="aiLog"></div>
-    <div class="ai-chips" id="aiChips">
-      <button type="button" data-q="What is the price of badam?">Badam rate?</button>
-      <button type="button" data-q="Show seeds">Seeds</button>
-      <button type="button" data-q="Shop timings">Timings</button>
-      <button type="button" data-q="How to order">How to order</button>
-    </div>
+
     <div class="ai-row">
-      <input id="aiInput" type="text" placeholder="Type your question…" autocomplete="off">
-      <button id="aiSend" type="button" aria-label="Send">
+      <button class="ai-plus" type="button" aria-label="More">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <input id="aiInput" type="text" placeholder="Ask me anything…" autocomplete="off">
+      <button class="ai-mic" id="aiMic" type="button" aria-label="Voice">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+      </button>
+      <button class="ai-send" id="aiSend" type="button" aria-label="Send">
         <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>
       </button>
     </div>
   </div>
+</div>
 </div>
 
 <div class="overlay" id="ordBox">
@@ -9945,6 +10038,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     var d = document.createElement("div");
     d.className = "ai-msg " + who;
     d.textContent = text;
+    log.style.display = "flex";
     log.appendChild(d);
     log.scrollTop = log.scrollHeight;
     return d;
@@ -10037,7 +10131,10 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   window.ssOpenAI = function(){
     box.classList.add("show");
     document.body.style.overflow = "hidden";
-    if (!log.children.length) bubble("Namaskara! Nanu DM Assistant. Item rate, timings, address — enu beku kelidiri.", "bot");
+    var nm = (typeof PROF !== "undefined" && PROF.name) ? PROF.name.split(" ")[0] : "there";
+    var hh = $("aiHello");
+    if (hh) hh.innerHTML = 'Hello, <b>' + nm + '</b>';
+    if (log && !log.children.length) log.style.display = "none";
     setTimeout(function(){ if (input) input.focus(); }, 350);
   };
 
@@ -10046,9 +10143,10 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   });
   if ($("aiSend")) $("aiSend").addEventListener("click", function(){ send(); });
   if (input) input.addEventListener("keydown", function(e){ if (e.key === "Enter") send(); });
-  document.querySelectorAll("#aiChips button").forEach(function(b){
+  document.querySelectorAll("#aiGrid .ai-card").forEach(function(b){
     b.addEventListener("click", function(){ send(b.dataset.q); });
   });
+  if ($("aiMic")) $("aiMic").addEventListener("click", function(){ send("What are the shop timings?"); });
 })();
 
 
