@@ -4441,6 +4441,34 @@
   body:not(.light) .ed-fab svg{stroke:#140800}
   body:not(.light) .ed-dots{background-image:radial-gradient(#FFB07A 1.2px, transparent 1.3px)}
 
+
+  /* ================= DM assistant (offline, no API key) ================= */
+  .aisheet{max-height:82vh; display:flex; flex-direction:column}
+  .ai-head{display:flex; align-items:center; gap:10px; margin:0 0 12px}
+  .ai-av{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:15px;
+    background:linear-gradient(150deg,#FFB07A,#E64A00); color:#1A0B10; flex-shrink:0}
+  .ai-head b{display:block; font-size:13px; color:#FFF4E6; font-weight:800}
+  .ai-head small{display:block; font-size:9px; color:#C9A48F; margin-top:1px}
+  .ai-x{margin-left:auto; width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.07); color:#FFF4E6; font-size:10px; cursor:pointer; padding:0}
+  .ai-log{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding:2px 0 10px; min-height:120px}
+  .ai-msg{max-width:84%; padding:9px 12px; border-radius:14px; font-size:11.5px; line-height:1.5}
+  .ai-msg.bot{align-self:flex-start; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.10); color:#FFF4E6}
+  .ai-msg.me{align-self:flex-end; background:linear-gradient(160deg,#FF8A3D,#E64A00); color:#140800; font-weight:600}
+  .ai-chips{display:flex; gap:6px; overflow-x:auto; padding:0 0 8px; scrollbar-width:none}
+  .ai-chips::-webkit-scrollbar{display:none}
+  .ai-chips button{flex:0 0 auto; padding:6px 10px; border-radius:99px; border:1px solid rgba(255,176,122,.3);
+    background:rgba(255,107,0,.12); color:#FFB07A; font:inherit; font-size:9.5px; font-weight:700; cursor:pointer}
+  .ai-row{display:flex; gap:8px}
+  .ai-row input{flex:1; height:44px; padding:0 14px; border-radius:99px; font:inherit; font-size:12px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); color:#FFF4E6; outline:none}
+  .ai-row button{width:44px; height:44px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center;
+    background:linear-gradient(160deg,#FF8A3D,#E64A00)}
+  .ai-row button svg{width:17px; height:17px; stroke:#140800; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+  body.light .ai-head b{color:#1A0B10 !important}
+  body.light .ai-msg.bot{background:#F6F4F0 !important; border-color:rgba(20,20,20,.07) !important; color:#1A0B10 !important}
+  body.light .ai-row input{background:#fff !important; border-color:rgba(20,20,20,.10) !important; color:#1A0B10 !important}
+
 </style>
 </head>
 <body>
@@ -4495,6 +4523,9 @@
       <p class="ed-desc">Handpicked almonds, cashews, pistachios and spices — packed the day you order, priced by weight.</p>
       <button class="ed-btn" id="goItems2" type="button">Shop now</button>
     </div>
+    <button class="ed-fab ai-fab" id="aiFab" type="button" aria-label="Assistant" style="right:56px">
+      <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/></svg>
+    </button>
     <button class="ed-fab" id="edFab" type="button" aria-label="Basket">
       <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
     </button>
@@ -4885,7 +4916,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v273.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v275.0</footer>
 </div>
 
 <div id="login">
@@ -5220,6 +5251,30 @@
     <button class="pin-save" id="pinSave" type="button">Confirm location</button>
   </div>
 </div>
+</div>
+
+<div class="overlay" id="aiBox">
+  <div class="sheet aisheet">
+    <div class="igrab"></div>
+    <div class="ai-head">
+      <span class="ai-av">✦</span>
+      <div><b>DM Assistant</b><small>Ask about items, rates, timings</small></div>
+      <button class="ai-x" id="aiClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="ai-log" id="aiLog"></div>
+    <div class="ai-chips" id="aiChips">
+      <button type="button" data-q="What is the price of badam?">Badam rate?</button>
+      <button type="button" data-q="Show seeds">Seeds</button>
+      <button type="button" data-q="Shop timings">Timings</button>
+      <button type="button" data-q="How to order">How to order</button>
+    </div>
+    <div class="ai-row">
+      <input id="aiInput" type="text" placeholder="Type your question…" autocomplete="off">
+      <button id="aiSend" type="button" aria-label="Send">
+        <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>
+      </button>
+    </div>
+  </div>
 </div>
 
 <div class="overlay" id="ordBox">
@@ -9742,6 +9797,121 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     fab.addEventListener("click", function(){ showPage("cart"); });
   }
   if ($("goItems2")) $("goItems2").addEventListener("click", function(){ showPage("items"); });
+})();
+
+
+/* ---------- DM Assistant: offline answers over the catalogue (no API key) ---------- */
+(function(){
+  var box = $("aiBox");
+  if (!box) return;
+  var log = $("aiLog"), input = $("aiInput");
+
+  function bubble(text, who){
+    var d = document.createElement("div");
+    d.className = "ai-msg " + who;
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  function money2(n){ return "₹" + (Math.round(n * 100) / 100).toLocaleString("en-IN"); }
+
+  function findItem(q){
+    var best = null;
+    ITEMS.forEach(function(it){
+      var n = it.name.toLowerCase();
+      if (q.indexOf(n) !== -1 || n.indexOf(q) !== -1) best = it;
+    });
+    return best;
+  }
+
+  function answer(q){
+    var s = q.toLowerCase().trim();
+
+    /* greetings */
+    if (/^(hi|hello|hey|namaskara|namaste)/.test(s))
+      return "Namaskara! Dry fruits, seeds, spices or masale beku? Hesaru heli, rate heluttene.";
+
+    /* price */
+    if (/price|rate|eshtu|how much|cost/.test(s)){
+      var it = findItem(s.replace(/price|rate|eshtu|how much|cost|of|the|\?/g, " ").trim());
+      if (it){
+        var lines = it.p.map(function(v, i){ return v == null ? null : W[i] + " — " + money2(v); }).filter(Boolean);
+        return it.name + " rate:\n" + lines.join("\n");
+      }
+      return "Yava item rate beku? Hesaru heli (udaharanegೆ: badam, jeera, pista).";
+    }
+
+    /* category listing */
+    if (/seed/.test(s)) return listCat("seeds");
+    if (/spice/.test(s)) return listCat("spices");
+    if (/masala/.test(s)) return listCat("masala");
+    if (/dry ?fruit|badam|almond|cashew|pista|walnut/.test(s)){
+      var it2 = findItem(s.replace(/dry ?fruit|badam|almond|cashew|pista|walnut|\?/g, " ").trim());
+      if (it2) return it2.name + " — " + W[pack[it2.name] || 0] + " · " + money2(it2.p[pack[it2.name] || 0]);
+      return listCat("dry");
+    }
+
+    /* shop info */
+    if (/time|timing|open|close|hours/.test(s))
+      return "Shop timings: 10:00 AM – 8:00 PM, Monday to Saturday.";
+    if (/address|location|where|elli/.test(s))
+      return "No. 88, Behind Homag India Pvt Ltd, Tumkur Main Road, Peenya, Bengaluru 560022.";
+    if (/phone|call|number|contact/.test(s))
+      return "Call +91 74112 91014 or +91 96201 76999. WhatsApp: +91 79752 61497.";
+    if (/deliver|shipping|same.?day/.test(s))
+      return "Same-day delivery around Peenya, Bengaluru — order before 6 PM.";
+    if (/order|how to|buy/.test(s))
+      return "Items page nalli item tap maadi → ADD → Cart → Confirm your order → WhatsApp ge kalsi.";
+
+    /* cheapest / best */
+    if (/cheap|lowest|kammi/.test(s)){
+      var low = null;
+      ITEMS.forEach(function(it){ it.p.forEach(function(v){ if (v != null && (low === null || v < low.v)) low = {v:v, n:it.name, w:W[it.p.indexOf(v)]}; }); });
+      return low ? ("Cheapest item: " + low.n + " (" + low.w + ") — " + money2(low.v)) : "Rate list sigalilla.";
+    }
+
+    /* fallback */
+    return "Idu nanage gotilla. Iteme hesaru heli (badam, jeera, pista…) illa 'timings', 'address', 'how to order' anta kelidiri.";
+  }
+
+  function listCat(cat){
+    var out = ITEMS.filter(function(it){ return catOf(it.name) === cat; }).slice(0, 6);
+    if (!out.length) return "Aa category nalli items sigalilla.";
+    return out.map(function(it){
+      var i = pack[it.name] || 0;
+      return "• " + it.name + " — " + W[i] + " " + money2(it.p[i]);
+    }).join("\n");
+  }
+
+  function send(text){
+    var q = (text || input.value || "").trim();
+    if (!q) return;
+    bubble(q, "me");
+    input.value = "";
+    var t = bubble("•••", "bot");
+    setTimeout(function(){
+      t.textContent = answer(q);
+      log.scrollTop = log.scrollHeight;
+    }, 420);
+  }
+
+  window.ssOpenAI = function(){
+    box.classList.add("show");
+    document.body.style.overflow = "hidden";
+    if (!log.children.length) bubble("Namaskara! Nanu DM Assistant. Item rate, timings, address — enu beku kelidiri.", "bot");
+    setTimeout(function(){ if (input) input.focus(); }, 350);
+  };
+
+  if ($("aiClose")) $("aiClose").addEventListener("click", function(){
+    box.classList.remove("show"); document.body.style.overflow = "";
+  });
+  if ($("aiSend")) $("aiSend").addEventListener("click", function(){ send(); });
+  if (input) input.addEventListener("keydown", function(e){ if (e.key === "Enter") send(); });
+  document.querySelectorAll("#aiChips button").forEach(function(b){
+    b.addEventListener("click", function(){ send(b.dataset.q); });
+  });
 })();
 
 </script>
