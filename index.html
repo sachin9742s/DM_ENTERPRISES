@@ -4673,44 +4673,6 @@
   </div>
   <div class="grid" id="grid" data-page="items"></div>
 
-  <section class="trackpage" id="trackPage" data-page="track">
-    <div class="trk-load" id="trkLoad">
-      <div class="trk-rings"><i></i><i></i><i></i>
-        <svg viewBox="0 0 24 24"><path d="M3.5 8.2 12 4l8.5 4.2v7.6L12 20l-8.5-4.2z"/><path d="M3.5 8.2 12 12.4l8.5-4.2"/><path d="M12 12.4V20"/></svg>
-      </div>
-      <p>Searching your order…</p>
-    </div>
-
-    <div class="trk-body" id="trkBody" style="display:none">
-      <div class="trk-head">
-        <button class="trk-back" id="trkBack" type="button" aria-label="Back">←</button>
-        <div><h2>Track order</h2><span id="trkId">DM000000</span></div>
-        <span class="trk-chip" id="trkChip">In progress</span>
-      </div>
-
-      <div class="trk-shop">
-        <span class="trk-av">DM</span>
-        <div class="trk-mid"><b>DM Enterprises</b><span id="trkWhen">—</span></div>
-        <a class="trk-btn" id="trkCall" href="tel:+917411291014"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a>
-        <a class="trk-btn" id="trkWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 12 20a8 8 0 0 1-4-1z"/></svg></a>
-      </div>
-
-      <div class="trk-steps" id="trkSteps">
-        <div class="trs" data-s="0"><i></i><b>Order placed</b><span id="trs0">—</span></div>
-        <div class="trs" data-s="1"><i></i><b>Packed</b><span>Being packed at the shop</span></div>
-        <div class="trs" data-s="2"><i></i><b>Out for delivery</b><span>On the way to you</span></div>
-        <div class="trs" data-s="3"><i></i><b>Delivered</b><span>Handed over</span></div>
-      </div>
-
-      <div class="trk-items" id="trkItems"></div>
-      <div class="trk-total"><span>Total</span><b id="trkTotal">₹0</b></div>
-      <button class="trk-map" id="trkMap" type="button">
-        <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        Send my location on WhatsApp
-      </button>
-    </div>
-  </section>
-
   <section class="card" id="billCard" data-page="cart">
     <h2>Bill <span id="billCount">no items</span></h2>
     <div id="bill"></div>
@@ -5958,7 +5920,7 @@ document.querySelectorAll(".srow").forEach(function(row){
 });
 
 /* ---------- pages: home / items / cart / shop ---------- */
-var PAGES = { home: 1, items: 1, cart: 1, shop: 1, profile: 1, dashboard: 1, track: 1 };
+var PAGES = { home: 1, items: 1, cart: 1, shop: 1, profile: 1, dashboard: 1 };
 var SIDE_MAP = { home: "home", items: "items", cart: "cart", shop: "shop", cust: "profile", dash: "dashboard" };
 function showPage(key, noHistory){
   if (!PAGES[key]) key = "home";
@@ -9223,83 +9185,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 })();
 
 
-/* ---------- track order page ---------- */
-(function(){
-  var page = $("trackPage");
-  if (!page) return;
 
-  function fmt(n){ return (typeof money === "function") ? money(n) : ("₹" + n); }
-
-  window.ssOpenTrack = function(order){
-    var o = order || null;
-    if (!o){
-      var a = [];
-      try { a = JSON.parse(localStorage.getItem("ss_orders") || "[]"); } catch(e){}
-      o = a[0] || null;
-    }
-    showPage("track");
-    var load = $("trkLoad"), body = $("trkBody");
-    if (load) load.style.display = "flex";
-    if (body) body.style.display = "none";
-
-    setTimeout(function(){
-      if (load) load.style.display = "none";
-      if (body) body.style.display = "block";
-      if (!o) return;
-
-      if ($("trkId")) $("trkId").textContent = o.id || "—";
-      if ($("trkWhen")) $("trkWhen").textContent = (o.when || "") + " · " + (o.n || 0) + " items";
-      if ($("trkTotal")) $("trkTotal").textContent = fmt(o.total || 0);
-      if ($("trkChip")) $("trkChip").textContent = o.status === "placed" ? "In progress" : "Not placed";
-      if ($("trs0")) $("trs0").textContent = o.when || "—";
-
-      var items = (o.items || "").split(", ").filter(Boolean);
-      var box = $("trkItems");
-      if (box){
-        box.innerHTML = items.map(function(t){
-          return '<div class="trk-item"><span>' + t + '</span></div>';
-        }).join("") || '<div class="trk-item"><span>Items</span></div>';
-      }
-
-      /* steps: order placed done, packed = now */
-      var steps = page.querySelectorAll(".trs");
-      steps.forEach(function(s, i){
-        s.classList.remove("done", "now");
-        if (o.status !== "placed") return;
-        if (i === 0) s.classList.add("done");
-        if (i === 1) s.classList.add("now");
-      });
-
-      /* shop WhatsApp link with the order */
-      var wa = $("trkWa");
-      if (wa){
-        var num = (typeof WA_NUMBER !== "undefined" ? WA_NUMBER : "917975261497");
-        wa.href = "https://wa.me/" + num + "?text=" + encodeURIComponent("Hello, I want an update on order " + (o.id || ""));
-      }
-    }, 1200);
-  };
-
-  if ($("trkBack")) $("trkBack").addEventListener("click", function(){ showPage("cart"); });
-  if ($("trkMap")) $("trkMap").addEventListener("click", function(){
-    var lat = (typeof PROF !== "undefined") ? PROF.lat : null;
-    var lng = (typeof PROF !== "undefined") ? PROF.lng : null;
-    var num = (typeof WA_NUMBER !== "undefined" ? WA_NUMBER : "917975261497");
-    var msg = lat && lng
-      ? "📍 *My location*\n" + ((PROF.addr || "") ? PROF.addr + "\n" : "") + "geo:" + lat + "," + lng + "?q=" + lat + "," + lng
-      : "📍 *My address*\n" + ((typeof PROF !== "undefined" && PROF.addr) ? PROF.addr : "");
-    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(msg), "_blank");
-  });
-
-  /* open track from the order status sheet */
-  var origResult = window.ssSaveOrder;
-  if (typeof origResult === "function"){
-    window.ssSaveOrder = function(ok){
-      var o = origResult.apply(null, arguments);
-      if (ok && o){ setTimeout(function(){ window.ssOpenTrack(o); }, 900); }
-      return o;
-    };
-  }
-})();
 
 
 /* ---------- pin picker: tap map or paste a link ---------- */
