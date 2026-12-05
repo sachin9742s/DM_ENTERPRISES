@@ -5946,8 +5946,7 @@
   #homeEsp .esp-cta h3{color:#F6E7D2 !important; -webkit-text-fill-color:#F6E7D2 !important}
   #homeEsp .esp-cta p{color:#A98C72 !important; -webkit-text-fill-color:#A98C72 !important}
   /* hide the old greeting block on home */
-  body[data-pg="home"] .hs-greet,
-  body[data-pg="home"] .hs-top{display:none !important}
+  /* greeting shown again */
 
 
   /* ================= espresso gold — items + cart ================= */
@@ -6157,7 +6156,7 @@
   #homeRR .rr-pcard b{color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important}
   #homeRR .rr-foot h4{color:#F7F1E8 !important; -webkit-text-fill-color:#F7F1E8 !important}
   #homeRR .rr-foot .fnav button{color:rgba(247,241,232,.78) !important; -webkit-text-fill-color:rgba(247,241,232,.78) !important}
-  body[data-pg="home"] .hs-greet, body[data-pg="home"] .hs-top{display:none !important}
+  /* greeting shown again */
 
 
   /* ============================================================
@@ -6475,6 +6474,87 @@
   body[data-pg="home"] .rr-foot{background:#4A081D !important}
   body[data-pg="home"] .rr-foot *{color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important}
 
+
+  /* ================= animated greeting on home ================= */
+  .greet2{
+    padding:4px 0 18px;
+    position:relative;
+  }
+  .greet2 .g2-top{
+    display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
+  }
+  .greet2 .g2-av{
+    width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+    background:linear-gradient(150deg,#8A1236,#6A0D2A); color:#FFF4E6;
+    font-size:13px; font-weight:800; letter-spacing:.02em;
+    box-shadow:0 8px 18px -10px rgba(106,13,42,.9);
+  }
+  .greet2 .g2-meta{text-align:right; line-height:1.3}
+  .greet2 .g2-time{display:block; font-size:11px; font-weight:800; color:#2B0A14}
+  .greet2 .g2-wx{display:block; font-size:8.5px; color:#8B6B5A; margin-top:1px}
+
+  .greet2 .g2-line{
+    margin:0; font-size:9px; letter-spacing:.24em; text-transform:uppercase;
+    color:#8B6B5A; font-weight:800; margin-bottom:4px;
+  }
+  .greet2 .g2-hi{
+    margin:0; font-family:Georgia,"Playfair Display",serif; font-size:29px; line-height:1.1;
+    letter-spacing:-.02em; color:#2B0A14; font-weight:700;
+  }
+  .greet2 .g2-hi .w{
+    display:inline-block; opacity:0; transform:translateY(14px) rotate(2deg);
+    animation:g2in .55s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  @keyframes g2in{
+    0%{opacity:0; transform:translateY(14px) rotate(2deg)}
+    60%{opacity:1; transform:translateY(-2px) rotate(-1deg)}
+    100%{opacity:1; transform:none}
+  }
+  .greet2 .g2-hi .nm{
+    display:inline-block; color:#6A0D2A; font-style:italic;
+    background:linear-gradient(100deg,#6A0D2A 0%,#8A1236 50%,#6A0D2A 100%);
+    background-size:200% 100%;
+    -webkit-background-clip:text !important; background-clip:text !important;
+    -webkit-text-fill-color:transparent !important;
+    animation:g2shine 6s linear infinite;
+  }
+  @keyframes g2shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+
+  .greet2 .g2-sub{
+    margin:6px 0 0; font-size:10.5px; color:#8B6B5A;
+    opacity:0; animation:g2fade .6s .45s ease forwards;
+  }
+  @keyframes g2fade{to{opacity:1}}
+
+  .greet2 .g2-underline{
+    display:block; width:44px; height:2px; border-radius:2px; margin-top:12px;
+    background:linear-gradient(90deg,#6A0D2A,#C9A227);
+    transform:scaleX(0); transform-origin:left;
+    animation:g2line .7s .3s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  @keyframes g2line{to{transform:scaleX(1)}}
+
+  /* small live dot */
+  .greet2 .g2-dot{
+    display:inline-block; width:5px; height:5px; border-radius:50%; background:#3FA34D;
+    margin-right:5px; vertical-align:middle;
+    box-shadow:0 0 0 3px rgba(63,163,77,.18);
+    animation:g2pulse 2s ease-in-out infinite;
+  }
+  @keyframes g2pulse{0%,100%{box-shadow:0 0 0 3px rgba(63,163,77,.18)}50%{box-shadow:0 0 0 6px rgba(63,163,77,.05)}}
+
+  /* hide old home greeting blocks, keep the new animated one */
+  body[data-pg="home"] .hs-greet,
+  body[data-pg="home"] .hs-top,
+  body[data-pg="home"] .catrow{display:none !important}
+
+  /* name on its own line, big and clear */
+  #greet2 .g2-hi{line-height:1.14}
+  #greet2 .g2-hi .nm{
+    display:block !important; margin-top:2px; font-size:32px;
+    animation:g2in .55s cubic-bezier(.22,1,.36,1) forwards, g2shine 6s 1s linear infinite !important;
+  }
+
 </style>
 </head>
 <body>
@@ -6515,6 +6595,20 @@
       </svg>
       <h1 class="hs-hello" id="hsHello">Good morning, Ramesh</h1>
     </div>
+  </div>
+
+  <div class="greet2" data-page="home" id="greet2">
+    <div class="g2-top">
+      <span class="g2-av" id="g2Av">S</span>
+      <span class="g2-meta">
+        <b class="g2-time" id="g2Time">--:--</b>
+        <span class="g2-wx" id="g2Wx"><i class="g2-dot"></i>loading weather</span>
+      </span>
+    </div>
+    <p class="g2-line" id="g2Day">Saturday, 5 December</p>
+    <h1 class="g2-hi" id="g2Hi"></h1>
+    <p class="g2-sub" id="g2Sub">Fresh stock just arrived at the shop today</p>
+    <span class="g2-underline"></span>
   </div>
 
   <div class="rr" id="homeRR" data-page="home">
@@ -7054,7 +7148,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v365.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v367.0</footer>
 </div>
 
 <div id="login">
@@ -13089,6 +13183,71 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   document.querySelectorAll(".rr-foot .fnav button").forEach(function(b){
     b.addEventListener("click", function(){ showPage(b.dataset.go); });
   });
+})();
+
+
+/* ---------- animated greeting ---------- */
+(function(){
+  function part(){
+    var hh = new Date().getHours();
+    if (hh < 12) return "Good morning";
+    if (hh < 17) return "Good afternoon";
+    if (hh < 21) return "Good evening";
+    return "Good night";
+  }
+  function name(){
+    try { if (typeof PROF !== "undefined" && PROF && PROF.name) return String(PROF.name).trim().split(" ")[0]; } catch(e){}
+    return "Customer";
+  }
+  function render(){
+    var hi = document.getElementById("g2Hi");
+    if (!hi) return;
+    var p = part(), n = name();
+    hi.innerHTML = "";
+    (p + " , ").split("").forEach(function(ch, i){
+      var s = document.createElement("span");
+      s.className = "w";
+      s.textContent = ch === " " ? "\u00A0" : ch;
+      s.style.animationDelay = (i * 22) + "ms";
+      hi.appendChild(s);
+    });
+    hi.appendChild(document.createElement("br"));
+    var nm = document.createElement("span");
+    nm.className = "w nm";
+    nm.textContent = n;
+    nm.style.animationDelay = ((p + " , ").length * 22) + "ms";
+    hi.appendChild(nm);
+
+    var av = document.getElementById("g2Av");
+    if (av) av.textContent = (n[0] || "D").toUpperCase();
+
+    var day = document.getElementById("g2Day");
+    if (day) day.textContent = new Date().toLocaleDateString("en-IN", { weekday:"long", day:"numeric", month:"long" });
+  }
+  function clock(){
+    var t = document.getElementById("g2Time");
+    if (!t) return;
+    var d = new Date(), hh = d.getHours(), mm = d.getMinutes();
+    var ap = hh >= 12 ? "PM" : "AM", h12 = hh % 12 || 12;
+    t.textContent = h12 + ":" + (mm < 10 ? "0" + mm : mm) + " " + ap;
+  }
+  function weather(){
+    var w = document.getElementById("g2Wx");
+    if (!w) return;
+    if (!navigator.onLine){ w.innerHTML = '<i class="g2-dot"></i>offline'; return; }
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=13.0285&longitude=77.5212&current=temperature_2m,weather_code")
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var t = j && j.current && j.current.temperature_2m;
+        if (t != null) w.innerHTML = '<i class="g2-dot"></i>' + Math.round(t) + "°C · Peenya";
+        else w.innerHTML = '<i class="g2-dot"></i>Peenya';
+      })
+      .catch(function(){ w.innerHTML = '<i class="g2-dot"></i>Peenya'; });
+  }
+  render(); clock(); weather();
+  setInterval(clock, 30000);
+  setInterval(render, 300000);
+  setInterval(weather, 900000);
 })();
 
 </script>
