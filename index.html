@@ -15459,7 +15459,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v530.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v535.0</footer>
 </div>
 
 <div id="login">
@@ -22576,9 +22576,10 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
       card.style.setProperty("display","flex","important");
       card.style.setProperty("flex-direction","column","important");
+      card.style.setProperty("align-items","stretch","important");
       var img = card.querySelector(".pimg, .ptile");
       if (img){
-        img.style.setProperty("order","-4","important");
+        img.style.setProperty("order","0","important");
         img.style.setProperty("width","100%","important");
         img.style.setProperty("height","92px","important");
         img.style.setProperty("object-fit","contain","important");
@@ -22589,7 +22590,12 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       }
       var pr = card.querySelector(".pprice");
       if (pr){
-        pr.style.setProperty("order","-3","important");
+        pr.style.setProperty("order","0","important");
+        pr.style.setProperty("flex","1 1 auto","important");
+        pr.style.setProperty("min-width","0","important");
+        pr.style.setProperty("align-self","center","important");
+        pr.style.setProperty("display","inline-block","important");
+        pr.style.setProperty("white-space","nowrap","important");
         pr.style.setProperty("color","#111111","important");
         pr.style.setProperty("-webkit-text-fill-color","#111111","important");
         pr.style.setProperty("background","transparent","important");
@@ -22602,7 +22608,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       }
       var nm = card.querySelector(".pname");
       if (nm){
-        nm.style.setProperty("order","-2","important");
+        nm.style.setProperty("order","0","important");
         nm.style.setProperty("color","#3A3A3A","important");
         nm.style.setProperty("-webkit-text-fill-color","#3A3A3A","important");
         nm.style.setProperty("font-size","11px","important");
@@ -22612,7 +22618,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       }
       var sel = card.querySelector(".psel");
       if (sel){
-        sel.style.setProperty("order","-1","important");
+        sel.style.setProperty("order","0","important");
         sel.style.setProperty("background","transparent","important");
         sel.style.setProperty("border","0","important");
         sel.style.setProperty("padding","0","important");
@@ -22622,14 +22628,31 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
         sel.style.setProperty("text-align","left","important");
         sel.style.setProperty("margin","0 0 10px","important");
       }
-      var row = card.querySelector(".prow");
-      if (row){
-        row.style.setProperty("order","1","important");
-        row.style.setProperty("margin","auto 0 0","important");
-        row.style.setProperty("display","flex","important");
-        row.style.setProperty("justify-content","space-between","important");
-        row.style.setProperty("align-items","center","important");
+      card.style.setProperty("position","relative","important");
+      card.style.setProperty("padding-bottom","58px","important");
+      /* price bottom-left, button bottom-right — absolute */
+      var absPr = card.querySelector(".pprice");
+      if (absPr){
+        absPr.style.setProperty("position","absolute","important");
+        absPr.style.setProperty("left","13px","important");
+        absPr.style.setProperty("bottom","16px","important");
+        absPr.style.setProperty("margin","0","important");
+        absPr.style.setProperty("z-index","2","important");
+        absPr.style.setProperty("color","#111111","important");
+        absPr.style.setProperty("-webkit-text-fill-color","#111111","important");
+        absPr.style.setProperty("font-size","14px","important");
+        absPr.style.setProperty("font-weight","800","important");
       }
+      var absAct = card.querySelector(".pact");
+      if (absAct){
+        absAct.style.setProperty("position","absolute","important");
+        absAct.style.setProperty("right","13px","important");
+        absAct.style.setProperty("bottom","14px","important");
+        absAct.style.setProperty("margin","0","important");
+        absAct.style.setProperty("z-index","2","important");
+      }
+      /* build ONE bottom row: price left + button right */
+
       var add = card.querySelector(".addbtn");
       if (add){
         add.style.setProperty("background","#0E0E0E","important");
