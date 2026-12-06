@@ -125,4 +125,15 @@ The footer shows `Build vNNN.0`. `version.json` carries the same number for upda
 
 ## Licence
 
-Private project for DM ENTERPRISES. Not for redistribution.
+**Proprietary — All Rights Reserved.**
+
+Copyright (c) 2026 DM ENTERPRISES, Bengaluru, India.
+
+This is **not** open-source software. The code, design, catalogue data and
+pricing belong exclusively to DM ENTERPRISES. Copying, modifying,
+redistributing, publishing or building a competing product from any part of
+this repository is **prohibited** without written permission.
+
+See **[LICENSE](LICENSE)** for the full terms.
+
+Permission requests: **mani.29.1986@gmail.com** · **+91 74112 91014**
