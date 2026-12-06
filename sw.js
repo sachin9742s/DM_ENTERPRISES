@@ -1,4 +1,4 @@
-const CACHE = 'dm-ent-v507';
+const CACHE = 'dm-ent-v508';
 self.addEventListener('install', e => {
   self.skipWaiting();
 });
