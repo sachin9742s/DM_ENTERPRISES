@@ -17601,6 +17601,97 @@
     border:1px solid rgba(62,43,35,.10) !important;
   }
 
+
+  /* ============================================================
+     GPS blocked — reminder modal
+     ============================================================ */
+  #gpsBox .gpssheet{
+    padding:26px 22px 22px;
+    text-align:center;
+    border-radius:26px;
+  }
+  .gps-ic{
+    width:62px; height:62px; border-radius:50%;
+    background:rgba(200,60,80,.12);
+    display:grid; place-items:center;
+    margin:0 auto 16px;
+  }
+  .gps-ic svg{
+    width:30px; height:30px;
+    stroke:#C84060;
+    fill:none;
+  }
+  .gps-title{
+    font-family:Georgia,"Playfair Display",serif;
+    font-size:20px; font-weight:700;
+    color:#2B1508; -webkit-text-fill-color:#2B1508;
+    margin:0 0 8px;
+    text-align:center;
+  }
+  body:not(.light) .gps-title{color:#F5E6D3 !important; -webkit-text-fill-color:#F5E6D3 !important}
+  .gps-sub{
+    font-size:11px; line-height:1.6;
+    color:#8A7561; -webkit-text-fill-color:#8A7561;
+    margin:0 0 18px;
+    text-align:center;
+  }
+  body:not(.light) .gps-sub{color:#C4A98C !important; -webkit-text-fill-color:#C4A98C !important}
+
+  .gps-steps{
+    text-align:left;
+    margin:0 0 18px;
+  }
+  .gps-step{
+    display:flex; align-items:flex-start; gap:10px;
+    padding:9px 0;
+    border-top:1px solid rgba(62,43,35,.08);
+  }
+  .gps-step:first-child{border-top:0}
+  body:not(.light) .gps-step{border-top-color:rgba(245,230,211,.10)}
+  .gps-n{
+    width:20px; height:20px; border-radius:50%;
+    background:#3E2B23; color:#FFF4E6;
+    -webkit-text-fill-color:#FFF4E6;
+    font-size:10px; font-weight:800;
+    display:grid; place-items:center;
+    flex:0 0 auto;
+    margin-top:1px;
+  }
+  body:not(.light) .gps-n{background:#D4A574; color:#241610; -webkit-text-fill-color:#241610}
+  .gps-t{
+    flex:1 1 auto;
+    font-size:11px; line-height:1.5;
+    color:#3E2B23; -webkit-text-fill-color:#3E2B23;
+    font-weight:600;
+  }
+  body:not(.light) .gps-t{color:#F5E6D3 !important; -webkit-text-fill-color:#F5E6D3 !important}
+  .gps-t b{font-weight:800}
+
+  .gps-try{
+    width:100%;
+    height:52px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:#3E2B23;
+    color:#FFF4E6; -webkit-text-fill-color:#FFF4E6;
+    border:0; border-radius:99px;
+    font-size:13px; font-weight:800;
+    cursor:pointer;
+    box-shadow:0 14px 30px -18px rgba(62,43,35,.9);
+  }
+  .gps-try svg{width:16px; height:16px; stroke:#FFF4E6; fill:none}
+  .gps-try:active{transform:scale(.98)}
+  .gps-skip{
+    width:100%;
+    margin-top:9px;
+    background:transparent; border:0;
+    color:#8A7561; -webkit-text-fill-color:#8A7561;
+    font-size:11px; font-weight:700;
+    text-decoration:underline;
+    cursor:pointer;
+    padding:8px;
+  }
+  body:not(.light) .gps-skip{color:#C4A98C !important; -webkit-text-fill-color:#C4A98C !important}
+
 </style>
 </head>
 <body>
@@ -18258,7 +18349,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v603.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v604.0</footer>
 </div>
 
 <div id="login">
@@ -18551,6 +18642,45 @@
 </div>
 
 
+
+<div class="overlay" id="gpsBox">
+  <div class="sheet gpssheet">
+    <div class="gps-ic">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/>
+        <circle cx="12" cy="10" r="2.6"/>
+        <path d="M3 3l18 18" stroke-width="2"/>
+      </svg>
+    </div>
+    <h2 class="gps-title">Location is blocked</h2>
+    <p class="gps-sub">DM ENTERPRISES needs your location to fill your delivery address automatically.</p>
+
+    <div class="gps-steps">
+      <div class="gps-step">
+        <span class="gps-n">1</span>
+        <span class="gps-t">Chrome address bar nalli <b>🔒 lock icon</b> tap maadi</span>
+      </div>
+      <div class="gps-step">
+        <span class="gps-n">2</span>
+        <span class="gps-t"><b>Permissions</b> tap maadi</span>
+      </div>
+      <div class="gps-step">
+        <span class="gps-n">3</span>
+        <span class="gps-t"><b>Location</b> &rarr; <b>Allow</b> select maadi</span>
+      </div>
+      <div class="gps-step">
+        <span class="gps-n">4</span>
+        <span class="gps-t">App reload maadi &rarr; <b>Try Again</b> tap maadi</span>
+      </div>
+    </div>
+
+    <button class="gps-try" id="gpsTry" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      Try Again
+    </button>
+    <button class="gps-skip" id="gpsSkip" type="button">Type address manually</button>
+  </div>
+</div>
 
 <div class="overlay" id="stBox">
   <div class="sheet stsheet">
@@ -26575,6 +26705,85 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     setTimeout(tryAuto, 1200);
   });
   setTimeout(tryAuto, 2500);
+})();
+
+
+/* ---------- GPS blocked: show the reminder modal ---------- */
+(function(){
+  var shownThisSession = false;
+
+  function open(){
+    var b = document.getElementById("gpsBox");
+    if (!b) return;
+    b.classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+  function close(){
+    var b = document.getElementById("gpsBox");
+    if (!b) return;
+    b.classList.remove("show");
+    document.body.style.overflow = "";
+  }
+  window.ssGpsBlocked = function(force){
+    if (!force && shownThisSession) return;
+    shownThisSession = true;
+    open();
+  };
+
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.closest && t.closest("#gpsTry")){
+      e.preventDefault();
+      close();
+      /* re-request GPS */
+      if (navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(
+          function(pos){
+            var lat = pos.coords.latitude, lng = pos.coords.longitude;
+            if (typeof window.ssFillFromCoords === "function") window.ssFillFromCoords(lat, lng);
+            else {
+              var geo = document.getElementById("geo");
+              if (geo) geo.click();
+            }
+          },
+          function(err){
+            if (err && err.code === 1){
+              shownThisSession = false;
+              open();
+              if (typeof toast === "function") toast("Still blocked \u2014 allow it in Chrome settings");
+            } else if (typeof window.ssIpLocate === "function"){
+              window.ssIpLocate();
+            }
+          },
+          { enableHighAccuracy: false, timeout: 15000, maximumAge: 0 }
+        );
+      } else if (typeof window.ssIpLocate === "function"){
+        window.ssIpLocate();
+      }
+      return;
+    }
+    if (t.closest && t.closest("#gpsSkip")){
+      e.preventDefault();
+      close();
+      return;
+    }
+  }, true);
+
+  /* hook the geo button failure */
+  var geo = document.getElementById("geo");
+  if (geo && !geo.__gps){
+    geo.__gps = true;
+    geo.addEventListener("click", function(){
+      setTimeout(function(){
+        if (!navigator.geolocation) return;
+        if (navigator.permissions && navigator.permissions.query){
+          navigator.permissions.query({ name: "geolocation" }).then(function(p){
+            if (p.state === "denied") window.ssGpsBlocked(true);
+          }).catch(function(){});
+        }
+      }, 300);
+    }, true);
+  }
 })();
 
 </script>
