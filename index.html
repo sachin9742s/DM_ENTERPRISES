@@ -18857,7 +18857,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v615.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v616.0</footer>
 </div>
 
 <div id="login">
@@ -26877,22 +26877,77 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     };
   }
 
+  /* queue of orders that could not be delivered yet */
+  var QK = "ss_sheet_queue";
+  function queue(){
+    try { return JSON.parse(localStorage.getItem(QK) || "[]"); } catch(e){ return []; }
+  }
+  function saveQueue(a){
+    try { localStorage.setItem(QK, JSON.stringify(a.slice(-50))); } catch(e){}
+  }
+
+  /* send one payload — POST first, then an image beacon as a second path */
+  function push(url, body){
+    var post = fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: body
+    }).then(function(){ return true; }).catch(function(){ return false; });
+
+    /* image beacon — works even when fetch is blocked; hits doGet(?d=) */
+    var beacon = new Promise(function(res){
+      try {
+        var im = new Image();
+        var done = false;
+        im.onload = im.onerror = function(){ if (!done){ done = true; res(true); } };
+        im.src = url + (url.indexOf("?") > -1 ? "&" : "?") + "d=" + encodeURIComponent(body) + "&t=" + Date.now();
+        setTimeout(function(){ if (!done){ done = true; res(false); } }, 6000);
+      } catch(e){ res(false); }
+    });
+
+    return Promise.all([post, beacon]).then(function(r){ return r[0] || r[1]; });
+  }
+
   window.ssSendToSheet = function(order){
     var url = getUrl();
     if (!url) return Promise.resolve({ok:false, reason:"no-url"});
     var body = JSON.stringify(payload(order));
-    return fetch(url, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: body
-    }).then(function(){
-      try { localStorage.setItem("ss_last_sheet", new Date().toISOString()); } catch(e){}
-      return {ok:true};
+    return push(url, body).then(function(ok){
+      if (ok){
+        try { localStorage.setItem("ss_last_sheet", new Date().toISOString()); } catch(e){}
+        return {ok:true};
+      }
+      /* failed → keep it and retry later */
+      var q = queue(); q.push(body); saveQueue(q);
+      return {ok:false, reason:"network"};
     }).catch(function(err){
+      var q = queue(); q.push(body); saveQueue(q);
       return {ok:false, reason:String(err && err.message || err)};
     });
   };
+
+  /* retry anything left in the queue */
+  window.ssFlushSheetQueue = function(){
+    var url = getUrl();
+    if (!url) return Promise.resolve(0);
+    var q = queue();
+    if (!q.length) return Promise.resolve(0);
+    var left = [], done = 0;
+    return q.reduce(function(p, body){
+      return p.then(function(){
+        return push(url, body).then(function(ok){
+          if (ok) done++; else left.push(body);
+        });
+      });
+    }, Promise.resolve()).then(function(){
+      saveQueue(left);
+      if (done) { try { localStorage.setItem("ss_last_sheet", new Date().toISOString()); } catch(e){} }
+      return done;
+    });
+  };
+  window.ssSheetQueueLen = function(){ return queue().length; };
 })();
 
 
@@ -27751,6 +27806,22 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   wire();
   setInterval(wire, 1500);
   document.addEventListener("click", function(){ setTimeout(wire, 200); }, true);
+})();
+
+
+/* ---------- auto-retry the sheet queue ---------- */
+(function(){
+  function flush(){
+    if (!window.ssFlushSheetQueue) return;
+    if (!window.ssSheetUrl || !window.ssSheetUrl()) return;
+    window.ssFlushSheetQueue().then(function(n){
+      if (n && typeof toast === "function") toast("Sent " + n + " pending order(s) \u2713");
+    });
+  }
+  window.addEventListener("load", function(){ setTimeout(flush, 2500); });
+  window.addEventListener("online", flush);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) flush(); });
+  setInterval(flush, 45000);
 })();
 
 </script>
