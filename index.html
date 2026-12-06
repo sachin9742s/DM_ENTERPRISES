@@ -12568,6 +12568,386 @@
     background:transparent !important;
   }
 
+
+  /* ============================================================
+     CAPPUCCINO REFERENCE — items page
+     dark brown cards · overlapping photo · white + circle
+     ============================================================ */
+  :root{--cp-brown:#4A2E1E;--cp-brown2:#3A2216;--cp-gold:#C8925A;
+        --cp-cream:#F7EFE6;--cp-grey:#F1EBE3;}
+
+  /* ---- header: avatar + location + bell ---- */
+  body[data-pg="items"] .ip-hero{
+    display:none !important;
+  }
+  body[data-pg="items"] .ip-cats{
+    display:flex !important; gap:8px !important;
+    overflow-x:auto !important; padding:14px 0 6px !important;
+    scrollbar-width:none;
+  }
+  body[data-pg="items"] .ip-cat{
+    flex:0 0 auto !important;
+    display:inline-flex !important; align-items:center !important; gap:7px;
+    padding:9px 16px !important;
+    border-radius:99px !important;
+    background:#F1EBE3 !important;
+    border:0 !important;
+    height:auto !important;
+  }
+  body[data-pg="items"] .ip-cat .ic{
+    width:15px !important; height:15px !important;
+    border-radius:0 !important; background:transparent !important;
+    border:0 !important; flex:0 0 auto;
+  }
+  body[data-pg="items"] .ip-cat .ic img{display:none !important}
+  body[data-pg="items"] .ip-cat .ic svg{width:15px !important; height:15px !important; stroke:#8A7561 !important}
+  body[data-pg="items"] .ip-cat span{
+    font-size:11px !important; font-weight:600 !important;
+    color:#5A4436 !important; -webkit-text-fill-color:#5A4436 !important;
+    white-space:nowrap !important;
+  }
+  body[data-pg="items"] .ip-cat.on{
+    background:#4A2E1E !important;
+  }
+  body[data-pg="items"] .ip-cat.on .ic svg{stroke:#F7EFE6 !important}
+  body[data-pg="items"] .ip-cat.on span{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+
+  /* ---- search row ---- */
+  body[data-pg="items"] .search{
+    background:#F1EBE3 !important;
+    border:0 !important;
+    border-radius:99px !important;
+    height:48px !important;
+  }
+  body[data-pg="items"] .search input{
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+    font-size:11px !important;
+  }
+  body[data-pg="items"] .search input::placeholder{color:#A89684 !important}
+  body[data-pg="items"] .mic{
+    background:#C8925A !important;
+    border:0 !important;
+    width:36px !important; height:36px !important;
+    border-radius:50% !important;
+  }
+  body[data-pg="items"] .mic svg{stroke:#FFFFFF !important}
+  body[data-pg="items"] .q-chev{
+    background:#F1EBE3 !important; border:0 !important;
+    border-radius:50% !important; width:44px !important; height:44px !important;
+  }
+  body[data-pg="items"] .q-chev svg{stroke:#5A4436 !important}
+
+  /* ---- product cards: dark brown with overlapping photo ---- */
+  body[data-pg="items"] #grid{
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:14px 12px !important;
+    padding-top:34px !important;
+  }
+  body[data-pg="items"] .pcard{
+    position:relative !important;
+    display:flex !important; flex-direction:column !important;
+    background:#4A2E1E !important;
+    border:0 !important;
+    border-radius:22px !important;
+    padding:0 12px 12px !important;
+    margin-top:32px !important;
+    box-shadow:0 14px 30px -18px rgba(58,34,22,.8) !important;
+    text-align:left !important;
+    overflow:visible !important;
+  }
+  /* photo overlapping the top */
+  body[data-pg="items"] .pcard .pimg,
+  body[data-pg="items"] .pcard .ptile{
+    width:88px !important; height:88px !important;
+    border-radius:50% !important;
+    object-fit:cover;
+    margin:-32px auto 0 !important;
+    background:#FFFFFF !important;
+    border:5px solid #FFFFFF !important;
+    box-shadow:0 10px 22px -12px rgba(0,0,0,.6) !important;
+    display:block !important;
+  }
+  body[data-pg="items"] .pcard .pname{
+    font-size:12.5px !important; font-weight:800 !important;
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+    margin:10px 0 5px !important; line-height:1.25;
+    text-align:left !important;
+  }
+  body[data-pg="items"] .pcard .psel{
+    display:inline-flex !important; align-items:center !important; gap:4px;
+    background:rgba(247,239,230,.16) !important;
+    border:0 !important; padding:3px 9px !important;
+    border-radius:99px !important;
+    font-size:8.5px !important; font-weight:600 !important;
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+    margin:0 0 7px !important; width:fit-content !important;
+  }
+  body[data-pg="items"] .pcard .psel::before{content:"★"; font-size:8px; margin-right:2px}
+  body[data-pg="items"] .pcard .prow{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    gap:8px !important; margin:auto 0 0 !important; width:100% !important;
+  }
+  body[data-pg="items"] .pcard .pprice{
+    background:transparent !important;
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+    font-size:12.5px !important; font-weight:800 !important;
+    padding:0 !important;
+  }
+  body[data-pg="items"] .pcard .pact{position:static !important; margin:0 !important}
+  body[data-pg="items"] .pcard .addbtn{
+    width:34px !important; height:34px !important; min-width:34px !important;
+    border-radius:50% !important; padding:0 !important;
+    background:#FFFFFF !important;
+    display:grid !important; place-items:center !important; font-size:0 !important;
+    box-shadow:0 6px 14px -8px rgba(0,0,0,.7) !important;
+  }
+  body[data-pg="items"] .pcard .addbtn::before{
+    content:"+" !important; font-size:19px !important; font-weight:400 !important;
+    color:#4A2E1E !important; -webkit-text-fill-color:#4A2E1E !important;
+    width:auto !important; height:auto !important; border:0 !important;
+    transform:none !important; margin:0 !important; line-height:1;
+  }
+  body[data-pg="items"] .pcard .addbtn::after{content:none !important}
+  body[data-pg="items"] .pcard .qstep{
+    background:#FFFFFF !important; border:0 !important;
+    height:30px !important; min-height:30px !important; min-width:88px !important;
+    border-radius:99px !important; padding:0 4px !important;
+    display:inline-flex !important; align-items:center !important; justify-content:space-between !important;
+  }
+  body[data-pg="items"] .pcard .qstep button{
+    width:22px !important; height:26px !important; font-size:13px !important;
+    color:#4A2E1E !important; -webkit-text-fill-color:#4A2E1E !important;
+    background:none !important; border:0 !important;
+  }
+  body[data-pg="items"] .pcard .qstep .qval{
+    color:#4A2E1E !important; -webkit-text-fill-color:#4A2E1E !important;
+    font-size:11px !important; font-weight:800; min-width:16px; text-align:center;
+  }
+
+  /* section heading */
+  body[data-pg="items"] #gridTitle,
+  body[data-pg="items"] .sectitle h2{
+    font-family:Georgia,serif !important;
+    font-size:19px !important; font-weight:700 !important;
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+    text-align:left !important;
+  }
+  body[data-pg="items"] .sizechip{
+    background:#F1EBE3 !important; border:0 !important;
+    color:#5A4436 !important; -webkit-text-fill-color:#5A4436 !important;
+    font-size:10px !important; font-weight:600 !important;
+  }
+  body[data-pg="items"] .sizechip.on{
+    background:#4A2E1E !important; border-color:#4A2E1E !important;
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+  }
+
+  /* basket bar → floating cream pill */
+  body[data-pg="items"] .basketbar.show, .basketbar.show{
+    background:#F7EFE6 !important;
+    border:1px solid rgba(74,46,30,.10) !important;
+    border-radius:99px !important;
+    padding:9px 10px 9px 16px !important;
+    box-shadow:0 18px 38px -18px rgba(58,34,22,.7) !important;
+  }
+  .basketbar .bk-t{color:#4A2E1E !important; -webkit-text-fill-color:#4A2E1E !important; font-size:12px !important}
+  .basketbar .bk-s{color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important}
+  .basketbar .bk-ic{background:#4A2E1E !important}
+  .basketbar .bk-ic svg{stroke:#F7EFE6 !important}
+  .basketbar .bk-btn{
+    background:#4A2E1E !important;
+    width:38px !important; height:38px !important; min-width:38px !important;
+    border-radius:50% !important;
+  }
+  .basketbar .bk-btn::after{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+
+  /* ===== items page: always the reference look (cream) ===== */
+  body[data-pg="items"]{
+    background:#F7EFE6 !important;
+    background-image:none !important;
+  }
+  body[data-pg="items"] .top{
+    background:linear-gradient(180deg,#F7EFE6 74%,rgba(247,239,230,0)) !important;
+  }
+  body[data-pg="items"] .brand{
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+  }
+  body[data-pg="items"] .brandsub{
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+  }
+  body[data-pg="items"] .menubtn{
+    background:#FFFFFF !important; color:#3E2B23 !important;
+    border:1px solid rgba(62,43,35,.10) !important;
+  }
+  body[data-pg="items"] .menubtn i{background:#3E2B23 !important}
+
+  /* delivery bar */
+  body[data-pg="items"] .locbar{
+    background:#FFFFFF !important;
+    border:1px solid rgba(62,43,35,.08) !important;
+  }
+  body[data-pg="items"] .locbar #lbAddr,
+  body[data-pg="items"] .locbar .lb-addr{color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important}
+  body[data-pg="items"] .locbar .lb-top{color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important}
+  body[data-pg="items"] .locbar .lb-change{color:#C8925A !important; -webkit-text-fill-color:#C8925A !important}
+  body[data-pg="items"] .locbar .lb-ic{background:#FBEFE4 !important}
+  body[data-pg="items"] .locbar .lb-ic svg{stroke:#C8925A !important}
+
+  /* heading */
+  body[data-pg="items"] #gridTitle,
+  body[data-pg="items"] .sectitle h2{
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+  }
+  body[data-pg="items"] #count,
+  body[data-pg="items"] .tag{color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important}
+
+  /* category pills */
+  body[data-pg="items"] .ip-cat{
+    background:#F1EBE3 !important;
+  }
+  body[data-pg="items"] .ip-cat span{color:#5A4436 !important; -webkit-text-fill-color:#5A4436 !important}
+  body[data-pg="items"] .ip-cat .ic svg{stroke:#8A7561 !important}
+  body[data-pg="items"] .ip-cat.on{background:#4A2E1E !important}
+  body[data-pg="items"] .ip-cat.on span{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="items"] .ip-cat.on .ic svg{stroke:#F7EFE6 !important}
+
+  /* size chips */
+  body[data-pg="items"] .sizechip{
+    background:#F1EBE3 !important; border:0 !important;
+    color:#5A4436 !important; -webkit-text-fill-color:#5A4436 !important;
+  }
+  body[data-pg="items"] .sizechip.on{
+    background:#4A2E1E !important;
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+  }
+
+  /* product cards — brown on cream */
+  body[data-pg="items"] .pcard{
+    background:#4A2E1E !important;
+  }
+  body[data-pg="items"] .pcard .pname{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="items"] .pcard .pprice{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="items"] .pcard .psel{
+    background:rgba(247,239,230,.16) !important;
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+  }
+  body[data-pg="items"] .pcard .addbtn{background:#FFFFFF !important}
+  body[data-pg="items"] .pcard .addbtn::before{color:#4A2E1E !important; -webkit-text-fill-color:#4A2E1E !important}
+  body[data-pg="items"] .pcard .qstep{background:#FFFFFF !important}
+  body[data-pg="items"] .pcard .qstep button,
+  body[data-pg="items"] .pcard .qstep .qval{
+    color:#4A2E1E !important; -webkit-text-fill-color:#4A2E1E !important;
+  }
+
+  /* basket bar */
+  body[data-pg="items"] .basketbar.show{
+    background:#F7EFE6 !important;
+    border:1px solid rgba(74,46,30,.10) !important;
+  }
+  body[data-pg="items"] .basketbar .bk-t{color:#4A2E1E !important; -webkit-text-fill-color:#4A2E1E !important}
+  body[data-pg="items"] .basketbar .bk-s{color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important}
+  body[data-pg="items"] .basketbar .bk-ic{background:#4A2E1E !important}
+  body[data-pg="items"] .basketbar .bk-ic svg{stroke:#F7EFE6 !important}
+  body[data-pg="items"] .basketbar .bk-btn{background:#4A2E1E !important}
+  body[data-pg="items"] .basketbar .bk-btn::after{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+
+  /* search */
+  body[data-pg="items"] .search{background:#F1EBE3 !important; border:0 !important}
+  body[data-pg="items"] .search input{color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important}
+  body[data-pg="items"] .search input::placeholder{color:#A89684 !important}
+  body[data-pg="items"] .q-chev{background:#F1EBE3 !important; border:0 !important}
+
+  /* nav */
+  body[data-pg="items"] .lnav.lgnav{
+    background:rgba(255,255,255,.98) !important;
+    border:1px solid rgba(62,43,35,.08) !important;
+  }
+  body[data-pg="items"] .lnav.lgnav button{background:#F7EFE6 !important; color:#8A7561 !important}
+  body[data-pg="items"] .lnav.lgnav button svg{stroke:#8A7561 !important}
+  body[data-pg="items"] .lnav.lgnav button.on{background:#C8925A !important; color:#FFFFFF !important}
+  body[data-pg="items"] .lnav.lgnav button.on svg{stroke:#FFFFFF !important}
+
+  /* ===== items card polish ===== */
+  body[data-pg="items"] .pcard{
+    background:#4A2E1E !important;
+    padding:0 11px 11px !important;
+    margin-top:26px !important;
+    min-height:0 !important;
+  }
+  body[data-pg="items"] .pcard .pimg,
+  body[data-pg="items"] .pcard .ptile{
+    width:78px !important; height:78px !important;
+    margin:-26px auto 0 !important;
+    border-width:4px !important;
+  }
+  body[data-pg="items"] .pcard .pname{
+    font-size:12px !important; margin:8px 0 5px !important;
+    text-align:center !important;
+  }
+  body[data-pg="items"] .pcard .psel{
+    display:block !important;
+    background:transparent !important; padding:0 !important;
+    font-size:8.5px !important; color:rgba(247,239,230,.6) !important;
+    -webkit-text-fill-color:rgba(247,239,230,.6) !important;
+    margin:0 0 8px !important; text-align:center !important;
+  }
+  body[data-pg="items"] .pcard .psel::before{content:none !important}
+  body[data-pg="items"] .pcard .prow{
+    justify-content:space-between !important; margin-top:auto !important;
+  }
+  body[data-pg="items"] .pcard .pprice{
+    background:transparent !important;
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+    font-size:12px !important; font-weight:800 !important;
+    padding:0 !important; border:0 !important;
+  }
+  body[data-pg="items"] .pcard .addbtn{
+    background:#FFFFFF !important;
+    width:30px !important; height:30px !important; min-width:30px !important;
+  }
+  body[data-pg="items"] .pcard .addbtn::before{
+    color:#4A2E1E !important; -webkit-text-fill-color:#4A2E1E !important;
+    font-size:17px !important;
+  }
+  body[data-pg="items"] .pcard .qstep{
+    background:#FFFFFF !important; border:0 !important;
+    height:28px !important; min-height:28px !important; min-width:80px !important;
+    border-radius:99px !important;
+  }
+  body[data-pg="items"] .pcard .qstep button,
+  body[data-pg="items"] .pcard .qstep .qval{
+    color:#4A2E1E !important; -webkit-text-fill-color:#4A2E1E !important;
+    background:none !important;
+  }
+
+  /* basket bar: View Cart must be visible */
+  body[data-pg="items"] .basketbar .bk-btn,
+  body[data-pg="items"] .basketbar button{
+    background:#4A2E1E !important;
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+    width:auto !important; min-width:104px !important; height:40px !important;
+    padding:0 16px !important; border-radius:99px !important;
+    font-size:11px !important; font-weight:700 !important;
+    display:inline-flex !important; align-items:center !important; justify-content:center !important; gap:6px;
+  }
+  body[data-pg="items"] .basketbar .bk-btn::after{
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+    font-size:14px !important;
+  }
+
+  /* category row must show */
+  body[data-pg="items"] .ip-cats{
+    display:flex !important;
+    padding:12px 0 10px !important;
+  }
+  body[data-pg="items"] .ip-hero{
+    display:block !important;
+    padding:0 !important;
+  }
+  body[data-pg="items"] .ip-hi,
+  body[data-pg="items"] .ip-q{display:none !important}
+
 </style>
 </head>
 <body>
@@ -13173,7 +13553,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v484.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v488.0</footer>
 </div>
 
 <div id="login">
@@ -20109,6 +20489,85 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   force();
   setInterval(force, 500);
   document.addEventListener("click", function(){ setTimeout(force, 150); }, true);
+})();
+
+
+/* ---------- items page: force the reference palette ---------- */
+(function(){
+  function paint(){
+    if (document.body.getAttribute("data-pg") !== "items") return;
+    /* category pills */
+    document.querySelectorAll(".ip-cat").forEach(function(c){
+      var on = c.classList.contains("on");
+      c.style.setProperty("background", on ? "#4A2E1E" : "#F1EBE3", "important");
+      c.style.setProperty("border", "0", "important");
+      c.style.setProperty("border-radius", "99px", "important");
+      var sp = c.querySelector("span");
+      if (sp){
+        sp.style.setProperty("color", on ? "#F7EFE6" : "#5A4436", "important");
+        sp.style.setProperty("-webkit-text-fill-color", on ? "#F7EFE6" : "#5A4436", "important");
+        sp.style.setProperty("font-size", "11px", "important");
+        sp.style.setProperty("font-weight", "600", "important");
+      }
+      var sv = c.querySelector("svg");
+      if (sv) sv.style.setProperty("stroke", on ? "#F7EFE6" : "#8A7561", "important");
+    });
+    /* product cards */
+    document.querySelectorAll(".pcard").forEach(function(card){
+      card.style.setProperty("background", "#4A2E1E", "important");
+      card.style.setProperty("border", "0", "important");
+      card.style.setProperty("border-radius", "22px", "important");
+      var nm = card.querySelector(".pname");
+      if (nm){
+        nm.style.setProperty("color", "#F7EFE6", "important");
+        nm.style.setProperty("-webkit-text-fill-color", "#F7EFE6", "important");
+      }
+      var pr = card.querySelector(".pprice");
+      if (pr){
+        pr.style.setProperty("color", "#F7EFE6", "important");
+        pr.style.setProperty("-webkit-text-fill-color", "#F7EFE6", "important");
+        pr.style.setProperty("background", "transparent", "important");
+        pr.style.setProperty("border", "0", "important");
+        pr.style.setProperty("box-shadow", "none", "important");
+        pr.style.setProperty("padding", "0", "important");
+        pr.style.setProperty("text-shadow", "none", "important");
+      }
+      var sel = card.querySelector(".psel");
+      if (sel){
+        sel.style.setProperty("background", "transparent", "important");
+        sel.style.setProperty("border", "0", "important");
+        sel.style.setProperty("color", "rgba(247,239,230,.6)", "important");
+        sel.style.setProperty("-webkit-text-fill-color", "rgba(247,239,230,.6)", "important");
+        sel.style.setProperty("padding", "0", "important");
+      }
+      var add = card.querySelector(".addbtn");
+      if (add){
+        add.style.setProperty("background", "#FFFFFF", "important");
+        add.style.setProperty("border-radius", "50%", "important");
+      }
+      var qs = card.querySelector(".qstep");
+      if (qs){
+        qs.style.setProperty("background", "#FFFFFF", "important");
+        qs.style.setProperty("border", "0", "important");
+        qs.style.setProperty("border-radius", "99px", "important");
+      }
+      card.querySelectorAll(".qstep button, .qstep .qval").forEach(function(e){
+        e.style.setProperty("color", "#4A2E1E", "important");
+        e.style.setProperty("-webkit-text-fill-color", "#4A2E1E", "important");
+        e.style.setProperty("background", "none", "important");
+      });
+    });
+    /* basket bar */
+    var bb = document.getElementById("basketBar");
+    if (bb && bb.classList.contains("show")){
+      bb.style.setProperty("background", "#F7EFE6", "important");
+      bb.style.setProperty("border", "1px solid rgba(74,46,30,.10)", "important");
+      bb.style.setProperty("border-radius", "99px", "important");
+    }
+  }
+  paint();
+  setInterval(paint, 600);
+  document.addEventListener("click", function(){ setTimeout(paint, 160); }, true);
 })();
 
 </script>
