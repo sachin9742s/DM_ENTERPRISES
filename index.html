@@ -11019,7 +11019,7 @@
   }
 
   html, body{background:#0A0604 !important}
-  body:not(.light), body.light{
+  body:not(.light){
     background:
       radial-gradient(75% 40% at 50% 0%, rgba(255,107,26,.16) 0%, rgba(255,107,26,0) 62%),
       radial-gradient(60% 30% at 100% 30%, rgba(255,160,51,.07) 0%, rgba(255,160,51,0) 60%),
@@ -11402,6 +11402,205 @@
   body[data-pg="cart"] #ordBtn::after{
     background:#160C05 !important;
     color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important;
+  }
+
+
+  /* ============================================================
+     LIGHT MODE — cream + ember orange
+     ============================================================ */
+  body.light{
+    background:
+      radial-gradient(70% 36% at 50% 0%, rgba(255,107,26,.10) 0%, rgba(255,107,26,0) 60%),
+      linear-gradient(180deg,#FFF7F0 0%,#FBEFE4 100%) !important;
+    color:#2B1508 !important;
+  }
+  body.light .brand{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light .brand i{color:#FF6B1A !important}
+  body.light .brandsub{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+  body.light .top{background:linear-gradient(180deg,#FFF7F0 74%,rgba(255,247,240,0)) !important}
+  body.light .menubtn{background:#FFFFFF !important; border:1px solid rgba(43,21,8,.12) !important; color:#2B1508 !important}
+  body.light .menubtn i{background:#FF6B1A !important}
+
+  body.light .pcard, body.light .card, body.light .st-group,
+  body.light .storecard, body.light .bigtime, body.light .osum,
+  body.light .card.profile, body.light .card.pf-settings{
+    background:#FFFFFF !important;
+    border:1px solid rgba(43,21,8,.10) !important;
+    box-shadow:0 10px 26px -20px rgba(43,21,8,.35) !important;
+  }
+  body.light .sectitle h2, body.light #gridTitle, body.light .pf-name,
+  body.light #isName, body.light .bill-h, body.light .card h2,
+  body.light .card h3, body.light .st-group-title, body.light .ip-q{
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+  }
+  body.light .pname, body.light .pf-row .v, body.light .st-label,
+  body.light .billrow .nm, body.light .irow span{
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+  }
+  body.light .punit, body.light .pf-row .k, body.light .st-label small,
+  body.light .note, body.light .tag, body.light #count, body.light .ip-hi,
+  body.light .billrow .meta, body.light .irow b{
+    color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important;
+  }
+  body.light .pprice, body.light .billrow .amt, body.light .st-val,
+  body.light .pf-stat b{
+    color:#E85510 !important; -webkit-text-fill-color:#E85510 !important;
+  }
+
+  /* chips + tiles */
+  body.light .chip, body.light .sizechip{
+    background:#FFFFFF !important; border:1px solid rgba(43,21,8,.12) !important;
+    color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important;
+  }
+  body.light .chip.on, body.light .sizechip.on{
+    background:#FF6B1A !important; border-color:#FF6B1A !important;
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  }
+  body.light .ip-cat .ic{background:#FFFFFF !important; border:1px solid rgba(43,21,8,.12) !important}
+  body.light .ip-cat .ic svg{stroke:#E85510 !important}
+  body.light .ip-cat span{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+  body.light .ip-cat.on .ic{background:#FF6B1A !important; border-color:#FF6B1A !important}
+  body.light .ip-cat.on .ic svg{stroke:#FFFFFF !important}
+  body.light .ip-cat.on span{color:#E85510 !important; -webkit-text-fill-color:#E85510 !important}
+
+  /* search */
+  body.light .search{background:#FFFFFF !important; border:1px solid rgba(43,21,8,.12) !important}
+  body.light .search input{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light .search input::placeholder{color:#A88E7E !important}
+  body.light .mic{background:#FBEFE4 !important}
+  body.light .q-chev{background:#FFFFFF !important}
+
+  /* nav */
+  body.light .lnav.lgnav{background:rgba(255,255,255,.98) !important; border:1px solid rgba(43,21,8,.10) !important}
+  body.light .lnav.lgnav button{background:#FBEFE4 !important; color:#8A6B57 !important}
+  body.light .lnav.lgnav button svg{stroke:#8A6B57 !important}
+  body.light .lnav.lgnav button.on{background:#FF6B1A !important; color:#FFFFFF !important}
+  body.light .lnav.lgnav button.on svg{stroke:#FFFFFF !important}
+
+  /* basket bar stays orange in both modes */
+  body.light .basketbar .bk-t{color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+
+  /* cart */
+  body.light #billCard{background:#FFFFFF !important; border:1px solid rgba(43,21,8,.10) !important}
+  body.light #billCard h2{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light #bill{background:#FFF1E6 !important; border:1px solid rgba(255,107,26,.18) !important}
+  body.light .billrow{border-bottom:1px solid rgba(43,21,8,.08) !important}
+  body.light .billrow .ico{background:#FBEFE4 !important; color:#E85510 !important; -webkit-text-fill-color:#E85510 !important; border-color:rgba(255,107,26,.25) !important}
+  body.light .billrow .amt{background:#FF6B1A !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important}
+  body.light .billrow .qstep{background:#FFFFFF !important; border:1px solid rgba(255,107,26,.3) !important}
+  body.light .billrow .qstep button,
+  body.light .billrow .qstep .qval{color:#E85510 !important; -webkit-text-fill-color:#E85510 !important}
+  body.light .totalbox{background:#FFF1E6 !important; border:1px solid rgba(255,107,26,.2) !important}
+  body.light .tb-grand span{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+  body.light .tb-grand b{color:#E85510 !important; -webkit-text-fill-color:#E85510 !important}
+  body.light .promo-bar{background:#FFF1E6 !important}
+  body.light .promo-bar .pb-txt{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+
+  /* sheets */
+  body.light .sheet, body.light .aisheet{background:#FFF7F0 !important}
+  body.light #itemBox .isheet{background:#FFF7F0 !important}
+  body.light #itemBox #isName{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light #itemBox .idesc{color:#5A4436 !important; -webkit-text-fill-color:#5A4436 !important}
+  body.light #itemBox .isizes > *{background:#FFFFFF !important; border:1px solid rgba(43,21,8,.12) !important; color:#8A6B57 !important}
+  body.light #itemBox .isizes > .on{background:#FF6B1A !important; border-color:#FF6B1A !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important}
+  body.light #itemBox .inote{background:#FFFFFF !important; color:#2B1508 !important}
+  body.light #itemBox .irows b{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light #itemBox .irows div, body.light #itemBox .irows span{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+  body.light #ordBox .ordsheet{background:#FFF7F0 !important}
+  body.light #ordBox .ord-h2{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light #ordBox .ord-total{background:#FFF1E6 !important}
+  body.light #ordBox .ord-total span{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+  body.light #ordBox .ord-total b{color:#E85510 !important; -webkit-text-fill-color:#E85510 !important}
+
+  /* settings */
+  body.light #settings{background:#FFF7F0 !important}
+  body.light #settings .st-group{background:#FFFFFF !important}
+  body.light #settings .st-ico{background:#FBEFE4 !important}
+  body.light #settings .st-group-title{color:#E85510 !important; -webkit-text-fill-color:#E85510 !important}
+  body.light #settings .st-label{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light #settings .st-label small{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+  body.light #settings .schip{background:#FFFFFF !important; border:1px solid rgba(43,21,8,.12) !important; color:#8A6B57 !important}
+  body.light #settings .schip.on{background:#FF6B1A !important; border-color:#FF6B1A !important; color:#FFFFFF !important}
+
+  /* profile + shop + forms */
+  body.light .pf-stats{background:#FBEFE4 !important}
+  body.light .pf-sub{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+  body.light .pf-edit{background:#FBEFE4 !important; color:#E85510 !important; -webkit-text-fill-color:#E85510 !important}
+  body.light .pf-row .v a{color:#E85510 !important; -webkit-text-fill-color:#E85510 !important}
+  body.light .achip{background:#FFFFFF !important; border:1px solid rgba(255,107,26,.3) !important; color:#E85510 !important; -webkit-text-fill-color:#E85510 !important}
+  body.light .irow a{color:#E85510 !important; -webkit-text-fill-color:#E85510 !important}
+  body.light .card.info h2{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light #setup .sheet{background:#FFF7F0 !important}
+  body.light #setup h2{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light #setup input{background:#FFFFFF !important; color:#2B1508 !important; border:1px solid rgba(43,21,8,.12) !important}
+  body.light #setup .lt-chip{background:#FFFFFF !important; color:#8A6B57 !important}
+  body.light #setup .lt-chip.on{background:#FF6B1A !important; color:#FFFFFF !important}
+  body.light #setup .geobtn{background:#FFFFFF !important; color:#2B1508 !important; border:1px solid rgba(43,21,8,.12) !important}
+  body.light #permBox .perm-sheet{background:#FFF7F0 !important}
+  body.light #permBox h2{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light #permBox .perm-row{background:#FFFFFF !important; border:1px solid rgba(43,21,8,.10) !important}
+  body.light #permBox .perm-txt b{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light #permBox .perm-manual{background:#FFFFFF !important; color:#2B1508 !important; border:1px solid rgba(43,21,8,.12) !important}
+  body.light #onboard{background:#FFF7F0 !important}
+  body.light #onboard .ob-title{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light #onboard .ob-sub{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+  body.light #onboard .ob-logo-svg circle{stroke:#E85510 !important}
+  body.light #onboard .ob-logo-svg text{fill:#E85510 !important}
+  body.light .modebox .mb-card{background:#FFF7F0 !important}
+  body.light .modebox h3{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light .modebox button{background:#FFFFFF !important; border:1px solid rgba(43,21,8,.10) !important}
+  body.light .modebox button b{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light footer{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+
+  /* ===== light mode fixes ===== */
+  body.light .locbar,
+  body.light .locbar *{
+    background:#FFFFFF !important;
+  }
+  body.light .locbar{
+    border:1px solid rgba(43,21,8,.10) !important;
+  }
+  body.light .locbar #lbAddr,
+  body.light .locbar .lb-addr{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light .locbar .lb-top{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+  body.light .locbar .lb-change{color:#E85510 !important; -webkit-text-fill-color:#E85510 !important}
+  body.light .locbar .lb-ic{background:#FBEFE4 !important}
+  body.light .locbar .lb-ic svg{stroke:#E85510 !important}
+
+  /* item card names + buttons */
+  body.light .pcard .pname,
+  body.light .pcard .pname *{color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important}
+  body.light .pcard .punit,
+  body.light .pcard .psel{color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important}
+  body.light .pcard .addbtn,
+  body.light .pcard .qstep{
+    background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important;
+  }
+  body.light .pcard .addbtn::before,
+  body.light .pcard .qstep button,
+  body.light .pcard .qstep .qval{color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+
+  /* stray menu dots inside content */
+  body.light #gridTitle ~ .menubtn,
+  body.light .ip-head .menubtn{display:none !important}
+
+  /* ADD buttons in light mode → orange */
+  body.light .pcard .addbtn,
+  body.light .pcard .addbtn::before,
+  body.light .pcard button.addbtn,
+  body.light .pcard .pact .addbtn{
+    background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important;
+    border:0 !important;
+  }
+  body.light .pcard .addbtn::before{
+    color:#160C05 !important; -webkit-text-fill-color:#160C05 !important;
+    background:transparent !important;
+  }
+  body.light .pcard .qstep,
+  body.light .pcard .qstep button,
+  body.light .pcard .qstep .qval{
+    background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important;
+    color:#160C05 !important; -webkit-text-fill-color:#160C05 !important;
   }
 
 </style>
@@ -12006,7 +12205,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v465.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v468.0</footer>
 </div>
 
 <div id="login">
