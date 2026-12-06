@@ -17966,7 +17966,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v586.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v588.0</footer>
 </div>
 
 <div id="login">
@@ -19663,6 +19663,33 @@ if ($("pfSound")) $("pfSound").addEventListener("change", function(){ if (window
 if ($("pfVibe")) $("pfVibe").addEventListener("change", function(){ if (window.ssSettingsAPI) window.ssSettingsAPI.set("vibe", this.checked); });
 if ($("pfAppearance")) $("pfAppearance").addEventListener("click", function(){ if (window.ssSettingsAPI) window.ssSettingsAPI.openAppearance(); });
 if ($("pfSettingsAll")) $("pfSettingsAll").addEventListener("click", function(){ if (window.openSettings) window.openSettings(); });
+/* owner: Google Sheet webhook URL row */
+(function(){
+  function mount(){
+    var host = document.querySelector("#stBox .stsheet") || document.querySelector(".stsheet");
+    if (!host || host.querySelector("#stSheetUrl")) return;
+    var row = document.createElement("button");
+    row.className = "st-row";
+    row.type = "button";
+    row.id = "stSheetUrl";
+    row.innerHTML = '<span class="st-lb">Order Sheet URL</span><span class="st-val" id="stSheetVal">Not set</span>';
+    row.addEventListener("click", function(){
+      var cur = (window.ssSheetUrl && window.ssSheetUrl()) || "";
+      var u = prompt("Paste your Google Apps Script Web App URL (starts with https://script.google.com/macros/s/)", cur);
+      if (u === null) return;
+      if (window.ssSetSheetUrl) window.ssSetSheetUrl(u);
+      var v = document.getElementById("stSheetVal");
+      if (v) v.textContent = (u||"").trim() ? "Connected \u2713" : "Not set";
+      if (typeof toast === "function") toast((u||"").trim() ? "Sheet connected \u2713" : "Sheet URL cleared");
+    });
+    host.appendChild(row);
+    var v = document.getElementById("stSheetVal");
+    var cur = (window.ssSheetUrl && window.ssSheetUrl()) || "";
+    if (v) v.textContent = cur ? "Connected \u2713" : "Not set";
+  }
+  mount();
+  setInterval(mount, 1800);
+})();
 
 if ($("pfEdit")) $("pfEdit").addEventListener("click", openSetup);
 if ($("pfEditBtn")) $("pfEditBtn").addEventListener("click", openSetup);
@@ -21533,6 +21560,28 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
         $("ordBox").classList.remove("show");
         document.body.style.overflow = "";
         try { copyBill(); } catch(e){}
+
+        /* ---- also save the order to Google Sheets (silent) ---- */
+        try {
+          var tot = 0;
+          (bill || []).forEach(function(l){ tot += (l.rate || 0) * (l.qty || 0); });
+          var prof = {};
+          try { prof = JSON.parse(localStorage.getItem("ss_profile") || "{}"); } catch(e){}
+          var ord = {
+            id: "DM" + Date.now().toString().slice(-6),
+            name: prof.name || "",
+            phone: prof.phone || "",
+            address: prof.addr || "",
+            items: (bill || []).map(function(l){ return {name:l.name, w:l.w, qty:l.qty, rate:l.rate}; }),
+            total: tot
+          };
+          if (window.ssSendToSheet) {
+            window.ssSendToSheet(ord).then(function(r){
+              if (r && r.ok && typeof toast === "function") toast("Order saved \u2713");
+            });
+          }
+        } catch(e){}
+
         try { openWhatsApp(); } catch(e){}
 
         /* ---- wait for the customer to come BACK from WhatsApp ---- */
@@ -25742,6 +25791,55 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     window.showPage = function(){ var r = orig.apply(this, arguments); setTimeout(styleCards, 120); return r; };
     window.showPage.__sc = true;
   }
+})();
+
+
+/* ============================================================
+   ORDER → GOOGLE SHEETS (Apps Script webhook)
+   ============================================================ */
+(function(){
+  var KEY = "ss_sheet_url";
+
+  function getUrl(){
+    try { return (localStorage.getItem(KEY) || "").trim(); } catch(e){ return ""; }
+  }
+  window.ssSheetUrl = getUrl;
+  window.ssSetSheetUrl = function(u){
+    try { localStorage.setItem(KEY, (u||"").trim()); } catch(e){}
+  };
+
+  function payload(order){
+    return {
+      ts: new Date().toISOString(),
+      orderId: order.id || ("DM" + Date.now().toString().slice(-6)),
+      name: order.name || "",
+      phone: order.phone || "",
+      address: order.address || "",
+      items: (order.items || []).map(function(l){
+        return l.name + " (" + l.w + ") x" + l.qty + " = " + (l.rate * l.qty);
+      }).join(" | "),
+      itemCount: (order.items || []).reduce(function(a,l){ return a + (l.qty||0); }, 0),
+      total: order.total || 0,
+      note: order.note || ""
+    };
+  }
+
+  window.ssSendToSheet = function(order){
+    var url = getUrl();
+    if (!url) return Promise.resolve({ok:false, reason:"no-url"});
+    var body = JSON.stringify(payload(order));
+    return fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: body
+    }).then(function(){
+      try { localStorage.setItem("ss_last_sheet", new Date().toISOString()); } catch(e){}
+      return {ok:true};
+    }).catch(function(err){
+      return {ok:false, reason:String(err && err.message || err)};
+    });
+  };
 })();
 
 </script>
