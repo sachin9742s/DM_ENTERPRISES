@@ -14162,6 +14162,53 @@
     pointer-events:auto !important;
   }
 
+  /* centre elevated button is HOME now */
+  .lnav.lgnav button[data-go="home"]{
+    bottom:54px !important;
+    width:62px !important; height:62px !important;
+    left:50% !important; right:auto !important;
+    transform:translateX(-50%) !important;
+    background:linear-gradient(160deg,#6B5BFF 0%,#4B3BE8 55%,#3126D6 100%) !important;
+    box-shadow:0 0 0 5px #FFFFFF, 0 0 0 8px rgba(91,75,255,.10), 0 16px 30px -10px rgba(59,43,232,.7) !important;
+    z-index:5 !important;
+  }
+  .lnav.lgnav button[data-go="home"] svg{
+    stroke:#FFFFFF !important;
+    width:26px !important; height:26px !important;
+    stroke-width:2.1 !important;
+  }
+  /* cart is now a normal in-bar tab */
+  .lnav.lgnav button[data-go="bill"]{
+    bottom:7px !important;
+    width:50px !important; height:50px !important;
+    left:24% !important; right:auto !important;
+    transform:none !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    z-index:3 !important;
+  }
+  .lnav.lgnav button[data-go="bill"] svg{
+    stroke:#A99A8C !important;
+    width:22px !important; height:22px !important;
+    stroke-width:1.9 !important;
+  }
+  .lnav.lgnav button[data-go="bill"].on svg{stroke:#4A2E1E !important}
+  .lnav.lgnav button[data-go="shop"]   { left:7% !important;  right:auto !important; transform:none !important }
+  .lnav.lgnav button[data-go="bill"]   { left:27% !important; right:auto !important; transform:none !important }
+  .lnav.lgnav button[data-go="items"]  { right:27% !important; left:auto !important; transform:none !important }
+  .lnav.lgnav button[data-go="profile"],
+  .lnav.lgnav button[data-go="me"]{ right:7% !important;  left:auto !important; transform:none !important }
+  .lnav.lgnav button[data-go="profile"],
+  .lnav.lgnav button[data-go="me"],
+  .lnav.lgnav button[data-go="shop"],
+  .lnav.lgnav button[data-go="items"]{
+    bottom:7px !important;
+    width:50px !important; height:50px !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    z-index:3 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -14767,7 +14814,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v517.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v520.0</footer>
 </div>
 
 <div id="login">
@@ -21800,73 +21847,16 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
 
 
-/* ---------- tab bar: curved notch + gradient centre ---------- */
+/* ---------- tab bar: Home elevated centre · Shop/Cart left · Items/Account right ---------- */
 (function(){
   function paint(){
     var nav = document.getElementById("nav");
     if (!nav) return;
     nav.querySelectorAll("button").forEach(function(b){
       var go = b.getAttribute("data-go");
-      var isCart = go === "bill";
+      var isHome = (go === "home");
       var on = b.classList.contains("on");
 
-      b.style.setProperty("position","absolute","important");
-      b.style.setProperty("width", isCart ? "62px" : "52px","important");
-      b.style.setProperty("height", isCart ? "62px" : "52px","important");
-      b.style.setProperty("padding","0","important");
-      b.style.setProperty("border","0","important");
-      b.style.setProperty("border-radius","50%","important");
-      b.style.setProperty("display","grid","important");
-      b.style.setProperty("place-items","center","important");
-      b.style.setProperty("bottom", isCart ? "34px" : "6px","important");
-
-      if (isCart){
-        b.style.setProperty("left","50%","important");
-        b.style.setProperty("right","auto","important");
-        b.style.setProperty("transform","translateX(-50%)","important");
-        b.style.setProperty("background","linear-gradient(160deg,#5B4BFF 0%,#3B2BE8 55%,#2A1FD0 100%)","important");
-        b.style.setProperty("box-shadow","0 0 0 6px rgba(91,75,255,.10), 0 14px 30px -10px rgba(59,43,232,.75)","important");
-        b.style.setProperty("z-index","4","important");
-      } else {
-        b.style.setProperty("background","transparent","important");
-        b.style.setProperty("box-shadow","none","important");
-        b.style.setProperty("z-index","2","important");
-        b.style.setProperty("transform","none","important");
-        if (go === "home"){ b.style.setProperty("left","8%","important"); b.style.setProperty("right","auto","important"); }
-        if (go === "items"){ b.style.setProperty("left","26%","important"); b.style.setProperty("right","auto","important"); }
-        if (go === "shop"){ b.style.setProperty("right","26%","important"); b.style.setProperty("left","auto","important"); }
-        if (go === "profile"){ b.style.setProperty("right","8%","important"); b.style.setProperty("left","auto","important"); }
-      }
-
-      var sv = b.querySelector("svg");
-      if (sv){
-        sv.style.setProperty("width", isCart ? "26px" : "22px","important");
-        sv.style.setProperty("height", isCart ? "26px" : "22px","important");
-        sv.style.setProperty("fill","none","important");
-        sv.style.setProperty("stroke-width", isCart ? "2.1" : "1.9","important");
-        sv.style.setProperty("stroke", isCart ? "#FFFFFF" : (on ? "#4A2E1E" : "#A99A8C"),"important");
-      }
-      var sp = b.querySelector("span");
-      if (sp) sp.style.setProperty("display","none","important");
-    });
-  }
-  paint();
-  setInterval(paint, 700);
-  document.addEventListener("click", function(){ setTimeout(paint, 160); }, true);
-})();
-
-
-
-
-
-/* ---------- tab bar: final geometry ---------- */
-(function(){
-  function paint(){
-    var nav = document.getElementById("nav");
-    if (!nav) return;
-    nav.querySelectorAll("button").forEach(function(b){
-      var go = b.getAttribute("data-go");
-      var isCart = go === "bill";
       b.style.setProperty("position","absolute","important");
       b.style.setProperty("border","0","important");
       b.style.setProperty("border-radius","50%","important");
@@ -21875,7 +21865,8 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       b.style.setProperty("padding","0","important");
       b.style.setProperty("margin","0","important");
 
-      if (isCart){
+      if (isHome){
+        /* elevated centre */
         b.style.setProperty("width","62px","important");
         b.style.setProperty("height","62px","important");
         b.style.setProperty("left","50%","important");
@@ -21893,90 +21884,31 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
         b.style.setProperty("box-shadow","none","important");
         b.style.setProperty("transform","none","important");
         b.style.setProperty("z-index","3","important");
-        if (go === "profile"){ b.style.setProperty("left","7%","important"); b.style.setProperty("right","auto","important"); }
-        if (go === "home")   { b.style.setProperty("left","25%","important"); b.style.setProperty("right","auto","important"); }
-        if (go === "items")  { b.style.setProperty("right","25%","important"); b.style.setProperty("left","auto","important"); }
-        if (go === "shop")   { b.style.setProperty("right","7%","important"); b.style.setProperty("left","auto","important"); }
+        /* Shop | Cart   ·   Items | Account */
+        if (go === "shop")    { b.style.setProperty("left","7%","important");  b.style.setProperty("right","auto","important"); }
+        if (go === "bill" || go === "cart") { b.style.setProperty("left","27%","important"); b.style.setProperty("right","auto","important"); }
+        if (go === "items")   { b.style.setProperty("right","27%","important"); b.style.setProperty("left","auto","important"); }
+        if (go === "profile" || go === "me") { b.style.setProperty("right","7%","important");  b.style.setProperty("left","auto","important"); }
       }
+
       var sv = b.querySelector("svg");
       if (sv){
         sv.style.setProperty("fill","none","important");
-        sv.style.setProperty("width", isCart ? "26px" : "22px","important");
-        sv.style.setProperty("height", isCart ? "26px" : "22px","important");
-        sv.style.setProperty("stroke", isCart ? "#FFFFFF" : (b.classList.contains("on") ? "#4A2E1E" : "#A99A8C"),"important");
-        sv.style.setProperty("stroke-width", isCart ? "2.1" : "1.9","important");
+        sv.style.setProperty("width", isHome ? "26px" : "22px","important");
+        sv.style.setProperty("height", isHome ? "26px" : "22px","important");
+        sv.style.setProperty("stroke", isHome ? "#FFFFFF" : (on ? "#4A2E1E" : "#A99A8C"),"important");
+        sv.style.setProperty("stroke-width", isHome ? "2.1" : "1.9","important");
       }
       var sp = b.querySelector("span");
       if (sp) sp.style.setProperty("display","none","important");
     });
+    /* cart badge now sits on the in-bar cart button */
+    var badge = document.getElementById("navBadge");
+    if (badge) badge.style.setProperty("z-index","6","important");
   }
   paint();
   setInterval(paint, 600);
   document.addEventListener("click", function(){ setTimeout(paint, 140); }, true);
-})();
-
-
-/* ---------- audit fixes: contrast + tap targets ---------- */
-(function(){
-  function paint(){
-    /* "All" category pill → cream on brown */
-    document.querySelectorAll('.ip-cat').forEach(function(c){
-      var on = c.classList.contains('on');
-      c.style.setProperty("pointer-events","auto","important");
-      c.style.setProperty("position","relative","important");
-      c.style.setProperty("z-index","4","important");
-      c.style.setProperty("color", on ? "#F7EFE6" : "#5A4436","important");
-      c.style.setProperty("-webkit-text-fill-color", on ? "#F7EFE6" : "#5A4436","important");
-      var sp = c.querySelector("span");
-      if (sp){
-        sp.style.setProperty("color", on ? "#F7EFE6" : "#5A4436","important");
-        sp.style.setProperty("-webkit-text-fill-color", on ? "#F7EFE6" : "#5A4436","important");
-      }
-      var sv = c.querySelector("svg");
-      if (sv) sv.style.setProperty("stroke", on ? "#F7EFE6" : "#8A7561","important");
-    });
-    /* delivery bar text */
-    document.querySelectorAll('.locbar').forEach(function(bar){
-      bar.querySelectorAll("*").forEach(function(el){
-        if (el.tagName === "svg" || el.tagName === "path") return;
-        var cls = (el.className||"").toString();
-        if (cls.indexOf("lb-top") > -1 || el.tagName === "SMALL"){
-          el.style.setProperty("color","#8A7561","important");
-          el.style.setProperty("-webkit-text-fill-color","#8A7561","important");
-        } else if (cls.indexOf("lb-change") > -1 || el.tagName === "BUTTON"){
-          el.style.setProperty("color","#C8925A","important");
-          el.style.setProperty("-webkit-text-fill-color","#C8925A","important");
-        } else {
-          el.style.setProperty("color","#3E2B23","important");
-          el.style.setProperty("-webkit-text-fill-color","#3E2B23","important");
-        }
-      });
-    });
-    /* quick panel tiles */
-    document.querySelectorAll('.qp-tile').forEach(function(t){
-      t.style.setProperty("pointer-events","auto","important");
-      t.style.setProperty("position","relative","important");
-      t.style.setProperty("z-index","4","important");
-      t.querySelectorAll("*").forEach(function(el){
-        el.style.setProperty("color","#3E2B23","important");
-        el.style.setProperty("-webkit-text-fill-color","#3E2B23","important");
-      });
-    });
-    /* size chips + kebab */
-    document.querySelectorAll('.sizechip').forEach(function(s){
-      s.style.setProperty("pointer-events","auto","important");
-      s.style.setProperty("position","relative","important");
-      s.style.setProperty("z-index","3","important");
-    });
-    document.querySelectorAll('.kp').forEach(function(k){
-      k.style.setProperty("pointer-events","auto","important");
-      k.style.setProperty("position","relative","important");
-      k.style.setProperty("z-index","6","important");
-    });
-  }
-  paint();
-  setInterval(paint, 700);
-  document.addEventListener("click", function(){ setTimeout(paint, 160); }, true);
 })();
 
 </script>
