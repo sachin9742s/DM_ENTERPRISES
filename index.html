@@ -18080,6 +18080,95 @@
     display:none !important;
   }
 
+
+  /* ============================================================
+     OWNER — item editor
+     ============================================================ */
+  #editItem .eisheet{
+    background:#1A120C;
+    border-radius:26px;
+    padding:18px 18px 22px;
+    max-height:88vh;
+    overflow-y:auto;
+  }
+  .ei-head{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .ei-back{
+    width:38px;height:38px;border-radius:50%;
+    background:#2E2118;border:1px solid rgba(245,230,211,.14);
+    display:grid;place-items:center;cursor:pointer;flex:0 0 auto;
+  }
+  .ei-back svg{width:16px;height:16px;stroke:#F5E6D3;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ei-title{
+    font-family:Georgia,serif;font-size:19px;font-weight:700;
+    color:#FFF4E6;-webkit-text-fill-color:#FFF4E6;margin:0;
+  }
+  .ei-photo{
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    margin:0 0 16px;
+  }
+  .ei-photo img{
+    width:110px;height:110px;border-radius:50%;
+    object-fit:cover;background:#FAF8F5;
+    border:3px solid #2E2118;
+  }
+  .ei-photo-btn{
+    background:rgba(232,163,61,.16);
+    border:1px solid rgba(232,163,61,.35);
+    color:#E8C89A;-webkit-text-fill-color:#E8C89A;
+    font-size:10.5px;font-weight:800;
+    padding:8px 16px;border-radius:99px;cursor:pointer;
+  }
+  .ei-lb{
+    display:block;color:#E8C89A;-webkit-text-fill-color:#E8C89A;
+    font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    margin:14px 0 7px;
+  }
+  .ei-in{
+    width:100%;box-sizing:border-box;
+    background:#FFFFFF;color:#2B1508;-webkit-text-fill-color:#2B1508;
+    border:1.5px solid rgba(255,244,230,.18);border-radius:12px;
+    padding:13px 14px;font-size:12.5px;font-weight:700;
+  }
+  .ei-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ei-cell{display:flex;flex-direction:column;gap:4px}
+  .ei-cell span{
+    font-size:8.5px;font-weight:800;letter-spacing:.1em;
+    color:#B49B84;-webkit-text-fill-color:#B49B84;
+  }
+  .ei-cell input{
+    width:100%;box-sizing:border-box;
+    background:#FFFFFF;color:#2B1508;-webkit-text-fill-color:#2B1508;
+    border:1.5px solid rgba(255,244,230,.18);border-radius:10px;
+    padding:11px 12px;font-size:12px;font-weight:700;
+  }
+  .ei-actions{margin:18px 0 0;display:flex;flex-direction:column;gap:8px}
+  .ei-save{
+    width:100%;height:52px;border:0;border-radius:99px;
+    background:#E8722A;
+    background-image:linear-gradient(150deg,#FF9A4D,#E8722A);
+    color:#FFFFFF;-webkit-text-fill-color:#FFFFFF;
+    font-size:13px;font-weight:800;cursor:pointer;
+    box-shadow:0 14px 30px -18px rgba(232,114,42,.9);
+  }
+  .ei-reset{
+    width:100%;height:46px;border-radius:99px;
+    background:rgba(255,244,230,.07);
+    border:1.5px solid rgba(255,244,230,.16);
+    color:#F5E6D3;-webkit-text-fill-color:#F5E6D3;
+    font-size:11.5px;font-weight:800;cursor:pointer;
+  }
+  /* owner edit affordance on cards */
+  body.mode-owner .pcard{cursor:pointer}
+  body.mode-owner .pcard::after{
+    content:"EDIT";
+    position:absolute;top:8px;left:8px;
+    background:#E8722A;color:#FFF;
+    -webkit-text-fill-color:#FFF;
+    font-size:7px;font-weight:800;letter-spacing:.1em;
+    padding:3px 7px;border-radius:99px;
+    z-index:9;
+  }
+
 </style>
 </head>
 <body>
@@ -18768,7 +18857,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v612.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v614.0</footer>
 </div>
 
 <div id="login">
@@ -19061,6 +19150,32 @@
 </div>
 
 
+
+<div class="overlay" id="editItem">
+  <div class="sheet eisheet">
+    <div class="ei-head">
+      <button class="ei-back" id="eiBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 class="ei-title">Edit item</h2>
+    </div>
+
+    <div class="ei-photo">
+      <img id="eiImg" alt="">
+      <button class="ei-photo-btn" id="eiPhotoBtn" type="button">Change photo</button>
+      <input type="file" id="eiFile" accept="image/*" style="display:none">
+    </div>
+
+    <label class="ei-lb">Item name</label>
+    <input class="ei-in" id="eiName" type="text" placeholder="Item name">
+
+    <label class="ei-lb">Prices by pack size</label>
+    <div class="ei-grid" id="eiPrices"></div>
+
+    <div class="ei-actions">
+      <button class="ei-save" id="eiSave" type="button">Save changes</button>
+      <button class="ei-reset" id="eiReset" type="button">Reset to original</button>
+    </div>
+  </div>
+</div>
 
 <div class="overlay" id="gpsBox">
   <div class="sheet gpssheet">
@@ -27393,6 +27508,193 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   apply(); wire();
   setInterval(function(){ apply(); wire(); }, 2000);
   document.addEventListener("click", function(){ setTimeout(function(){ apply(); wire(); }, 220); }, true);
+})();
+
+
+/* ============================================================
+   OWNER EDIT MODE — change price / photo / name → customer sees it
+   ============================================================ */
+(function(){
+  var OV = "ss_overrides";          /* { name: {p:[...], img:"data:..", name:"new"} } */
+  var editing = null;
+  var pendingImg = null;
+
+  function readOv(){
+    try { return JSON.parse(localStorage.getItem(OV) || "{}"); } catch(e){ return {}; }
+  }
+  function writeOv(o){
+    try { localStorage.setItem(OV, JSON.stringify(o)); } catch(e){}
+    applyOverrides();
+  }
+  window.ssOverrides = readOv;
+
+  /* push saved overrides into the live catalog */
+  function applyOverrides(){
+    var ov = readOv();
+    var changed = false;
+    if (typeof ITEMS === "undefined") return;
+    ITEMS.forEach(function(it){
+      var o = ov[it.name];
+      if (!o) return;
+      if (o.p && Array.isArray(o.p)){
+        o.p.forEach(function(v, i){ if (v != null) { it.p[i] = v; changed = true; } });
+      }
+      if (o.img && typeof IMG !== "undefined"){
+        IMG[it.name] = o.img; changed = true;
+      }
+      if (o.name && o.name !== it.name){ it.displayName = o.name; changed = true; }
+    });
+    if (changed){
+      try { if (typeof renderGrid === "function") renderGrid(); } catch(e){}
+    }
+  }
+  window.ssApplyOverrides = applyOverrides;
+
+  /* ---------- open the editor for a card ---------- */
+  function openEditor(name){
+    var it = (typeof ITEMS !== "undefined") ? ITEMS.filter(function(x){ return x.name === name; })[0] : null;
+    if (!it) return;
+    editing = name;
+    pendingImg = null;
+
+    var ov = readOv()[name] || {};
+    var displayName = ov.name || it.name;
+
+    document.getElementById("eiName").value = displayName;
+    var img = document.getElementById("eiImg");
+    img.src = (ov.img) || (typeof IMG !== "undefined" ? IMG[name] : "") || "";
+
+    /* price cells */
+    var box = document.getElementById("eiPrices");
+    box.innerHTML = "";
+    var SIZES = (typeof W !== "undefined") ? W : ["25g","50g","100g","250g","500g","1kg"];
+    it.p.forEach(function(v, i){
+      if (v === null) return;
+      var cell = document.createElement("div");
+      cell.className = "ei-cell";
+      cell.innerHTML = '<span>' + (SIZES[i] || ("#" + i)) + '</span>' +
+                       '<input type="number" step="0.25" min="0" data-i="' + i + '" value="' + v + '">';
+      box.appendChild(cell);
+    });
+
+    var box2 = document.getElementById("editItem");
+    box2.classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+  window.ssEditItem = openEditor;
+
+  function closeEditor(){
+    var b = document.getElementById("editItem");
+    if (b) b.classList.remove("show");
+    document.body.style.overflow = "";
+    editing = null;
+    pendingImg = null;
+  }
+
+  /* ---------- wire ---------- */
+  function wire(){
+    var back = document.getElementById("eiBack");
+    if (back && !back.__w){ back.__w = true; back.addEventListener("click", closeEditor); }
+
+    var pb = document.getElementById("eiPhotoBtn");
+    if (pb && !pb.__w){
+      pb.__w = true;
+      pb.addEventListener("click", function(){ document.getElementById("eiFile").click(); });
+    }
+
+    var file = document.getElementById("eiFile");
+    if (file && !file.__w){
+      file.__w = true;
+      file.addEventListener("change", function(){
+        var f = file.files && file.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function(){
+          /* shrink to 420px square so localStorage can hold it */
+          var im = new Image();
+          im.onload = function(){
+            var c = document.createElement("canvas");
+            var S = 420;
+            c.width = S; c.height = S;
+            var ctx = c.getContext("2d");
+            var m = Math.min(im.width, im.height);
+            ctx.drawImage(im, (im.width-m)/2, (im.height-m)/2, m, m, 0, 0, S, S);
+            var data = c.toDataURL("image/jpeg", 0.82);
+            pendingImg = data;
+            document.getElementById("eiImg").src = data;
+          };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+      });
+    }
+
+    var save = document.getElementById("eiSave");
+    if (save && !save.__w){
+      save.__w = true;
+      save.addEventListener("click", function(){
+        if (!editing) return;
+        var ov = readOv();
+        var entry = ov[editing] || {};
+
+        /* name */
+        var nm = document.getElementById("eiName").value.trim();
+        if (nm && nm !== editing) entry.name = nm;
+
+        /* prices */
+        var prices = {};
+        document.querySelectorAll("#eiPrices input").forEach(function(inp){
+          var i = parseInt(inp.getAttribute("data-i"), 10);
+          var v = parseFloat(inp.value);
+          if (!isNaN(v) && v >= 0) prices[i] = v;
+        });
+        if (Object.keys(prices).length){
+          var it = ITEMS.filter(function(x){ return x.name === editing; })[0];
+          var arr = it ? it.p.slice() : [];
+          Object.keys(prices).forEach(function(i){ arr[Number(i)] = prices[i]; });
+          entry.p = arr;
+        }
+
+        /* photo */
+        if (pendingImg) entry.img = pendingImg;
+
+        ov[editing] = entry;
+        writeOv(ov);
+        closeEditor();
+        if (typeof toast === "function") toast("Saved — customers will see it \u2713");
+      });
+    }
+
+    var reset = document.getElementById("eiReset");
+    if (reset && !reset.__w){
+      reset.__w = true;
+      reset.addEventListener("click", function(){
+        if (!editing) return;
+        var ov = readOv();
+        delete ov[editing];
+        writeOv(ov);
+        closeEditor();
+        if (typeof toast === "function") toast("Reset to original");
+      });
+    }
+  }
+
+  /* tap a card in owner mode → edit */
+  document.addEventListener("click", function(e){
+    if (!document.body.classList.contains("mode-owner")) return;
+    if (document.body.getAttribute("data-pg") !== "items") return;
+    var card = e.target.closest && e.target.closest(".pcard");
+    if (!card) return;
+    /* ignore taps on the add/stepper controls */
+    if (e.target.closest(".addbtn") || e.target.closest(".qstep")) return;
+    e.preventDefault(); e.stopPropagation();
+    var nm = card.querySelector(".pname");
+    if (nm) openEditor(nm.textContent.trim());
+  }, true);
+
+  applyOverrides();
+  wire();
+  setInterval(wire, 1500);
 })();
 
 </script>
