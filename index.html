@@ -19700,6 +19700,23 @@
     color:#F5E6D3; -webkit-text-fill-color:#F5E6D3;
   }
 
+  /* hide the assistant while the login sheet is open */
+  body.login-open .dma-orb{display:none !important}
+  body[data-pg="login"] .dma-orb{display:none !important}
+
+  /* speak-toggle in the chat header */
+  .dma-spk{
+    width:32px;height:32px;border-radius:50%;border:1px solid rgba(106,13,42,.12);
+    background:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;margin-right:6px;
+  }
+  .dma-spk svg{width:15px;height:15px;stroke:#8A1338}
+  .dma-spk.on{background:#8A1338}
+  .dma-spk.on svg{stroke:#FFF4E6}
+  body:not(.light) .dma-spk{background:#2E2118;border-color:rgba(245,230,211,.14)}
+  body:not(.light) .dma-spk svg{stroke:#F5E6D3}
+  body:not(.light) .dma-spk.on{background:#D4A574}
+  body:not(.light) .dma-spk.on svg{stroke:#241A12}
+
 </style>
 </head>
 <body>
@@ -20399,7 +20416,7 @@ window.glStage = window.glStage || function(){};
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v685.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v686.0</footer>
 </div>
 
 <div id="login">
@@ -30473,6 +30490,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     ask(text).then(function(reply){
       t.remove();
       bubble("bot", reply);
+      if (window.ssSpeak) window.ssSpeak(reply);
       history.push({ role: "model", text: reply });
       saveHistory();
     }).finally(function(){
@@ -30599,6 +30617,59 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   document.addEventListener("click", function(){ setTimeout(wire, 200); }, true);
 })();
 
+
+/* ---------- assistant: TTS replies + settings toggle ---------- */
+(function(){
+  function boot(){
+    var spk = document.getElementById("dmaSpk");
+    var orb = document.getElementById("dmaOrb");
+    if (!spk || !orb) return;
+
+    var SPK_KEY = "ss_dma_speak";
+    var EN_KEY  = "ss_dma_on";
+
+    function speaking(){ try { return localStorage.getItem(SPK_KEY) === "1"; } catch(e){ return false; } }
+    function paintSpk(){ spk.classList.toggle("on", speaking()); }
+
+    if (!spk.__w){
+      spk.__w = true;
+      spk.addEventListener("click", function(){
+        var on = !speaking();
+        try { localStorage.setItem(SPK_KEY, on ? "1" : "0"); } catch(e){}
+        paintSpk();
+        if (!on && window.speechSynthesis) window.speechSynthesis.cancel();
+      });
+    }
+    paintSpk();
+
+    /* speak the assistant's reply (mirrors Android TextToSpeech) */
+    window.ssSpeak = function(text){
+      if (!speaking() || !window.speechSynthesis) return;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = /[\u0C80-\u0CFF]/.test(text) ? "kn-IN" : "en-IN";
+        u.rate = 0.98;
+        window.speechSynthesis.speak(u);
+      } catch(e){}
+    };
+
+    /* show / hide the whole orb (Kotlin's DMAssistant.setEnabled) */
+    function paintOrb(){
+      var on = true;
+      try { on = localStorage.getItem(EN_KEY) !== "0"; } catch(e){}
+      orb.style.setProperty("display", on ? "" : "none", on ? "" : "important");
+    }
+    window.ssAssistantEnabled = function(on){
+      try { localStorage.setItem(EN_KEY, on ? "1" : "0"); } catch(e){}
+      paintOrb();
+    };
+    paintOrb();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
 </script>
 
 
@@ -30640,6 +30711,11 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
           <b>DM Assistant</b>
           <small id="dmaSub">Ask about any item or price</small>
         </div>
+        <button class="dma-spk" id="dmaSpk" type="button" aria-label="Speak replies">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/>
+          </svg>
+        </button>
         <button class="dma-x" id="dmaClose" type="button" aria-label="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
