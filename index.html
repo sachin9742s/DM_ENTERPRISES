@@ -1268,200 +1268,160 @@
   body.light .st-changes,body.light .changes{color:#555}
 
   /* ============================================================
-     LOGIN + OTP  ·  v2 split-hero design
-     (replaces the old BigBasket-style block entirely)
+     LOGIN + OTP  ·  dark glassmorphism
      ============================================================ */
   #login{
     position:fixed; inset:0; z-index:900;
-    display:none; flex-direction:column;
-    background:#F4F1EC;
-    overflow-y:auto; -webkit-overflow-scrolling:touch;
+    display:none; place-items:center; padding:18px;
+    background:radial-gradient(ellipse at top left,#5145a5,#075b48 55%,#07060f 85%) fixed,#07060f;
+    overflow-y:auto; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
-  #login.show{display:flex}
+  #login.show{display:grid}
 
-  /* ---------------- HERO ---------------- */
-  .lg-hero{
-    position:relative; flex:0 0 auto;
-    padding:24px 18px 34px;
-    border-radius:0 0 34px 34px;
-    background:
-      radial-gradient(120% 90% at 16% 6%, #FFE0BE 0%, rgba(255,224,190,0) 60%),
-      radial-gradient(110% 85% at 88% 20%, #FFAE83 0%, rgba(255,174,131,0) 66%),
-      linear-gradient(157deg, #FFE4CB 0%, #FFC79D 36%, #FF9E6B 70%, #FF8656 100%);
-    overflow:hidden;
-  }
-  .lg-hero-glow{
-    position:absolute; width:210px; height:210px; border-radius:50%;
-    right:-64px; top:-64px;
-    background:radial-gradient(circle, rgba(255,255,255,.78) 0%, rgba(255,255,255,0) 68%);
-    filter:blur(4px);
-  }
+  .gl-blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.5;pointer-events:none;z-index:0}
+  .gl-b1{width:300px;height:300px;background:#6a4cff;top:-70px;left:-60px}
+  .gl-b2{width:340px;height:340px;background:#0aa37f;bottom:-110px;right:-80px}
 
-  .lg-mini{
-    position:relative; background:rgba(255,255,255,.95);
-    border-radius:18px; padding:11px 13px 10px;
-    box-shadow:0 18px 40px -26px rgba(120,52,0,.7), inset 0 1px 0 rgba(255,255,255,.7);
+  .gl-cube{
+    position:fixed;width:58px;height:58px;border-radius:16px;pointer-events:none;z-index:0;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    animation:glFloat 8s ease-in-out infinite;
   }
-  .lg-mini-top{display:flex; align-items:center; gap:5px; margin-bottom:8px}
-  .lg-mini-dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(140deg,#7B5CFF,#B44BE0);flex:0 0 auto}
-  .lg-mini-pill{font-size:7px;font-weight:700;color:#8A6B5A;background:#F6EFE8;padding:3px 6px;border-radius:99px}
-  .lg-mini-lbl{font-size:7px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#A98C79;margin:0 0 2px;text-align:center}
-  .lg-mini-val{font-size:18px;font-weight:800;color:#2B1508;margin:0;letter-spacing:-.02em;text-align:center}
-  .lg-mini-val span{font-size:11px;color:#A98C79}
-  .lg-mini-chart{margin:5px 0 6px}
-  .lg-mini-chart svg{width:100%;height:28px;display:block}
-  .lg-mini-chips{display:flex;gap:6px}
-  .lg-chip{display:inline-flex;align-items:center;gap:4px;font-size:7px;font-weight:700;color:#5A4433;background:#F6EFE8;padding:3px 7px;border-radius:99px}
-  .lg-chip-dot{width:5px;height:5px;border-radius:50%;background:#2EA05A}
+  .gl-c1{top:9%;left:6%}
+  .gl-c2{bottom:8%;right:8%;width:80px;height:80px;animation-delay:-3s}
+  @keyframes glFloat{50%{transform:translateY(-16px) rotate(8deg)}}
 
-  .lg-tag{position:relative;margin:15px 0 0;font-size:15px;line-height:1.4;font-weight:700;color:#3A1F0B;letter-spacing:-.01em;max-width:250px}
-  .lg-orb{
-    position:absolute;right:12px;bottom:-16px;width:50px;height:50px;border-radius:50%;
-    background:radial-gradient(circle at 32% 28%, #C0AEFF 0%, #7B5CFF 44%, #5A2FE0 100%);
-    box-shadow:0 12px 30px -10px rgba(90,47,224,.85), 0 0 0 5px rgba(255,255,255,.35);
+  .gl-card{
+    position:relative;z-index:2;width:min(100%,400px);
+    padding:32px 24px 24px;text-align:center;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:30px;
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+    transition:box-shadow .4s ease, border-color .4s ease;
   }
+  .gl-card.gl-ok{border-color:rgba(46,230,182,.5);box-shadow:0 0 60px rgba(46,230,182,.25)}
+  .gl-card.gl-bad{border-color:rgba(255,77,109,.5);box-shadow:0 0 60px rgba(255,77,109,.2);animation:glShake .4s}
+  @keyframes glShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+  .gl-grab{position:absolute;top:10px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:rgba(255,255,255,.18)}
 
-  /* ---------------- CARD ---------------- */
-  .lg-card{
-    flex:1 1 auto; background:#FFFFFF;
-    border-radius:28px 28px 0 0; margin-top:-18px;
-    position:relative; padding:14px 22px calc(30px + env(safe-area-inset-bottom));
-    box-shadow:0 -14px 40px -30px rgba(0,0,0,.35);
-  }
-  .lg-grip{width:38px;height:4px;border-radius:99px;background:#E8E1D8;margin:0 auto 16px}
-
-  .lg-head{display:flex;align-items:center;gap:8px;margin:0 0 5px}
-  .lg-spark{width:20px;height:20px;flex:0 0 auto;display:grid;place-items:center}
-  .lg-spark svg{width:15px;height:15px;fill:#7B5CFF;stroke:none}
-  .lg-head h1{
-    font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
-    color:#1A120C !important;-webkit-text-fill-color:#1A120C !important;
+  #login h1{
+    font-size:19px;font-weight:700;color:#f3f2fa !important;-webkit-text-fill-color:#f3f2fa !important;
     background:none !important;-webkit-background-clip:border-box !important;
-    margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    margin:0 0 6px;letter-spacing:-.01em;
   }
-  .lg-note{font-size:11px;line-height:1.55;font-weight:500;color:#8A7561;-webkit-text-fill-color:#8A7561;margin:0 0 18px}
-  .lg-note b{color:#3A1F0B;-webkit-text-fill-color:#3A1F0B;font-weight:700}
+  .gl-sub{color:#9a98b3 !important;-webkit-text-fill-color:#9a98b3 !important;font-size:12px;line-height:1.5;margin:0 0 20px}
+  .gl-sub b{color:#f3f2fa !important;-webkit-text-fill-color:#f3f2fa !important;font-weight:700}
 
-  .lg-label{display:block;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A7561;-webkit-text-fill-color:#8A7561;margin:0 0 7px}
-
-  .lg-field{
-    display:flex;align-items:center;height:54px;padding:0 14px;margin:0 0 16px;
-    background:#F7F3EE;border:1.5px solid #EDE4DA;border-radius:14px;
-    transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  .gl-field{
+    display:flex;align-items:center;gap:10px;height:54px;padding:0 14px;margin:0 0 14px;
+    background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.15);border-radius:15px;
+    transition:border-color .2s ease, box-shadow .2s ease;
   }
-  .lg-field:focus-within{border-color:#7B5CFF;box-shadow:0 0 0 3px rgba(123,92,255,.13);background:#fff}
-  .lg-cc{font-size:13px;font-weight:800;color:#3A1F0B;-webkit-text-fill-color:#3A1F0B;padding-right:10px;margin-right:10px;border-right:1px solid #E8E1D8}
-  .lg-field input{
+  .gl-field:focus-within{border-color:#2ee6b6;box-shadow:0 0 0 3px rgba(46,230,182,.18)}
+  .gl-cc{color:#9a98b3;-webkit-text-fill-color:#9a98b3;font-weight:700;font-size:13px;padding-right:10px;border-right:1px solid rgba(255,255,255,.15)}
+  .gl-field input{
     flex:1 1 auto;min-width:0;height:100%;padding:0;
-    background:transparent !important;border:0 !important;box-shadow:none !important;
-    outline:none;font-size:15px;font-weight:700;letter-spacing:.02em;
-    color:#1A120C !important;-webkit-text-fill-color:#1A120C !important;
+    background:transparent !important;border:0 !important;box-shadow:none !important;outline:none;
+    color:#f3f2fa !important;-webkit-text-fill-color:#f3f2fa !important;
+    font-size:16px;font-weight:700;letter-spacing:.06em;
   }
-  .lg-field input::placeholder{color:#B6A595 !important;-webkit-text-fill-color:#B6A595 !important;font-weight:600}
+  .gl-field input::placeholder{color:#5f5d78 !important;-webkit-text-fill-color:#5f5d78 !important;font-weight:500}
 
-  .lg-reg{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;color:#2EA05A;-webkit-text-fill-color:#2EA05A;margin:-8px 0 14px}
-  .lg-reg svg{width:12px;height:12px;stroke:#2EA05A;fill:none;stroke-width:2}
+  .gl-reg{display:flex;align-items:center;justify-content:center;gap:6px;font-size:9.5px;font-weight:700;color:#2ee6b6;-webkit-text-fill-color:#2ee6b6;margin:-4px 0 12px}
+  .gl-reg svg{width:12px;height:12px;stroke:#2ee6b6;fill:none;stroke-width:2}
 
-  .lg-btn{
-    width:100%;height:54px;background:#12100E;color:#fff !important;-webkit-text-fill-color:#fff !important;
-    border:0;border-radius:99px;font-size:13.5px;font-weight:800;letter-spacing:.01em;
-    box-shadow:0 16px 34px -20px rgba(0,0,0,.85);cursor:pointer;
-    transition:transform .12s ease;
+  .gl-btn{
+    width:100%;height:52px;margin-top:6px;border:0;border-radius:15px;cursor:pointer;
+    font-size:14px;font-weight:700;font-family:inherit;
+    color:#04130e !important;-webkit-text-fill-color:#04130e !important;
+    background:linear-gradient(135deg,#7cf5d6,#2ee6b6);
+    box-shadow:0 14px 30px -16px rgba(46,230,182,.9);
+    transition:transform .15s ease, opacity .2s ease;
   }
-  .lg-btn:active{transform:scale(.985)}
+  .gl-btn:active{transform:scale(.98)}
+  .gl-btn:disabled{opacity:.55;cursor:wait}
 
-  .lg-or{display:flex;align-items:center;gap:10px;margin:16px 0}
-  .lg-or span{flex:1 1 auto;height:1px;background:#EDE4DA}
-  .lg-or b{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#B6A595;-webkit-text-fill-color:#B6A595}
+  .gl-or{color:#9a98b3;-webkit-text-fill-color:#9a98b3;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:14px 0}
 
-  .lg-ghost{
+  .gl-ghost{
     width:100%;height:50px;display:flex;align-items:center;justify-content:center;gap:8px;
-    background:#F7F3EE;border:1.5px solid #EDE4DA;border-radius:99px;
-    font-size:12.5px;font-weight:700;color:#3A1F0B;-webkit-text-fill-color:#3A1F0B;cursor:pointer;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:15px;
+    font-size:12.5px;font-weight:700;color:#f3f2fa !important;-webkit-text-fill-color:#f3f2fa !important;
+    cursor:pointer;font-family:inherit;
   }
-  .lg-ghost svg{width:14px;height:14px;stroke:#7B5CFF;fill:none;stroke-width:1.8}
+  .gl-ghost svg{width:14px;height:14px;stroke:#2ee6b6;fill:none;stroke-width:1.8}
 
-  .lg-terms{font-size:9px;line-height:1.6;font-weight:500;color:#B6A595;-webkit-text-fill-color:#B6A595;text-align:center;margin:14px 0 0}
+  .gl-terms{font-size:9px;line-height:1.6;color:#9a98b3 !important;-webkit-text-fill-color:#9a98b3 !important;margin:12px 0 0}
 
-  /* ---------------- OTP STATE ---------------- */
-  .lg-orb-sm{
-    width:44px;height:44px;border-radius:50%;margin:0 auto 12px;
-    background:radial-gradient(circle at 32% 28%, #C0AEFF 0%, #7B5CFF 44%, #5A2FE0 100%);
-    box-shadow:0 12px 28px -10px rgba(90,47,224,.8), 0 0 0 5px rgba(123,92,255,.12);
-  }
-  #bbStep2 .lg-head{justify-content:center}
-  #bbStep2 .lg-note{text-align:center}
+  .gl-stage{position:relative;height:150px;display:grid;place-items:center;margin:0 0 8px}
 
-  .bb-otp{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:16px 0 10px}
+  .bb-otp{display:flex;gap:8px;justify-content:center;transition:opacity .3s ease, transform .4s ease}
   .bb-otp input{
-    width:100%;height:52px;text-align:center;border-radius:13px;
-    background:#F7F3EE;border:1.5px solid #EDE4DA;
-    color:#1A120C !important;-webkit-text-fill-color:#1A120C !important;
-    font-size:19px;font-weight:800;outline:none;-webkit-appearance:none;
-    caret-color:#7B5CFF;
-    transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    width:44px;height:54px;text-align:center;font-size:20px;font-weight:700;font-family:inherit;
+    color:#f3f2fa !important;-webkit-text-fill-color:#f3f2fa !important;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+    border-radius:13px;outline:none;caret-color:#2ee6b6;-webkit-appearance:none;
+    transition:border-color .2s ease, box-shadow .2s ease, transform .15s ease, background .2s ease;
   }
-  .bb-otp input:focus{border-color:#7B5CFF;background:#fff;box-shadow:0 0 0 3px rgba(123,92,255,.14)}
-  .bb-otp input.filled{border-color:rgba(123,92,255,.55);background:#fff}
+  .bb-otp input:focus{border-color:#2ee6b6;box-shadow:0 0 0 3px rgba(46,230,182,.2);transform:translateY(-3px);background:rgba(46,230,182,.08)}
+  .bb-otp input.filled{border-color:rgba(255,255,255,.32)}
+  .gl-stage.gl-bad .bb-otp input{border-color:#ff4d6d;background:rgba(255,77,109,.1);color:#ffd0d8 !important;-webkit-text-fill-color:#ffd0d8 !important}
+  .gl-stage.gl-loading .bb-otp,.gl-stage.gl-done .bb-otp{opacity:0;transform:scale(.6);pointer-events:none}
 
-  .bb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:12px 0 4px}
-  .bb-link{background:none;border:0;padding:0;font-size:10.5px;font-weight:700;color:#7B5CFF;-webkit-text-fill-color:#7B5CFF;cursor:pointer}
-  .bb-link:disabled{color:#B6A595;-webkit-text-fill-color:#B6A595}
+  .gl-orbit{position:absolute;top:26px;width:92px;height:92px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+  .gl-orbit i{position:absolute;width:22px;height:26px;left:35px;top:33px;border-radius:7px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);animation:glSpin 1.4s linear infinite}
+  .gl-orbit i:nth-child(1){--a:0deg}
+  .gl-orbit i:nth-child(2){--a:60deg}
+  .gl-orbit i:nth-child(3){--a:120deg}
+  .gl-orbit i:nth-child(4){--a:180deg}
+  .gl-orbit i:nth-child(5){--a:240deg}
+  .gl-orbit i:nth-child(6){--a:300deg}
+  @keyframes glSpin{from{transform:rotate(var(--a)) translateY(-34px)}to{transform:rotate(calc(var(--a) + 360deg)) translateY(-34px)}}
+  .gl-stage.gl-loading .gl-orbit{opacity:1}
 
-  .bb-paste{
-    display:flex;align-items:center;gap:10px;width:100%;
-    background:#F7F3EE;border:1.5px solid #EDE4DA;border-radius:14px;
-    padding:10px 12px;margin:0 0 14px;text-align:left;cursor:pointer;
+  .gl-tick{position:absolute;top:28px;width:82px;height:82px;fill:none;stroke:#2ee6b6;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none;transition:opacity .3s ease}
+  .gl-tick circle{stroke-dasharray:151;stroke-dashoffset:151}
+  .gl-tick path{stroke-dasharray:40;stroke-dashoffset:40}
+  .gl-stage.gl-done .gl-tick{opacity:1}
+  .gl-stage.gl-done .gl-tick circle{animation:glDraw .6s forwards}
+  .gl-stage.gl-done .gl-tick path{animation:glDraw .4s .5s forwards}
+  @keyframes glDraw{to{stroke-dashoffset:0}}
+
+  .gl-status{position:absolute;bottom:0;font-size:10.5px;font-weight:600;color:#9a98b3 !important;-webkit-text-fill-color:#9a98b3 !important;margin:0}
+  .gl-stage.gl-bad .gl-status{color:#ff4d6d !important;-webkit-text-fill-color:#ff4d6d !important}
+  .gl-stage.gl-done .gl-status{color:#2ee6b6 !important;-webkit-text-fill-color:#2ee6b6 !important}
+
+  .gl-sms{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;margin:0 0 10px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.15);border-radius:15px}
+  .gl-sms-ic{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.08);font-size:13px;flex:0 0 auto}
+  .gl-sms-body{flex:1 1 auto;min-width:0}
+  .gl-sms-body small{color:#9a98b3;-webkit-text-fill-color:#9a98b3;letter-spacing:.1em;font-size:8px;font-weight:700;display:block;margin-bottom:2px}
+  .gl-sms-body div{font-size:10.5px;color:#f3f2fa;-webkit-text-fill-color:#f3f2fa;font-weight:500}
+  .gl-sms-body b{color:#f3f2fa;-webkit-text-fill-color:#f3f2fa;font-weight:800}
+  .gl-fill{border:0;border-radius:999px;padding:7px 16px;font-size:10.5px;font-weight:800;font-family:inherit;background:#fff;color:#111;cursor:pointer;flex:0 0 auto}
+
+  .gl-resend{margin:12px 0 0;font-size:10.5px;color:#9a98b3 !important;-webkit-text-fill-color:#9a98b3 !important}
+  .gl-link{background:none;border:0;padding:0 0 0 4px;color:#2ee6b6 !important;-webkit-text-fill-color:#2ee6b6 !important;font:inherit;font-size:10.5px;font-weight:700;cursor:pointer}
+  .gl-link:disabled{color:#9a98b3 !important;-webkit-text-fill-color:#9a98b3 !important;cursor:default}
+
+  .bb-status{margin:8px 0 0;min-height:14px;font-size:10px;font-weight:600;color:#ff4d6d;-webkit-text-fill-color:#ff4d6d;text-align:center}
+  .bb-status.ok{color:#2ee6b6;-webkit-text-fill-color:#2ee6b6}
+  .bb-demo{margin:0 0 8px;font-size:9px;text-align:center;color:#9a98b3 !important;-webkit-text-fill-color:#9a98b3 !important}
+  .bb-demo b{color:#2ee6b6 !important;-webkit-text-fill-color:#2ee6b6 !important;font-weight:800}
+
+  .bb-ok{padding-top:6px;text-align:center}
+  .bb-ok-sec{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#2ee6b6 !important;-webkit-text-fill-color:#2ee6b6 !important;margin:0 0 8px}
+  .bb-ok h1{color:#f3f2fa !important;-webkit-text-fill-color:#f3f2fa !important;font-size:18px !important;margin:0 0 6px !important}
+
+  @media (max-width:380px){
+    .bb-otp input{width:38px;height:50px;font-size:17px}
+    .bb-otp{gap:6px}
+    .gl-card{padding:30px 18px 22px}
   }
-  .bb-paste .bp-ic{width:26px;height:26px;border-radius:50%;background:rgba(123,92,255,.13);display:grid;place-items:center;flex:0 0 auto}
-  .bb-paste .bp-ic svg{width:13px;height:13px;stroke:#7B5CFF;fill:none;stroke-width:2}
-  .bb-paste .bp-txt{flex:1 1 auto;min-width:0;text-align:left;font-size:10px;font-weight:500;color:#8A7561;-webkit-text-fill-color:#8A7561}
-  .bb-paste .bp-txt b{color:#1A120C;-webkit-text-fill-color:#1A120C;font-weight:800;font-size:11px}
-  .bb-paste .bp-go{width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #EDE4DA;display:grid;place-items:center;flex:0 0 auto}
-  .bb-paste .bp-go svg{width:12px;height:12px;stroke:#7B5CFF;fill:none;stroke-width:2.4}
-
-  .bb-status{margin:6px 0 0;min-height:14px;text-align:center;font-size:10px;font-weight:600;color:#8A7561;-webkit-text-fill-color:#8A7561}
-  .bb-status.ok{color:#2EA05A;-webkit-text-fill-color:#2EA05A}
-  .bb-demo{margin:0 0 12px;font-size:9.5px;text-align:center;color:#B6A595;-webkit-text-fill-color:#B6A595}
-  .bb-demo b{color:#7B5CFF;-webkit-text-fill-color:#7B5CFF;font-weight:800}
-
-  /* sphere */
-  .sphere-wrap{width:112px;height:112px;margin:6px auto 10px;position:relative;z-index:1}
-  #sphereCanvas{width:112px;height:112px;position:relative;z-index:1}
-  .sphere-title{
-    position:relative;z-index:2;text-align:center;margin:0 0 3px;
-    font-size:11px;font-weight:700;color:#8A7561;-webkit-text-fill-color:#8A7561;
-    font-family:Inter,system-ui,sans-serif;
-  }
-  .sphere-title.ok{color:#2EA05A !important;-webkit-text-fill-color:#2EA05A !important}
-  .sphere-sub{position:relative;z-index:2;text-align:center;margin:0 0 8px;font-size:9px;color:#B6A595;-webkit-text-fill-color:#B6A595}
-  .sphere-sub.ok{color:#2EA05A !important;-webkit-text-fill-color:#2EA05A !important}
-
-  .otp-spinner{
-    width:38px;height:38px;margin:8px auto 10px;border-radius:50%;
-    border:3px solid #EDE4DA;border-top-color:#7B5CFF;
-    animation:otpSpin .8s linear infinite;display:none;
-  }
-  .otp-spinner.show{display:block}
-  @keyframes otpSpin{to{transform:rotate(360deg)}}
-
-  /* success */
-  .bb-ok{text-align:center;padding-top:8px}
-  .bb-ok-ic{
-    width:64px;height:64px;margin:0 auto 14px;border-radius:50%;
-    background:rgba(46,160,90,.10);border:2px solid #2EA05A;
-    display:grid;place-items:center;box-shadow:0 0 0 8px rgba(46,160,90,.07);
-  }
-  .bb-ok-ic svg{width:28px;height:28px;stroke:#2EA05A;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-  .bb-ok-sec{
-    display:inline-flex;align-items:center;gap:5px;
-    font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
-    color:#2EA05A;-webkit-text-fill-color:#2EA05A;margin:0 0 8px;
-  }
-  .bb-ok-sec svg{width:11px;height:11px;stroke:#2EA05A;fill:none;stroke-width:2}
-  .bb-ok h1{
-    font-size:19px;font-weight:800;color:#1A120C !important;-webkit-text-fill-color:#1A120C !important;
-    background:none !important;margin:0 0 6px;
+  @media (prefers-reduced-motion:reduce){
+    .gl-orbit i,.gl-tick circle,.gl-tick path,.gl-cube{animation-duration:.01ms !important}
   }
 
   /* ---------- item customise sheet (McDonald's style) ---------- */
@@ -19180,407 +19140,69 @@
 
 
   /* (superseded) */
-  #login{
-    position:fixed; inset:0; z-index:900;
-    display:none;
-    flex-direction:column;
-    background:#F4F1EC;
-    overflow-y:auto;
-    -webkit-overflow-scrolling:touch;
-  }
-  #login.show{display:flex}
-
-  /* ---------- HERO ---------- */
-  .lg-hero{
-    position:relative;
-    flex:0 0 auto;
-    padding:26px 20px 30px;
-    border-radius:0 0 34px 34px;
-    background:
-      radial-gradient(120% 90% at 18% 8%, #FFD9B8 0%, rgba(255,217,184,0) 62%),
-      radial-gradient(110% 80% at 88% 22%, #FFB48A 0%, rgba(255,180,138,0) 66%),
-      linear-gradient(155deg, #FFE2C7 0%, #FFC59B 38%, #FF9E6B 72%, #FF8A5B 100%);
-    overflow:hidden;
-  }
-  .lg-hero-glow{
-    position:absolute; width:220px; height:220px; border-radius:50%;
-    right:-70px; top:-70px;
-    background:radial-gradient(circle, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 68%);
-    filter:blur(6px);
-  }
-
-  /* mini dashboard card */
-  .lg-mini{
-    position:relative;
-    background:rgba(255,255,255,.94);
-    border-radius:18px;
-    padding:12px 14px 11px;
-    box-shadow:0 18px 40px -26px rgba(120,52,0,.7), 0 2px 0 rgba(255,255,255,.6) inset;
-    backdrop-filter:blur(8px);
-  }
-  .lg-mini-top{display:flex; align-items:center; gap:5px; margin-bottom:9px}
-  .lg-mini-dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(140deg,#7B5CFF,#B44BE0);flex:0 0 auto}
-  .lg-mini-pill{
-    font-size:7px; font-weight:700; letter-spacing:.02em;
-    color:#8A6B5A; background:#F6EFE8;
-    padding:3px 6px; border-radius:99px;
-  }
-  .lg-mini-lbl{font-size:7.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#A98C79; margin:0 0 2px}
-  .lg-mini-val{font-size:19px; font-weight:800; color:#2B1508; margin:0; letter-spacing:-.02em}
-  .lg-mini-val span{font-size:12px; color:#A98C79}
-  .lg-mini-chart{margin:6px 0 7px}
-  .lg-mini-chart svg{width:100%; height:30px; display:block}
-  .lg-mini-chips{display:flex; gap:6px}
-  .lg-chip{
-    display:inline-flex; align-items:center; gap:4px;
-    font-size:7px; font-weight:700; color:#5A4433;
-    background:#F6EFE8; padding:3px 7px; border-radius:99px;
-  }
-  .lg-chip-dot{width:5px;height:5px;border-radius:50%;background:#2EA05A}
-
-  .lg-tag{
-    position:relative;
-    margin:16px 0 0;
-    font-size:15px; line-height:1.42; font-weight:700;
-    color:#3A1F0B; letter-spacing:-.01em;
-    max-width:250px;
-  }
-
-  .lg-orb{
-    position:absolute; right:14px; bottom:-18px;
-    width:52px; height:52px; border-radius:50%;
-    background:radial-gradient(circle at 32% 28%, #B9A6FF 0%, #7B5CFF 42%, #5A2FE0 100%);
-    box-shadow:0 12px 30px -10px rgba(90,47,224,.8), 0 0 0 5px rgba(255,255,255,.35);
-  }
-
-  /* ---------- CARD ---------- */
-  .lg-card{
-    flex:1 1 auto;
-    background:#FFFFFF;
-    border-radius:28px 28px 0 0;
-    margin-top:-18px;
-    position:relative;
-    padding:16px 22px 34px;
-    box-shadow:0 -14px 40px -30px rgba(0,0,0,.4);
-  }
-  .lg-grip{
-    width:38px; height:4px; border-radius:99px;
-    background:#E8E1D8;
-    margin:0 auto 16px;
-  }
-
-  .lg-head{display:flex; align-items:center; gap:8px; margin:0 0 5px}
-  .lg-spark{
-    width:20px; height:20px; flex:0 0 auto;
-    display:grid; place-items:center;
-  }
-  .lg-spark svg{width:15px;height:15px;fill:#7B5CFF;stroke:none}
-  .lg-head h1{
-    font-size:21px; font-weight:800; letter-spacing:-.02em;
-    color:#1A120C; -webkit-text-fill-color:#1A120C;
-    margin:0; font-family:Inter,system-ui,-apple-system,sans-serif;
-  }
-  .lg-note{
-    font-size:11px; line-height:1.55; font-weight:500;
-    color:#8A7561; -webkit-text-fill-color:#8A7561;
-    margin:0 0 18px;
-  }
-  .lg-note b{color:#3A1F0B; -webkit-text-fill-color:#3A1F0B; font-weight:700}
-
-  .lg-label{
-    display:block;
-    font-size:9px; font-weight:800; letter-spacing:.12em;
-    text-transform:uppercase; color:#8A7561;
-    -webkit-text-fill-color:#8A7561;
-    margin:0 0 7px;
-  }
-  .lg-field{
-    display:flex; align-items:center;
-    background:#F7F3EE;
-    border:1.5px solid #EDE4DA;
-    border-radius:14px;
-    height:54px;
-    padding:0 14px;
-    margin:0 0 16px;
-    transition:border-color .18s ease, box-shadow .18s ease;
-  }
-  .lg-field:focus-within{
-    border-color:#7B5CFF;
-    box-shadow:0 0 0 3px rgba(123,92,255,.13);
-    background:#FFFFFF;
-  }
-  .lg-cc{
-    font-size:13px; font-weight:800; color:#3A1F0B;
-    -webkit-text-fill-color:#3A1F0B;
-    padding-right:10px; margin-right:10px;
-    border-right:1px solid #E8E1D8;
-  }
-  .lg-field input{
-    flex:1 1 auto; min-width:0;
-    border:0; background:transparent; outline:none;
-    font-size:15px; font-weight:700; letter-spacing:.02em;
-    color:#1A120C; -webkit-text-fill-color:#1A120C;
-    height:100%;
-  }
-  .lg-field input::placeholder{color:#B6A595; -webkit-text-fill-color:#B6A595; font-weight:600}
-
-  .lg-reg{
-    display:flex; align-items:center; gap:6px;
-    font-size:9.5px; font-weight:700; color:#2EA05A;
-    -webkit-text-fill-color:#2EA05A;
-    margin:-8px 0 14px;
-  }
-  .lg-reg svg{width:12px;height:12px;stroke:#2EA05A;fill:none;stroke-width:2}
-
-  .lg-btn{
-    width:100%; height:54px;
-    background:#12100E; color:#FFFFFF;
-    -webkit-text-fill-color:#FFFFFF;
-    border:0; border-radius:99px;
-    font-size:13.5px; font-weight:800; letter-spacing:.01em;
-    box-shadow:0 16px 34px -20px rgba(0,0,0,.85);
-    cursor:pointer;
-    transition:transform .12s ease;
-  }
-  .lg-btn:active{transform:scale(.985)}
-
-  .lg-or{
-    display:flex; align-items:center; gap:10px;
-    margin:16px 0;
-  }
-  .lg-or span{flex:1 1 auto; height:1px; background:#EDE4DA}
-  .lg-or b{
-    font-size:9px; font-weight:700; letter-spacing:.1em;
-    text-transform:uppercase; color:#B6A595;
-    -webkit-text-fill-color:#B6A595;
-  }
-
-  .lg-ghost{
-    width:100%; height:50px;
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    background:#F7F3EE; border:1.5px solid #EDE4DA;
-    border-radius:99px;
-    font-size:12.5px; font-weight:700; color:#3A1F0B;
-    -webkit-text-fill-color:#3A1F0B;
-    cursor:pointer;
-  }
-  .lg-ghost svg{width:14px;height:14px;stroke:#7B5CFF;fill:none;stroke-width:1.8}
-
-  .lg-terms{
-    font-size:9px; line-height:1.6; font-weight:500;
-    color:#B6A595; -webkit-text-fill-color:#B6A595;
-    text-align:center; margin:14px 0 0;
-  }
-
-  /* OTP state */
-  .lg-orb-sm{
-    width:44px; height:44px; border-radius:50%;
-    margin:0 auto 12px;
-    background:radial-gradient(circle at 32% 28%, #B9A6FF 0%, #7B5CFF 42%, #5A2FE0 100%);
-    box-shadow:0 12px 28px -10px rgba(90,47,224,.75), 0 0 0 5px rgba(123,92,255,.12);
-  }
-  #bbStep2 .lg-head{justify-content:center}
-  #bbStep2 .lg-note{text-align:center}
-
-  /* OTP boxes */
-  #login .bb-otp{
-    display:grid !important;
-    grid-template-columns:repeat(6,1fr) !important;
-    gap:7px !important;
-    margin:16px 0 10px !important;
-  }
-  #login .bb-otp input{
-    width:100% !important; height:52px !important;
-    background:#F7F3EE !important;
-    border:1.5px solid #EDE4DA !important;
-    border-radius:13px !important;
-    color:#1A120C !important;
-    -webkit-text-fill-color:#1A120C !important;
-    font-size:19px !important; font-weight:800 !important;
-    text-align:center !important;
-    caret-color:#7B5CFF !important;
-    transition:border-color .18s ease, box-shadow .18s ease, background .18s ease !important;
-  }
-  #login .bb-otp input:focus{
-    border-color:#7B5CFF !important;
-    background:#FFFFFF !important;
-    box-shadow:0 0 0 3px rgba(123,92,255,.14) !important;
-    outline:none !important;
-  }
-  #login .bb-otp input.filled{
-    border-color:rgba(123,92,255,.55) !important;
-    background:#FFFFFF !important;
-  }
-
-  #login .bb-row{
-    display:flex !important; flex-wrap:wrap !important;
-    justify-content:center !important; gap:14px !important;
-    margin:12px 0 4px !important;
-  }
-  #login .bb-link{
-    background:none !important; border:0 !important; padding:0 !important;
-    font-size:10.5px !important; font-weight:700 !important;
-    color:#7B5CFF !important; -webkit-text-fill-color:#7B5CFF !important;
-  }
-  #login .bb-link:disabled{color:#B6A595 !important; -webkit-text-fill-color:#B6A595 !important}
-
-  #login .bb-paste{
-    display:flex !important; align-items:center !important; gap:10px !important;
-    width:100% !important;
-    background:#F7F3EE !important;
-    border:1.5px solid #EDE4DA !important;
-    border-radius:14px !important;
-    padding:10px 12px !important;
-    margin:0 0 14px !important;
-    text-align:left !important;
-  }
-  #login .bb-paste .bp-ic{
-    width:26px; height:26px; border-radius:50%;
-    background:rgba(123,92,255,.13); display:grid; place-items:center; flex:0 0 auto;
-  }
-  #login .bb-paste .bp-ic svg{width:13px;height:13px;stroke:#7B5CFF;fill:none;stroke-width:2}
-  #login .bb-paste .bp-txt{
-    flex:1 1 auto; min-width:0; text-align:left !important;
-    font-size:10px !important; font-weight:500 !important;
-    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
-  }
-  #login .bb-paste .bp-txt b{
-    color:#1A120C !important; -webkit-text-fill-color:#1A120C !important;
-    font-weight:800 !important; font-size:11px !important;
-  }
-  #login .bb-paste .bp-go{
-    width:26px; height:26px; border-radius:50%;
-    background:#FFFFFF; border:1px solid #EDE4DA;
-    display:grid; place-items:center; flex:0 0 auto;
-  }
-  #login .bb-paste .bp-go svg{width:12px;height:12px;stroke:#7B5CFF;fill:none;stroke-width:2.4}
-
-  #login .bb-status{
-    font-size:10px !important; text-align:center !important;
-    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
-    min-height:14px !important; margin:6px 0 0 !important;
-  }
-  #login .bb-status.ok{color:#2EA05A !important; -webkit-text-fill-color:#2EA05A !important}
-  #login .bb-demo{
-    font-size:9.5px !important; text-align:center !important;
-    color:#B6A595 !important; -webkit-text-fill-color:#B6A595 !important;
-    margin:0 0 12px !important;
-  }
-  #login .bb-demo b{color:#7B5CFF !important; -webkit-text-fill-color:#7B5CFF !important; font-weight:800 !important}
-
-  /* sphere on the white card */
-  #login .sphere-wrap{width:120px; height:120px; margin:2px auto 0 !important}
-  #login #sphereCanvas{width:120px; height:120px}
-  #login .sphere-title{
-    font-size:11px !important; font-weight:700 !important;
-    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
-    margin:0 0 3px !important; text-align:center !important;
-    font-family:Inter,system-ui,sans-serif !important;
-  }
-  #login .sphere-title.ok{color:#2EA05A !important; -webkit-text-fill-color:#2EA05A !important}
-  #login .sphere-sub{
-    font-size:9px !important; color:#B6A595 !important;
-    -webkit-text-fill-color:#B6A595 !important;
-    margin:0 0 8px !important; text-align:center !important;
-  }
-  #login .sphere-sub.ok{color:#2EA05A !important; -webkit-text-fill-color:#2EA05A !important}
-
-  .otp-spinner{
-    width:38px; height:38px; margin:8px auto 10px;
-    border-radius:50%;
-    border:3px solid #EDE4DA;
-    border-top-color:#7B5CFF;
-    animation:otpSpin .8s linear infinite;
-    display:none;
-  }
-  .otp-spinner.show{display:block}
-  @keyframes otpSpin{to{transform:rotate(360deg)}}
-
-  /* success */
-  #login .bb-ok{text-align:center; padding-top:8px}
-  #login .bb-ok-ic{
-    width:64px; height:64px; margin:0 auto 14px;
-    border-radius:50%;
-    background:rgba(46,160,90,.10);
-    border:2px solid #2EA05A;
-    display:grid; place-items:center;
-    box-shadow:0 0 0 8px rgba(46,160,90,.07);
-  }
-  #login .bb-ok-ic svg{width:28px;height:28px;stroke:#2EA05A;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-  #login .bb-ok-sec{
-    display:inline-flex; align-items:center; gap:5px;
-    font-size:9px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
-    color:#2EA05A; -webkit-text-fill-color:#2EA05A;
-    margin:0 0 8px;
-  }
-  #login .bb-ok-sec svg{width:11px;height:11px;stroke:#2EA05A;fill:none;stroke-width:2}
-  #login .bb-ok h1{
-    font-size:19px; font-weight:800; color:#1A120C;
-    -webkit-text-fill-color:#1A120C; margin:0 0 6px;
-  }
-
-  /* ---- headings must be visible (global gradient rule was hiding them) ---- */
-  #login .lg-head h1,
-  #login #bbStep1 h1,
-  #login #bbStep2 h1,
-  #login .bb-ok h1,
-  #login h1{
-    color:#1A120C !important;
-    -webkit-text-fill-color:#1A120C !important;
-    background:none !important;
-    -webkit-background-clip:border-box !important;
-    background-clip:border-box !important;
-    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif !important;
-    font-size:21px !important;
-    font-weight:800 !important;
-    letter-spacing:-.02em !important;
-    line-height:1.2 !important;
-    margin:0 !important;
-    opacity:1 !important;
-    display:block !important;
-    visibility:visible !important;
-  }
-  #login .bb-ok h1{font-size:19px !important}
-
-  /* sphere must not sit on top of its labels */
-  #login .sphere-wrap{
-    width:112px !important; height:112px !important;
-    margin:6px auto 10px !important;
-    position:relative !important;
-    z-index:1 !important;
-  }
-  #login #sphereCanvas{width:112px !important; height:112px !important; position:relative !important; z-index:1 !important}
-  #login .sphere-title{position:relative !important; z-index:2 !important}
-  #login .sphere-sub{position:relative !important; z-index:2 !important}
-
-  /* the phone input must be transparent inside the cream field */
-  #login .lg-field input,
-  #login #bbPhone{
+  /* ---- final polish ---- */
+  /* the phone input must not paint its own dark box inside the field */
+  #login .gl-field input{
     background:transparent !important;
     background-color:transparent !important;
     border:0 !important;
     box-shadow:none !important;
-    color:#1A120C !important;
-    -webkit-text-fill-color:#1A120C !important;
-    height:100% !important;
-    padding:0 !important;
-    border-radius:0 !important;
-    font-size:15px !important;
-    font-weight:700 !important;
+    -webkit-appearance:none;
+    appearance:none;
   }
-  #login .lg-field input::placeholder,
-  #login #bbPhone::placeholder{
-    color:#B6A595 !important;
-    -webkit-text-fill-color:#B6A595 !important;
-    font-weight:600 !important;
-  }
-  #login .lg-field:focus-within input{
+  #login .gl-field input:focus,
+  #login .gl-field input:active{
     background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
   }
+  /* the "Change" link must be inline text, not a floating circle */
+  #login #bbBack,
+  #login #bbResend{
+    position:static !important;
+    width:auto !important;
+    height:auto !important;
+    min-width:0 !important;
+    border-radius:0 !important;
+    background:none !important;
+    box-shadow:none !important;
+    display:inline !important;
+    padding:0 0 0 6px !important;
+    margin:0 !important;
+    font-size:10.5px !important;
+    font-weight:700 !important;
+    color:#2ee6b6 !important;
+    -webkit-text-fill-color:#2ee6b6 !important;
+    line-height:1.5 !important;
+  }
+  #login #bbBack::before,
+  #login #bbBack::after,
+  #login #bbResend::before,
+  #login #bbResend::after{
+    content:none !important;
+    display:none !important;
+  }
+  #login #bbBack svg{display:none !important}
+  #login .gl-resend{
+    display:flex !important;
+    flex-wrap:wrap !important;
+    justify-content:center !important;
+    align-items:center !important;
+    gap:2px 0 !important;
+    text-align:center !important;
+  }
+  /* give the orbit a touch more room */
+  #login .gl-stage{height:158px !important}
+  #login .gl-orbit{top:30px !important}
 
 </style>
 </head>
 <body>
+<script>
+/* early stub — the real implementation is installed later */
+window.glStage = window.glStage || function(){};
+</script>
+
 <div class="shell">
 
   <div class="top">
@@ -20266,123 +19888,90 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v655.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v657.0</footer>
 </div>
 
 <div id="login">
-  <!-- ============ HERO (gradient) ============ -->
-  <div class="lg-hero">
-    <div class="lg-hero-glow"></div>
+  <div class="gl-blob gl-b1"></div>
+  <div class="gl-blob gl-b2"></div>
+  <div class="gl-cube gl-c1"></div>
+  <div class="gl-cube gl-c2"></div>
 
-    <div class="lg-mini">
-      <div class="lg-mini-top">
-        <span class="lg-mini-dot"></span>
-        <span class="lg-mini-pill">Accounts</span>
-        <span class="lg-mini-pill">Transfer</span>
-        <span class="lg-mini-pill">Payments</span>
-      </div>
-      <p class="lg-mini-lbl">Total balance</p>
-      <p class="lg-mini-val">₹48,290<span>.50</span></p>
-      <div class="lg-mini-chart">
-        <svg viewBox="0 0 120 34" preserveAspectRatio="none">
-          <path d="M0 26 L14 20 L28 24 L42 12 L56 18 L70 8 L84 14 L98 6 L120 11"
-                fill="none" stroke="#2B1508" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="lg-mini-chips">
-        <span class="lg-chip"><i class="lg-chip-dot"></i>88.4%</span>
-        <span class="lg-chip">Transactions</span>
-      </div>
-    </div>
+  <main class="gl-card" id="glCard">
+    <div class="gl-grab"></div>
 
-    <p class="lg-tag">Effortlessly manage your<br>payments and payouts in one place.</p>
-    <div class="lg-orb"></div>
-  </div>
+    <!-- ================= STEP 1 · phone ================= -->
+    <section id="bbStep1">
+      <h1>Welcome back</h1>
+      <p class="gl-sub">Enter your mobile number. We&#39;ll text you a 6-digit code.</p>
 
-  <!-- ============ FORM CARD ============ -->
-  <div class="lg-card">
-    <div class="lg-grip"></div>
-
-    <!-- STEP 1 -->
-    <div id="bbStep1">
-      <div class="lg-head">
-        <span class="lg-spark">
-          <svg viewBox="0 0 24 24"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"/></svg>
-        </span>
-        <h1>Welcome back</h1>
+      <div class="gl-field">
+        <span class="gl-cc">+91</span>
+        <input id="bbPhone" type="tel" inputmode="numeric" autocomplete="tel-national"
+               placeholder="98765 43210" maxlength="12">
       </div>
-      <p class="lg-note">Sign in to order your dry fruits &amp; spices</p>
-
-      <label class="lg-label" for="bbPhone">Mobile number</label>
-      <div class="lg-field">
-        <span class="lg-cc">+91</span>
-        <input id="bbPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="98765 43210" autocomplete="tel-national">
-      </div>
-      <p class="lg-reg" id="bbReg" style="display:none">
+      <p class="gl-reg" id="bbReg" style="display:none">
         <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
         <span id="bbRegTxt">Registered number</span>
       </p>
 
-      <button class="lg-btn" id="bbContinue" type="button">Login</button>
+      <button class="gl-btn" id="bbContinue" type="button">Send code</button>
+      <p class="bb-status" id="bbStatus"></p>
 
-      <div class="lg-or"><span></span><b>or</b><span></span></div>
-
-      <button class="lg-ghost" id="bbGuest" type="button">
+      <p class="gl-or">or</p>
+      <button class="gl-ghost" id="bbGuest" type="button">
         <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>
         Continue as guest
       </button>
+      <p class="gl-terms">By continuing you agree to receive order updates on WhatsApp.</p>
+    </section>
 
-      <p class="lg-terms">By continuing you agree to receive order updates on WhatsApp.</p>
-      <p class="bb-status" id="bbStatus"></p>
-    </div>
+    <!-- ================= STEP 2 · OTP ================= -->
+    <section id="bbStep2" style="display:none">
+      <h1>Verify your number</h1>
+      <p class="gl-sub">Enter the 6-digit code we sent to <b id="bbNum">+91</b>.</p>
 
-    <!-- STEP 2 -->
-    <div id="bbStep2" style="display:none">
-      <div class="lg-orb-sm"></div>
-      <div class="lg-head">
-        <span class="lg-spark">
-          <svg viewBox="0 0 24 24"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"/></svg>
-        </span>
-        <h1>Check your mobile</h1>
+      <div class="gl-stage" id="glStage">
+        <div class="bb-otp" id="bbOtp"></div>
+
+        <div class="gl-orbit" id="glOrbit" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <svg class="gl-tick" id="glTick" viewBox="0 0 52 52" aria-hidden="true">
+          <circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 14-16"/>
+        </svg>
+
+        <p class="gl-status" id="glStatus" role="status"></p>
       </div>
-      <p class="lg-note">Enter the 6-digit code sent to <b id="bbNum">+91</b></p>
 
-      <div class="sphere-wrap" id="sphereWrap">
-        <canvas id="sphereCanvas" width="260" height="260"></canvas>
+      <div class="gl-sms" id="bbPaste" style="display:none">
+        <span class="gl-sms-ic">💬</span>
+        <div class="gl-sms-body">
+          <small>MESSAGE · OTP</small>
+          <div><b id="bbPasteCode">Code</b> is your verification code.</div>
+        </div>
+        <button class="gl-fill" id="glFill" type="button">Fill</button>
       </div>
-      <p class="sphere-title" id="sphereTitle">Enter the code</p>
-      <p class="sphere-sub" id="sphereSub">Check your mobile for the 6-digit code</p>
-      <div class="otp-spinner" id="otpSpinner"></div>
 
-      <div class="bb-otp" id="bbOtp"></div>
       <p class="bb-demo" id="bbDemo"></p>
 
-      <button class="bb-paste" id="bbPaste" type="button">
-        <span class="bp-ic"><svg viewBox="0 0 24 24"><rect x="8" y="3.5" width="11" height="14" rx="2"/><path d="M5 7.5v11A2 2 0 0 0 7 20.5h8"/></svg></span>
-        <span class="bp-txt"><b id="bbPasteCode">Code</b> is your verification code</span>
-        <span class="bp-go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
-      </button>
+      <button class="gl-btn" id="bbVerify" type="button">Verify</button>
 
-      <button class="lg-btn" id="bbVerify" type="button">Verify</button>
-
-      <div class="bb-row">
-        <button class="bb-link" id="bbResend" type="button">Resend OTP</button>
-        <button class="bb-link" id="bbBack" type="button">Change number</button>
-      </div>
+      <p class="gl-resend">Didn&#39;t receive the code?
+        <button class="gl-link" id="bbResend" type="button">Resend</button>
+        <button class="gl-link" id="bbBack" type="button">Change</button>
+      </p>
       <p class="bb-status" id="bbStatus2"></p>
 
-      <div class="bb-ok" id="bbOk">
-        <div class="bb-ok-badge"><span class="bb-ok-dot"></span></div>
-        <div class="bb-ok-ic">
-          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
-        </div>
-        <p class="bb-ok-sec"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg> Verified and secure</p>
+      <div class="bb-ok" id="bbOk" style="display:none">
+        <p class="bb-ok-sec">Verified and secure</p>
         <h1>Verified successfully</h1>
-        <p class="lg-note">Your number has been verified.</p>
-        <button class="lg-btn" id="bbOkGo" type="button">Continue</button>
+        <p class="gl-sub">Your number has been verified.</p>
+        <button class="gl-btn" id="bbOkGo" type="button">Continue</button>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 </div>
 
 
@@ -22839,6 +22428,7 @@ function animateMoney(el, to){
     $("bbStep1").style.display = n === 1 ? "block" : "none";
     $("bbStep2").style.display = n === 2 ? "block" : "none";
     st("bbStatus", ""); st("bbStatus2", "");
+    if (typeof window.glStage === "function") window.glStage("", "");
   }
 
   function buildOtp(){
@@ -23027,19 +22617,18 @@ function animateMoney(el, to){
 
     /* real SMS mode — the code lives on the server */
     if (otpUrl() && !code){
-      st("bbStatus2", "Verifying\u2026");
-      var sp = document.getElementById("otpSpinner");
-      var ob = document.getElementById("bbOtp");
-      if (sp) sp.classList.add("show");
-      if (ob) ob.style.opacity = ".35";
+      st("bbStatus2", "");
+      if (typeof window.glStage === "function") window.glStage("loading", "Verifying\u2026");
       postOtp({ action:"verify", mobile: mobile, code: v }).then(function(r){
-        if (sp) sp.classList.remove("show");
-        if (ob) ob.style.opacity = "1";
         if (r && r.ok){
           code = null;
-          st("bbStatus2", "Verified \u2713", true);
-          runVerifyAnimation();
+          if (typeof window.glStage === "function") window.glStage("done", "Verified. You\u2019re all set.");
+          setTimeout(runVerifyAnimation, 700);
         } else {
+          if (typeof window.glStage === "function") window.glStage("bad", (r && r.error === "expired") ? "Code expired \u2014 tap Resend" : "That code isn\u2019t right. Try again.");
+          var ins = document.querySelectorAll("#bbOtp input");
+          for (var z = 0; z < ins.length; z++){ ins[z].value = ""; ins[z].classList.remove("filled"); }
+          setTimeout(function(){ if (ins[0]) ins[0].focus(); }, 200);
           tries++;
           var msg = (r && r.error === "expired") ? "OTP expired \u2014 tap Resend"
                   : (r && r.error === "too_many_tries") ? "Too many attempts \u2014 request a new OTP"
@@ -23052,10 +22641,17 @@ function animateMoney(el, to){
 
     /* demo mode — the code is on screen */
     if (!code){ st("bbStatus2", "Please request a new OTP"); return; }
-    if (v !== code){ tries++; st("bbStatus2", "Wrong OTP \u00b7 " + (MAX_TRIES - tries) + " attempts left"); return; }
+    if (v !== code){
+      tries++;
+      if (typeof window.glStage === "function") window.glStage("bad", "That code isn\u2019t right. Try again.");
+      var ins2 = document.querySelectorAll("#bbOtp input");
+      for (var y = 0; y < ins2.length; y++){ ins2[y].value = ""; ins2[y].classList.remove("filled"); }
+      setTimeout(function(){ if (ins2[0]) ins2[0].focus(); }, 200);
+      return;
+    }
     code = null;
-    st("bbStatus2", "Verified \u2713", true);
-    runVerifyAnimation();
+    if (typeof window.glStage === "function") window.glStage("done", "Verified. You\u2019re all set.");
+    setTimeout(runVerifyAnimation, 700);
   });
 
   if ($("bbOkGo")) $("bbOkGo").addEventListener("click", function(){
@@ -30111,6 +29707,53 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   sync();
   setInterval(sync, 700);
   document.addEventListener("click", function(){ setTimeout(sync, 120); }, true);
+})();
+
+
+/* ============================================================
+   LOGIN glass extras — orbit loader, tick, shake, SMS fill
+   ============================================================ */
+(function(){
+  function stage(s, msg){
+    var st = document.getElementById("glStage");
+    var card = document.getElementById("glCard");
+    var txt = document.getElementById("glStatus");
+    if (st) st.className = "gl-stage" + (s ? " gl-" + s : "");
+    if (card){
+      card.classList.toggle("gl-ok", s === "done");
+      card.classList.toggle("gl-bad", s === "bad");
+    }
+    if (txt) txt.textContent = msg || "";
+  }
+  window.glStage = stage;
+
+  function wire(){
+    /* Fill button on the SMS banner */
+    var fill = document.getElementById("glFill");
+    if (fill && !fill.__w){
+      fill.__w = true;
+      fill.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation();
+        var codeEl = document.getElementById("bbPasteCode");
+        var code = codeEl ? (codeEl.textContent || "").replace(/\D/g, "") : "";
+        if (code.length !== 6) return;
+        var ins = document.querySelectorAll("#bbOtp input");
+        for (var i = 0; i < ins.length; i++){
+          ins[i].value = code[i] || "";
+          ins[i].classList.toggle("filled", !!ins[i].value);
+        }
+        var v = document.getElementById("bbVerify");
+        if (v) v.click();
+      }, true);
+    }
+  }
+  wire();
+  setInterval(wire, 1200);
+
+  /* hook the existing verify flow */
+  var iv = setInterval(function(){
+    if (typeof window.ssOtpHooks === "function"){ clearInterval(iv); window.ssOtpHooks(stage); }
+  }, 300);
 })();
 
 </script>
