@@ -11006,6 +11006,404 @@
   #ordBox .ord-mini-btn svg{stroke:#6B0F2B !important}
   #ordBox .ord-close{color:#8A6B5A !important; -webkit-text-fill-color:#8A6B5A !important}
 
+
+  /* ============================================================
+     EMBER — black + burnt orange dark UI (reference)
+     bg #0A0604 · card #16100A · orange #FF6B1A · amber #FFA033
+     ============================================================ */
+  :root{
+    --em-bg:#0A0604; --em-bg2:#0F0A06; --em-card:#16100A;
+    --em-line:rgba(255,107,26,.18);
+    --em-or:#FF6B1A; --em-or2:#FF8C42; --em-amber:#FFA033;
+    --em-txt:#F7EFE6; --em-mut:#9C8574;
+  }
+
+  html, body{background:#0A0604 !important}
+  body:not(.light), body.light{
+    background:
+      radial-gradient(75% 40% at 50% 0%, rgba(255,107,26,.16) 0%, rgba(255,107,26,0) 62%),
+      radial-gradient(60% 30% at 100% 30%, rgba(255,160,51,.07) 0%, rgba(255,160,51,0) 60%),
+      linear-gradient(180deg,#0A0604 0%,#080503 100%) !important;
+    color:#F7EFE6 !important;
+  }
+
+  body:not(.light) h1, body:not(.light) h2, body:not(.light) h3, body:not(.light) h4,
+  body:not(.light) p, body:not(.light) span, body:not(.light) b, body:not(.light) small,
+  body:not(.light) label, body:not(.light) div, body:not(.light) button, body:not(.light) a{
+    -webkit-text-fill-color:currentColor;
+  }
+
+  /* brand + top */
+  body[data-pg] .brand{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important; letter-spacing:.18em !important}
+  body[data-pg] .brand i{color:#FF6B1A !important}
+  body[data-pg] .brandsub{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg] .top{background:linear-gradient(180deg,#0A0604 74%,rgba(10,6,4,0)) !important}
+  body[data-pg] .menubtn{background:#16100A !important; border:1px solid var(--em-line) !important; color:#F7EFE6 !important}
+  body[data-pg] .menubtn i{background:#FF6B1A !important}
+
+  /* headings */
+  .sectitle h2, #gridTitle, .pf-name, #isName, .bill-h, .card h2, .card h3,
+  .st-group-title, .ai-hello, .hs-hello, .ip-q{
+    font-family:Georgia,"Playfair Display",serif !important;
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+    background:none !important;
+  }
+
+  /* cards with ember edge */
+  .pcard, .card, .st-group, .ord-item, .sc, .pw-card, .dash-card,
+  .storecard, .bigtime, .osum{
+    background:linear-gradient(160deg,#16100A 0%,#120C07 100%) !important;
+    border:1px solid var(--em-line) !important;
+    border-radius:18px !important;
+    box-shadow:0 10px 28px -20px rgba(255,107,26,.55) !important;
+  }
+
+  /* text */
+  .pname, .pw-nm, .sc-nm, .bt-val, .os-nm, .ord-item b, .st-label b, .billrow .nm,
+  .pf-row .v, .pf-v, .ip-cat span, .pcard .pname{
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+  }
+  .punit, .pw-meta, .sc-meta, .bt-lbl, .bt-sub, .os-meta,
+  .st-label small, .pf-sub, .note, .tag, #count, .hs-date, .hs-meta,
+  .pf-row .k, .pf-k, .pcard .punit{
+    color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important;
+  }
+  .pprice, .pw-pr b, .os-amt, .iprice-now, .billrow .amt, .st-val,
+  .pcard .pprice{
+    color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important;
+    font-weight:800 !important;
+  }
+
+  /* buttons → ember */
+  .addbtn, .ordbtn, #ordBtn, .pill:not(.ghost), .hs-cta, .ed-btn,
+  .pin-save, .st-done, .qstep, .pcard .addbtn, .pcard .qstep,
+  #permBox #permAllow, #setup .pill, #setup #saveProf{
+    background:linear-gradient(150deg,#FF8C42,#FF6B1A 60%,#E85510) !important;
+    color:#160C05 !important; -webkit-text-fill-color:#160C05 !important;
+    border:0 !important;
+    box-shadow:0 14px 30px -14px rgba(255,107,26,.85) !important;
+  }
+  .addbtn::before, .pcard .addbtn::before{color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  .qstep button, .qstep .qval{color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  .pill.ghost{
+    background:transparent !important; color:#FF6B1A !important;
+    border:1.4px solid rgba(255,107,26,.45) !important;
+    -webkit-text-fill-color:#FF6B1A !important;
+  }
+  .pill.ghost *{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important; stroke:#FF6B1A !important}
+
+  /* chips */
+  .chip, .sizechip{
+    background:#16100A !important; border:1px solid var(--em-line) !important;
+    color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important;
+  }
+  .chip.on, .sizechip.on, .chiprow .chip.on{
+    background:#FF6B1A !important; border-color:#FF6B1A !important;
+    color:#160C05 !important; -webkit-text-fill-color:#160C05 !important;
+  }
+
+  /* nav */
+  body[data-pg] .lnav.lgnav{
+    background:rgba(22,16,10,.98) !important;
+    border:1px solid var(--em-line) !important;
+    box-shadow:0 18px 40px -24px rgba(0,0,0,.95) !important;
+  }
+  body[data-pg] .lnav.lgnav button{background:#1D150D !important; color:#9C8574 !important}
+  body[data-pg] .lnav.lgnav button svg{stroke:#9C8574 !important}
+  body[data-pg] .lnav.lgnav button.on{
+    background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important; color:#160C05 !important;
+    box-shadow:0 10px 24px -10px rgba(255,107,26,.95) !important;
+  }
+  body[data-pg] .lnav.lgnav button.on svg{stroke:#160C05 !important}
+  .navai{background:rgba(255,107,26,.14) !important; border:1px solid rgba(255,107,26,.4) !important}
+  .navai::before{
+    background:radial-gradient(circle at 32% 28%, #FFD9B8 0%, #FF8C42 45%, #E85510 100%) !important;
+    box-shadow:0 0 16px rgba(255,107,26,.85), inset 0 0 8px rgba(255,255,255,.35) !important;
+  }
+  .navai::after{color:#FF6B1A !important}
+
+  /* basket bar */
+  body[data-pg="items"] .basketbar.show, .basketbar.show{
+    background:linear-gradient(135deg,#FF8C42,#FF6B1A 70%,#E85510) !important;
+    border:0 !important;
+    box-shadow:0 18px 38px -16px rgba(255,107,26,.9) !important;
+  }
+  .basketbar .bk-t{color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  .basketbar .bk-s{color:rgba(22,12,5,.62) !important; -webkit-text-fill-color:rgba(22,12,5,.62) !important}
+  .basketbar .bk-btn{background:#160C05 !important; color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  .basketbar .bk-btn::after{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  .basketbar .bk-ic{background:#160C05 !important}
+  .basketbar .bk-ic svg{stroke:#FF6B1A !important}
+  .basketbar .bk-ic::after{background:#F7EFE6 !important; color:#160C05 !important}
+
+  /* cart */
+  body[data-pg="cart"] .card,
+  body[data-pg="cart"] #billCard{
+    background:#16100A !important; border:1px solid var(--em-line) !important;
+  }
+  body[data-pg="cart"] #billCard h2, body[data-pg="cart"] .bill-h{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="cart"] #bill{
+    background:linear-gradient(170deg,#2A1206 0%,#1C0C04 100%) !important;
+    border:1px solid var(--em-line) !important;
+  }
+  body[data-pg="cart"] .billrow{border-bottom:1px solid rgba(255,107,26,.14) !important}
+  body[data-pg="cart"] .billrow .ico{background:#2A1206 !important; color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important; border-color:rgba(255,107,26,.3) !important}
+  body[data-pg="cart"] .billrow .nm{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="cart"] .billrow .meta{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg="cart"] .billrow .amt{
+    background:#FF6B1A !important; color:#160C05 !important; -webkit-text-fill-color:#160C05 !important;
+  }
+  body[data-pg="cart"] .billrow .qstep{background:rgba(255,107,26,.14) !important; border-color:rgba(255,107,26,.3) !important}
+  body[data-pg="cart"] .billrow .qstep button,
+  body[data-pg="cart"] .billrow .qstep .qval{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  body[data-pg="cart"] .totalbox{background:#1D150D !important; border:1px solid var(--em-line) !important}
+  body[data-pg="cart"] .tb-grand span{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg="cart"] .tb-grand b{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  body[data-pg="cart"] .promo-bar{background:#1D150D !important}
+  body[data-pg="cart"] .promo-bar .pb-txt{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg="cart"] .promo-bar .pb-arw{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  body[data-pg="cart"] .promo-bar .pb-ic svg{stroke:#FF6B1A !important}
+  body[data-pg="cart"] #ordBtn{
+    background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important;
+  }
+  body[data-pg="cart"] #ordBtn .gl-lbl{color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  body[data-pg="cart"] #ordBtn::after{background:#160C05 !important; color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  body[data-pg="cart"] .card button:not(#ordBtn):not(.qstep button):not(.del){
+    background:#16100A !important; color:#FF6B1A !important;
+    -webkit-text-fill-color:#FF6B1A !important; border:1px solid rgba(255,107,26,.4) !important;
+  }
+  body[data-pg="cart"] .card button:not(#ordBtn):not(.qstep button):not(.del) *{
+    color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important; stroke:#FF6B1A !important;
+  }
+  body[data-pg="cart"] .wahint, body[data-pg="cart"] .wahint b{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg="cart"] footer{color:#6E5C4E !important; -webkit-text-fill-color:#6E5C4E !important}
+
+  /* search */
+  .search{background:#16100A !important; border:1px solid var(--em-line) !important}
+  .search input{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  .search input::placeholder{color:#6E5C4E !important}
+  .search > svg{stroke:#FF6B1A !important}
+  .mic{background:#1D150D !important; border-color:var(--em-line) !important}
+  .mic svg{stroke:#FF6B1A !important}
+  .q-chev{background:#16100A !important; border-color:var(--em-line) !important}
+  .q-chev svg{stroke:#FF6B1A !important}
+
+  /* items */
+  body[data-pg="items"] .ip-cat .ic{background:#16100A !important; border:1px solid var(--em-line) !important}
+  body[data-pg="items"] .ip-cat .ic svg{stroke:#FF6B1A !important}
+  body[data-pg="items"] .ip-cat span{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg="items"] .ip-cat.on .ic{background:#FF6B1A !important; border-color:#FF6B1A !important}
+  body[data-pg="items"] .ip-cat.on .ic svg{stroke:#160C05 !important}
+  body[data-pg="items"] .ip-cat.on span{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  body[data-pg="items"] .ip-hi{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg="items"] .ip-q{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="items"] .pcard{background:#16100A !important; border:1px solid var(--em-line) !important}
+  body[data-pg="items"] .pcard .pname{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="items"] .pcard .pprice{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  body[data-pg="items"] .pcard .addbtn,
+  body[data-pg="items"] .pcard .qstep{background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important}
+  body[data-pg="items"] .pcard .addbtn::before,
+  body[data-pg="items"] .pcard .qstep button,
+  body[data-pg="items"] .pcard .qstep .qval{color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  body[data-pg="items"] #gridTitle{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="items"] .sizechip.on,
+  body[data-pg="items"] .chip.on{background:#FF6B1A !important; border-color:#FF6B1A !important; color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  body[data-pg="items"] .lb-ic, body[data-pg="items"] .locbar{background:#16100A !important; border:1px solid var(--em-line) !important}
+  body[data-pg="items"] .lb-ic svg{stroke:#FF6B1A !important}
+  body[data-pg="items"] .lb-top{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg="items"] #lbAddr{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="items"] .lb-change{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+
+  /* item sheet */
+  #itemBox .isheet{background:#120C07 !important}
+  #itemBox #isName{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  #itemBox .imeta{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  #itemBox .idesc{color:#B8A493 !important; -webkit-text-fill-color:#B8A493 !important}
+  #itemBox .iaddbtn, #itemBox #isAdd{background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important}
+  #itemBox .iaddbtn .iab-left, #itemBox #isAddPrice{color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  #itemBox .iaddbtn svg{stroke:#160C05 !important}
+  #itemBox .iaddbar{background:linear-gradient(180deg, rgba(18,12,7,0), #120C07 60%) !important}
+  #itemBox .isizes > *{background:#1D150D !important; border-color:var(--em-line) !important; color:#9C8574 !important}
+  #itemBox .isizes > .on{background:#FF6B1A !important; border-color:#FF6B1A !important; color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  #itemBox .ifloat{background:#1D150D !important}
+  #itemBox .ifloat svg{stroke:#FF6B1A !important}
+  #itemBox .ichips .achip{background:#1D150D !important; border-color:var(--em-line) !important; color:#FF6B1A !important}
+  #itemBox .ichips .achip svg{stroke:#FF6B1A !important}
+  #itemBox .isec-title, #itemBox .isec-title2{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  #itemBox .inote{background:#1D150D !important; border-color:var(--em-line) !important; color:#F7EFE6 !important}
+  #itemBox .irows b{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  #itemBox .irows div, #itemBox .irows span{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+
+  /* order / payment sheet */
+  #ordBox .ordsheet{background:#120C07 !important}
+  #ordBox .ord-h2{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  #ordBox .ord-list{background:linear-gradient(170deg,#2A1206,#1C0C04) !important; border:1px solid var(--em-line) !important}
+  #ordBox .ord-row, #ordBox .ol-row{border-bottom:1px solid rgba(255,107,26,.14) !important}
+  #ordBox .ord-total{background:#1D150D !important; border:1px solid var(--em-line) !important}
+  #ordBox .ord-total span{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  #ordBox .ord-total b{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  #ordBox .morph-pill, #ordBox #ordGo{background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important; border:0 !important}
+  #ordBox .mp-txt, #ordBox .mp-txt b{color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  #ordBox .mp-ic svg{stroke:#160C05 !important}
+  #ordBox .mp-chev{background:#160C05 !important}
+  #ordBox .mp-chev svg{stroke:#FF6B1A !important}
+  #ordBox .ord-mini{background:#1D150D !important}
+  #ordBox .ord-mini-btn{background:#241A10 !important; border-color:var(--em-line) !important}
+  #ordBox .ord-mini-btn svg{stroke:#FF6B1A !important}
+  #ordBox .ord-close{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+
+  /* settings */
+  #settings{background:#0A0604 !important}
+  #settings .st-group{background:#16100A !important; border:1px solid var(--em-line) !important}
+  #settings .st-ico{background:#1D150D !important}
+  #settings .st-ico svg{stroke:#FF6B1A !important}
+  #settings .st-sw i{background:#3A2C1E !important}
+  #settings .st-sw input:checked + i{background:#FF6B1A !important}
+  #settings .st-group-title{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  #settings .st-label{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  #settings .st-label small{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  #settings .st-val{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  #settings #stSave{background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important; color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  #settings #stDiscard{background:#16100A !important; color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  #settings .st-foot{background:#0A0604 !important; border-top:1px solid var(--em-line) !important}
+  #settings .schip{background:#1D150D !important; border-color:var(--em-line) !important; color:#9C8574 !important}
+  #settings .schip.on{background:#FF6B1A !important; border-color:#FF6B1A !important; color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  #settings .dots-row > *:nth-child(1){background:radial-gradient(circle at 34% 28%,#FFD9B8,#FF8C42 60%,#E85510) !important}
+  #settings .dots-row > *:nth-child(2){background:radial-gradient(circle at 34% 28%,#FF8C42,#FF6B1A 60%,#C94A0C) !important}
+  #settings .dots-row > *:nth-child(3){background:radial-gradient(circle at 34% 28%,#FF6B1A,#C94A0C 60%,#8F3508) !important}
+  #settings .dots-row > *:nth-child(4){background:radial-gradient(circle at 34% 28%,#C94A0C,#8F3508 60%,#5A2004) !important}
+  #settings .dots-row > *:nth-child(5){background:radial-gradient(circle at 34% 28%,#3A2C1E,#241A10 60%,#16100A) !important}
+  #settings .dots-row > *.on{border-color:#FF6B1A !important; box-shadow:0 0 0 3px rgba(255,107,26,.25) !important}
+
+  /* profile */
+  body[data-pg="profile"] .card.profile{background:#16100A !important; border:1px solid var(--em-line) !important}
+  body[data-pg="profile"] .pf-av{background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important; color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  body[data-pg="profile"] .pf-cam{background:#160C05 !important}
+  body[data-pg="profile"] .pf-edit{background:#1D150D !important; color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  body[data-pg="profile"] .pf-name{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="profile"] .pf-sub{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg="profile"] .pf-stats{background:#1D150D !important; border-color:var(--em-line) !important}
+  body[data-pg="profile"] .pf-stat b{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  body[data-pg="profile"] .pf-stat span{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg="profile"] .pf-row > svg{stroke:#FF6B1A !important}
+  body[data-pg="profile"] .pf-row .k{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg="profile"] .pf-row .v{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="profile"] .pf-row .v a{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  body[data-pg="profile"] .card.pf-settings{background:#16100A !important; border:1px solid var(--em-line) !important}
+  body[data-pg="profile"] .pf-settings h2{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="profile"] .pf-settings .st-ico{background:#1D150D !important}
+  body[data-pg="profile"] .pf-settings .st-ico svg{stroke:#FF6B1A !important}
+  body[data-pg="profile"] .pf-settings .st-sw input:checked + i{background:#FF6B1A !important}
+
+  /* shop */
+  body[data-pg="shop"] .storecard .sc-av{background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important; color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  body[data-pg="shop"] .achip{background:#16100A !important; border-color:rgba(255,107,26,.4) !important; color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  body[data-pg="shop"] .achip svg{stroke:#FF6B1A !important}
+  body[data-pg="shop"] .irow svg{stroke:#FF6B1A !important}
+  body[data-pg="shop"] .irow span{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="shop"] .irow b{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  body[data-pg="shop"] .irow a{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  body[data-pg="shop"] .card.info h2{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body[data-pg="shop"] .card.info h2 span{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+
+  /* forms */
+  #setup .sheet{background:#120C07 !important}
+  #setup h2{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  #setup .note{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  #setup label{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  #setup input{background:#1D150D !important; border-color:var(--em-line) !important; color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  #setup input::placeholder{color:#6E5C4E !important}
+  #setup .lt-chip{background:#1D150D !important; border-color:var(--em-line) !important; color:#9C8574 !important}
+  #setup .lt-chip.on{background:#FF6B1A !important; border-color:#FF6B1A !important; color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  #setup .lt-chip.on svg{stroke:#160C05 !important}
+  #setup .geobtn{background:#1D150D !important; border-color:var(--em-line) !important; color:#F7EFE6 !important}
+  #setup .geobtn svg{stroke:#FF6B1A !important}
+  #setup .pill, #setup #saveProf{background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important; color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  #setup .mapcheck{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+
+  /* permission */
+  #permBox .perm-sheet{background:#120C07 !important}
+  #permBox .perm-ic{background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important}
+  #permBox .perm-ic svg{stroke:#160C05 !important}
+  #permBox h2{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  #permBox .perm-sub{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  #permBox .perm-row{background:#16100A !important; border-color:var(--em-line) !important}
+  #permBox .perm-ico{background:#1D150D !important}
+  #permBox .perm-ico svg{stroke:#FF6B1A !important}
+  #permBox .perm-txt b{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  #permBox .perm-txt small{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  #permBox .perm-state{background:#1D150D !important; color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  #permBox .perm-go, #permBox #permAllow{background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important; color:#160C05 !important}
+  #permBox .perm-manual{background:#16100A !important; border-color:var(--em-line) !important; color:#F7EFE6 !important}
+  #permBox .perm-manual svg{stroke:#FF6B1A !important}
+  #permBox .perm-skip{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+
+  /* onboarding */
+  #onboard{background:#0A0604 !important}
+  #onboard .ob-veil{background:linear-gradient(180deg,#0A0604 0%,rgba(10,6,4,.55) 32%,rgba(10,6,4,.92) 62%,#0A0604 100%) !important}
+  #onboard .ob-bg{opacity:.2 !important}
+  #onboard .ob-eyebrow{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
+  #onboard .ob-title{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  #onboard .ob-sub{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  #onboard .ob-btn{background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important; color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  #onboard .ob-btn svg{stroke:#160C05 !important}
+  #onboard .ob-dots i{background:rgba(255,107,26,.25) !important}
+  #onboard .ob-dots i.on{background:#FF6B1A !important}
+  #onboard .ob-logo-svg circle{stroke:#FF6B1A !important}
+  #onboard .ob-logo-svg text{fill:#FF6B1A !important}
+
+  /* mode picker */
+  .modebox .mb-card{background:#120C07 !important}
+  .modebox h3{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  .modebox p{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  .modebox button{background:#16100A !important; border-color:var(--em-line) !important}
+  .modebox button b{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  .modebox button span{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+  .modebox .mb-cancel{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
+
+  /* misc */
+  .toast{background:linear-gradient(150deg,#FF8C42,#FF6B1A) !important; color:#160C05 !important}
+  .empty{color:#9C8574 !important}
+  footer{color:#6E5C4E !important; -webkit-text-fill-color:#6E5C4E !important}
+  .igrab{background:rgba(255,107,26,.28) !important}
+
+  /* ===== ember fixes ===== */
+  /* search bar */
+  body .search, .search{
+    background:#16100A !important;
+    border:1px solid rgba(255,107,26,.18) !important;
+  }
+  body .search input, .search input{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body .search input::placeholder{color:#6E5C4E !important}
+  body .search > svg{stroke:#FF6B1A !important}
+
+  /* total card → dark */
+  body[data-pg="cart"] .totalbox{
+    background:#1D150D !important;
+    border:1px solid rgba(255,107,26,.22) !important;
+  }
+  body[data-pg="cart"] .tb-grand span{
+    color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important;
+    font-size:10.5px !important;
+  }
+  body[data-pg="cart"] .tb-grand b{
+    color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important;
+    font-size:22px !important;
+  }
+
+  /* cart item panel → ember tint */
+  body[data-pg="cart"] #bill{
+    background:linear-gradient(170deg,#241207 0%,#180C05 100%) !important;
+    border:1px solid rgba(255,107,26,.2) !important;
+    border-radius:24px !important;
+  }
+
+  /* cart checkout circle */
+  body[data-pg="cart"] #ordBtn::after{
+    background:#160C05 !important;
+    color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important;
+  }
+
 </style>
 </head>
 <body>
@@ -11608,7 +12006,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v462.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v465.0</footer>
 </div>
 
 <div id="login">
@@ -18384,6 +18782,31 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   paint();
   setInterval(paint, 900);
   document.addEventListener("click", function(){ setTimeout(paint, 180); }, true);
+})();
+
+
+/* ---------- ember: force total card dark ---------- */
+(function(){
+  function paint(){
+    var box = document.getElementById("totalBox");
+    if (!box) return;
+    box.style.setProperty("background","#1D150D","important");
+    box.style.setProperty("border","1px solid rgba(255,107,26,.22)","important");
+    box.querySelectorAll("*").forEach(function(el){
+      el.style.setProperty("background","transparent","important");
+    });
+    box.querySelectorAll("span, .tb-grand span").forEach(function(s){
+      s.style.setProperty("color","#9C8574","important");
+      s.style.setProperty("-webkit-text-fill-color","#9C8574","important");
+    });
+    box.querySelectorAll("b, #total").forEach(function(b){
+      b.style.setProperty("color","#FF6B1A","important");
+      b.style.setProperty("-webkit-text-fill-color","#FF6B1A","important");
+    });
+  }
+  paint();
+  setInterval(paint, 900);
+  document.addEventListener("click", function(){ setTimeout(paint, 200); }, true);
 })();
 
 </script>
