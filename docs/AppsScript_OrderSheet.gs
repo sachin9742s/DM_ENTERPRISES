@@ -13,27 +13,19 @@ var MASTER     = "All Orders";
 var ITEMS_TAB  = "Items";
 var DAILY_TAB  = "Daily Summary";
 
+var TZ = "Asia/Kolkata";
+
 var ORDER_HEADERS = [
-  "Order Time",      // A  when the customer placed it
-  "Order ID",        // B
-  "Name",            // C
-  "Phone",           // D
-  "Address",         // E
-  "Items",           // F  one-line summary
-  "Count",           // G
-  "Total",           // H
-  "Status",          // I  Pending / Packed / Delivered / Cancelled
-  "Delivery Date",   // J
-  "WhatsApp",        // K  Sent / Not sent
-  "Received At"      // L  when the sheet received it
+  "Order Time","Day","Order ID","Name","Phone","Address",
+  "Items","Count","Total","Status","Delivery Date","WhatsApp","Received At"
 ];
 
 var ITEM_HEADERS = [
-  "Order Time", "Order ID", "Customer", "Item", "Pack", "Qty", "Rate", "Amount"
+  "Order Time","Day","Order ID","Customer","Item","Pack","Qty","Rate","Amount"
 ];
 
-var ORDER_WIDTHS = [150, 100, 130, 110, 240, 250, 60, 80, 110, 110, 100, 150];
-var ITEM_WIDTHS  = [150, 100, 130, 150, 70, 60, 80, 90];
+var ORDER_WIDTHS = [150, 100, 100, 130, 110, 240, 250, 60, 80, 110, 150, 100, 150];
+var ITEM_WIDTHS  = [150, 100, 100, 130, 150, 70, 60, 80, 90];
 
 /* ---------------- POST (from the app) ---------------- */
 function doPost(e) {
@@ -59,7 +51,7 @@ function addOrder(d) {
 
   /* duplicate protection (the app sends POST + image beacon) */
   if (orderId && master.getLastRow() > 1) {
-    var ids = master.getRange(2, 2, master.getLastRow() - 1, 1).getValues();
+    var ids = master.getRange(2, 3, master.getLastRow() - 1, 1).getValues();
     for (var i = 0; i < ids.length; i++) {
       if (String(ids[i][0]) === orderId) return json({ ok: true, duplicate: true });
     }
@@ -67,27 +59,17 @@ function addOrder(d) {
 
   /* the exact moment the customer placed the order */
   var placed = d.ts ? new Date(d.ts) : new Date();
-  var tz = Session.getScriptTimeZone();
-  var placedStr = Utilities.formatDate(placed, tz, "dd/MM/yyyy HH:mm:ss");
-  var receivedStr = Utilities.formatDate(new Date(), tz, "dd/MM/yyyy HH:mm:ss");
+  var placedStr   = Utilities.formatDate(placed, TZ, "dd/MM/yyyy HH:mm:ss");
+  var dayStr      = Utilities.formatDate(placed, TZ, "EEEE");
+  var receivedStr = Utilities.formatDate(new Date(), TZ, "dd/MM/yyyy HH:mm:ss");
 
-  /* delivery = today + 1 day (owner can edit) */
-  var deliv = new Date(placed.getTime() + 24 * 60 * 60 * 1000);
-  var delivStr = Utilities.formatDate(deliv, tz, "dd/MM/yyyy");
+  var deliv    = new Date(placed.getTime() + 24 * 60 * 60 * 1000);
+  var delivStr = Utilities.formatDate(deliv, TZ, "dd/MM/yyyy") + " " + Utilities.formatDate(deliv, TZ, "EEEE");
 
   var row = [
-    placedStr,
-    orderId,
-    name,
-    d.phone || "",
-    d.address || "",
-    d.items || "",
-    d.itemCount || 0,
-    d.total || 0,
-    "Pending",
-    delivStr,
-    d.waSent ? "Sent" : "Not sent",
-    receivedStr
+    placedStr, dayStr, orderId, name, d.phone || "", d.address || "",
+    d.items || "", d.itemCount || 0, d.total || 0, "Pending", delivStr,
+    d.waSent ? "Sent" : "Not sent", receivedStr
   ];
 
   master.appendRow(row);
@@ -99,6 +81,7 @@ function addOrder(d) {
     items.forEach(function(l){
       it.appendRow([
         placedStr,
+        dayStr,
         orderId,
         name,
         l.name || "",
@@ -149,7 +132,7 @@ function sortByCustomer(sheet) {
   if (last < 3) return;
   var cols = sheet.getLastColumn();
   sheet.getRange(2, 1, last - 1, cols).sort([
-    { column: 3, ascending: true },   // Name
+    { column: 4, ascending: true },   // Name (column D)
     { column: 1, ascending: false }   // Order Time newest first
   ]);
 }
@@ -159,25 +142,25 @@ function rebuildDaily(ss) {
   var sh = ss.getSheetByName(DAILY_TAB);
   if (!sh) {
     sh = ss.insertSheet(DAILY_TAB);
-    sh.getRange(1, 1, 1, 4).setValues([["Date", "Orders", "Items", "Revenue"]]);
-    sh.getRange(1, 1, 1, 4).setFontWeight("bold").setBackground("#6A0D2A").setFontColor("#FFF4E6");
+    sh.getRange(1, 1, 1, 5).setValues([["Date", "Day", "Orders", "Items", "Revenue"]]);
+    sh.getRange(1, 1, 1, 5).setFontWeight("bold").setBackground("#6A0D2A").setFontColor("#FFF4E6");
     sh.setFrozenRows(1);
-    sh.setColumnWidth(1, 130); sh.setColumnWidth(2, 80);
-    sh.setColumnWidth(3, 80);  sh.setColumnWidth(4, 110);
+    sh.setColumnWidth(1, 120); sh.setColumnWidth(2, 100);
+    sh.setColumnWidth(3, 80);  sh.setColumnWidth(4, 80); sh.setColumnWidth(5, 110);
   }
 
   var master = ss.getSheetByName(MASTER);
   if (!master || master.getLastRow() < 2) return;
 
-  var rows = master.getRange(2, 1, master.getLastRow() - 1, 8).getValues();
+  var rows = master.getRange(2, 1, master.getLastRow() - 1, 9).getValues();
   var map = {};
   rows.forEach(function(r){
-    var key = String(r[0]).split(" ")[0];     // dd/MM/yyyy
+    var key = String(r[0]).split(" ")[0];
     if (!key) return;
     if (!map[key]) map[key] = { orders: 0, items: 0, revenue: 0 };
-    map[key].orders += 1;
-    map[key].items  += Number(r[6]) || 0;
-    map[key].revenue += Number(r[7]) || 0;
+    map[key].orders  += 1;
+    map[key].items   += Number(r[7]) || 0;
+    map[key].revenue += Number(r[8]) || 0;
   });
 
   var keys = Object.keys(map).sort(function(a, b){
@@ -185,14 +168,16 @@ function rebuildDaily(ss) {
     return new Date(pb[2], pb[1] - 1, pb[0]) - new Date(pa[2], pa[1] - 1, pa[0]);
   });
 
-  var out = [["Date", "Orders", "Items", "Revenue"]];
+  var out = [["Date", "Day", "Orders", "Items", "Revenue"]];
   keys.forEach(function(k){
-    out.push([k, map[k].orders, map[k].items, Math.round(map[k].revenue * 100) / 100]);
+    var p = k.split("/"), wd = "";
+    try { wd = Utilities.formatDate(new Date(p[2], p[1]-1, p[0]), TZ, "EEEE"); } catch(e) {}
+    out.push([k, wd, map[k].orders, map[k].items, Math.round(map[k].revenue * 100) / 100]);
   });
 
   sh.clearContents();
-  sh.getRange(1, 1, out.length, 4).setValues(out);
-  sh.getRange(1, 1, 1, 4).setFontWeight("bold").setBackground("#6A0D2A").setFontColor("#FFF4E6");
+  sh.getRange(1, 1, out.length, 5).setValues(out);
+  sh.getRange(1, 1, 1, 5).setFontWeight("bold").setBackground("#6A0D2A").setFontColor("#FFF4E6");
   sh.setFrozenRows(1);
 }
 
@@ -212,7 +197,7 @@ function buildCustomerTabs() {
   var rows = master.getRange(2, 1, last - 1, ORDER_HEADERS.length).getValues();
   var seen = {};
   rows.forEach(function(r){
-    var nm = String(r[2] || "").trim().toUpperCase();
+    var nm = String(r[3] || "").trim().toUpperCase();
     if (!nm || seen[nm]) return;
     seen[nm] = true;
     var tab = ensureTab(ss, tabNameFor(nm), ORDER_HEADERS, ORDER_WIDTHS);
