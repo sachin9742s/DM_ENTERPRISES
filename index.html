@@ -17955,6 +17955,117 @@
   #setup #setupLater *,
   #setup #skipProf *{color:#F5E6D3 !important; -webkit-text-fill-color:#F5E6D3 !important}
 
+
+  /* hide the sheet row anywhere unless owner */
+  body:not(.mode-owner) [data-sheet-row],
+  body:not(.mode-owner) #stSheetUrl,
+  body:not(.mode-owner) #ownerUsage{
+    display:none !important;
+  }
+
+  /* ============================================================
+     OWNER CONTROLS — changes apply to the customer app
+     ============================================================ */
+  #ownerControls{display:none}
+  body.mode-owner #ownerControls{display:block !important}
+
+  .oc-wrap{
+    background:#FFFFFF;
+    border:1px solid rgba(106,13,42,.10);
+    border-radius:20px;
+    padding:16px;
+    margin:14px 0 0;
+    box-shadow:0 10px 26px -24px rgba(106,13,42,.55);
+  }
+  body:not(.light) .oc-wrap{
+    background:#241A12;
+    border-color:rgba(245,230,211,.10);
+  }
+  .oc-h{
+    display:flex; align-items:center; justify-content:space-between;
+    margin:0 0 12px;
+  }
+  .oc-h b{
+    font-size:12px; font-weight:800; letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#6A0D2A; -webkit-text-fill-color:#6A0D2A;
+  }
+  body:not(.light) .oc-h b{color:#F5E6D3 !important; -webkit-text-fill-color:#F5E6D3 !important}
+  .oc-h span{font-size:9px; font-weight:700; color:#9A7B5F; -webkit-text-fill-color:#9A7B5F}
+
+  .oc-row{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px;
+    padding:12px 0;
+    border-top:1px solid rgba(106,13,42,.07);
+  }
+  body:not(.light) .oc-row{border-top-color:rgba(245,230,211,.08)}
+  .oc-row:first-of-type{border-top:0}
+  .oc-lb{
+    flex:1 1 auto; min-width:0;
+    font-size:11.5px; font-weight:700;
+    color:#3E2B23; -webkit-text-fill-color:#3E2B23;
+  }
+  body:not(.light) .oc-lb{color:#F5E6D3 !important; -webkit-text-fill-color:#F5E6D3 !important}
+  .oc-lb small{
+    display:block; font-size:9px; font-weight:500;
+    color:#9A7B5F; -webkit-text-fill-color:#9A7B5F;
+    margin-top:2px;
+  }
+  .oc-sw{
+    width:44px; height:26px; border-radius:99px;
+    background:#D8CCC0; border:0; padding:0;
+    position:relative; flex:0 0 auto; cursor:pointer;
+    transition:background .18s ease;
+  }
+  .oc-sw::after{
+    content:""; position:absolute; top:3px; left:3px;
+    width:20px; height:20px; border-radius:50%;
+    background:#FFFFFF; transition:transform .18s ease;
+    box-shadow:0 2px 6px rgba(0,0,0,.2);
+  }
+  .oc-sw.on{background:#2EA05A}
+  .oc-sw.on::after{transform:translateX(18px)}
+  .oc-val{
+    flex:0 0 auto;
+    font-size:11px; font-weight:800;
+    color:#A8214A; -webkit-text-fill-color:#A8214A;
+    background:rgba(168,33,74,.10);
+    padding:5px 10px; border-radius:99px;
+    cursor:pointer;
+  }
+  body:not(.light) .oc-val{
+    color:#D4A574 !important; -webkit-text-fill-color:#D4A574 !important;
+    background:rgba(212,165,116,.14) !important;
+  }
+  .oc-note{
+    font-size:9px; font-weight:600;
+    color:#9A7B5F; -webkit-text-fill-color:#9A7B5F;
+    margin:10px 0 0; line-height:1.5;
+  }
+
+  /* customer-side: shop closed banner + announcement */
+  #shopClosedBar, #announceBar{display:none}
+  #shopClosedBar.show, #announceBar.show{display:flex !important}
+  #shopClosedBar{
+    align-items:center; gap:8px;
+    background:#B03050;
+    color:#FFFFFF; -webkit-text-fill-color:#FFFFFF;
+    padding:11px 16px;
+    border-radius:14px;
+    font-size:11px; font-weight:800;
+    margin:0 0 12px;
+  }
+  #announceBar{
+    align-items:center; gap:8px;
+    background:#6A0D2A;
+    color:#FFF4E6; -webkit-text-fill-color:#FFF4E6;
+    padding:11px 16px;
+    border-radius:14px;
+    font-size:11px; font-weight:700;
+    margin:0 0 12px;
+  }
+
 </style>
 </head>
 <body>
@@ -18365,7 +18476,35 @@
     <div class="pf-rows" id="pfRows" style="display:none"></div>
   </section>
 
-  <section class="card" id="ownerUsage" data-page="profile">
+  <section class="card" id="ownerControls" data-page="profile">
+    <div class="oc-wrap">
+      <div class="oc-h"><b>Store Controls</b><span>applies to customers</span></div>
+
+      <div class="oc-row">
+        <span class="oc-lb">Shop open<small>Customers can place orders</small></span>
+        <button class="oc-sw on" id="ocOpen" type="button" aria-label="Shop open"></button>
+      </div>
+
+      <div class="oc-row">
+        <span class="oc-lb">Minimum order<small>Below this, checkout is blocked</small></span>
+        <span class="oc-val" id="ocMinVal">₹0</span>
+      </div>
+
+      <div class="oc-row">
+        <span class="oc-lb">Delivery fee<small>Added to every order</small></span>
+        <span class="oc-val" id="ocFeeVal">₹0</span>
+      </div>
+
+      <div class="oc-row">
+        <span class="oc-lb">Announcement<small>Banner on the items page</small></span>
+        <span class="oc-val" id="ocAnnVal">Off</span>
+      </div>
+
+      <p class="oc-note">These settings save on this phone and apply to the customer view immediately.</p>
+    </div>
+  </section>
+
+<section class="card" id="ownerUsage" data-page="profile">
     <div class="ou-wrap">
       <div class="ou-h"><b>Customer Activity</b><span id="ouUpdated">—</span></div>
       <div class="ou-stats">
@@ -18477,6 +18616,9 @@
     <h2>Deliver to <span><button class="linkbtn" id="editCust" type="button">Change</button></span></h2>
     <div id="custBody"></div>
   </section>
+
+  <div id="shopClosedBar">🔒 Shop is closed right now — you can still browse</div>
+  <div id="announceBar"></div>
 
   <div class="ip-hero" data-page="items">
       <p class="ip-hi" id="ipHi">Good afternoon,</p>
@@ -18612,7 +18754,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v608.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v611.0</footer>
 </div>
 
 <div id="login">
@@ -20398,8 +20540,14 @@ if ($("pfSettingsAll")) $("pfSettingsAll").addEventListener("click", function(){
         host.appendChild(r);
       }
     });
-    /* 2. the profile Preferences card */
+    /* 2. the profile Preferences card — OWNER ONLY */
+    var isOwner = document.body.classList.contains("mode-owner");
     document.querySelectorAll(".card.pf-settings, #profileCard .pf-group").forEach(function(host){
+      if (!isOwner){
+        var old = host.querySelector('[data-sheet-row]');
+        if (old) old.remove();
+        return;
+      }
       if (host.querySelector('[data-sheet-row]')) return;
       var r = makeRow();
       r.style.cssText = "display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px 16px;background:transparent;border:0;border-top:1px solid rgba(62,43,35,.08);cursor:pointer;text-align:left;";
@@ -27108,6 +27256,129 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     if (s) obs.observe(s, { attributes:true, attributeFilter:["class"], childList:true, subtree:true });
   });
   setTimeout(paint, 800);
+})();
+
+
+/* ============================================================
+   OWNER CONTROLS → drive the customer app
+   ============================================================ */
+(function(){
+  var K = "ss_store";
+
+  function read(){
+    try { return Object.assign({ open:true, min:0, fee:0, announce:"" }, JSON.parse(localStorage.getItem(K) || "{}")); }
+    catch(e){ return { open:true, min:0, fee:0, announce:"" }; }
+  }
+  function write(o){
+    try { localStorage.setItem(K, JSON.stringify(o)); } catch(e){}
+    apply();
+  }
+  window.ssStore = read;
+
+  /* push the settings into the customer UI */
+  function apply(){
+    var s = read();
+
+    /* closed banner */
+    var cb = document.getElementById("shopClosedBar");
+    if (cb) cb.classList.toggle("show", !s.open);
+
+    /* announcement */
+    var ab = document.getElementById("announceBar");
+    if (ab){
+      if (s.announce && s.announce.trim()){
+        ab.textContent = "📢 " + s.announce.trim();
+        ab.classList.add("show");
+      } else {
+        ab.classList.remove("show");
+      }
+    }
+
+    /* delivery fee row in the cart totals */
+    var feeRow = document.querySelector('[data-fee-row]');
+    if (!feeRow){
+      var tb = document.querySelector(".totalbox");
+      if (tb){
+        var rows = tb.querySelectorAll(".tb-grand");
+        if (rows.length >= 2){
+          var r = document.createElement("div");
+          r.className = "tb-grand";
+          r.setAttribute("data-fee-row","1");
+          r.innerHTML = "<span>Delivery</span><b>₹0</b>";
+          tb.insertBefore(r, rows[1]);
+          feeRow = r;
+        }
+      }
+    }
+    if (feeRow){
+      var b = feeRow.querySelector("b");
+      if (b) b.textContent = "₹" + (s.fee || 0);
+      feeRow.style.display = s.fee ? "" : "none";
+    }
+
+    /* owner panel values */
+    var mv = document.getElementById("ocMinVal");
+    if (mv) mv.textContent = "₹" + (s.min || 0);
+    var fv = document.getElementById("ocFeeVal");
+    if (fv) fv.textContent = "₹" + (s.fee || 0);
+    var av = document.getElementById("ocAnnVal");
+    if (av) av.textContent = (s.announce && s.announce.trim()) ? "On" : "Off";
+    var sw = document.getElementById("ocOpen");
+    if (sw) sw.classList.toggle("on", !!s.open);
+  }
+  window.ssApplyStore = apply;
+
+  function wire(){
+    var sw = document.getElementById("ocOpen");
+    if (sw && !sw.__w){
+      sw.__w = true;
+      sw.addEventListener("click", function(e){
+        e.preventDefault();
+        var s = read(); s.open = !s.open; write(s);
+        if (typeof toast === "function") toast(s.open ? "Shop opened" : "Shop closed");
+      });
+    }
+    var mv = document.getElementById("ocMinVal");
+    if (mv && !mv.__w){
+      mv.__w = true;
+      mv.addEventListener("click", function(e){
+        e.preventDefault();
+        var s = read();
+        var v = prompt("Minimum order value (₹)", String(s.min || 0));
+        if (v === null) return;
+        s.min = Math.max(0, parseInt(v, 10) || 0); write(s);
+        if (typeof toast === "function") toast("Minimum order ₹" + s.min);
+      });
+    }
+    var fv = document.getElementById("ocFeeVal");
+    if (fv && !fv.__w){
+      fv.__w = true;
+      fv.addEventListener("click", function(e){
+        e.preventDefault();
+        var s = read();
+        var v = prompt("Delivery fee (₹)", String(s.fee || 0));
+        if (v === null) return;
+        s.fee = Math.max(0, parseInt(v, 10) || 0); write(s);
+        if (typeof toast === "function") toast("Delivery fee ₹" + s.fee);
+      });
+    }
+    var av = document.getElementById("ocAnnVal");
+    if (av && !av.__w){
+      av.__w = true;
+      av.addEventListener("click", function(e){
+        e.preventDefault();
+        var s = read();
+        var v = prompt("Announcement text (leave blank to remove)", s.announce || "");
+        if (v === null) return;
+        s.announce = v.trim(); write(s);
+        if (typeof toast === "function") toast(s.announce ? "Announcement set" : "Announcement removed");
+      });
+    }
+  }
+
+  apply(); wire();
+  setInterval(function(){ apply(); wire(); }, 2000);
+  document.addEventListener("click", function(){ setTimeout(function(){ apply(); wire(); }, 220); }, true);
 })();
 
 </script>
