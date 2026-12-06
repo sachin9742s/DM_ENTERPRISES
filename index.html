@@ -18488,6 +18488,136 @@
     display:none !important;
   }
 
+  /* ============================================================
+     FINAL LAYOUT FIXES — nav must not cover content
+     ============================================================ */
+
+  /* 1. solid white tab bar (no see-through) */
+  .lnav.lgnav,
+  .lnav.lgnav::before{
+    background:#FFFFFF !important;
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
+  }
+  body:not(.light) .lnav.lgnav,
+  body:not(.light) .lnav.lgnav::before{
+    background:#241A12 !important;
+  }
+
+  /* 2. room at the bottom of every page for the bar + raised button */
+  .shell,
+  #itemsPage,
+  #profileCard,
+  .card[data-page]{
+    padding-bottom:150px !important;
+  }
+  body[data-pg="items"] .shell{padding-bottom:170px !important}
+  body[data-pg="cart"] .shell{padding-bottom:160px !important}
+
+  /* 3. copyright / footer line clear of the bar */
+  .app-copyright{
+    position:relative !important;
+    z-index:1 !important;
+  }
+
+  /* 4. photo credits strip: calm, not a white slab */
+  .pc-credits,
+  #photoCredits,
+  .creditsbar{
+    background:rgba(106,13,42,.06) !important;
+    color:#8A7561 !important;
+    -webkit-text-fill-color:#8A7561 !important;
+    border:0 !important;
+    border-radius:12px !important;
+    font-size:9px !important;
+    font-weight:700 !important;
+    padding:8px 12px !important;
+    margin:10px 0 0 !important;
+  }
+
+  /* 5. raised centre button: keep it above the bar, never over cards */
+  .lnav.lgnav button[data-go="home"]{
+    bottom:52px !important;
+  }
+
+  /* 6. cart footer text */
+  body[data-pg="cart"] .shopfoot,
+  body[data-pg="cart"] .foot,
+  body[data-pg="cart"] .pf-foot{
+    padding-bottom:130px !important;
+  }
+
+  /* ===== footer + credits must clear the raised nav button ===== */
+  body footer,
+  .shell > footer,
+  #itemsPage footer{
+    padding-bottom:0 !important;
+    margin-bottom:0 !important;
+    position:relative !important;
+    z-index:1 !important;
+  }
+  body footer > *:last-child{margin-bottom:0 !important}
+
+  /* photo credits <details> strip */
+  body details{
+    background:rgba(106,13,42,.05) !important;
+    border:1px solid rgba(106,13,42,.10) !important;
+    border-radius:12px !important;
+    padding:0 12px !important;
+    margin:12px 0 0 !important;
+  }
+  body:not(.light) details{
+    background:rgba(255,244,230,.05) !important;
+    border-color:rgba(245,230,211,.10) !important;
+  }
+  body details > summary{
+    list-style:none !important;
+    cursor:pointer !important;
+    padding:9px 0 !important;
+    font-size:9px !important;
+    font-weight:800 !important;
+    letter-spacing:.14em !important;
+    text-transform:uppercase !important;
+    color:#A8214A !important;
+    -webkit-text-fill-color:#A8214A !important;
+  }
+  body:not(.light) details > summary{
+    color:#D4A574 !important;
+    -webkit-text-fill-color:#D4A574 !important;
+  }
+  body details > summary::-webkit-details-marker{display:none !important}
+  body details p,
+  body details li,
+  body details span{
+    color:#8A7561 !important;
+    -webkit-text-fill-color:#8A7561 !important;
+    font-size:9px !important;
+    line-height:1.6 !important;
+    font-weight:600 !important;
+  }
+  body:not(.light) details p,
+  body:not(.light) details li,
+  body:not(.light) details span{
+    color:#B49B84 !important;
+    -webkit-text-fill-color:#B49B84 !important;
+  }
+
+  /* copyright line sits above the bar */
+  .app-copyright{
+    margin-bottom:0 !important;
+    padding-top:16px !important;
+  }
+
+  /* the raised button overhang zone — nothing may sit there */
+  .nav-spacer{
+    display:block !important;
+    height:70px !important;
+    width:100% !important;
+    pointer-events:none !important;
+  }
+  body footer{margin-bottom:0 !important}
+  .app-copyright{margin-bottom:0 !important}
+
 </style>
 </head>
 <body>
@@ -19176,7 +19306,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v632.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v637.0</footer>
 </div>
 
 <div id="login">
@@ -21916,7 +22046,7 @@ function showSigning(done){
     var s = $("stSub");
     if (s) s.textContent = id === "stAppearance" ? "Theme & text" : "DM ENTERPRISES";
     var b = $("stBack");
-    if (b) b.style.visibility = id === "stMain" ? "hidden" : "visible";
+    if (b) b.style.visibility = "visible";
     if (id === "stMain" && typeof fillValues === "function") { try { fillValues(); } catch(e){} }
   }
 
@@ -28515,6 +28645,63 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   footer();
   setInterval(footer, 2500);
   build();
+})();
+
+
+/* ---------- Settings: always closable ---------- */
+(function(){
+  function wire(){
+    var back = document.getElementById("stBack");
+    if (back && !back.__close){
+      back.__close = true;
+      back.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation();
+        /* if a sub-page is open, go back to the main page; else close the sheet */
+        var sub = document.querySelector("#settings .st-page.on:not(#stMain)");
+        if (sub && typeof window.stShow === "function"){
+          window.stShow("stMain", "back");
+        } else if (typeof window.closeSettings === "function"){
+          window.closeSettings();
+        } else {
+          var s = document.getElementById("settings");
+          if (s) s.classList.remove("show");
+          document.body.style.overflow = "";
+        }
+      }, true);
+    }
+    /* tap the dark backdrop to close */
+    var box = document.getElementById("settings");
+    if (box && !box.__tap){
+      box.__tap = true;
+      box.addEventListener("click", function(e){
+        if (e.target === box){
+          if (typeof window.closeSettings === "function") window.closeSettings();
+          else { box.classList.remove("show"); document.body.style.overflow = ""; }
+        }
+      });
+    }
+  }
+  wire();
+  setInterval(wire, 1200);
+  document.addEventListener("click", function(){ setTimeout(wire, 200); }, true);
+})();
+
+
+/* ---------- guarantee the footer clears the raised nav button ---------- */
+(function(){
+  function spacer(){
+    document.querySelectorAll("footer, .app-copyright").forEach(function(el){
+      var next = el.nextElementSibling;
+      if (next && next.classList && next.classList.contains("nav-spacer")) return;
+      var s = document.createElement("div");
+      s.className = "nav-spacer";
+      s.setAttribute("aria-hidden","true");
+      s.style.cssText = "height:70px;width:100%;pointer-events:none;";
+      el.parentNode.insertBefore(s, el.nextSibling);
+    });
+  }
+  spacer();
+  setInterval(spacer, 2500);
 })();
 
 </script>
