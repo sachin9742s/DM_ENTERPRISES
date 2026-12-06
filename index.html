@@ -12100,6 +12100,335 @@
     color:#8A6B57 !important; -webkit-text-fill-color:#8A6B57 !important;
   }
 
+
+  /* ============================================================
+     StarCoffee layout — cream + dark brown + gold
+     ============================================================ */
+  :root{--sc-cream:#F5EDE4;--sc-brown:#3E2B23;--sc-brown2:#2E1F19;
+        --sc-gold:#C9A227;--sc-grey:#EFE7DC;--sc-mut:#8A7561;}
+
+  /* ---------- CART ---------- */
+  body[data-pg="cart"] #billCard{
+    background:#FFFFFF !important;
+    border:0 !important;
+    border-radius:26px !important;
+    padding:18px 16px 0 !important;
+    overflow:hidden !important;
+  }
+  body[data-pg="cart"] #billCard h2,
+  body[data-pg="cart"] .bill-h{
+    position:relative !important;
+    display:block !important;
+    text-align:center !important;
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:19px !important; font-weight:700 !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+    margin:0 0 4px !important; padding:0 !important;
+  }
+  body[data-pg="cart"] #billCount{display:none !important}
+
+  /* "My Order" heading via ::before on the bill */
+  body[data-pg="cart"] #bill::before{
+    content:"My Order";
+    display:block;
+    font-size:13px; font-weight:800; color:#2B1508;
+    -webkit-text-fill-color:#2B1508;
+    margin:12px 0 3px;
+  }
+  body[data-pg="cart"] #bill::after{
+    content:"You have items in your cart";
+    display:block;
+    font-size:9px; font-weight:500; color:#8A7561;
+    -webkit-text-fill-color:#8A7561;
+    margin:0 0 12px;
+  }
+
+  /* item rows → grey rounded cards */
+  body[data-pg="cart"] #bill{
+    background:transparent !important;
+    padding:0 !important; margin:0 !important;
+  }
+  body[data-pg="cart"] .billrow{
+    display:grid !important;
+    grid-template-columns:44px 1fr auto !important;
+    grid-template-areas:"ico mid amt" "ico step step";
+    gap:2px 10px !important;
+    align-items:center !important;
+    background:#EFE7DC !important;
+    border:0 !important;
+    border-radius:16px !important;
+    padding:10px 12px !important;
+    margin:0 0 10px !important;
+  }
+  body[data-pg="cart"] .billrow .ico{
+    grid-area:ico;
+    width:44px !important; height:44px !important;
+    border-radius:50% !important;
+    background:#FFFFFF !important;
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+    font-size:12px !important; font-weight:800;
+    display:grid !important; place-items:center;
+    border:0 !important;
+  }
+  body[data-pg="cart"] .billrow .mid{grid-area:mid; min-width:0}
+  body[data-pg="cart"] .billrow .nm{
+    font-size:12px !important; font-weight:800 !important;
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+    display:block; line-height:1.25;
+  }
+  body[data-pg="cart"] .billrow .meta{
+    font-size:8px !important; font-weight:500 !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    display:block; margin-top:2px;
+  }
+  body[data-pg="cart"] .billrow .right{display:contents !important}
+  body[data-pg="cart"] .billrow .amt{
+    grid-area:amt; align-self:start; text-align:right;
+    background:transparent !important;
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+    font-size:12px !important; font-weight:800 !important;
+    padding:0 !important; border-radius:0 !important;
+  }
+  body[data-pg="cart"] .billrow .qstep{
+    grid-area:step; justify-self:end;
+    background:#FFFFFF !important;
+    border:0 !important;
+    height:26px !important; min-height:26px !important; min-width:80px !important;
+    border-radius:99px !important; padding:0 4px !important;
+    display:inline-flex !important; align-items:center !important; justify-content:space-between !important;
+    box-shadow:0 2px 6px -3px rgba(62,43,35,.4) !important;
+  }
+  body[data-pg="cart"] .billrow .qstep button{
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+    background:none !important; border:0 !important;
+    width:20px !important; height:24px !important; font-size:12px !important;
+  }
+  body[data-pg="cart"] .billrow .qstep .qval{
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+    font-size:10.5px !important; font-weight:800; min-width:14px; text-align:center;
+  }
+  body[data-pg="cart"] .billrow .del{display:none !important}
+
+  /* dark brown curved totals panel */
+  body[data-pg="cart"] .totalbox{
+    position:relative !important;
+    background:#3E2B23 !important;
+    border:0 !important;
+    border-radius:34px 34px 26px 26px !important;
+    padding:22px 22px 26px !important;
+    margin:18px -16px 0 !important;
+    box-shadow:none !important;
+  }
+  body[data-pg="cart"] .totalbox::before{
+    content:""; position:absolute; left:0; right:0; top:-18px; height:36px;
+    background:#3E2B23; border-radius:50% 50% 0 0 / 100% 100% 0 0;
+  }
+  body[data-pg="cart"] .tb-grand{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    border:0 !important; margin:0 !important; padding:6px 0 !important;
+    position:relative; z-index:2;
+  }
+  body[data-pg="cart"] .tb-grand span{
+    font-size:11px !important; font-weight:600 !important;
+    color:rgba(245,237,228,.72) !important; -webkit-text-fill-color:rgba(245,237,228,.72) !important;
+    letter-spacing:0 !important; text-transform:none !important;
+  }
+  body[data-pg="cart"] .tb-grand b{
+    font-size:11.5px !important; font-weight:700 !important;
+    color:#F5EDE4 !important; -webkit-text-fill-color:#F5EDE4 !important;
+  }
+  /* Total emphasised */
+  body[data-pg="cart"] .tb-grand:last-child{
+    margin-top:8px !important; padding-top:12px !important;
+    border-top:1px solid rgba(245,237,228,.18) !important;
+    flex-direction:column !important; align-items:flex-start !important; gap:2px;
+  }
+  body[data-pg="cart"] .tb-grand:last-child span{
+    font-size:11px !important; font-weight:600 !important;
+  }
+  body[data-pg="cart"] .tb-grand:last-child b{
+    font-size:24px !important; font-weight:800 !important;
+    color:#F5EDE4 !important; -webkit-text-fill-color:#F5EDE4 !important;
+  }
+
+  /* Proceed to checkout */
+  body[data-pg="cart"] #ordBtn{
+    background:transparent !important;
+    border:0 !important; border-radius:0 !important;
+    padding:6px 0 0 !important;
+    margin:0 !important;
+    box-shadow:none !important;
+    display:flex !important; align-items:center !important; justify-content:center !important;
+  }
+  body[data-pg="cart"] #ordBtn .gl-lbl{
+    color:rgba(245,237,228,.85) !important; -webkit-text-fill-color:rgba(245,237,228,.85) !important;
+    font-size:10.5px !important; font-weight:500 !important;
+    letter-spacing:.02em !important;
+  }
+  body[data-pg="cart"] #ordBtn::after{content:none !important}
+
+  /* cart title back arrow */
+  body[data-pg="cart"] #billCard::before{
+    content:"‹";
+    position:absolute; left:16px; top:16px;
+    width:32px; height:32px; border-radius:50%;
+    background:#F5EDE4; color:#3E2B23;
+    -webkit-text-fill-color:#3E2B23;
+    display:grid; place-items:center;
+    font-size:19px; font-weight:700;
+    z-index:3;
+  }
+  body[data-pg="cart"] #billCard{position:relative !important}
+
+  /* ---------- ITEMS: 2-col cards with circular photo + gold + ---------- */
+  body[data-pg="items"] #grid{
+    display:grid !important; grid-template-columns:1fr 1fr !important; gap:12px !important;
+  }
+  body[data-pg="items"] .pcard{
+    display:flex !important; flex-direction:column !important; align-items:center !important;
+    background:#FFFFFF !important;
+    border:0 !important; border-radius:20px !important;
+    padding:14px 10px 12px !important;
+    box-shadow:0 8px 20px -18px rgba(62,43,35,.5) !important;
+    text-align:center !important;
+  }
+  body[data-pg="items"] .pcard .pimg,
+  body[data-pg="items"] .pcard .ptile{
+    width:70px !important; height:70px !important;
+    border-radius:50% !important;
+    object-fit:cover;
+    margin:0 0 9px !important;
+    background:#F5EDE4 !important;
+  }
+  body[data-pg="items"] .pcard .pname{
+    font-size:11px !important; font-weight:800 !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+    margin:0 0 2px !important; line-height:1.25; text-align:center;
+  }
+  body[data-pg="items"] .pcard .psel{
+    background:none !important; border:0 !important; padding:0 !important;
+    margin:0 0 8px !important;
+    font-size:8px !important; font-weight:500 !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    text-align:center;
+  }
+  body[data-pg="items"] .pcard .prow{
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    gap:8px !important; margin:auto 0 0 !important; width:100%;
+  }
+  body[data-pg="items"] .pcard .pprice{
+    background:transparent !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+    font-size:12px !important; font-weight:800 !important;
+    padding:0 !important;
+  }
+  body[data-pg="items"] .pcard .pact{position:static !important; margin:0 !important}
+  body[data-pg="items"] .pcard .addbtn{
+    width:26px !important; height:26px !important; min-width:26px !important;
+    border-radius:8px !important; padding:0 !important;
+    background:#C9A227 !important;
+    display:grid !important; place-items:center !important; font-size:0 !important;
+    box-shadow:none !important;
+  }
+  body[data-pg="items"] .pcard .addbtn::before{
+    content:"+" !important; font-size:16px !important; font-weight:600 !important;
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+    width:auto !important; height:auto !important; border:0 !important;
+    transform:none !important; margin:0 !important; line-height:1;
+  }
+  body[data-pg="items"] .pcard .addbtn::after{content:none !important}
+  body[data-pg="items"] .pcard .qstep{
+    background:#C9A227 !important; border:0 !important;
+    height:26px !important; min-height:26px !important; min-width:78px !important;
+    border-radius:8px !important; padding:0 3px !important;
+    display:inline-flex !important; align-items:center !important; justify-content:space-between !important;
+  }
+  body[data-pg="items"] .pcard .qstep button{
+    width:20px !important; height:24px !important; font-size:12px !important;
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+    background:none !important; border:0 !important;
+  }
+  body[data-pg="items"] .pcard .qstep .qval{
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+    font-size:10px !important; font-weight:800; min-width:14px; text-align:center;
+  }
+
+  /* basket bar → cream with dark text */
+  body[data-pg="items"] .basketbar.show, .basketbar.show{
+    background:#3E2B23 !important; border-radius:99px !important;
+    padding:9px 12px !important;
+  }
+  .basketbar .bk-t{color:#F5EDE4 !important; -webkit-text-fill-color:#F5EDE4 !important; font-size:11.5px !important}
+  .basketbar .bk-s{color:rgba(245,237,228,.6) !important; -webkit-text-fill-color:rgba(245,237,228,.6) !important}
+  .basketbar .bk-ic{background:#C9A227 !important}
+  .basketbar .bk-ic svg{stroke:#3E2B23 !important}
+  .basketbar .bk-btn{background:#C9A227 !important; color:transparent !important}
+  .basketbar .bk-btn::after{color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important}
+
+  /* cart totals panel — clean stack */
+  body[data-pg="cart"] .totalbox{
+    background:#3E2B23 !important;
+    border-radius:32px 32px 26px 26px !important;
+    padding:26px 22px 22px !important;
+    margin:22px -16px 0 !important;
+  }
+  body[data-pg="cart"] .totalbox::before{
+    content:""; position:absolute; left:0; right:0; top:-16px; height:32px;
+    background:#3E2B23; border-radius:50% 50% 0 0 / 100% 100% 0 0;
+  }
+  body[data-pg="cart"] .totalbox .tb-grand{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    border:0 !important; margin:0 !important; padding:7px 0 !important;
+  }
+  body[data-pg="cart"] .totalbox .tb-grand span{
+    color:rgba(245,237,228,.7) !important; -webkit-text-fill-color:rgba(245,237,228,.7) !important;
+    font-size:11px !important; font-weight:500 !important;
+    letter-spacing:0 !important; text-transform:none !important;
+  }
+  body[data-pg="cart"] .totalbox .tb-grand b{
+    color:#F5EDE4 !important; -webkit-text-fill-color:#F5EDE4 !important;
+    font-size:11.5px !important; font-weight:700 !important;
+  }
+  body[data-pg="cart"] .totalbox .tb-grand:last-of-type{
+    display:block !important;
+    margin-top:10px !important; padding-top:14px !important;
+    border-top:1px solid rgba(245,237,228,.18) !important;
+  }
+  body[data-pg="cart"] .totalbox .tb-grand:last-of-type span{
+    display:block !important; margin-bottom:2px;
+    font-size:11px !important; font-weight:600 !important;
+  }
+  body[data-pg="cart"] .totalbox .tb-grand:last-of-type b{
+    display:block !important;
+    font-size:26px !important; font-weight:800 !important;
+  }
+
+  /* Proceed to checkout text */
+  body[data-pg="cart"] #ordBtn{
+    background:transparent !important; border:0 !important;
+    padding:10px 0 0 !important; margin:0 !important; box-shadow:none !important;
+    display:flex !important; align-items:center !important; justify-content:center !important;
+  }
+  body[data-pg="cart"] #ordBtn .gl-lbl{
+    color:rgba(245,237,228,.88) !important;
+    -webkit-text-fill-color:rgba(245,237,228,.88) !important;
+    font-size:10.5px !important; font-weight:500 !important;
+  }
+  body[data-pg="cart"] #ordBtn::after{content:none !important}
+
+  /* Checkout label — dark on the white card */
+  body[data-pg="cart"] #ordBtn,
+  body[data-pg="cart"] #ordBtn *{
+    background:transparent !important;
+  }
+  body[data-pg="cart"] #ordBtn .gl-lbl,
+  body[data-pg="cart"] #ordBtn span{
+    color:#3E2B23 !important;
+    -webkit-text-fill-color:#3E2B23 !important;
+    font-size:11px !important; font-weight:600 !important;
+    opacity:1 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -12674,6 +13003,9 @@
     </div>
 
     <div class="totalbox" id="totalBox" style="display:none">
+      <div class="tb-row tb-grand"><span>Subtotal</span><b id="scSub">₹0</b></div>
+      <div class="tb-row tb-grand"><span>Shipping Cost</span><b>₹0</b></div>
+      <div class="tb-row tb-grand"><span>Taxes</span><b>₹0</b></div>
       <div class="tb-row tb-grand"><span>Total</span><b id="total">₹0</b></div>
     </div>
     <div class="ord-status" id="ordStatus" style="display:none"></div>
@@ -12702,7 +13034,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v472.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v476.0</footer>
 </div>
 
 <div id="login">
@@ -19482,6 +19814,88 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
 
 
+
+
+/* ---------- cart subtotal sync ---------- */
+(function(){
+  function sync(){
+    var s = document.getElementById("scSub");
+    if (!s) return;
+    var sub = 0;
+    try { (bill || []).forEach(function(l){ sub += l.rate * l.qty; }); } catch(e){}
+    s.textContent = money(sub);
+  }
+  setInterval(sync, 800);
+  document.addEventListener("click", function(){ setTimeout(sync, 200); }, true);
+})();
+
+
+/* ---------- cart totals panel: force dark brown ---------- */
+(function(){
+  function paint(){
+    var box = document.getElementById("totalBox");
+    if (!box) return;
+    box.style.setProperty("background","#3E2B23","important");
+    box.style.setProperty("border","0","important");
+    box.style.setProperty("border-radius","32px 32px 26px 26px","important");
+    box.style.setProperty("padding","26px 22px 22px","important");
+    box.style.setProperty("margin","22px -16px 0","important");
+    box.style.setProperty("position","relative","important");
+    box.querySelectorAll(".tb-grand").forEach(function(row){
+      row.style.setProperty("display","flex","important");
+      row.style.setProperty("align-items","center","important");
+      row.style.setProperty("justify-content","space-between","important");
+      row.style.setProperty("background","transparent","important");
+      row.style.setProperty("border","0","important");
+      row.style.setProperty("padding","7px 0","important");
+      row.style.setProperty("margin","0","important");
+    });
+    var rows = box.querySelectorAll(".tb-grand");
+    var last = rows[rows.length - 1];
+    if (last){
+      last.style.setProperty("display","block","important");
+      last.style.setProperty("margin-top","10px","important");
+      last.style.setProperty("padding-top","14px","important");
+      last.style.setProperty("border-top","1px solid rgba(245,237,228,.18)","important");
+    }
+    box.querySelectorAll("span").forEach(function(s){
+      s.style.setProperty("color","rgba(245,237,228,.72)","important");
+      s.style.setProperty("-webkit-text-fill-color","rgba(245,237,228,.72)","important");
+      s.style.setProperty("font-size","11px","important");
+      s.style.setProperty("background","transparent","important");
+      s.style.setProperty("letter-spacing","0","important");
+      s.style.setProperty("text-transform","none","important");
+    });
+    box.querySelectorAll("b").forEach(function(b){
+      b.style.setProperty("color","#F5EDE4","important");
+      b.style.setProperty("-webkit-text-fill-color","#F5EDE4","important");
+      b.style.setProperty("background","transparent","important");
+    });
+    if (last){
+      var lb = last.querySelector("b");
+      if (lb) lb.style.setProperty("font-size","26px","important");
+    }
+    /* checkout label */
+    var btn = document.getElementById("ordBtn");
+    if (btn){
+      btn.style.setProperty("background","transparent","important");
+      btn.style.setProperty("border","0","important");
+      btn.style.setProperty("box-shadow","none","important");
+      btn.style.setProperty("padding","10px 0 0","important");
+      btn.style.setProperty("margin","0","important");
+      var lbl = btn.querySelector(".gl-lbl");
+      if (lbl){
+        lbl.style.setProperty("color","rgba(245,237,228,.9)","important");
+        lbl.style.setProperty("-webkit-text-fill-color","rgba(245,237,228,.9)","important");
+        lbl.style.setProperty("font-size","10.5px","important");
+        lbl.style.setProperty("font-weight","500","important");
+      }
+    }
+  }
+  paint();
+  setInterval(paint, 800);
+  document.addEventListener("click", function(){ setTimeout(paint, 200); }, true);
+})();
 
 </script>
 
