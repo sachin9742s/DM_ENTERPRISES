@@ -13184,6 +13184,180 @@
     z-index:20 !important;
   }
 
+
+  /* ============================================================
+     ITEM SHEET — proper slide-up, sticky header, scrollable body
+     ============================================================ */
+  #itemBox{
+    align-items:flex-end !important;
+  }
+  #itemBox .isheet{
+    position:relative !important;
+    background:#F7EFE6 !important;
+    border-radius:28px 28px 0 0 !important;
+    padding:0 !important;
+    max-height:92vh !important;
+    display:flex !important;
+    flex-direction:column !important;
+    overflow:hidden !important;
+    transform:translateY(100%);
+    transition:transform .38s cubic-bezier(.22,1,.36,1);
+  }
+  #itemBox.show .isheet{
+    transform:translateY(0) !important;
+    animation:sheetUp .42s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes sheetUp{
+    from{transform:translateY(100%)}
+    to{transform:translateY(0)}
+  }
+
+  /* kill the floating outside back button + outside title */
+  #itemBox .isheet-x{
+    position:absolute !important;
+    left:14px !important; top:14px !important;
+    width:34px !important; height:34px !important;
+    border-radius:50% !important;
+    background:#FFFFFF !important;
+    border:0 !important;
+    display:grid !important; place-items:center !important;
+    box-shadow:0 4px 12px -6px rgba(0,0,0,.4) !important;
+    z-index:30 !important;
+    font-size:0 !important;
+  }
+  #itemBox .isheet-x::before{
+    content:""; width:8px; height:8px;
+    border-left:2.2px solid #4A2E1E; border-bottom:2.2px solid #4A2E1E;
+    transform:rotate(45deg); margin-left:3px;
+  }
+  /* title inside the sheet, beside the back button */
+  #itemBox .isheet::after{
+    content:"Product details" !important;
+    position:absolute !important;
+    left:58px !important; top:22px !important;
+    font-size:12.5px !important; font-weight:800 !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+    z-index:29 !important;
+    pointer-events:none;
+  }
+  /* hide the old ★ pseudo (was overlapping the header) */
+  #itemBox .isheet::before{content:none !important; display:none !important}
+
+  /* scroll body */
+  #itemBox .isheet{
+    padding-top:56px !important;
+    padding-bottom:0 !important;
+  }
+  #itemBox .isheet > *:not(.iaddbar){
+    padding-left:16px !important;
+    padding-right:16px !important;
+  }
+  #itemBox .igrab{
+    position:absolute !important;
+    top:8px !important; left:50% !important; transform:translateX(-50%) !important;
+    margin:0 !important;
+  }
+
+  /* hero */
+  #itemBox .iphotowrap{
+    margin:6px 16px 0 !important;
+    height:190px !important;
+    padding:0 !important;
+  }
+  #itemBox .iphotowrap .iphoto{
+    width:150px !important; height:150px !important;
+    border-width:5px !important;
+  }
+
+  /* name + meta */
+  #itemBox #isName{
+    margin:14px 16px 2px !important;
+    font-size:25px !important;
+  }
+  #itemBox .imeta{margin:0 16px 12px !important}
+
+  /* chips */
+  #itemBox .ichips{margin:0 16px 12px !important}
+
+  /* description */
+  #itemBox .idesc{margin:0 16px 4px !important}
+  #itemBox .iread{margin:0 16px 12px !important; display:inline-block !important}
+
+  /* info cards */
+  #itemBox .irows{margin:8px 16px 0 !important}
+
+  /* pack size */
+  #itemBox .isec-head{margin:14px 16px 8px !important}
+  #itemBox .isizes{
+    margin:0 0 0 !important;
+    padding:0 16px 6px !important;
+  }
+
+  /* quantity row */
+  #itemBox .iqty{
+    margin:12px 16px 0 !important;
+    padding:0 !important;
+  }
+
+  /* sticky add bar */
+  #itemBox .iaddbar{
+    position:sticky !important;
+    bottom:0 !important;
+    background:linear-gradient(180deg, rgba(247,239,230,0) 0%, #F7EFE6 32%, #F7EFE6 100%) !important;
+    padding:16px 16px calc(14px + env(safe-area-inset-bottom)) !important;
+    margin:8px 0 0 !important;
+    z-index:10 !important;
+  }
+  #itemBox .iaddbtn, #itemBox #isAdd{
+    height:54px !important;
+    border-radius:99px !important;
+  }
+
+  /* sheet scrolls */
+  #itemBox .isheet{
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch !important;
+  }
+
+  /* action chips must render at full height */
+  #itemBox .ichips .achip{
+    display:inline-flex !important;
+    align-items:center !important;
+    gap:6px !important;
+    height:38px !important;
+    min-height:38px !important;
+    padding:0 16px !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
+    font-size:10.5px !important;
+    font-weight:600 !important;
+    color:#4A2E1E !important; -webkit-text-fill-color:#4A2E1E !important;
+    background:#FFFFFF !important;
+    border:1px solid rgba(74,46,30,.14) !important;
+    border-radius:99px !important;
+  }
+  #itemBox .ichips .achip svg{
+    width:13px !important; height:13px !important; flex:0 0 auto;
+    stroke:#4A2E1E !important; fill:none !important;
+  }
+  /* pack chips full height */
+  #itemBox .isizes > *{
+    height:44px !important;
+    min-height:44px !important;
+    display:inline-flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:0 16px !important;
+    line-height:1.15 !important;
+  }
+  /* room at the bottom of the scroll area */
+  #itemBox .isizes{margin-bottom:12px !important}
+  #itemBox .iqty{margin-bottom:16px !important}
+  #itemBox .isheet{
+    padding-bottom:0 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -13789,7 +13963,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v490.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v494.0</footer>
 </div>
 
 <div id="login">
@@ -20804,6 +20978,77 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   paint();
   setInterval(paint, 600);
   document.addEventListener("click", function(){ setTimeout(paint, 160); }, true);
+})();
+
+
+/* ---------- item sheet: unclip chips + pack sizes ---------- */
+(function(){
+  function paint(){
+    var sheet = document.querySelector("#itemBox .isheet");
+    if (!sheet) return;
+    sheet.querySelectorAll(".ichips").forEach(function(el){
+      el.style.setProperty("display","flex","important");
+      el.style.setProperty("flex-wrap","wrap","important");
+      el.style.setProperty("height","auto","important");
+      el.style.setProperty("min-height","38px","important");
+      el.style.setProperty("overflow","visible","important");
+      el.style.setProperty("align-items","center","important");
+      el.style.setProperty("gap","8px","important");
+    });
+    sheet.querySelectorAll(".achip").forEach(function(el){
+      el.style.setProperty("display","inline-flex","important");
+      el.style.setProperty("align-items","center","important");
+      el.style.setProperty("height","38px","important");
+      el.style.setProperty("min-height","38px","important");
+      el.style.setProperty("line-height","1","important");
+      el.style.setProperty("padding","0 16px","important");
+      el.style.setProperty("overflow","visible","important");
+      el.style.setProperty("white-space","nowrap","important");
+    });
+    sheet.querySelectorAll(".isizes").forEach(function(el){
+      el.style.setProperty("height","auto","important");
+      el.style.setProperty("min-height","48px","important");
+      el.style.setProperty("overflow-x","auto","important");
+      el.style.setProperty("overflow-y","visible","important");
+      el.style.setProperty("align-items","center","important");
+      el.style.setProperty("padding-bottom","6px","important");
+    });
+    sheet.querySelectorAll(".isizes > *").forEach(function(el){
+      el.style.setProperty("height","46px","important");
+      el.style.setProperty("min-height","46px","important");
+      el.style.setProperty("display","inline-flex","important");
+      el.style.setProperty("flex-direction","column","important");
+      el.style.setProperty("align-items","center","important");
+      el.style.setProperty("justify-content","center","important");
+      el.style.setProperty("line-height","1.1","important");
+      el.style.setProperty("overflow","visible","important");
+    });
+    /* make sure the whole sheet can scroll */
+    sheet.style.setProperty("overflow-y","auto","important");
+    sheet.style.setProperty("max-height","92vh","important");
+  }
+  paint();
+  setInterval(paint, 700);
+  document.addEventListener("click", function(){ setTimeout(paint, 200); }, true);
+})();
+
+
+/* ---------- sheet: room for the sticky Add to Bag ---------- */
+(function(){
+  function paint(){
+    var sheet = document.querySelector("#itemBox .isheet");
+    if (!sheet) return;
+    sheet.querySelectorAll(".isizes").forEach(function(el){
+      el.style.setProperty("margin-bottom","92px","important");
+      el.style.setProperty("padding-bottom","8px","important");
+    });
+    sheet.querySelectorAll(".iqty").forEach(function(el){
+      el.style.setProperty("margin-bottom","96px","important");
+    });
+    sheet.style.setProperty("padding-bottom","0","important");
+  }
+  paint();
+  setInterval(paint, 700);
 })();
 
 </script>
