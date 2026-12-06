@@ -16043,7 +16043,7 @@
   /* the little plus after ADD */
   body[data-pg="items"] .pcard .addbtn::after,
   body[data-pg="items"] .pcard button.addbtn::after{
-    content:"+" !important;
+    content:"" !important; display:none !important;
     display:inline-block !important;
     color:#0E0E0E !important;
     -webkit-text-fill-color:#0E0E0E !important;
@@ -16120,7 +16120,7 @@
     letter-spacing:.1em !important; line-height:1 !important;
   }
   body[data-pg="items"] .pcard .addbtn::after{
-    content:"+" !important;
+    content:"" !important; display:none !important;
     display:inline-block !important;
     flex:0 0 auto !important;
     color:#0E0E0E !important; -webkit-text-fill-color:#0E0E0E !important;
@@ -16255,7 +16255,7 @@
     transform:none !important; margin:0 !important;
   }
   body[data-pg="items"] .pcard .addbtn::after{
-    content:"+" !important;
+    content:"" !important; display:none !important;
     display:inline-block !important;
     flex:0 0 auto !important;
     color:#D4A574 !important;
@@ -16459,7 +16459,7 @@
     transform:none !important; margin:0 !important;
   }
   body[data-pg="items"] .pcard .addbtn::after{
-    content:"+" !important;
+    content:"" !important; display:none !important;
     display:inline-block !important;
     color:#241610 !important; -webkit-text-fill-color:#241610 !important;
     font-size:14px !important; font-weight:600 !important;
@@ -16829,6 +16829,66 @@
   }
   body.light .basketbar .bk-btn::after{
     color:#3A1208 !important; -webkit-text-fill-color:#3A1208 !important;
+  }
+
+  /* ADD button: cart icon instead of the plus */
+  body[data-pg="items"] .pcard .addbtn::after{
+    content:none !important;
+    display:none !important;
+  }
+  body[data-pg="items"] .pcard .addbtn .ab-cart{
+    display:block !important;
+    width:14px !important;
+    height:14px !important;
+    flex:0 0 auto !important;
+    stroke:#241610 !important;
+    fill:none !important;
+    stroke-width:1.9 !important;
+    stroke-linecap:round !important;
+    stroke-linejoin:round !important;
+  }
+  body.light .pcard .addbtn .ab-cart{
+    stroke:#FFF4E6 !important;
+  }
+  body[data-pg="items"] .pcard .addbtn.has-qty .ab-cart{
+    stroke:#FFF4E6 !important;
+  }
+  /* light mode: burgundy pill → cream cart */
+  body.light .pcard .addbtn .ab-cart{stroke:#FFF4E6 !important}
+
+  /* FINAL: ADD button = "ADD" + cart icon only (no plus) */
+  body[data-pg="items"] .pcard .addbtn::after,
+  body.light .pcard .addbtn::after{
+    content:"" !important;
+    display:none !important;
+    width:0 !important;
+    height:0 !important;
+    font-size:0 !important;
+    opacity:0 !important;
+  }
+  body[data-pg="items"] .pcard .addbtn::before,
+  body.light .pcard .addbtn::before{
+    content:"ADD" !important;
+    display:inline-block !important;
+  }
+  /* basket bar text must read on the burgundy pill */
+  body.light .basketbar.show .bk-t,
+  body.light .basketbar.show .bk-t *{
+    color:#FFF4E6 !important;
+    -webkit-text-fill-color:#FFF4E6 !important;
+    opacity:1 !important;
+    visibility:visible !important;
+  }
+  body.light .basketbar.show .bk-s,
+  body.light .basketbar.show .bk-s *{
+    color:rgba(255,244,230,.72) !important;
+    -webkit-text-fill-color:rgba(255,244,230,.72) !important;
+    opacity:1 !important;
+  }
+  body.light .basketbar.show .bk-btn{
+    background:#C9A227 !important;
+    color:#3A1208 !important;
+    -webkit-text-fill-color:#3A1208 !important;
   }
 
 </style>
@@ -17476,7 +17536,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v574.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v577.0</footer>
 </div>
 
 <div id="login">
@@ -24962,6 +25022,16 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
           }
         } catch(e){}
       }
+      /* cart icon instead of the plus */
+      var cart = btn.querySelector(".ab-cart");
+      if (!cart){
+        cart = document.createElementNS("http://www.w3.org/2000/svg","svg");
+        cart.setAttribute("class","ab-cart");
+        cart.setAttribute("viewBox","0 0 24 24");
+        cart.innerHTML = '<path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.4a2 2 0 0 0 2-1.6L20 8H6"/><circle cx="10" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>';
+        btn.appendChild(cart);
+      }
+      btn.style.setProperty("--x","1");
       if (badge.textContent !== String(q)) badge.textContent = String(q);
       btn.classList.toggle('has-qty', q > 0);
     });
@@ -25025,6 +25095,40 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   paintLight();
   setInterval(paintLight, 900);
   document.addEventListener("click", function(){ setTimeout(paintLight, 240); }, true);
+})();
+
+
+/* ---------- basket bar: readable text in light mode ---------- */
+(function(){
+  function fixBar(){
+    var bar = document.querySelector('.basketbar.show');
+    if (!bar) return;
+    if (!document.body.classList.contains("light")) return;
+    bar.style.setProperty("background","#6A0D2A","important");
+    var t = bar.querySelector(".bk-t");
+    if (t){
+      t.style.setProperty("color","#FFF4E6","important");
+      t.style.setProperty("-webkit-text-fill-color","#FFF4E6","important");
+      t.querySelectorAll("*").forEach(function(e){
+        e.style.setProperty("color","#FFF4E6","important");
+        e.style.setProperty("-webkit-text-fill-color","#FFF4E6","important");
+      });
+    }
+    var s = bar.querySelector(".bk-s");
+    if (s){
+      s.style.setProperty("color","rgba(255,244,230,.72)","important");
+      s.style.setProperty("-webkit-text-fill-color","rgba(255,244,230,.72)","important");
+    }
+    var bt = bar.querySelector(".bk-btn");
+    if (bt){
+      bt.style.setProperty("background","#C9A227","important");
+      bt.style.setProperty("color","#3A1208","important");
+      bt.style.setProperty("-webkit-text-fill-color","#3A1208","important");
+    }
+  }
+  fixBar();
+  setInterval(fixBar, 800);
+  document.addEventListener("click", function(){ setTimeout(fixBar, 220); }, true);
 })();
 
 </script>
