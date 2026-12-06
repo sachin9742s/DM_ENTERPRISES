@@ -13928,6 +13928,149 @@
     pointer-events:none !important;
   }
 
+
+  /* ============================================================
+     TAB BAR — clean white bar + floating gradient centre
+     ============================================================ */
+  .lnav.lgnav{
+    position:fixed !important;
+    left:14px !important; right:14px !important;
+    bottom:16px !important;
+    width:auto !important;
+    height:66px !important;
+    padding:0 !important;
+    background:#FFFFFF !important;
+    border:1px solid rgba(74,46,30,.08) !important;
+    border-radius:26px !important;
+    box-shadow:0 18px 40px -22px rgba(58,34,22,.55),
+               0 2px 10px -6px rgba(58,34,22,.16) !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    z-index:95 !important;
+    overflow:visible !important;
+    display:block !important;
+  }
+  .lnav.lgnav::before,
+  .lnav.lgnav::after{content:none !important; display:none !important}
+  .lnav.lgnav .lg-pill{display:none !important}
+  .lnav.lgnav svg.tbg{display:none !important}
+
+  /* side tabs */
+  .lnav.lgnav button{
+    position:absolute !important;
+    bottom:7px !important;
+    width:52px !important; height:52px !important;
+    min-width:0 !important;
+    border:0 !important;
+    background:transparent !important;
+    border-radius:50% !important;
+    display:grid !important;
+    place-items:center !important;
+    padding:0 !important;
+    cursor:pointer !important;
+    box-shadow:none !important;
+    z-index:2 !important;
+    transform:none !important;
+    transition:transform .16s ease !important;
+  }
+  .lnav.lgnav button svg{
+    width:22px !important; height:22px !important;
+    stroke:#A99A8C !important; fill:none !important;
+    stroke-width:1.9 !important; stroke-linecap:round !important; stroke-linejoin:round !important;
+  }
+  .lnav.lgnav button span{display:none !important}
+  .lnav.lgnav button:active{transform:scale(.92) !important}
+  .lnav.lgnav button.on svg{stroke:#4A2E1E !important}
+
+  /* positions */
+  .lnav.lgnav button[data-go="profile"]{ left:7% !important;  right:auto !important }
+  .lnav.lgnav button[data-go="home"]   { left:24% !important; right:auto !important }
+  .lnav.lgnav button[data-go="items"]  { right:24% !important; left:auto !important }
+  .lnav.lgnav button[data-go="shop"]   { right:7% !important;  left:auto !important }
+
+  /* centre cart — floats above the bar */
+  .lnav.lgnav button[data-go="bill"]{
+    left:50% !important; right:auto !important;
+    transform:translateX(-50%) !important;
+    bottom:22px !important;
+    width:62px !important; height:62px !important;
+    background:linear-gradient(160deg,#6B5BFF 0%,#4B3BE8 55%,#3126D6 100%) !important;
+    box-shadow:0 0 0 5px #FFFFFF,
+               0 0 0 7px rgba(91,75,255,.10),
+               0 16px 30px -10px rgba(59,43,232,.75) !important;
+    z-index:5 !important;
+    overflow:visible !important;
+  }
+  .lnav.lgnav button[data-go="bill"] svg{
+    stroke:#FFFFFF !important;
+    width:25px !important; height:25px !important;
+    stroke-width:2.1 !important;
+  }
+  .lnav.lgnav button[data-go="bill"].on svg{stroke:#FFFFFF !important}
+
+  /* badge */
+  .lnav.lgnav #navBadge,
+  .lnav.lgnav button[data-go="bill"] .badge{
+    position:absolute !important;
+    top:-2px !important; right:-2px !important;
+    min-width:18px !important; height:18px !important;
+    padding:0 5px !important;
+    border-radius:9px !important;
+    background:#FF5A8A !important;
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+    font-size:9px !important; font-weight:800 !important;
+    line-height:18px !important; text-align:center !important;
+    border:2px solid #FFFFFF !important;
+    z-index:6 !important;
+  }
+
+  /* spacing */
+  body .shell{padding-bottom:120px !important}
+  body[data-pg="items"] .shell{padding-bottom:200px !important}
+  body[data-pg="cart"] .shell{padding-bottom:160px !important}
+  body[data-pg="items"] .basketbar.show{bottom:96px !important}
+
+  /* ===== tab bar geometry fix ===== */
+  .lnav.lgnav{
+    bottom:22px !important;
+    height:64px !important;
+    border-radius:24px !important;
+  }
+  /* side icons centred in the bar */
+  .lnav.lgnav button:not([data-go="bill"]){
+    bottom:6px !important;
+    height:52px !important;
+  }
+  /* centre circle floats ABOVE the bar */
+  .lnav.lgnav button[data-go="bill"]{
+    bottom:34px !important;
+    width:60px !important;
+    height:60px !important;
+  }
+  /* positions with clear gaps around the circle */
+  .lnav.lgnav button[data-go="profile"]{ left:6% !important; right:auto !important }
+  .lnav.lgnav button[data-go="home"]   { left:23% !important; right:auto !important }
+  .lnav.lgnav button[data-go="items"]  { right:23% !important; left:auto !important }
+  .lnav.lgnav button[data-go="shop"]   { right:6% !important;  left:auto !important }
+
+  /* make sure the bar never clips off-screen */
+  body .shell{padding-bottom:130px !important}
+  body[data-pg="items"] .shell{padding-bottom:210px !important}
+  body[data-pg="cart"] .shell{padding-bottom:170px !important}
+  body[data-pg="items"] .basketbar.show{bottom:100px !important}
+
+  /* centre circle: float ABOVE the bar (bottom of circle ≈ bar top) */
+  .lnav.lgnav button[data-go="bill"]{
+    bottom:52px !important;
+    width:60px !important;
+    height:60px !important;
+  }
+  /* keep the bar clear of the icons under the circle */
+  .lnav.lgnav button[data-go="items"]{ right:26% !important }
+  .lnav.lgnav button[data-go="home"]  { left:26% !important }
+  .lnav.lgnav button[data-go="profile"]{ left:8% !important }
+  .lnav.lgnav button[data-go="shop"]  { right:8% !important }
+
 </style>
 </head>
 <body>
@@ -14533,7 +14676,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v508.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v512.0</footer>
 </div>
 
 <div id="login">
@@ -21622,46 +21765,12 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 })();
 
 
-/* ---------- tab bar: real SVG bar with curved notch ---------- */
+
+
+
+/* ---------- tab bar: final geometry ---------- */
 (function(){
-  function build(){
-    var nav = document.getElementById("nav");
-    if (!nav || nav.querySelector(".tbg")) return;
-
-    var svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
-    svg.setAttribute("class","tbg");
-    svg.setAttribute("viewBox","0 0 360 76");
-    svg.setAttribute("preserveAspectRatio","none");
-    svg.style.cssText = "position:absolute;left:0;right:0;bottom:0;width:100%;height:76px;z-index:0;pointer-events:none;";
-    svg.innerHTML =
-      '<defs>' +
-        '<filter id="tbShadow" x="-20%" y="-20%" width="140%" height="160%">' +
-          '<feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#3A2216" flood-opacity="0.22"/>' +
-        '</filter>' +
-      '</defs>' +
-      '<path filter="url(#tbShadow)" fill="#FFFFFF" d="' +
-        'M24,10 H126 ' +
-        'C140,10 144,18 148,30 ' +
-        'C153,47 165,56 180,56 ' +
-        'C195,56 207,47 212,30 ' +
-        'C216,18 220,10 234,10 ' +
-        'H336 ' +
-        'A24,24 0 0 1 360,34 ' +
-        'V76 H0 V34 ' +
-        'A24,24 0 0 1 24,10 Z' +
-      '"/>';
-    nav.insertBefore(svg, nav.firstChild);
-
-    nav.style.setProperty("height","96px","important");
-    nav.style.setProperty("bottom","10px","important");
-    nav.style.setProperty("background","transparent","important");
-    nav.style.setProperty("border","0","important");
-    nav.style.setProperty("box-shadow","none","important");
-  }
-  build();
-  setInterval(build, 900);
-
-  function pos(){
+  function paint(){
     var nav = document.getElementById("nav");
     if (!nav) return;
     nav.querySelectorAll("button").forEach(function(b){
@@ -21669,29 +21778,34 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       var isCart = go === "bill";
       b.style.setProperty("position","absolute","important");
       b.style.setProperty("border","0","important");
-      b.style.setProperty("background", isCart ? "linear-gradient(160deg,#5B4BFF 0%,#3B2BE8 55%,#2A1FD0 100%)" : "transparent","important");
       b.style.setProperty("border-radius","50%","important");
       b.style.setProperty("display","grid","important");
       b.style.setProperty("place-items","center","important");
       b.style.setProperty("padding","0","important");
-      b.style.setProperty("transform", isCart ? "translateX(-50%)" : "none","important");
-      b.style.setProperty("z-index", isCart ? "5" : "3","important");
+      b.style.setProperty("margin","0","important");
+
       if (isCart){
-        b.style.setProperty("width","64px","important");
-        b.style.setProperty("height","64px","important");
+        b.style.setProperty("width","62px","important");
+        b.style.setProperty("height","62px","important");
         b.style.setProperty("left","50%","important");
         b.style.setProperty("right","auto","important");
-        b.style.setProperty("bottom","26px","important");
-        b.style.setProperty("box-shadow","0 0 0 7px rgba(91,75,255,.10), 0 16px 32px -10px rgba(59,43,232,.8)","important");
+        b.style.setProperty("bottom","54px","important");
+        b.style.setProperty("transform","translateX(-50%)","important");
+        b.style.setProperty("background","linear-gradient(160deg,#6B5BFF 0%,#4B3BE8 55%,#3126D6 100%)","important");
+        b.style.setProperty("box-shadow","0 0 0 5px #FFFFFF, 0 0 0 8px rgba(91,75,255,.10), 0 16px 30px -10px rgba(59,43,232,.7)","important");
+        b.style.setProperty("z-index","5","important");
       } else {
-        b.style.setProperty("width","52px","important");
-        b.style.setProperty("height","52px","important");
-        b.style.setProperty("bottom","6px","important");
+        b.style.setProperty("width","50px","important");
+        b.style.setProperty("height","50px","important");
+        b.style.setProperty("bottom","7px","important");
+        b.style.setProperty("background","transparent","important");
         b.style.setProperty("box-shadow","none","important");
-        if (go === "home"){ b.style.setProperty("left","11%","important"); b.style.setProperty("right","auto","important"); }
-        if (go === "items"){ b.style.setProperty("left","29%","important"); b.style.setProperty("right","auto","important"); }
-        if (go === "shop"){ b.style.setProperty("right","29%","important"); b.style.setProperty("left","auto","important"); }
-        if (go === "profile"){ b.style.setProperty("right","11%","important"); b.style.setProperty("left","auto","important"); }
+        b.style.setProperty("transform","none","important");
+        b.style.setProperty("z-index","3","important");
+        if (go === "profile"){ b.style.setProperty("left","7%","important"); b.style.setProperty("right","auto","important"); }
+        if (go === "home")   { b.style.setProperty("left","25%","important"); b.style.setProperty("right","auto","important"); }
+        if (go === "items")  { b.style.setProperty("right","25%","important"); b.style.setProperty("left","auto","important"); }
+        if (go === "shop")   { b.style.setProperty("right","7%","important"); b.style.setProperty("left","auto","important"); }
       }
       var sv = b.querySelector("svg");
       if (sv){
@@ -21705,9 +21819,9 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       if (sp) sp.style.setProperty("display","none","important");
     });
   }
-  pos();
-  setInterval(pos, 700);
-  document.addEventListener("click", function(){ setTimeout(pos, 160); }, true);
+  paint();
+  setInterval(paint, 600);
+  document.addEventListener("click", function(){ setTimeout(paint, 140); }, true);
 })();
 
 </script>
