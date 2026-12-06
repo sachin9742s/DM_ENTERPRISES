@@ -17362,6 +17362,146 @@
   }
   .st-sheet.none .st-sheet-dot{background:#9A9A9A}
 
+
+  /* owner-only: Order Sheet URL row */
+  body:not(.mode-owner) #stSheetUrl{display:none !important}
+
+  /* ============================================================
+     OWNER — Customer usage panel
+     ============================================================ */
+  #ownerUsage{display:none}
+  body.mode-owner #ownerUsage{display:block !important}
+
+  .ou-wrap{
+    background:#FFFFFF;
+    border:1px solid rgba(106,13,42,.10);
+    border-radius:20px;
+    padding:16px;
+    margin:14px 0 0;
+    box-shadow:0 10px 26px -24px rgba(106,13,42,.55);
+  }
+  body:not(.light) .ou-wrap{
+    background:#241A12;
+    border-color:rgba(245,230,211,.10);
+  }
+  .ou-h{
+    display:flex; align-items:center; justify-content:space-between;
+    margin:0 0 12px;
+  }
+  .ou-h b{
+    font-size:12px; font-weight:800; letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#6A0D2A; -webkit-text-fill-color:#6A0D2A;
+  }
+  body:not(.light) .ou-h b{color:#F5E6D3 !important; -webkit-text-fill-color:#F5E6D3 !important}
+  .ou-h span{
+    font-size:9px; font-weight:700;
+    color:#9A7B5F; -webkit-text-fill-color:#9A7B5F;
+  }
+  .ou-stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+    margin:0 0 14px;
+  }
+  .ou-stat{
+    background:#FFF4E6; border-radius:14px;
+    padding:12px 8px; text-align:center;
+  }
+  body:not(.light) .ou-stat{background:rgba(245,230,211,.08)}
+  .ou-stat b{
+    display:block; font-size:19px; font-weight:800;
+    color:#6A0D2A; -webkit-text-fill-color:#6A0D2A;
+    line-height:1.1;
+  }
+  body:not(.light) .ou-stat b{color:#F5E6D3 !important; -webkit-text-fill-color:#F5E6D3 !important}
+  .ou-stat small{
+    display:block; font-size:8px; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase;
+    color:#9A7B5F; -webkit-text-fill-color:#9A7B5F;
+    margin-top:3px;
+  }
+  .ou-list{margin:0}
+  .ou-row{
+    display:flex; align-items:center; gap:9px;
+    padding:9px 0;
+    border-top:1px solid rgba(106,13,42,.07);
+  }
+  body:not(.light) .ou-row{border-top-color:rgba(245,230,211,.08)}
+  .ou-row:first-child{border-top:0}
+  .ou-rk{
+    width:20px; height:20px; border-radius:6px;
+    background:#6A0D2A; color:#FFF4E6;
+    -webkit-text-fill-color:#FFF4E6;
+    font-size:9px; font-weight:800;
+    display:grid; place-items:center;
+    flex:0 0 auto;
+  }
+  .ou-nm{
+    flex:1 1 auto; min-width:0;
+    font-size:11px; font-weight:700;
+    color:#3E2B23; -webkit-text-fill-color:#3E2B23;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  body:not(.light) .ou-nm{color:#F5E6D3 !important; -webkit-text-fill-color:#F5E6D3 !important}
+  .ou-ct{
+    flex:0 0 auto;
+    font-size:10px; font-weight:800;
+    color:#A8214A; -webkit-text-fill-color:#A8214A;
+  }
+  .ou-empty{
+    text-align:center; padding:16px 0;
+    font-size:10.5px; font-weight:600;
+    color:#9A7B5F; -webkit-text-fill-color:#9A7B5F;
+  }
+
+  /* owner panel: readable labels in both modes */
+  .ou-stat small,
+  body:not(.light) .ou-stat small{
+    color:#9A7B5F !important;
+    -webkit-text-fill-color:#9A7B5F !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  body:not(.light) .ou-stat small{
+    color:#C4A98C !important;
+    -webkit-text-fill-color:#C4A98C !important;
+  }
+  .ou-stat b,
+  body:not(.light) .ou-stat b{
+    opacity:1 !important;
+  }
+  .ou-h span,
+  body:not(.light) .ou-h span{
+    color:#B49B84 !important;
+    -webkit-text-fill-color:#B49B84 !important;
+    font-weight:700 !important;
+    opacity:1 !important;
+  }
+  .ou-ct,
+  body:not(.light) .ou-ct{
+    color:#D4A574 !important;
+    -webkit-text-fill-color:#D4A574 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  .ou-nm,
+  body:not(.light) .ou-nm{
+    opacity:1 !important;
+  }
+  .ou-rk,
+  body:not(.light) .ou-rk{
+    color:#FFF4E6 !important;
+    -webkit-text-fill-color:#FFF4E6 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  body:not(.light) .ou-rk{
+    background:#D4A574 !important;
+    color:#241610 !important;
+    -webkit-text-fill-color:#241610 !important;
+  }
+  /* the profile-card Order Sheet URL row needs the same styling as pf-items */
+  #ownerUsage{ margin-top:14px !important }
+
 </style>
 </head>
 <body>
@@ -17772,6 +17912,18 @@
     <div class="pf-rows" id="pfRows" style="display:none"></div>
   </section>
 
+  <section class="card" id="ownerUsage" data-page="profile">
+    <div class="ou-wrap">
+      <div class="ou-h"><b>Customer Activity</b><span id="ouUpdated">—</span></div>
+      <div class="ou-stats">
+        <div class="ou-stat"><b id="ouOrders">0</b><small>Orders</small></div>
+        <div class="ou-stat"><b id="ouItems">0</b><small>Items</small></div>
+        <div class="ou-stat"><b id="ouRev">₹0</b><small>Revenue</small></div>
+      </div>
+      <div class="ou-list" id="ouList"></div>
+    </div>
+  </section>
+
   <section class="card pf-settings" data-page="profile">
     <h2>Preferences <span>app settings</span></h2>
 
@@ -18007,7 +18159,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v594.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v598.0</footer>
 </div>
 
 <div id="login">
@@ -18298,6 +18450,8 @@
     </div>
   </div>
 </div>
+
+
 
 <div class="overlay" id="stBox">
   <div class="sheet stsheet">
@@ -21649,6 +21803,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
             items: (bill || []).map(function(l){ return {name:l.name, w:l.w, qty:l.qty, rate:l.rate}; }),
             total: tot
           };
+          if (window.ssLogOrder) window.ssLogOrder(ord);
           if (window.ssSheetStart) window.ssSheetStart();
           if (window.ssSendToSheet) {
             window.ssSendToSheet(ord).then(function(r){
@@ -26091,6 +26246,101 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     };
     window.ssShowPlaced.__sheet = true;
   }
+})();
+
+
+/* ============================================================
+   OWNER — customer usage tracking (local log + panel)
+   ============================================================ */
+(function(){
+  var LOG = "ss_order_log";
+
+  function readLog(){
+    try { return JSON.parse(localStorage.getItem(LOG) || "[]"); } catch(e){ return []; }
+  }
+  function writeLog(arr){
+    try { localStorage.setItem(LOG, JSON.stringify(arr.slice(-300))); } catch(e){}
+  }
+
+  /* record an order — called from the confirm flow */
+  window.ssLogOrder = function(order){
+    try {
+      var log = readLog();
+      log.push({
+        ts: Date.now(),
+        id: order.id || "",
+        items: (order.items || []).map(function(l){ return {name:l.name, w:l.w, qty:l.qty, rate:l.rate}; }),
+        total: order.total || 0
+      });
+      writeLog(log);
+      paint();
+    } catch(e){}
+  };
+
+  function niceTime(ms){
+    try {
+      var d = new Date(ms);
+      var dd = d.getDate(), mo = d.getMonth()+1;
+      var hh = d.getHours(), mm = d.getMinutes();
+      var ap = hh >= 12 ? "PM" : "AM"; hh = hh % 12 || 12;
+      return dd + "/" + mo + " " + hh + ":" + (mm<10?"0":"") + mm + " " + ap;
+    } catch(e){ return "—"; }
+  }
+
+  function paint(){
+    var box = document.getElementById("ownerUsage");
+    if (!box) return;
+    if (!document.body.classList.contains("mode-owner")) return;
+
+    var log = readLog();
+    var orders = log.length;
+    var items = 0, rev = 0;
+    var counts = {};
+
+    log.forEach(function(o){
+      rev += (o.total || 0);
+      (o.items || []).forEach(function(l){
+        items += (l.qty || 0);
+        var k = l.name || "?";
+        counts[k] = (counts[k] || 0) + (l.qty || 0);
+      });
+    });
+
+    var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
+    set("ouOrders", String(orders));
+    set("ouItems", String(items));
+    set("ouRev", "\u20b9" + Math.round(rev));
+    set("ouUpdated", orders ? niceTime(log[orders-1].ts) : "\u2014");
+
+    var list = document.getElementById("ouList");
+    if (!list) return;
+
+    var ranked = Object.keys(counts).map(function(k){ return {n:k, c:counts[k]}; })
+      .sort(function(a,b){ return b.c - a.c; }).slice(0, 8);
+
+    if (!ranked.length){
+      list.innerHTML = '<div class="ou-empty">No orders yet. Customer orders will appear here.</div>';
+      return;
+    }
+
+    list.innerHTML = ranked.map(function(r, i){
+      return '<div class="ou-row">' +
+        '<span class="ou-rk">' + (i+1) + '</span>' +
+        '<span class="ou-nm">' + r.n + '</span>' +
+        '<span class="ou-ct">' + r.c + '\u00d7</span>' +
+      '</div>';
+    }).join("");
+  }
+
+  window.ssPaintOwner = paint;
+
+  /* repaint when mode changes or the page shows */
+  setInterval(function(){
+    if (document.body.classList.contains("mode-owner")) paint();
+  }, 2000);
+
+  document.addEventListener("click", function(){ setTimeout(paint, 300); }, true);
+  paint();
 })();
 
 </script>
