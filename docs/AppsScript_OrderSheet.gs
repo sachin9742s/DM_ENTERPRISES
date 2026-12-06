@@ -14,6 +14,7 @@ var ITEMS_TAB  = "Items";
 var DAILY_TAB  = "Daily Summary";
 
 var TZ = "Asia/Kolkata";
+var BANNER = "DM ENTERPRISES — SS Dry Fruits & Spices · Peenya, Bengaluru · +91 74112 91014 · ORDER SHEET";
 
 var ORDER_HEADERS = [
   "Order Time","Day","Order ID","Name","Phone","Address",
@@ -48,10 +49,12 @@ function addOrder(d) {
   var name    = String(d.name || "").trim().toUpperCase() || "UNKNOWN";
 
   var master = ensureTab(ss, MASTER, ORDER_HEADERS, ORDER_WIDTHS);
+  /* keep date/time cells as plain text so the format never changes */
+  try { master.getRange("A3:A").setNumberFormat("@"); master.getRange("K3:K").setNumberFormat("@"); master.getRange("M3:M").setNumberFormat("@"); } catch(e) {}
 
   /* duplicate protection (the app sends POST + image beacon) */
-  if (orderId && master.getLastRow() > 1) {
-    var ids = master.getRange(2, 3, master.getLastRow() - 1, 1).getValues();
+  if (orderId && master.getLastRow() > 2) {
+    var ids = master.getRange(3, 3, master.getLastRow() - 2, 1).getValues();
     for (var i = 0; i < ids.length; i++) {
       if (String(ids[i][0]) === orderId) return json({ ok: true, duplicate: true });
     }
@@ -59,9 +62,9 @@ function addOrder(d) {
 
   /* the exact moment the customer placed the order */
   var placed = d.ts ? new Date(d.ts) : new Date();
-  var placedStr   = Utilities.formatDate(placed, TZ, "dd/MM/yyyy HH:mm:ss");
+  var placedStr   = Utilities.formatDate(placed, TZ, "dd/MM/yyyy hh:mm:ss a");
   var dayStr      = Utilities.formatDate(placed, TZ, "EEEE");
-  var receivedStr = Utilities.formatDate(new Date(), TZ, "dd/MM/yyyy HH:mm:ss");
+  var receivedStr = Utilities.formatDate(new Date(), TZ, "dd/MM/yyyy hh:mm:ss a");
 
   var deliv    = new Date(placed.getTime() + 24 * 60 * 60 * 1000);
   var delivStr = Utilities.formatDate(deliv, TZ, "dd/MM/yyyy") + " " + Utilities.formatDate(deliv, TZ, "EEEE");
@@ -78,6 +81,7 @@ function addOrder(d) {
   var items = Array.isArray(d.lines) ? d.lines : [];
   if (items.length) {
     var it = ensureTab(ss, ITEMS_TAB, ITEM_HEADERS, ITEM_WIDTHS);
+    try { it.getRange("A3:A").setNumberFormat("@"); } catch(e) {}
     items.forEach(function(l){
       it.appendRow([
         placedStr,
@@ -95,6 +99,7 @@ function addOrder(d) {
 
   /* the customer's own tab */
   var cust = ensureTab(ss, tabNameFor(name), ORDER_HEADERS, ORDER_WIDTHS);
+  try { cust.getRange("A3:A").setNumberFormat("@"); cust.getRange("K3:K").setNumberFormat("@"); cust.getRange("M3:M").setNumberFormat("@"); } catch(e) {}
   cust.appendRow(row);
 
   try { sortByCustomer(master); } catch (err) {}
@@ -114,15 +119,26 @@ function ensureTab(ss, title, headers, widths) {
   var sh = ss.getSheetByName(title);
   if (!sh) {
     sh = ss.insertSheet(title);
-    sh.appendRow(headers);
-    var head = sh.getRange(1, 1, 1, headers.length);
-    head.setFontWeight("bold");
-    head.setBackground("#6A0D2A");
-    head.setFontColor("#FFF4E6");
-    sh.setFrozenRows(1);
+    /* row 1 = DM ENTERPRISES banner */
+    sh.getRange(1, 1).setValue(BANNER);
+    var b = sh.getRange(1, 1, 1, headers.length);
+    try { sh.getRange(1, 1, 1, headers.length).merge(); } catch(e) {}
+    b.setFontWeight("bold").setFontSize(13)
+     .setBackground("#6A0D2A").setFontColor("#FFF4E6")
+     .setHorizontalAlignment("center").setVerticalAlignment("middle");
+    sh.setRowHeight(1, 40);
+
+    /* row 2 = column headers */
+    sh.getRange(2, 1, 1, headers.length).setValues([headers]);
+    var head = sh.getRange(2, 1, 1, headers.length);
+    head.setFontWeight("bold")
+        .setBackground("#3E2B23").setFontColor("#FFF4E6");
+    sh.setFrozenRows(2);
+
     for (var i = 0; i < widths.length; i++) sh.setColumnWidth(i + 1, widths[i]);
   } else if (sh.getLastRow() === 0) {
-    sh.appendRow(headers);
+    sh.getRange(1, 1).setValue(BANNER);
+    sh.getRange(2, 1, 1, headers.length).setValues([headers]);
   }
   return sh;
 }
@@ -177,6 +193,7 @@ function rebuildDaily(ss) {
 
   sh.clearContents();
   sh.getRange(1, 1, out.length, 5).setValues(out);
+  try { sh.getRange(2, 1, Math.max(out.length - 1, 1), 1).setNumberFormat("@"); } catch(e) {}
   sh.getRange(1, 1, 1, 5).setFontWeight("bold").setBackground("#6A0D2A").setFontColor("#FFF4E6");
   sh.setFrozenRows(1);
 }
