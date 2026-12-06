@@ -11193,7 +11193,7 @@
   body[data-pg="items"] .ip-cat .ic svg{stroke:#FF6B1A !important}
   body[data-pg="items"] .ip-cat span{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
   body[data-pg="items"] .ip-cat.on .ic{background:#FF6B1A !important; border-color:#FF6B1A !important}
-  body[data-pg="items"] .ip-cat.on .ic svg{stroke:#160C05 !important}
+  body[data-pg="items"] .ip-cat.on .ic svg{stroke:#F7EFE6 !important}
   body[data-pg="items"] .ip-cat.on span{color:#FF6B1A !important; -webkit-text-fill-color:#FF6B1A !important}
   body[data-pg="items"] .ip-hi{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
   body[data-pg="items"] .ip-q{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
@@ -11795,10 +11795,10 @@
   }
   body:not(.light)[data-pg="items"] .ip-cat .ic{background:#2A1206 !important}
   body:not(.light)[data-pg="items"] .ip-cat span{color:#9C8574 !important; -webkit-text-fill-color:#9C8574 !important}
-  body:not(.light)[data-pg="items"] .ip-cat.on{background:#FF6B1A !important; border-color:#FF6B1A !important}
-  body:not(.light)[data-pg="items"] .ip-cat.on span{color:#160C05 !important; -webkit-text-fill-color:#160C05 !important}
+  body:not(.light)[data-pg="items"] .ip-cat.on{background:#4A2E1E !important; border-color:#4A2E1E !important; color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+  body:not(.light)[data-pg="items"] .ip-cat.on span{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
   body:not(.light)[data-pg="items"] .ip-cat.on .ic{background:rgba(0,0,0,.16) !important}
-  body:not(.light)[data-pg="items"] .ip-cat.on .ic svg{stroke:#160C05 !important}
+  body:not(.light)[data-pg="items"] .ip-cat.on .ic svg{stroke:#F7EFE6 !important}
 
 
   /* ============================================================
@@ -14071,6 +14071,97 @@
   .lnav.lgnav button[data-go="profile"]{ left:8% !important }
   .lnav.lgnav button[data-go="shop"]  { right:8% !important }
 
+  /* ============================================================
+     AUDIT FIXES — contrast + dead buttons
+     ============================================================ */
+
+  /* 1. delivery bar text must be dark on white */
+  body[data-pg="items"] .locbar,
+  body[data-pg="items"] .locbar *:not(svg):not(path){
+    color:#3E2B23 !important;
+    -webkit-text-fill-color:#3E2B23 !important;
+  }
+  body[data-pg="items"] .locbar .lb-top,
+  body[data-pg="items"] .locbar small{
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+  }
+  body[data-pg="items"] .locbar .lb-change,
+  body[data-pg="items"] .locbar button,
+  body[data-pg="items"] .locbar b{
+    color:#C8925A !important; -webkit-text-fill-color:#C8925A !important;
+  }
+
+  /* 2. "All" category pill → cream text on brown */
+  body[data-pg="items"] .ip-cat.on,
+  body[data-pg="items"] .ip-cat.on span,
+  body[data-pg="items"] .ip-cat.on *{
+    color:#F7EFE6 !important;
+    -webkit-text-fill-color:#F7EFE6 !important;
+  }
+  body[data-pg="items"] .ip-cat.on svg{stroke:#F7EFE6 !important}
+
+  /* 3. cart summary card (quick panel) text must be dark */
+  .qp-tile, .qp-tile *{
+    color:#3E2B23 !important; -webkit-text-fill-color:#3E2B23 !important;
+  }
+  .qp-tile .qp-v, .qp-tile b{
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+  }
+  .qp-tile .qp-l{
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+  }
+
+  /* 4. dead buttons: give them real tap targets */
+  body[data-pg="items"] .ip-cat{
+    pointer-events:auto !important;
+    position:relative !important;
+    z-index:3 !important;
+    cursor:pointer !important;
+  }
+  .qp-tile{
+    pointer-events:auto !important;
+    position:relative !important;
+    z-index:3 !important;
+  }
+  .kp{
+    pointer-events:auto !important;
+    position:relative !important;
+    z-index:4 !important;
+  }
+
+  /* ===== FINAL: All chip + quick panel stacking ===== */
+  body[data-pg="items"] .ip-cat.on,
+  body[data-pg="items"] .ip-cat.on:not(.x),
+  body[data-pg="items"] button.ip-cat.on{
+    background:#4A2E1E !important;
+    color:#F7EFE6 !important;
+    -webkit-text-fill-color:#F7EFE6 !important;
+  }
+  body[data-pg="items"] .ip-cat.on span,
+  body[data-pg="items"] .ip-cat.on b{
+    color:#F7EFE6 !important;
+    -webkit-text-fill-color:#F7EFE6 !important;
+  }
+
+  /* quick panel must sit above the page shell */
+  #quickPanel, .qp-wrap, .qp-grid, .qp-tile{
+    position:relative !important;
+    z-index:12 !important;
+    pointer-events:auto !important;
+  }
+  #quickPanel{ z-index:14 !important }
+
+  /* kebab must not cover content below it */
+  .kp{ z-index:2 !important }
+  .kp-ic{ z-index:2 !important }
+
+  /* size chips above grid */
+  .sizeRow, .sizechip{
+    position:relative !important;
+    z-index:8 !important;
+    pointer-events:auto !important;
+  }
+
 </style>
 </head>
 <body>
@@ -14676,7 +14767,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v512.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v517.0</footer>
 </div>
 
 <div id="login">
@@ -21822,6 +21913,70 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   paint();
   setInterval(paint, 600);
   document.addEventListener("click", function(){ setTimeout(paint, 140); }, true);
+})();
+
+
+/* ---------- audit fixes: contrast + tap targets ---------- */
+(function(){
+  function paint(){
+    /* "All" category pill → cream on brown */
+    document.querySelectorAll('.ip-cat').forEach(function(c){
+      var on = c.classList.contains('on');
+      c.style.setProperty("pointer-events","auto","important");
+      c.style.setProperty("position","relative","important");
+      c.style.setProperty("z-index","4","important");
+      c.style.setProperty("color", on ? "#F7EFE6" : "#5A4436","important");
+      c.style.setProperty("-webkit-text-fill-color", on ? "#F7EFE6" : "#5A4436","important");
+      var sp = c.querySelector("span");
+      if (sp){
+        sp.style.setProperty("color", on ? "#F7EFE6" : "#5A4436","important");
+        sp.style.setProperty("-webkit-text-fill-color", on ? "#F7EFE6" : "#5A4436","important");
+      }
+      var sv = c.querySelector("svg");
+      if (sv) sv.style.setProperty("stroke", on ? "#F7EFE6" : "#8A7561","important");
+    });
+    /* delivery bar text */
+    document.querySelectorAll('.locbar').forEach(function(bar){
+      bar.querySelectorAll("*").forEach(function(el){
+        if (el.tagName === "svg" || el.tagName === "path") return;
+        var cls = (el.className||"").toString();
+        if (cls.indexOf("lb-top") > -1 || el.tagName === "SMALL"){
+          el.style.setProperty("color","#8A7561","important");
+          el.style.setProperty("-webkit-text-fill-color","#8A7561","important");
+        } else if (cls.indexOf("lb-change") > -1 || el.tagName === "BUTTON"){
+          el.style.setProperty("color","#C8925A","important");
+          el.style.setProperty("-webkit-text-fill-color","#C8925A","important");
+        } else {
+          el.style.setProperty("color","#3E2B23","important");
+          el.style.setProperty("-webkit-text-fill-color","#3E2B23","important");
+        }
+      });
+    });
+    /* quick panel tiles */
+    document.querySelectorAll('.qp-tile').forEach(function(t){
+      t.style.setProperty("pointer-events","auto","important");
+      t.style.setProperty("position","relative","important");
+      t.style.setProperty("z-index","4","important");
+      t.querySelectorAll("*").forEach(function(el){
+        el.style.setProperty("color","#3E2B23","important");
+        el.style.setProperty("-webkit-text-fill-color","#3E2B23","important");
+      });
+    });
+    /* size chips + kebab */
+    document.querySelectorAll('.sizechip').forEach(function(s){
+      s.style.setProperty("pointer-events","auto","important");
+      s.style.setProperty("position","relative","important");
+      s.style.setProperty("z-index","3","important");
+    });
+    document.querySelectorAll('.kp').forEach(function(k){
+      k.style.setProperty("pointer-events","auto","important");
+      k.style.setProperty("position","relative","important");
+      k.style.setProperty("z-index","6","important");
+    });
+  }
+  paint();
+  setInterval(paint, 700);
+  document.addEventListener("click", function(){ setTimeout(paint, 160); }, true);
 })();
 
 </script>
