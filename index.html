@@ -10253,6 +10253,420 @@
     color:#6A0D2A !important; -webkit-text-fill-color:#6A0D2A !important;
   }
 
+
+  /* ============================================================
+     CHARCOAL #171717 + AURORA GREEN #0BDC9A — dark UI (video ref)
+     ============================================================ */
+  :root{
+    --dk-bg:#171717; --dk-bg2:#1F1F1F; --dk-card:#202020;
+    --dk-line:rgba(255,255,255,.09);
+    --dk-txt:#F2F2F2; --dk-mut:#9A9A9A;
+    --dk-green:#0BDC9A; --dk-green2:#08B87F; --dk-green-dim:rgba(11,220,154,.12);
+  }
+
+  html, body{background:#171717 !important}
+  body:not(.light), body.light{
+    background:
+      radial-gradient(70% 38% at 100% 0%, rgba(11,220,154,.10) 0%, rgba(11,220,154,0) 60%),
+      radial-gradient(60% 32% at 0% 4%, rgba(11,220,154,.06) 0%, rgba(11,220,154,0) 60%),
+      linear-gradient(180deg,#171717 0%,#121212 100%) !important;
+    color:#F2F2F2 !important;
+  }
+
+  /* every text node keeps its own colour */
+  body:not(.light) h1, body:not(.light) h2, body:not(.light) h3, body:not(.light) h4,
+  body:not(.light) p, body:not(.light) span, body:not(.light) b, body:not(.light) small,
+  body:not(.light) label, body:not(.light) div, body:not(.light) button, body:not(.light) a{
+    -webkit-text-fill-color:currentColor;
+  }
+
+  /* brand + top */
+  body[data-pg] .brand{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important; letter-spacing:.2em !important}
+  body[data-pg] .brand i{color:#0BDC9A !important}
+  body[data-pg] .brandsub{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg] .top{background:linear-gradient(180deg,#171717 74%,rgba(23,23,23,0)) !important}
+  body[data-pg] .menubtn{background:#202020 !important; border:1px solid var(--dk-line) !important; color:#F2F2F2 !important}
+  body[data-pg] .menubtn i{background:#0BDC9A !important}
+
+  /* headings */
+  .sectitle h2, #gridTitle, .pf-name, #isName, .bill-h, .card h2, .card h3,
+  .st-group-title, .ai-hello, .hs-hello, .ip-q{
+    font-family:Georgia,"Playfair Display",serif !important;
+    color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important;
+    background:none !important;
+  }
+
+  /* cards */
+  .pcard, .card, .st-group, .ord-item, .sc, .pw-card, .dash-card,
+  .storecard, .bigtime, .osum{
+    background:#202020 !important;
+    border:1px solid var(--dk-line) !important;
+    border-radius:18px !important;
+    box-shadow:0 10px 26px -20px rgba(0,0,0,.9) !important;
+  }
+
+  /* text */
+  .pname, .pw-nm, .sc-nm, .bt-val, .os-nm, .ord-item b, .st-label b, .billrow .nm,
+  .pf-row .v, .pf-v, .ip-cat span, .pcard .pname{
+    color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important;
+  }
+  .punit, .pw-meta, .sc-meta, .bt-lbl, .bt-sub, .os-meta,
+  .st-label small, .pf-sub, .note, .tag, #count, .hs-date, .hs-meta,
+  .pf-row .k, .pf-k, .pcard .punit{
+    color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important;
+  }
+  .pprice, .pw-pr b, .os-amt, .iprice-now, .billrow .amt, .st-val,
+  .pcard .pprice{
+    color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important;
+    font-weight:800 !important;
+  }
+
+  /* buttons → aurora green */
+  .addbtn, .ordbtn, #ordBtn, .pill:not(.ghost), .hs-cta, .ed-btn,
+  .pin-save, .st-done, .qstep, .pcard .addbtn, .pcard .qstep,
+  #permBox #permAllow, #setup .pill, #setup #saveProf{
+    background:#0BDC9A !important;
+    color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important;
+    border:0 !important;
+    box-shadow:0 12px 26px -14px rgba(11,220,154,.85) !important;
+  }
+  .addbtn::before, .pcard .addbtn::before{color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  .qstep button, .qstep .qval{color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  .pill.ghost{
+    background:transparent !important; color:#0BDC9A !important;
+    border:1.4px solid rgba(11,220,154,.45) !important;
+    -webkit-text-fill-color:#0BDC9A !important;
+  }
+  .pill.ghost *{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important; stroke:#0BDC9A !important}
+
+  /* chips */
+  .chip, .sizechip{
+    background:#202020 !important; border:1px solid var(--dk-line) !important;
+    color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important;
+  }
+  .chip.on, .sizechip.on, .chiprow .chip.on{
+    background:#0BDC9A !important; border-color:#0BDC9A !important;
+    color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important;
+  }
+
+  /* nav */
+  body[data-pg] .lnav.lgnav{
+    background:rgba(32,32,32,.98) !important;
+    border:1px solid var(--dk-line) !important;
+    box-shadow:0 18px 40px -24px rgba(0,0,0,.95) !important;
+  }
+  body[data-pg] .lnav.lgnav button{background:#262626 !important; color:#9A9A9A !important}
+  body[data-pg] .lnav.lgnav button svg{stroke:#9A9A9A !important}
+  body[data-pg] .lnav.lgnav button.on{
+    background:#0BDC9A !important; color:#0A0A0A !important;
+    box-shadow:0 10px 22px -10px rgba(11,220,154,.95) !important;
+  }
+  body[data-pg] .lnav.lgnav button.on svg{stroke:#0A0A0A !important}
+  .navai{background:rgba(11,220,154,.12) !important; border:1px solid rgba(11,220,154,.35) !important}
+  .navai::before{
+    background:radial-gradient(circle at 32% 28%, #B9FFE6 0%, #0BDC9A 50%, #087A58 100%) !important;
+    box-shadow:0 0 14px rgba(11,220,154,.8), inset 0 0 8px rgba(255,255,255,.4) !important;
+  }
+  .navai::after{color:#0BDC9A !important}
+
+  /* basket bar */
+  body[data-pg="items"] .basketbar.show, .basketbar.show{
+    background:#0BDC9A !important; border:0 !important;
+    box-shadow:0 16px 34px -16px rgba(11,220,154,.9) !important;
+  }
+  .basketbar .bk-t{color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  .basketbar .bk-s{color:rgba(10,10,10,.66) !important; -webkit-text-fill-color:rgba(10,10,10,.66) !important}
+  .basketbar .bk-btn{background:#0A0A0A !important; color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  .basketbar .bk-btn::after{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+
+  /* cart */
+  body[data-pg="cart"] .billrow .ico{background:#262626 !important; color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  body[data-pg="cart"] .billrow .del{background:#0BDC9A !important}
+  body[data-pg="cart"] .billrow .qstep{background:#0BDC9A !important; border:0 !important}
+  body[data-pg="cart"] .billrow .qstep button,
+  body[data-pg="cart"] .billrow .qstep .qval{color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  body[data-pg="cart"] .totalbox{background:#202020 !important; border:1px solid var(--dk-line) !important}
+  body[data-pg="cart"] .tb-grand span{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="cart"] .tb-grand b{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  body[data-pg="cart"] .promo-bar{background:#202020 !important}
+  body[data-pg="cart"] .promo-bar .pb-ic svg{stroke:#9A9A9A !important}
+  body[data-pg="cart"] .promo-bar .pb-txt{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="cart"] .promo-bar .pb-arw{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  body[data-pg="cart"] #ordBtn{background:#0BDC9A !important}
+  body[data-pg="cart"] #ordBtn .gl-lbl{color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  body[data-pg="cart"] .card button:not(#ordBtn):not(.qstep button):not(.del){
+    background:#202020 !important; color:#0BDC9A !important;
+    -webkit-text-fill-color:#0BDC9A !important; border:1px solid rgba(11,220,154,.35) !important;
+  }
+  body[data-pg="cart"] .card button:not(#ordBtn):not(.qstep button):not(.del) *{
+    color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important; stroke:#0BDC9A !important;
+  }
+  body[data-pg="cart"] footer{color:#7A7A7A !important; -webkit-text-fill-color:#7A7A7A !important}
+
+  /* search */
+  .search{background:#202020 !important; border:1px solid var(--dk-line) !important}
+  .search input{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  .search input::placeholder{color:#6E6E6E !important}
+  .search > svg{stroke:#0BDC9A !important}
+  .mic{background:#262626 !important; border-color:var(--dk-line) !important}
+  .mic svg{stroke:#0BDC9A !important}
+  .q-chev{background:#202020 !important; border-color:var(--dk-line) !important}
+  .q-chev svg{stroke:#0BDC9A !important}
+
+  /* items category tiles */
+  body[data-pg="items"] .ip-cat .ic{background:#202020 !important; border:1px solid var(--dk-line) !important}
+  body[data-pg="items"] .ip-cat .ic svg{stroke:#0BDC9A !important}
+  body[data-pg="items"] .ip-cat span{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="items"] .ip-cat.on .ic{background:#0BDC9A !important; border-color:#0BDC9A !important}
+  body[data-pg="items"] .ip-cat.on .ic svg{stroke:#0A0A0A !important}
+  body[data-pg="items"] .ip-cat.on span{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  body[data-pg="items"] .ip-hi{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="items"] .ip-q{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  body[data-pg="items"] .pcard .pname{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  body[data-pg="items"] .pcard .pprice{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  body[data-pg="items"] .pcard .addbtn{background:#0BDC9A !important}
+  body[data-pg="items"] .pcard .qstep{background:#0BDC9A !important}
+  body[data-pg="items"] .pcard .addbtn::before,
+  body[data-pg="items"] .pcard .qstep button,
+  body[data-pg="items"] .pcard .qstep .qval{color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  body[data-pg="items"] #gridTitle{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  body[data-pg="items"] .sizechip.on,
+  body[data-pg="items"] .chip.on{background:#0BDC9A !important; border-color:#0BDC9A !important; color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  body[data-pg="items"] .lb-ic{background:#262626 !important; border:1px solid var(--dk-line) !important}
+  body[data-pg="items"] .lb-ic svg{stroke:#0BDC9A !important}
+  body[data-pg="items"] .lb-top{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="items"] #lbAddr{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  body[data-pg="items"] .lb-change{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+
+  /* item sheet */
+  #itemBox .isheet{background:#1B1B1B !important}
+  #itemBox #isName{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  #itemBox .imeta{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  #itemBox .idesc{color:#B0B0B0 !important; -webkit-text-fill-color:#B0B0B0 !important}
+  #itemBox .iaddbtn, #itemBox #isAdd{background:#0BDC9A !important}
+  #itemBox .iaddbtn .iab-left, #itemBox #isAddPrice{color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  #itemBox .iaddbtn svg{stroke:#0A0A0A !important}
+  #itemBox .iaddbar{background:linear-gradient(180deg, rgba(27,27,27,0), #1B1B1B 60%) !important}
+  #itemBox .isizes > *{background:#262626 !important; border-color:var(--dk-line) !important; color:#9A9A9A !important}
+  #itemBox .isizes > .on{background:#0BDC9A !important; border-color:#0BDC9A !important; color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  #itemBox .ifloat{background:#262626 !important}
+  #itemBox .ifloat svg{stroke:#0BDC9A !important}
+  #itemBox .ichips .achip{background:#262626 !important; border-color:var(--dk-line) !important; color:#0BDC9A !important}
+  #itemBox .ichips .achip svg{stroke:#0BDC9A !important}
+  #itemBox .isec-title, #itemBox .isec-title2{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  #itemBox .inote{background:#262626 !important; border-color:var(--dk-line) !important; color:#F2F2F2 !important}
+  #itemBox .irows b{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  #itemBox .irows div, #itemBox .irows span{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+
+  /* order sheet */
+  #ordBox .ordsheet{background:#1B1B1B !important}
+  #ordBox .ord-h2{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  #ordBox .ord-total{background:#242424 !important}
+  #ordBox .ord-total span{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  #ordBox .ord-total b{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  #ordBox .morph-pill, #ordBox #ordGo{background:#0BDC9A !important}
+  #ordBox .mp-txt, #ordBox .mp-txt b{color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  #ordBox .mp-ic svg, #ordBox .mp-chev svg{stroke:#0A0A0A !important}
+  #ordBox .ord-mini{background:#242424 !important}
+  #ordBox .ord-mini-btn{background:#2C2C2C !important; border-color:var(--dk-line) !important}
+  #ordBox .ord-mini-btn svg{stroke:#0BDC9A !important}
+
+  /* settings */
+  #settings{background:#171717 !important}
+  #settings .st-group{background:#202020 !important; border:1px solid var(--dk-line) !important}
+  #settings .st-ico{background:#262626 !important}
+  #settings .st-ico svg{stroke:#0BDC9A !important}
+  #settings .st-sw i{background:#3A3A3A !important}
+  #settings .st-sw input:checked + i{background:#0BDC9A !important}
+  #settings .st-group-title{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  #settings .st-label{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  #settings .st-label small{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  #settings .st-val{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  #settings #stSave{background:#0BDC9A !important; color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  #settings #stDiscard{background:#202020 !important; color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  #settings .st-foot{background:#171717 !important; border-top:1px solid var(--dk-line) !important}
+  #settings .schip{background:#262626 !important; border-color:var(--dk-line) !important; color:#9A9A9A !important}
+  #settings .schip.on{background:#0BDC9A !important; border-color:#0BDC9A !important; color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  #settings .dots-row > *:nth-child(1){background:radial-gradient(circle at 34% 28%,#8CFFD9,#0BDC9A 60%,#087A58) !important}
+  #settings .dots-row > *:nth-child(2){background:radial-gradient(circle at 34% 28%,#0BDC9A,#087A58 60%,#065C42) !important}
+  #settings .dots-row > *:nth-child(3){background:radial-gradient(circle at 34% 28%,#087A58,#065C42 60%,#043D2C) !important}
+  #settings .dots-row > *:nth-child(4){background:radial-gradient(circle at 34% 28%,#3A3A3A,#262626 60%,#171717) !important}
+  #settings .dots-row > *:nth-child(5){background:radial-gradient(circle at 34% 28%,#5A5A5A,#3A3A3A 60%,#202020) !important}
+  #settings .dots-row > *.on{border-color:#0BDC9A !important; box-shadow:0 0 0 3px rgba(11,220,154,.25) !important}
+
+  /* profile */
+  body[data-pg="profile"] .card.profile{background:#202020 !important; border:1px solid var(--dk-line) !important}
+  body[data-pg="profile"] .pf-av{background:#0BDC9A !important; color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  body[data-pg="profile"] .pf-cam{background:#0A0A0A !important}
+  body[data-pg="profile"] .pf-edit{background:#262626 !important; color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  body[data-pg="profile"] .pf-name{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  body[data-pg="profile"] .pf-sub{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="profile"] .pf-stats{background:#262626 !important; border-color:var(--dk-line) !important}
+  body[data-pg="profile"] .pf-stat b{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  body[data-pg="profile"] .pf-stat span{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="profile"] .pf-row > svg{stroke:#0BDC9A !important}
+  body[data-pg="profile"] .pf-row .k{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="profile"] .pf-row .v{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  body[data-pg="profile"] .pf-row .v a{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  body[data-pg="profile"] .card.pf-settings{background:#202020 !important; border:1px solid var(--dk-line) !important}
+  body[data-pg="profile"] .pf-settings h2{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  body[data-pg="profile"] .pf-settings .st-ico{background:#262626 !important}
+  body[data-pg="profile"] .pf-settings .st-ico svg{stroke:#0BDC9A !important}
+  body[data-pg="profile"] .pf-settings .st-sw input:checked + i{background:#0BDC9A !important}
+
+  /* shop */
+  body[data-pg="shop"] .storecard .sc-av{background:#0BDC9A !important; color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  body[data-pg="shop"] .achip{background:#202020 !important; border-color:rgba(11,220,154,.35) !important; color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  body[data-pg="shop"] .achip svg{stroke:#0BDC9A !important}
+  body[data-pg="shop"] .irow svg{stroke:#0BDC9A !important}
+  body[data-pg="shop"] .irow span{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  body[data-pg="shop"] .irow b{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="shop"] .irow a{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  body[data-pg="shop"] .card.info h2{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  body[data-pg="shop"] .card.info h2 span{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+
+  /* forms */
+  #setup .sheet{background:#1B1B1B !important}
+  #setup h2{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  #setup .note{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  #setup label{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  #setup input{background:#262626 !important; border-color:var(--dk-line) !important; color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  #setup input::placeholder{color:#6E6E6E !important}
+  #setup .lt-chip{background:#262626 !important; border-color:var(--dk-line) !important; color:#9A9A9A !important}
+  #setup .lt-chip.on{background:#0BDC9A !important; border-color:#0BDC9A !important; color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  #setup .lt-chip.on svg{stroke:#0A0A0A !important}
+  #setup .geobtn{background:#262626 !important; border-color:var(--dk-line) !important; color:#F2F2F2 !important}
+  #setup .geobtn svg{stroke:#0BDC9A !important}
+  #setup .pill, #setup #saveProf{background:#0BDC9A !important; color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  #setup .mapcheck{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+
+  /* permission */
+  #permBox .perm-sheet{background:#1B1B1B !important}
+  #permBox .perm-ic{background:#0BDC9A !important}
+  #permBox .perm-ic svg{stroke:#0A0A0A !important}
+  #permBox h2{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  #permBox .perm-sub{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  #permBox .perm-row{background:#202020 !important; border-color:var(--dk-line) !important}
+  #permBox .perm-ico{background:#262626 !important}
+  #permBox .perm-ico svg{stroke:#0BDC9A !important}
+  #permBox .perm-txt b{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  #permBox .perm-txt small{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  #permBox .perm-state{background:#262626 !important; color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  #permBox .perm-go, #permBox #permAllow{background:#0BDC9A !important; color:#0A0A0A !important}
+  #permBox .perm-manual{background:#202020 !important; border-color:var(--dk-line) !important; color:#F2F2F2 !important}
+  #permBox .perm-manual svg{stroke:#0BDC9A !important}
+  #permBox .perm-skip{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+
+  /* onboarding */
+  #onboard{background:#171717 !important}
+  #onboard .ob-veil{background:linear-gradient(180deg,#171717 0%,rgba(23,23,23,.55) 32%,rgba(23,23,23,.92) 62%,#171717 100%) !important}
+  #onboard .ob-bg{opacity:.22 !important}
+  #onboard .ob-eyebrow{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  #onboard .ob-title{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  #onboard .ob-sub{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  #onboard .ob-btn{background:#0BDC9A !important; color:#0A0A0A !important; -webkit-text-fill-color:#0A0A0A !important}
+  #onboard .ob-btn svg{stroke:#0A0A0A !important}
+  #onboard .ob-dots i{background:rgba(255,255,255,.22) !important}
+  #onboard .ob-dots i.on{background:#0BDC9A !important}
+  #onboard .ob-logo-svg circle{stroke:#0BDC9A !important}
+  #onboard .ob-logo-svg text{fill:#0BDC9A !important}
+
+  /* mode picker */
+  .modebox .mb-card{background:#1B1B1B !important}
+  .modebox h3{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  .modebox p{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  .modebox button{background:#202020 !important; border-color:var(--dk-line) !important}
+  .modebox button b{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  .modebox button span{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  .modebox .mb-cancel{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+
+  /* misc */
+  .toast{background:#0BDC9A !important; color:#0A0A0A !important}
+  .empty{color:#9A9A9A !important}
+  footer{color:#7A7A7A !important; -webkit-text-fill-color:#7A7A7A !important}
+  .igrab{background:rgba(255,255,255,.18) !important}
+
+  /* ===== dark theme contrast fixes ===== */
+  /* delivery bar */
+  body[data-pg="items"] .locbar, body[data-pg="items"] .lb,
+  body[data-pg="items"] .loc-chip, body[data-pg="items"] .lb-wrap{
+    background:#202020 !important; border:1px solid rgba(255,255,255,.09) !important;
+  }
+  body[data-pg="items"] #lbAddr,
+  body[data-pg="items"] .lb-addr,
+  body[data-pg="items"] .lb b,
+  body[data-pg="items"] .lb span:not(.lb-top){
+    color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important;
+  }
+  body[data-pg="items"] .lb-top{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="items"] .lb-change{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  /* the delivery card itself */
+  body[data-pg="items"] .locbar{
+    background:#202020 !important;
+  }
+  body[data-pg="items"] .locbar *:not(svg):not(path){
+    color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important;
+  }
+  body[data-pg="items"] .locbar .lb-top,
+  body[data-pg="items"] .locbar small{
+    color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important;
+  }
+  body[data-pg="items"] .locbar .lb-change,
+  body[data-pg="items"] .locbar button{
+    color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important;
+  }
+
+  /* cart card → dark */
+  body[data-pg="cart"] .card,
+  body[data-pg="cart"] #billCard{
+    background:#202020 !important;
+    border:1px solid rgba(255,255,255,.09) !important;
+  }
+  body[data-pg="cart"] #billCard h2,
+  body[data-pg="cart"] .bill-h{
+    color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important;
+  }
+  body[data-pg="cart"] .billrow .nm{color:#F2F2F2 !important; -webkit-text-fill-color:#F2F2F2 !important}
+  body[data-pg="cart"] .billrow .meta{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="cart"] .billrow .amt{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+  body[data-pg="cart"] .billrow{border-bottom:1px solid rgba(255,255,255,.07) !important}
+
+  /* total row */
+  body[data-pg="cart"] .totalbox{
+    background:#262626 !important; border:1px solid rgba(11,220,154,.22) !important;
+  }
+  body[data-pg="cart"] .tb-grand span{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="cart"] .tb-grand b{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+
+  /* helper text */
+  body[data-pg="cart"] .wahint,
+  body[data-pg="cart"] .wahint b{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="cart"] .wahint b{color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important}
+
+  /* items: count + card meta */
+  body[data-pg="items"] #count,
+  body[data-pg="items"] .pcard .punit,
+  body[data-pg="items"] .pcard .psel{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+  body[data-pg="items"] .pcard{background:#202020 !important; border:1px solid rgba(255,255,255,.09) !important}
+
+  /* Total row → dark */
+  body[data-pg="cart"] .totalbox,
+  body[data-pg="cart"] .totline,
+  body[data-pg="cart"] .totals{
+    background:#262626 !important;
+    border:1px solid rgba(11,220,154,.24) !important;
+    box-shadow:none !important;
+  }
+  body[data-pg="cart"] .totalbox *,
+  body[data-pg="cart"] .tb-grand span{
+    color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important;
+  }
+  body[data-pg="cart"] .totalbox b,
+  body[data-pg="cart"] .tb-grand b,
+  body[data-pg="cart"] #total{
+    color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important;
+  }
+
 </style>
 </head>
 <body>
@@ -10855,7 +11269,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v455.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v459.0</footer>
 </div>
 
 <div id="login">
@@ -17608,6 +18022,29 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
   /* also expose a direct entry point */
   window.ssOpenMode = openMode;
+})();
+
+
+/* ---------- dark theme: force total box ---------- */
+(function(){
+  function paint(){
+    var box = document.getElementById("totalBox");
+    if (!box) return;
+    box.style.setProperty("background", "#262626", "important");
+    box.style.setProperty("border", "1px solid rgba(11,220,154,.24)", "important");
+    box.style.setProperty("box-shadow", "none", "important");
+    box.querySelectorAll("span, .tb-grand span").forEach(function(s){
+      s.style.setProperty("color", "#9A9A9A", "important");
+      s.style.setProperty("-webkit-text-fill-color", "#9A9A9A", "important");
+    });
+    box.querySelectorAll("b, #total").forEach(function(b){
+      b.style.setProperty("color", "#0BDC9A", "important");
+      b.style.setProperty("-webkit-text-fill-color", "#0BDC9A", "important");
+    });
+  }
+  paint();
+  setInterval(paint, 900);
+  document.addEventListener("click", function(){ setTimeout(paint, 180); }, true);
 })();
 
 </script>
