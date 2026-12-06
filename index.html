@@ -18169,6 +18169,83 @@
     z-index:9;
   }
 
+
+  /* ============================================================
+     LANGUAGE PICKER
+     ============================================================ */
+  #langBox .langsheet{
+    background:#1A120C;
+    border-radius:26px;
+    padding:22px 18px 24px;
+    max-height:86vh;
+    overflow-y:auto;
+  }
+  .lang-head{text-align:center;margin:0 0 16px}
+  .lang-title{
+    font-family:Georgia,serif;font-size:20px;font-weight:700;
+    color:#FFF4E6;-webkit-text-fill-color:#FFF4E6;margin:0 0 6px;
+  }
+  .lang-sub{
+    font-size:10.5px;font-weight:600;
+    color:#C4A98C;-webkit-text-fill-color:#C4A98C;margin:0;
+  }
+  .lang-list{display:flex;flex-direction:column;gap:7px}
+  .lang-item{
+    display:flex;align-items:center;gap:12px;
+    width:100%;box-sizing:border-box;
+    background:rgba(255,244,230,.05);
+    border:1.5px solid rgba(255,244,230,.12);
+    border-radius:14px;
+    padding:13px 14px;
+    cursor:pointer;
+    text-align:left;
+  }
+  .lang-item.on{
+    background:#E8722A;
+    border-color:#E8722A;
+  }
+  .lang-native{
+    flex:1 1 auto;min-width:0;
+    font-size:14px;font-weight:800;
+    color:#FFF4E6;-webkit-text-fill-color:#FFF4E6;
+  }
+  .lang-en{
+    display:block;
+    font-size:9px;font-weight:600;
+    color:#C4A98C;-webkit-text-fill-color:#C4A98C;
+    margin-top:2px;letter-spacing:.06em;
+  }
+  .lang-item.on .lang-native{color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important}
+  .lang-item.on .lang-en{color:rgba(255,255,255,.8) !important;-webkit-text-fill-color:rgba(255,255,255,.8) !important}
+  .lang-tick{
+    width:20px;height:20px;border-radius:50%;
+    border:2px solid rgba(255,244,230,.28);
+    flex:0 0 auto;display:grid;place-items:center;
+  }
+  .lang-item.on .lang-tick{
+    background:#FFFFFF;border-color:#FFFFFF;
+  }
+  .lang-tick svg{width:11px;height:11px;stroke:#E8722A;fill:none;stroke-width:3;display:none}
+  .lang-item.on .lang-tick svg{display:block}
+
+  /* language picker: title must be readable */
+  #langBox .lang-title{
+    color:#FFF4E6 !important;
+    -webkit-text-fill-color:#FFF4E6 !important;
+    font-weight:700 !important;
+    opacity:1 !important;
+  }
+  #langBox .lang-sub{
+    color:#C4A98C !important;
+    -webkit-text-fill-color:#C4A98C !important;
+    font-weight:600 !important;
+    opacity:1 !important;
+  }
+  /* profile Language row shows the current language */
+  #pfLang .pf-lb::after{
+    content:"";
+  }
+
 </style>
 </head>
 <body>
@@ -18857,7 +18934,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v616.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v619.0</footer>
 </div>
 
 <div id="login">
@@ -19150,6 +19227,16 @@
 </div>
 
 
+
+<div class="overlay" id="langBox">
+  <div class="sheet langsheet">
+    <div class="lang-head">
+      <h2 class="lang-title">Choose your language</h2>
+      <p class="lang-sub">The app will run in the language you pick.</p>
+    </div>
+    <div class="lang-list" id="langList"></div>
+  </div>
+</div>
 
 <div class="overlay" id="editItem">
   <div class="sheet eisheet">
@@ -27822,6 +27909,194 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   window.addEventListener("online", flush);
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) flush(); });
   setInterval(flush, 45000);
+})();
+
+
+/* ============================================================
+   LANGUAGE SYSTEM — 12 Indian languages + English
+   ============================================================ */
+(function(){
+  var K = "ss_lang";
+
+  var LANGS = [
+    { code:"en", native:"English",    en:"English" },
+    { code:"kn", native:"ಕನ್ನಡ",       en:"Kannada" },
+    { code:"hi", native:"हिन्दी",        en:"Hindi" },
+    { code:"ta", native:"தமிழ்",        en:"Tamil" },
+    { code:"te", native:"తెలుగు",       en:"Telugu" },
+    { code:"ml", native:"മലയാളം",      en:"Malayalam" },
+    { code:"mr", native:"मराठी",        en:"Marathi" },
+    { code:"bn", native:"বাংলা",        en:"Bengali" },
+    { code:"gu", native:"ગુજરાતી",      en:"Gujarati" },
+    { code:"pa", native:"ਪੰਜਾਬੀ",       en:"Punjabi" },
+    { code:"or", native:"ଓଡ଼ିଆ",        en:"Odia" },
+    { code:"ur", native:"اردو",         en:"Urdu" }
+  ];
+
+  /* key UI strings — everything the customer reads most */
+  var T = {
+    "Home":        {kn:"ಮುಖಪುಟ", hi:"होम", ta:"முகப்பு", te:"హోమ్", ml:"ഹോം", mr:"होम", bn:"হোম", gu:"હોમ", pa:"ਹੋਮ", or:"ହୋମ", ur:"ہوم"},
+    "Items":       {kn:"ವಸ್ತುಗಳು", hi:"आइटम", ta:"பொருட்கள்", te:"వస్తువులు", ml:"ഇനങ്ങൾ", mr:"वस्तू", bn:"পণ্য", gu:"વસ્તુઓ", pa:"ਚੀਜ਼ਾਂ", or:"ସାମଗ୍ରୀ", ur:"اشیاء"},
+    "Cart":        {kn:"ಕಾರ್ಟ್", hi:"कार्ट", ta:"வண்டி", te:"కార్ట్", ml:"കാർട്ട്", mr:"कार्ट", bn:"কার্ট", gu:"કાર્ટ", pa:"ਕਾਰਟ", or:"କାର୍ଟ", ur:"کارٹ"},
+    "Shop":        {kn:"ಅಂಗಡಿ", hi:"दुकान", ta:"கடை", te:"దుకాణం", ml:"കട", mr:"दुकान", bn:"দোকান", gu:"દુકાન", pa:"ਦੁਕਾਨ", or:"ଦୁକାନ", ur:"دکان"},
+    "Account":     {kn:"ಖಾತೆ", hi:"खाता", ta:"கணக்கு", te:"ఖాతా", ml:"അക്കൗണ്ട്", mr:"खाते", bn:"অ্যাকাউন্ট", gu:"ખાતું", pa:"ਖਾਤਾ", or:"ଖାତା", ur:"اکاؤنٹ"},
+
+    "What are you craving?": {kn:"ನಿಮಗೆ ಏನು ಬೇಕು?", hi:"आपको क्या चाहिए?", ta:"உங்களுக்கு என்ன வேண்டும்?", te:"మీకు ఏమి కావాలి?", ml:"നിങ്ങൾക്ക് എന്ത് വേണം?", mr:"तुम्हाला काय हवे?", bn:"আপনার কী চাই?", gu:"તમને શું જોઈએ?", pa:"ਤੁਹਾਨੂੰ ਕੀ ਚਾਹੀਦਾ?", or:"ଆପଣଙ୍କୁ କଣ ଦରକାର?", ur:"آپ کو کیا چاہیے؟"},
+    "Today's Fresh Picks": {kn:"ಇಂದಿನ ತಾಜಾ ಆಯ್ಕೆಗಳು", hi:"आज की ताज़ा पसंद", ta:"இன்றைய புதிய தேர்வுகள்", te:"నేటి తాజా ఎంపికలు", ml:"ഇന്നത്തെ പുതിയ തിരഞ്ഞെടുപ്പ്", mr:"आजची ताजी निवड", bn:"আজকের তাজা বাছাই", gu:"આજની તાજી પસંદ", pa:"ਅੱਜ ਦੀ ਤਾਜ਼ਾ ਚੋਣ", or:"ଆଜିର ତାଜା ଚୟନ", ur:"آج کی تازہ پسند"},
+    "Add":         {kn:"ಸೇರಿಸಿ", hi:"जोड़ें", ta:"சேர்", te:"జోడించు", ml:"ചേർക്കുക", mr:"जोडा", bn:"যোগ করুন", gu:"ઉમેરો", pa:"ਪਾਓ", or:"ଯୋଡ଼ନ୍ତୁ", ur:"شامل کریں"},
+    "Checkout":    {kn:"ಚೆಕ್‌ಔಟ್", hi:"चेकआउट", ta:"செக்அவுட்", te:"చెక్అవుట్", ml:"ചെക്ക്ഔട്ട്", mr:"चेकआउट", bn:"চেকআউট", gu:"ચેકઆઉટ", pa:"ਚੈੱਕਆਊਟ", or:"ଚେକଆଉଟ", ur:"چیک آؤٹ"},
+    "Your Cart":   {kn:"ನಿಮ್ಮ ಕಾರ್ಟ್", hi:"आपका कार्ट", ta:"உங்கள் வண்டி", te:"మీ కార్ట్", ml:"നിങ്ങളുടെ കാർട്ട്", mr:"तुमचे कार्ट", bn:"আপনার কার্ট", gu:"તમારું કાર્ટ", pa:"ਤੁਹਾਡਾ ਕਾਰਟ", or:"ଆପଣଙ୍କ କାର୍ଟ", ur:"آپ کی کارٹ"},
+    "Total":       {kn:"ಒಟ್ಟು", hi:"कुल", ta:"மொத்தம்", te:"మొత్తం", ml:"ആകെ", mr:"एकूण", bn:"মোট", gu:"કુલ", pa:"ਕੁੱਲ", or:"ମୋଟ", ur:"کل"},
+    "Subtotal":    {kn:"ಉಪಮೊತ್ತ", hi:"उप-योग", ta:"துணைத்தொகை", te:"ఉప మొత్తం", ml:"ആകെ തുക", mr:"उपएकूण", bn:"উপমোট", gu:"પેટા સરવાળો", pa:"ਉਪ-ਜੋੜ", or:"ଉପମୋଟ", ur:"ذیلی رقم"},
+    "Delivery":    {kn:"ಡೆಲಿವರಿ", hi:"डिलीवरी", ta:"டெலிவரி", te:"డెలివరీ", ml:"ഡെലിവറി", mr:"डिलिव्हरी", bn:"ডেলিভারি", gu:"ડિલિવરી", pa:"ਡਿਲਿਵਰੀ", or:"ଡେଲିଭରି", ur:"ڈیلیوری"},
+    "Search item...": {kn:"ವಸ್ತು ಹುಡುಕಿ...", hi:"आइटम खोजें...", ta:"பொருள் தேடு...", te:"వస్తువు వెతకండి...", ml:"ഇനം തിരയുക...", mr:"वस्तू शोधा...", bn:"পণ্য খুঁজুন...", gu:"વસ્તુ શોધો...", pa:"ਚੀਜ਼ ਖੋਜੋ...", or:"ସାମଗ୍ରୀ ଖୋଜନ୍ତୁ...", ur:"اشیاء تلاش کریں..."},
+    "View Cart":   {kn:"ಕಾರ್ಟ್ ನೋಡಿ", hi:"कार्ट देखें", ta:"வண்டி பார்", te:"కార్ట్ చూడండి", ml:"കാർട്ട് കാണുക", mr:"कार्ट पहा", bn:"কার্ট দেখুন", gu:"કાર્ટ જુઓ", pa:"ਕਾਰਟ ਵੇਖੋ", or:"କାର୍ଟ ଦେଖନ୍ତୁ", ur:"کارٹ دیکھیں"},
+    "Confirm order": {kn:"ಆರ್ಡರ್ ಖಚಿತಪಡಿಸಿ", hi:"ऑर्डर पक्का करें", ta:"ஆர்டரை உறுதி செய்", te:"ఆర్డర్ నిర్ధారించండి", ml:"ഓർഡർ സ്ഥിരീകരിക്കുക", mr:"ऑर्डर निश्चित करा", bn:"অর্ডার নিশ্চিত করুন", gu:"ઓર્ડર કન્ફર્મ કરો", pa:"ਆਰਡਰ ਪੱਕਾ ਕਰੋ", or:"ଅର୍ଡର ନିଶ୍ଚିତ କରନ୍ତୁ", ur:"آرڈر کی تصدیق کریں"},
+    "Order placed": {kn:"ಆರ್ಡರ್ ಆಗಿದೆ", hi:"ऑर्डर हो गया", ta:"ஆர்டர் ஆனது", te:"ఆర్డర్ పూర్తయింది", ml:"ഓർഡർ ചെയ്തു", mr:"ऑर्डर झाली", bn:"অর্ডার হয়েছে", gu:"ઓર્ડર થઈ ગયો", pa:"ਆਰਡਰ ਹੋ ਗਿਆ", or:"ଅର୍ଡର ହୋଇଗଲା", ur:"آرڈر ہو گیا"},
+    "Continue Shopping": {kn:"ಖರೀದಿ ಮುಂದುವರಿಸಿ", hi:"खरीदारी जारी रखें", ta:"கொள்முதல் தொடர்", te:"షాపింగ్ కొనసాగించండి", ml:"ഷോപ്പിംഗ് തുടരുക", mr:"खरेदी सुरू ठेवा", bn:"কেনাকাটা চালিয়ে যান", gu:"ખરીદી ચાલુ રાખો", pa:"ਖਰੀਦਦਾਰੀ ਜਾਰੀ ਰੱਖੋ", or:"କିଣାକିଣି ଜାରି ରଖନ୍ତୁ", ur:"خریداری جاری رکھیں"},
+    "Settings":    {kn:"ಸೆಟ್ಟಿಂಗ್ಸ್", hi:"सेटिंग्स", ta:"அமைப்புகள்", te:"సెట్టింగ్స్", ml:"ക്രമീകരണങ്ങൾ", mr:"सेटिंग्ज", bn:"সেটিংস", gu:"સેટિંગ્સ", pa:"ਸੈਟਿੰਗਾਂ", or:"ସେଟିଂସ", ur:"ترتیبات"},
+    "Profile":     {kn:"ಪ್ರೊಫೈಲ್", hi:"प्रोफ़ाइल", ta:"சுயவிவரம்", te:"ప్రొఫైల్", ml:"പ്രൊഫൈൽ", mr:"प्रोफाइल", bn:"প্রোফাইল", gu:"પ્રોફાઇલ", pa:"ਪ੍ਰੋਫਾਈਲ", or:"ପ୍ରୋଫାଇଲ", ur:"پروفائل"},
+    "Language":    {kn:"ಭಾಷೆ", hi:"भाषा", ta:"மொழி", te:"భాష", ml:"ഭാഷ", mr:"भाषा", bn:"ভাষা", gu:"ભાષા", pa:"ਭਾਸ਼ਾ", or:"ଭାଷା", ur:"زبان"},
+    "Currency":    {kn:"ಕರೆನ್ಸಿ", hi:"मुद्रा", ta:"நாணயம்", te:"కరెన్సీ", ml:"കറൻസി", mr:"चलन", bn:"মুদ্রা", gu:"ચલણ", pa:"ਕਰੰਸੀ", or:"ମୁଦ୍ରା", ur:"کرنسی"},
+    "Appearance":  {kn:"ನೋಟ", hi:"दिखावट", ta:"தோற்றம்", te:"రూపం", ml:"രൂപം", mr:"स्वरूप", bn:"চেহারা", gu:"દેખાવ", pa:"ਦਿੱਖ", or:"ରୂପ", ur:"ظاہری شکل"},
+    "Customer details": {kn:"ಗ್ರಾಹಕ ವಿವರ", hi:"ग्राहक विवरण", ta:"வாடிக்கையாளர் விவரம்", te:"కస్టమర్ వివరాలు", ml:"ഉപഭോക്തൃ വിവരങ്ങൾ", mr:"ग्राहक तपशील", bn:"গ্রাহক বিবরণ", gu:"ગ્રાહક વિગતો", pa:"ਗਾਹਕ ਵੇਰਵੇ", or:"ଗ୍ରାହକ ବିବରଣୀ", ur:"گاہک کی تفصیلات"},
+    "App mode":    {kn:"ಆ್ಯಪ್ ಮೋಡ್", hi:"ऐप मोड", ta:"செயலி பயன்முறை", te:"యాప్ మోడ్", ml:"ആപ്പ് മോഡ്", mr:"अ‍ॅप मोड", bn:"অ্যাপ মোড", gu:"એપ મોડ", pa:"ਐਪ ਮੋਡ", or:"ଆପ ମୋଡ", ur:"ایپ موڈ"},
+    "Sign out":    {kn:"ಸೈನ್ ಔಟ್", hi:"साइन आउट", ta:"வெளியேறு", te:"సైన్ అవుట్", ml:"സൈൻ ഔട്ട്", mr:"साइन आउट", bn:"সাইন আউট", gu:"સાઇન આઉટ", pa:"ਸਾਈਨ ਆਉਟ", or:"ସାଇନ ଆଉଟ", ur:"سائن آؤٹ"},
+    "Dark mode":   {kn:"ಡಾರ್ಕ್ ಮೋಡ್", hi:"डार्क मोड", ta:"இருண்ட பயன்முறை", te:"డార్క్ మోడ్", ml:"ഡാർക്ക് മോഡ്", mr:"डार्क मोड", bn:"ডার্ক মোড", gu:"ડાર્ક મોડ", pa:"ਡਾਰਕ ਮੋਡ", or:"ଡାର୍କ ମୋଡ", ur:"ڈارک موڈ"},
+    "Text size":   {kn:"ಅಕ್ಷರ ಗಾತ್ರ", hi:"पाठ आकार", ta:"எழுத்து அளவு", te:"అక్షర పరిమాణం", ml:"അക്ഷര വലുപ്പം", mr:"मजकूर आकार", bn:"লেখার আকার", gu:"લખાણ કદ", pa:"ਅੱਖਰ ਆਕਾਰ", or:"ଅକ୍ଷର ଆକାର", ur:"متن کا سائز"},
+    "Edit Profile": {kn:"ಪ್ರೊಫೈಲ್ ಸಂಪಾದಿಸಿ", hi:"प्रोफ़ाइल संपादित करें", ta:"சுயவிவரம் திருத்து", te:"ప్రొఫైల్ మార్చండి", ml:"പ്രൊഫൈൽ തിരുത്തുക", mr:"प्रोफाइल संपादित करा", bn:"প্রোফাইল সম্পাদনা", gu:"પ્રોફાઇલ સંપાદિત કરો", pa:"ਪ੍ਰੋਫਾਈਲ ਸੋਧੋ", or:"ପ୍ରୋଫାଇଲ ସମ୍ପାଦନ", ur:"پروفائل میں ترمیم"},
+    "Delivery to": {kn:"ಡೆಲಿವರಿ ವಿಳಾಸ", hi:"डिलीवरी पता", ta:"டெலிவரி முகவரி", te:"డెలివరీ చిరునామా", ml:"ഡെലിവറി വിലാസം", mr:"डिलिव्हरी पत्ता", bn:"ডেলিভারি ঠিকানা", gu:"ડિલિવરી સરનામું", pa:"ਡਿਲਿਵਰੀ ਪਤਾ", or:"ଡେଲିଭରି ଠିକଣା", ur:"ڈیلیوری پتہ"},
+    "Change":      {kn:"ಬದಲಾಯಿಸಿ", hi:"बदलें", ta:"மாற்று", te:"మార్చండి", ml:"മാറ്റുക", mr:"बदला", bn:"পরিবর্তন", gu:"બદલો", pa:"ਬਦਲੋ", or:"ପରିବର୍ତ୍ତନ", ur:"تبدیل کریں"},
+    "Items in cart": {kn:"ಕಾರ್ಟ್‌ನಲ್ಲಿ", hi:"कार्ट में", ta:"வண்டியில்", te:"కార్ట్‌లో", ml:"കാർട്ടിൽ", mr:"कार्टमध्ये", bn:"কার্টে", gu:"કાર્ટમાં", pa:"ਕਾਰਟ ਵਿੱਚ", or:"କାର୍ଟରେ", ur:"کارٹ میں"},
+    "Open today":  {kn:"ಇಂದು ತೆರೆದಿದೆ", hi:"आज खुला", ta:"இன்று திறந்துள்ளது", te:"నేడు తెరిచి ఉంది", ml:"ഇന്ന് തുറന്നിരിക്കുന്നു", mr:"आज उघडे", bn:"আজ খোলা", gu:"આજે ખુલ્લું", pa:"ਅੱਜ ਖੁੱਲ੍ਹਾ", or:"ଆଜି ଖୋଲା", ur:"آج کھلا ہے"},
+    "Call":        {kn:"ಕರೆ ಮಾಡಿ", hi:"कॉल करें", ta:"அழை", te:"కాల్ చేయండి", ml:"വിളിക്കുക", mr:"कॉल करा", bn:"কল করুন", gu:"કૉલ કરો", pa:"ਕਾਲ ਕਰੋ", or:"କଲ କରନ୍ତୁ", ur:"کال کریں"},
+    "WhatsApp":    {kn:"ವಾಟ್ಸಾಪ್", hi:"व्हाट्सएप", ta:"வாட்ஸ்அப்", te:"వాట్సాప్", ml:"വാട്ട്‌സ്ആപ്പ്", mr:"व्हाट्सअ‍ॅप", bn:"হোয়াটসঅ্যাপ", gu:"વોટ્સએપ", pa:"ਵਟਸਐਪ", or:"ହ୍ୱାଟସଆପ", ur:"واٹس ایپ"},
+    "Directions":  {kn:"ದಾರಿ", hi:"दिशा-निर्देश", ta:"வழி", te:"దిశలు", ml:"വഴി", mr:"दिशा", bn:"দিকনির্দেশ", gu:"દિશા", pa:"ਦਿਸ਼ਾ", or:"ଦିଗ", ur:"ہدایات"},
+    "Address":     {kn:"ವಿಳಾಸ", hi:"पता", ta:"முகவரி", te:"చిరునామా", ml:"വിലാസം", mr:"पत्ता", bn:"ঠিকানা", gu:"સરનામું", pa:"ਪਤਾ", or:"ଠିକଣା", ur:"پتہ"},
+    "Timings":     {kn:"ಸಮಯ", hi:"समय", ta:"நேரம்", te:"సమయం", ml:"സമയം", mr:"वेळ", bn:"সময়", gu:"સમય", pa:"ਸਮਾਂ", or:"ସମୟ", ur:"اوقات"},
+    "Phone":       {kn:"ಫೋನ್", hi:"फ़ोन", ta:"தொலைபேசி", te:"ఫోన్", ml:"ഫോൺ", mr:"फोन", bn:"ফোন", gu:"ફોન", pa:"ਫੋਨ", or:"ଫୋନ", ur:"فون"},
+    "Email":       {kn:"ಇಮೇಲ್", hi:"ईमेल", ta:"மின்னஞ்சல்", te:"ఇమెయిల్", ml:"ഇമെയിൽ", mr:"ईमेल", bn:"ইমেল", gu:"ઇમેલ", pa:"ਈਮੇਲ", or:"ଇମେଲ", ur:"ای میل"}
+  };
+
+  var ATTRS = {
+    "What are you craving?": ".ip-q",
+    "Today's Fresh Picks":   "#gridTitle",
+    "Your Cart":             "#billCard h2",
+    "Total":                 ".tb-grand:last-of-type span",
+    "Continue Shopping":     "#stDone",
+    "Order placed":          "#stTitle"
+  };
+
+  function get(){ try { return localStorage.getItem(K) || "en"; } catch(e){ return "en"; } }
+  function set(code){ try { localStorage.setItem(K, code); } catch(e){} apply(); }
+
+  function tr(str){
+    var lang = get();
+    if (lang === "en") return str;
+    var row = T[str];
+    return (row && row[lang]) ? row[lang] : str;
+  }
+  window.ssT = tr;
+  window.ssLangGet = get;
+  window.ssLangSet = set;
+  window.ssLangs = LANGS;
+
+  function apply(){
+    var lang = get();
+    document.documentElement.setAttribute("lang", lang);
+    document.body.setAttribute("data-lang", lang);
+
+    /* every text node that matches a key */
+    Object.keys(T).forEach(function(key){
+      var val = tr(key);
+      if (val === key) return;
+
+      /* headings + labels by attribute map */
+      if (ATTRS[key]){
+        document.querySelectorAll(ATTRS[key]).forEach(function(el){
+          if (el) el.textContent = val;
+        });
+      }
+
+      /* nav labels (hidden but used by screen readers) */
+      document.querySelectorAll('.lnav button span').forEach(function(sp){
+        var cur = (sp.textContent || "").trim();
+        if (cur === key) sp.textContent = val;
+      });
+
+      /* buttons whose exact text matches */
+      document.querySelectorAll('button, .st-label, .st-row .st-label, h1, h2, h3, label').forEach(function(el){
+        if (el.children.length > 1) return;
+        var first = el.firstChild;
+        if (first && first.nodeType === 3){
+          var cur = first.nodeValue.trim();
+          if (cur === key) first.nodeValue = val;
+        }
+      });
+    });
+
+    /* placeholders */
+    var q = document.getElementById("q");
+    if (q) q.setAttribute("placeholder", tr("Search item..."));
+
+    /* mark the selected language row */
+    document.querySelectorAll(".lang-item").forEach(function(it){
+      it.classList.toggle("on", it.getAttribute("data-lang") === lang);
+    });
+  }
+  window.ssLangApply = apply;
+
+  /* ---------- build the picker ---------- */
+  function buildList(){
+    var box = document.getElementById("langList");
+    if (!box || box.__built) return;
+    box.__built = true;
+    box.innerHTML = "";
+    LANGS.forEach(function(L){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lang-item";
+      b.setAttribute("data-lang", L.code);
+      b.innerHTML = '<span class="lang-native">' + L.native +
+                    '<small class="lang-en">' + L.en + '</small></span>' +
+                    '<span class="lang-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>';
+      b.addEventListener("click", function(){
+        set(L.code);
+        if (typeof toast === "function") toast(L.native + " selected");
+        setTimeout(function(){
+          var bx = document.getElementById("langBox");
+          if (bx) bx.classList.remove("show");
+          document.body.style.overflow = "";
+        }, 380);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function openPicker(){
+    buildList();
+    apply();
+    var b = document.getElementById("langBox");
+    if (b){ b.classList.add("show"); document.body.style.overflow = "hidden"; }
+  }
+  window.ssOpenLang = openPicker;
+
+  /* hook the profile "Language" row */
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (t.closest && (t.closest("#pfLang") || t.closest('[data-open-lang]'))){
+      e.preventDefault(); e.stopPropagation();
+      openPicker();
+    }
+    if (t.closest && t.closest("#langBox") && t.id === "langBox"){
+      var bx = document.getElementById("langBox");
+      bx.classList.remove("show"); document.body.style.overflow = "";
+    }
+  }, true);
+
+  apply();
+  setTimeout(function(){ buildList(); apply(); }, 900);
+  setInterval(apply, 2500);
 })();
 
 </script>
