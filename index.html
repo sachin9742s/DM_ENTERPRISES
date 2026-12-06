@@ -12429,6 +12429,54 @@
     opacity:1 !important;
   }
 
+  /* ===== FIX: Checkout must be a real, visible button ===== */
+  body[data-pg="cart"] #ordBtn{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:8px !important;
+    width:100% !important;
+    min-height:52px !important;
+    padding:16px 20px !important;
+    margin:14px 0 0 !important;
+    background:#3E2B23 !important;
+    border:0 !important;
+    border-radius:99px !important;
+    box-shadow:0 12px 26px -16px rgba(62,43,35,.85) !important;
+    cursor:pointer !important;
+  }
+  body[data-pg="cart"] #ordBtn .gl-lbl,
+  body[data-pg="cart"] #ordBtn span{
+    color:#F5EDE4 !important;
+    -webkit-text-fill-color:#F5EDE4 !important;
+    font-size:13px !important;
+    font-weight:700 !important;
+    letter-spacing:.02em !important;
+    opacity:1 !important;
+  }
+  body[data-pg="cart"] #ordBtn::after{
+    content:"››" !important;
+    color:#F5EDE4 !important;
+    -webkit-text-fill-color:#F5EDE4 !important;
+    font-size:15px !important;
+    font-weight:700;
+    margin-left:2px;
+  }
+
+  /* remove the doubled curve notch under the totals panel */
+  body[data-pg="cart"] .totalbox::after{content:none !important; display:none !important}
+  body[data-pg="cart"] #ordBtn::before{content:none !important}
+  /* stepper → gold */
+  body[data-pg="items"] .pcard .qstep{
+    background:#C9A227 !important;
+    border:0 !important;
+    border-radius:8px !important;
+  }
+  body[data-pg="items"] .pcard .qstep button,
+  body[data-pg="items"] .pcard .qstep .qval{
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  }
+
 </style>
 </head>
 <body>
@@ -13034,7 +13082,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v476.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v479.0</footer>
 </div>
 
 <div id="login">
@@ -19895,6 +19943,59 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   paint();
   setInterval(paint, 800);
   document.addEventListener("click", function(){ setTimeout(paint, 200); }, true);
+})();
+
+
+/* ---------- FINAL FIX: checkout button + basket text ---------- */
+(function(){
+  function paint(){
+    var btn = document.getElementById("ordBtn");
+    if (btn){
+      btn.style.setProperty("display","flex","important");
+      btn.style.setProperty("align-items","center","important");
+      btn.style.setProperty("justify-content","center","important");
+      btn.style.setProperty("gap","8px","important");
+      btn.style.setProperty("width","100%","important");
+      btn.style.setProperty("height","52px","important");
+      btn.style.setProperty("min-height","52px","important");
+      btn.style.setProperty("padding","0 20px","important");
+      btn.style.setProperty("margin","14px 0 0","important");
+      btn.style.setProperty("background","#3E2B23","important");
+      btn.style.setProperty("border","0","important");
+      btn.style.setProperty("border-radius","99px","important");
+      btn.style.setProperty("box-shadow","0 12px 26px -16px rgba(62,43,35,.85)","important");
+      btn.style.setProperty("position","relative","important");
+      var lbl = btn.querySelector(".gl-lbl") || btn.querySelector("span");
+      if (lbl){
+        lbl.style.setProperty("color","#F5EDE4","important");
+        lbl.style.setProperty("-webkit-text-fill-color","#F5EDE4","important");
+        lbl.style.setProperty("font-size","13px","important");
+        lbl.style.setProperty("font-weight","700","important");
+        lbl.style.setProperty("opacity","1","important");
+      }
+    }
+    /* basket bar text must be cream on the brown pill */
+    document.querySelectorAll(".basketbar .bk-t").forEach(function(e){
+      e.style.setProperty("color","#F5EDE4","important");
+      e.style.setProperty("-webkit-text-fill-color","#F5EDE4","important");
+    });
+    document.querySelectorAll(".basketbar .bk-s").forEach(function(e){
+      e.style.setProperty("color","rgba(245,237,228,.62)","important");
+      e.style.setProperty("-webkit-text-fill-color","rgba(245,237,228,.62)","important");
+    });
+    /* item steppers → gold */
+    document.querySelectorAll(".pcard .qstep").forEach(function(e){
+      e.style.setProperty("background","#C9A227","important");
+      e.style.setProperty("border-radius","8px","important");
+    });
+    document.querySelectorAll(".pcard .qstep button, .pcard .qstep .qval").forEach(function(e){
+      e.style.setProperty("color","#FFFFFF","important");
+      e.style.setProperty("-webkit-text-fill-color","#FFFFFF","important");
+    });
+  }
+  paint();
+  setInterval(paint, 700);
+  document.addEventListener("click", function(){ setTimeout(paint, 180); }, true);
 })();
 
 </script>
