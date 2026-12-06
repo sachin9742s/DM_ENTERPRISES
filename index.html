@@ -15461,6 +15461,236 @@
     border-bottom-color:#2B1508 !important;
   }
 
+  /* ===== card bottom: price LEFT + ADD RIGHT on one row ===== */
+  body[data-pg="items"] .pcard{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    text-align:left !important;
+  }
+  body[data-pg="items"] .pcard .pimg,
+  body[data-pg="items"] .pcard .ptile{order:0 !important}
+  body[data-pg="items"] .pcard .pname{
+    order:1 !important;
+    text-align:left !important;
+    margin:0 0 4px !important;
+  }
+  body[data-pg="items"] .pcard .psel{
+    order:2 !important;
+    align-self:flex-start !important;
+    margin:0 0 12px !important;
+  }
+  body[data-pg="items"] .pcard .prow{
+    order:3 !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px !important;
+    width:100% !important;
+    margin:auto 0 0 !important;
+  }
+  body[data-pg="items"] .pcard .pprice{
+    position:static !important;
+    display:inline-block !important;
+    order:0 !important;
+    flex:0 0 auto !important;
+    text-align:left !important;
+    margin:0 !important;
+    padding:0 !important;
+    background:transparent !important;
+    border:0 !important;
+    font-size:14px !important;
+    font-weight:800 !important;
+    color:#2B1508 !important;
+    -webkit-text-fill-color:#2B1508 !important;
+    white-space:nowrap !important;
+  }
+  body[data-pg="items"] .pcard .pact{
+    position:static !important;
+    order:1 !important;
+    flex:0 0 auto !important;
+    display:flex !important;
+    justify-content:flex-end !important;
+    margin:0 !important;
+    width:auto !important;
+  }
+  body[data-pg="items"] .pcard .addbtn{
+    width:auto !important;
+    min-width:74px !important;
+    height:30px !important;
+    border-radius:99px !important;
+    padding:0 12px !important;
+    background:linear-gradient(150deg,#E8C25A,#D4A72C) !important;
+    display:grid !important; place-items:center !important;
+    font-size:0 !important;
+    box-shadow:none !important;
+  }
+  body[data-pg="items"] .pcard .addbtn::before{
+    content:"ADD +" !important;
+    color:#4A3510 !important; -webkit-text-fill-color:#4A3510 !important;
+    font-size:9.5px !important; font-weight:800 !important;
+    letter-spacing:.06em !important;
+    border:0 !important; transform:none !important; margin:0 !important;
+    width:auto !important; height:auto !important;
+  }
+  body[data-pg="items"] .pcard .qstep{
+    background:linear-gradient(150deg,#E8C25A,#D4A72C) !important;
+    border:0 !important; border-radius:99px !important;
+    height:30px !important; min-height:30px !important;
+    min-width:92px !important;
+    padding:0 6px !important;
+    display:inline-flex !important; align-items:center !important; justify-content:space-between !important;
+  }
+  body[data-pg="items"] .pcard .qstep button,
+  body[data-pg="items"] .pcard .qstep .qval{
+    color:#4A3510 !important; -webkit-text-fill-color:#4A3510 !important;
+    background:none !important; border:0 !important;
+    font-size:12px !important; font-weight:700 !important;
+  }
+
+  /* ===== bottom row: absolute price left + ADD right ===== */
+  body[data-pg="items"] .pcard{
+    position:relative !important;
+    padding-bottom:58px !important;
+  }
+  body[data-pg="items"] .pcard .pprice{
+    position:absolute !important;
+    left:13px !important;
+    bottom:18px !important;
+    top:auto !important; right:auto !important;
+    margin:0 !important; padding:0 !important;
+    z-index:3 !important;
+    background:transparent !important; border:0 !important;
+    font-size:14px !important; font-weight:800 !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+    white-space:nowrap !important;
+    display:inline-block !important;
+  }
+  body[data-pg="items"] .pcard .pact{
+    position:absolute !important;
+    right:11px !important;
+    bottom:12px !important;
+    top:auto !important; left:auto !important;
+    margin:0 !important;
+    z-index:3 !important;
+    display:flex !important;
+    justify-content:flex-end !important;
+    width:auto !important;
+  }
+  body[data-pg="items"] .pcard .prow{
+    position:absolute !important;
+    right:11px !important;
+    bottom:12px !important;
+    top:auto !important; left:auto !important;
+    margin:0 !important;
+    width:auto !important;
+    display:flex !important;
+    z-index:3 !important;
+  }
+  /* meta pill sits right above the price row */
+  body[data-pg="items"] .pcard .psel{
+    margin:0 0 14px !important;
+    align-self:flex-start !important;
+  }
+  body[data-pg="items"] .pcard .addbtn{
+    width:auto !important; min-width:78px !important;
+    height:32px !important; border-radius:99px !important;
+    padding:0 13px !important;
+  }
+  body[data-pg="items"] .pcard .qstep{
+    height:32px !important; min-height:32px !important; min-width:96px !important;
+  }
+
+  /* card bottom: price left + ADD right, both same baseline */
+  body[data-pg="items"] .pcard{
+    padding-bottom:62px !important;
+    position:relative !important;
+  }
+  body[data-pg="items"] .pcard .pprice{
+    position:absolute !important;
+    left:13px !important;
+    bottom:16px !important;
+    display:block !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    z-index:5 !important;
+    color:#2B1508 !important;
+    -webkit-text-fill-color:#2B1508 !important;
+    font-size:14px !important;
+    font-weight:800 !important;
+    background:transparent !important;
+    border:0 !important;
+    padding:0 !important;
+    margin:0 !important;
+    white-space:nowrap !important;
+  }
+  body[data-pg="items"] .pcard .pact,
+  body[data-pg="items"] .pcard .prow{
+    position:absolute !important;
+    right:11px !important;
+    bottom:12px !important;
+    z-index:5 !important;
+    margin:0 !important;
+    width:auto !important;
+    display:flex !important;
+  }
+  /* more room under the last card row so the tab bar doesn't cover it */
+  body[data-pg="items"] .shell{padding-bottom:230px !important}
+
+  /* bottom row: full-width flex — price left, ADD right */
+  body[data-pg="items"] .pcard .prow{
+    position:absolute !important;
+    left:13px !important;
+    right:11px !important;
+    bottom:12px !important;
+    top:auto !important;
+    width:auto !important;
+    margin:0 !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px !important;
+    z-index:5 !important;
+  }
+  body[data-pg="items"] .pcard .prow .pprice{
+    position:static !important;
+    left:auto !important; right:auto !important; bottom:auto !important;
+    flex:0 1 auto !important;
+    width:auto !important; min-width:0 !important;
+    display:inline-block !important;
+    margin:0 !important; padding:0 !important;
+    background:transparent !important; border:0 !important;
+    font-size:14px !important; font-weight:800 !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+    white-space:nowrap !important;
+    opacity:1 !important; visibility:visible !important;
+  }
+  body[data-pg="items"] .pcard .prow .pact{
+    position:static !important;
+    left:auto !important; right:auto !important; bottom:auto !important;
+    flex:0 0 auto !important;
+    margin:0 !important;
+    display:flex !important;
+  }
+  /* stray price outside the row → hide it (we use the one inside) */
+  body[data-pg="items"] .pcard > .pprice{display:none !important}
+  /* the ADD button is a direct child → pin it bottom-right */
+  body[data-pg="items"] .pcard > .pact{
+    display:flex !important;
+    position:absolute !important;
+    right:11px !important;
+    bottom:12px !important;
+    left:auto !important; top:auto !important;
+    margin:0 !important;
+    z-index:6 !important;
+    width:auto !important;
+    justify-content:flex-end !important;
+  }
+  /* give the price room so it never runs under the button */
+  body[data-pg="items"] .pcard .prow{
+    right:96px !important;
+  }
+
 </style>
 </head>
 <body>
@@ -16106,7 +16336,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v550.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v555.0</footer>
 </div>
 
 <div id="login">
