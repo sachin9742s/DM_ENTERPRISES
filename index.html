@@ -13608,6 +13608,116 @@
     opacity:.95 !important;
   }
 
+
+  /* ============================================================
+     WELCOME PAGE — animated splash
+     logo reveal · soft gradient · staggered subtitle · CTA sheet
+     ============================================================ */
+  #onboard{
+    background:linear-gradient(170deg,#FBF3EA 0%,#F7EFE6 45%,#F1E4D6 100%) !important;
+    overflow:hidden !important;
+  }
+  #onboard .ob-bg{opacity:.10 !important; filter:blur(6px) !important}
+  #onboard .ob-veil{
+    background:radial-gradient(70% 50% at 50% 26%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 62%) !important;
+  }
+  #onboard .ob-in{
+    padding:calc(46px + env(safe-area-inset-top)) 26px calc(24px + env(safe-area-inset-bottom)) !important;
+    justify-content:space-between !important;
+  }
+
+  /* ---- logo reveal ---- */
+  #onboard .ob-photo{
+    flex:0 0 auto !important;
+    padding:0 !important;
+    display:grid !important; place-items:center !important;
+    margin:0 0 8px !important;
+  }
+  #onboard .ob-logo{
+    width:min(56vw, 210px) !important;
+    animation:logoIn 1.15s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes logoIn{
+    0%{opacity:0; transform:scale(.72) rotate(-6deg)}
+    60%{opacity:1; transform:scale(1.04) rotate(1deg)}
+    100%{opacity:1; transform:scale(1) rotate(0)}
+  }
+  #onboard .ob-logo-svg{filter:drop-shadow(0 22px 34px rgba(74,46,30,.20))}
+
+  /* ---- text block ---- */
+  #onboard .ob-eyebrow{
+    color:#C8925A !important; -webkit-text-fill-color:#C8925A !important;
+    font-size:9px !important; letter-spacing:.3em !important;
+    text-align:center !important; margin:0 0 14px !important;
+    opacity:0;
+    animation:fadeUp .7s .55s ease forwards;
+  }
+  #onboard .ob-title{
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:31px !important; line-height:1.16 !important;
+    letter-spacing:-.02em !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+    text-align:center !important; margin:0 0 12px !important;
+    font-weight:700 !important;
+  }
+  /* line-by-line staggered reveal */
+  #onboard .ob-title .ln{
+    display:block;
+    opacity:0;
+    transform:translateY(16px);
+    animation:lineIn .78s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  #onboard .ob-title .ln:nth-child(1){animation-delay:.70s}
+  #onboard .ob-title .ln:nth-child(2){animation-delay:.86s}
+  #onboard .ob-title .ln:nth-child(3){animation-delay:1.02s}
+  @keyframes lineIn{
+    from{opacity:0; transform:translateY(16px)}
+    to{opacity:1; transform:none}
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(10px)}
+    to{opacity:1; transform:none}
+  }
+  #onboard .ob-sub{
+    font-size:11.5px !important; line-height:1.65 !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    text-align:center !important; max-width:250px !important;
+    margin:0 auto !important;
+    opacity:0;
+    animation:fadeUp .8s 1.18s ease forwards;
+  }
+
+  /* ---- sliding bottom CTA sheet ---- */
+  #onboard .ob-btn{
+    width:100% !important;
+    height:56px !important;
+    background:#4A2E1E !important;
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+    border-radius:99px !important;
+    font-size:13.5px !important; font-weight:700 !important;
+    display:flex !important; align-items:center !important; justify-content:center !important; gap:9px;
+    box-shadow:0 18px 36px -18px rgba(74,46,30,.9) !important;
+    opacity:0;
+    transform:translateY(28px);
+    animation:ctaIn .7s 1.35s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  #onboard .ob-btn svg{stroke:#F7EFE6 !important; width:16px !important; height:16px !important}
+  @keyframes ctaIn{
+    from{opacity:0; transform:translateY(28px)}
+    to{opacity:1; transform:none}
+  }
+  #onboard .ob-dots{
+    margin-top:14px !important;
+    opacity:0;
+    animation:fadeUp .6s 1.55s ease forwards;
+  }
+  #onboard .ob-dots i{background:rgba(74,46,30,.20) !important}
+  #onboard .ob-dots i.on{background:#4A2E1E !important; width:18px; border-radius:3px}
+
+  /* logo colours */
+  #onboard .ob-logo-svg circle{stroke:#4A2E1E !important}
+  #onboard .ob-logo-svg text{fill:#4A2E1E !important}
+
 </style>
 </head>
 <body>
@@ -14213,7 +14323,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v500.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v501.0</footer>
 </div>
 
 <div id="login">
@@ -14926,7 +15036,7 @@
   <div class="ob-veil"></div>
   <div class="ob-in">
     <p class="ob-eyebrow">Dry fruits<br>better days</p>
-    <h1 class="ob-title">Great quality<br>brings people<br>together.</h1>
+    <h1 class="ob-title"><span class="ln">Great quality</span><span class="ln">brings people</span><span class="ln">together.</span></h1>
     <p class="ob-sub">Freshly packed, thoughtfully sourced, just for you.</p>
     <div class="ob-photo">
       <div class="ob-logo">
