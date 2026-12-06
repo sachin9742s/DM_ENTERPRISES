@@ -14814,6 +14814,130 @@
   }
   #onboard .ob-btn svg{stroke:#FFFFFF !important; width:16px !important; height:16px !important}
 
+
+  /* ============ 3-slide onboarding ============ */
+  #onboard .ob-slides{
+    position:absolute !important;
+    inset:0 !important;
+    z-index:4 !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+  #onboard .ob-slide{
+    position:absolute !important;
+    inset:0 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:0 26px 200px !important;
+    opacity:0;
+    transform:translateX(40px) scale(.96);
+    transition:opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1);
+    pointer-events:none;
+  }
+  #onboard .ob-slide.on{
+    opacity:1;
+    transform:none;
+    pointer-events:auto;
+  }
+  #onboard .ob-emoji{
+    font-size:64px;
+    line-height:1;
+    margin:0 0 22px;
+    filter:drop-shadow(0 10px 30px rgba(150,70,255,.5));
+  }
+  #onboard .ob-txt{text-align:center; max-width:300px}
+  #onboard .ob-txt h2{
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:29px !important; line-height:1.16 !important;
+    font-weight:700 !important;
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+    margin:26px 0 12px !important;
+  }
+  #onboard .ob-txt p{
+    font-size:11.5px !important; line-height:1.65 !important;
+    color:rgba(255,255,255,.55) !important;
+    -webkit-text-fill-color:rgba(255,255,255,.55) !important;
+    margin:0 !important;
+  }
+  /* permissions */
+  #onboard .ob-perms{
+    width:100% !important; max-width:330px !important;
+    display:flex !important; flex-direction:column !important; gap:9px !important;
+    margin:20px 0 0 !important;
+  }
+  #onboard .ob-perm{
+    display:flex !important; align-items:center !important; gap:11px !important;
+    background:rgba(255,255,255,.06) !important;
+    border:1px solid rgba(255,255,255,.10) !important;
+    border-radius:16px !important;
+    padding:12px 13px !important;
+    cursor:pointer !important;
+    text-align:left !important;
+  }
+  #onboard .ob-pi{
+    width:34px !important; height:34px !important; border-radius:10px !important;
+    background:rgba(150,90,255,.20) !important;
+    display:grid !important; place-items:center !important;
+    flex:0 0 auto;
+  }
+  #onboard .ob-pi svg{width:16px !important; height:16px !important; stroke:#C9A8FF !important; fill:none !important; stroke-width:1.9 !important; stroke-linecap:round; stroke-linejoin:round}
+  #onboard .ob-pl{flex:1 1 auto !important; min-width:0}
+  #onboard .ob-pl b{
+    display:block; font-size:12px !important; font-weight:700 !important;
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  }
+  #onboard .ob-pl small{
+    display:block; font-size:9px !important;
+    color:rgba(255,255,255,.45) !important;
+    -webkit-text-fill-color:rgba(255,255,255,.45) !important;
+    margin-top:1px;
+  }
+  #onboard .ob-pb{
+    flex:0 0 auto;
+    font-size:7.5px !important; font-weight:800 !important;
+    letter-spacing:.1em;
+    padding:4px 9px !important; border-radius:99px !important;
+    background:rgba(255,255,255,.10) !important;
+    color:rgba(255,255,255,.7) !important;
+    -webkit-text-fill-color:rgba(255,255,255,.7) !important;
+  }
+  #onboard .ob-pb.ok{
+    background:rgba(80,220,140,.20) !important;
+    color:#5BE39B !important; -webkit-text-fill-color:#5BE39B !important;
+  }
+  #onboard .ob-pb.no{
+    background:rgba(255,90,120,.20) !important;
+    color:#FF7A93 !important; -webkit-text-fill-color:#FF8AA0 !important;
+  }
+
+  /* dots + next + skip */
+  #onboard .ob-dots2{
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    gap:7px !important; margin:0 0 12px !important;
+  }
+  #onboard .ob-dots2 i{
+    width:7px; height:7px; border-radius:50%;
+    background:rgba(255,255,255,.22);
+    transition:all .3s ease;
+  }
+  #onboard .ob-dots2 i.on{
+    width:20px; border-radius:4px;
+    background:linear-gradient(90deg,#7B5CFF,#F03FA0);
+  }
+  #onboard .ob-skip{
+    display:block !important; margin:10px auto 0 !important;
+    background:none !important; border:0 !important;
+    color:rgba(255,255,255,.4) !important;
+    -webkit-text-fill-color:rgba(255,255,255,.4) !important;
+    font-size:10.5px !important; font-weight:600 !important;
+    text-decoration:underline;
+    cursor:pointer;
+  }
+  #onboard .ob-cta{bottom:calc(30px + env(safe-area-inset-bottom)) !important}
+
 </style>
 </head>
 <body>
@@ -15459,7 +15583,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v535.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v538.0</footer>
 </div>
 
 <div id="login">
@@ -16115,17 +16239,66 @@
       <div class="aurora"><i></i><i></i><i></i></div>
       <div class="stars" id="obStars"></div>
 
-      <div class="ob-photo">
-        <div class="ob-logo"></div>
-        <div class="ob-brand">DM ENTERPRISES<small>DRY FRUITS &amp; SPICES</small></div>
+      <div class="ob-slides" id="obSlides">
+
+        <!-- 1 -->
+        <section class="ob-slide on" data-s="0">
+          <div class="ob-photo">
+            <div class="ob-logo"></div>
+            <div class="ob-brand">DM ENTERPRISES<small>DRY FRUITS &amp; SPICES</small></div>
+          </div>
+          <div class="ob-txt">
+            <h2>Handpicked.<br>Always fresh.</h2>
+            <p>Premium cashews, almonds, pistachios and spices — sourced straight from the best farms.</p>
+          </div>
+        </section>
+
+        <!-- 2 -->
+        <section class="ob-slide" data-s="1">
+          <div class="ob-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="url(#g1)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="width:74px;height:74px"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B6BFF"/><stop offset="100%" stop-color="#F03FA0"/></linearGradient></defs><path d="M3 12h18"/><path d="M5 12V8h14v4"/><path d="M7 8V6h10v2"/><circle cx="9" cy="16" r="2"/><circle cx="15" cy="16" r="2"/></svg></div>
+          <div class="ob-txt">
+            <h2>From Peenya<br>to your door</h2>
+            <p>Order in seconds, confirm on WhatsApp, and we pack it fresh the same day.</p>
+          </div>
+        </section>
+
+        <!-- 3 : permissions -->
+        <section class="ob-slide" data-s="2">
+          <div class="ob-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="url(#g2)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="width:74px;height:74px"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B6BFF"/><stop offset="100%" stop-color="#F03FA0"/></linearGradient></defs><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></div>
+          <div class="ob-txt">
+            <h2>Allow a few things</h2>
+            <p>So we can find your address and send order updates.</p>
+          </div>
+          <div class="ob-perms">
+            <button class="ob-perm" type="button" data-perm="loc">
+              <span class="ob-pi"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+              <span class="ob-pl"><b>Location</b><small>Auto-fill your address</small></span>
+              <span class="ob-pb" id="pbLoc">REQUIRED</span>
+            </button>
+            <button class="ob-perm" type="button" data-perm="noti">
+              <span class="ob-pi"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
+              <span class="ob-pl"><b>Notifications</b><small>Order status &amp; offers</small></span>
+              <span class="ob-pb" id="pbNoti">OPTIONAL</span>
+            </button>
+            <button class="ob-perm" type="button" data-perm="cam">
+              <span class="ob-pi"><svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2h7L17 8.5h3v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><circle cx="12" cy="13.5" r="3.2"/></svg></span>
+              <span class="ob-pl"><b>Camera</b><small>Only for your profile photo</small></span>
+              <span class="ob-pb" id="pbCam">ON DEMAND</span>
+            </button>
+          </div>
+        </section>
+
       </div>
 
       <div class="ob-cta">
-        <p class="ob-tag">Handpicked · Fresh · Peenya</p>
-        <button class="ob-btn" id="obStart" type="button">
-          Get Started
+        <div class="ob-dots2" id="obDots">
+          <i class="on"></i><i></i><i></i>
+        </div>
+        <button class="ob-btn" id="obNext" type="button">
+          <span id="obNextTxt">Next</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
         </button>
+        <button class="ob-skip" id="obSkip" type="button">Skip</button>
       </div>
     </div>
 </div>
@@ -22716,6 +22889,96 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   }
   buildStars(); wire();
   setInterval(function(){ buildStars(); wire(); }, 800);
+})();
+
+
+/* ---------- 3-slide onboarding ---------- */
+(function(){
+  var idx = 0, TOTAL = 3;
+  function slides(){ return Array.prototype.slice.call(document.querySelectorAll("#obSlides .ob-slide")); }
+  function dots(){ return Array.prototype.slice.call(document.querySelectorAll("#obDots i")); }
+
+  function show(n){
+    idx = Math.max(0, Math.min(TOTAL - 1, n));
+    slides().forEach(function(s, k){ s.classList.toggle("on", k === idx); });
+    dots().forEach(function(d, k){ d.classList.toggle("on", k === idx); });
+    var txt = document.getElementById("obNextTxt");
+    if (txt) txt.textContent = (idx === TOTAL - 1) ? "Allow & Continue" : "Next";
+    var skip = document.getElementById("obSkip");
+    if (skip) skip.style.setProperty("display", (idx === TOTAL - 1) ? "none" : "block", "important");
+  }
+
+  function finish(){
+    try { localStorage.setItem("ss_onboard_done","1"); } catch(e){}
+    var ob = document.getElementById("onboard");
+    if (ob) ob.classList.remove("show");
+    document.body.style.overflow = "";
+    try {
+      if (typeof openPerm === "function") openPerm();
+      else {
+        var p = document.getElementById("permBox");
+        if (p) p.classList.add("show");
+      }
+    } catch(e){}
+  }
+
+  function perm(id, badgeId){
+    var el = document.getElementById(id);
+    var badge = document.getElementById(badgeId);
+    if (!el) return;
+    if (id === "pbLoc"){
+      if (!navigator.geolocation) { if (badge){ badge.textContent="UNAVAILABLE"; badge.className="ob-pb no"; } return; }
+      navigator.geolocation.getCurrentPosition(
+        function(){ if (badge){ badge.textContent="ALLOWED"; badge.className="ob-pb ok"; } },
+        function(){ if (badge){ badge.textContent="BLOCKED"; badge.className="ob-pb no"; } },
+        {timeout: 8000}
+      );
+    }
+    if (id === "pbNoti"){
+      if (window.Notification && Notification.requestPermission){
+        Notification.requestPermission().then(function(r){
+          if (badge){ badge.textContent = r === "granted" ? "ALLOWED" : "BLOCKED"; badge.className = "ob-pb " + (r === "granted" ? "ok" : "no"); }
+        }).catch(function(){ if (badge){ badge.textContent="BLOCKED"; badge.className="ob-pb no"; } });
+      } else if (badge){ badge.textContent="BLOCKED"; badge.className="ob-pb no"; }
+    }
+    if (id === "pbCam"){
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+        navigator.mediaDevices.getUserMedia({video:true}).then(function(st){
+          st.getTracks().forEach(function(t){ t.stop(); });
+          if (badge){ badge.textContent="ALLOWED"; badge.className="ob-pb ok"; }
+        }).catch(function(){ if (badge){ badge.textContent="BLOCKED"; badge.className="ob-pb no"; } });
+      } else if (badge){ badge.textContent="BLOCKED"; badge.className="ob-pb no"; }
+    }
+  }
+
+  function wire(){
+    var next = document.getElementById("obNext");
+    if (next && !next.__w){
+      next.__w = true;
+      next.addEventListener("click", function(){
+        if (idx < TOTAL - 1) show(idx + 1);
+        else finish();
+      });
+    }
+    var skip = document.getElementById("obSkip");
+    if (skip && !skip.__w){
+      skip.__w = true;
+      skip.addEventListener("click", finish);
+    }
+    document.querySelectorAll("#obSlides .ob-perm").forEach(function(b){
+      if (b.__w) return;
+      b.__w = true;
+      b.addEventListener("click", function(){
+        var p = b.getAttribute("data-perm");
+        if (p === "loc") perm("pbLoc","pbLoc");
+        if (p === "noti") perm("pbNoti","pbNoti");
+        if (p === "cam") perm("pbCam","pbCam");
+      });
+    });
+  }
+  show(0); wire();
+  setInterval(function(){ wire(); }, 900);
+  window.ssOnboardShow = show;
 })();
 
 </script>
