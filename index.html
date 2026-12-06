@@ -18622,34 +18622,32 @@
      DIGIT SPHERE — OTP verification
      ============================================================ */
   .sphere-wrap{
-    width:200px; height:200px;
-    margin:0 auto 6px;
+    width:150px; height:150px;
+    margin:0 auto 2px;
     position:relative;
     display:grid; place-items:center;
   }
   #sphereCanvas{
-    width:200px; height:200px;
+    width:150px; height:150px;
     display:block;
   }
   .sphere-title{
     text-align:center;
-    font-family:Georgia,"Playfair Display",serif;
-    font-size:17px; font-weight:700;
-    color:#2B1508; -webkit-text-fill-color:#2B1508;
-    margin:0 0 5px;
+    font-family:Inter,system-ui,sans-serif;
+    font-size:13px; font-weight:600;
+    color:#8E8E9A; -webkit-text-fill-color:#8E8E9A;
+    margin:0 0 4px;
     transition:color .3s ease;
   }
-  body:not(.light) .sphere-title{color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important}
-  .sphere-title.ok{color:#1F7A45 !important; -webkit-text-fill-color:#1F7A45 !important}
+  .sphere-title.ok{color:#00E5B0 !important; -webkit-text-fill-color:#00E5B0 !important}
   .sphere-sub{
     text-align:center;
-    font-size:10px; line-height:1.5; font-weight:600;
-    color:#8A7561; -webkit-text-fill-color:#8A7561;
-    margin:0 0 16px;
+    font-size:10px; line-height:1.5; font-weight:500;
+    color:#6E6E7A; -webkit-text-fill-color:#6E6E7A;
+    margin:0 0 14px;
     padding:0 20px;
   }
-  body:not(.light) .sphere-sub{color:#C4A98C !important; -webkit-text-fill-color:#C4A98C !important}
-  .sphere-sub.ok{color:#2EA05A !important; -webkit-text-fill-color:#2EA05A !important}
+  .sphere-sub.ok{color:#00E5B0 !important; -webkit-text-fill-color:#00E5B0 !important}
 
   /* success chip under the sphere */
   .sphere-chip{
@@ -18783,6 +18781,287 @@
   }
   /* the photo background layer must not wash it out */
   #onboard #obBg{opacity:.16 !important}
+
+
+  /* ============================================================
+     OTP VERIFICATION v3 — dark card, teal glow (reference match)
+     ============================================================ */
+  :root{
+    --otp-teal:#00E5B0;
+    --otp-teal-soft:rgba(0,229,176,.16);
+    --otp-card:#17171C;
+    --otp-card2:#1E1E25;
+    --otp-line:rgba(255,255,255,.10);
+    --otp-ink:#FFFFFF;
+    --otp-mut:#8E8E9A;
+  }
+
+  /* the whole login sheet goes dark */
+  #login .bb-card,
+  #login .bb-sheet,
+  #login .bb-panel{
+    background:var(--otp-card) !important;
+    border:1px solid var(--otp-line) !important;
+    border-radius:26px !important;
+    box-shadow:0 40px 90px -50px rgba(0,0,0,.95) !important;
+  }
+  #login .bb-wrap,
+  #login .bb-body{
+    background:var(--otp-card) !important;
+  }
+
+  /* headings */
+  #login h1,
+  #login h2,
+  #login .bb-h1{
+    color:var(--otp-ink) !important;
+    -webkit-text-fill-color:var(--otp-ink) !important;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif !important;
+    font-size:19px !important;
+    font-weight:700 !important;
+    letter-spacing:-.01em !important;
+    text-align:center !important;
+    margin:0 0 6px !important;
+  }
+  #login .bb-note,
+  #login .bb-sub,
+  #login p{
+    color:var(--otp-mut) !important;
+    -webkit-text-fill-color:var(--otp-mut) !important;
+    font-size:11px !important;
+    line-height:1.55 !important;
+    text-align:center !important;
+    font-weight:500 !important;
+  }
+  #login .bb-note b,
+  #login .bb-sub b{
+    color:#C9C9D4 !important;
+    -webkit-text-fill-color:#C9C9D4 !important;
+    font-weight:700 !important;
+  }
+
+  /* OTP boxes */
+  #login .bb-otp{
+    display:grid !important;
+    grid-template-columns:repeat(6,1fr) !important;
+    gap:9px !important;
+    margin:20px 0 12px !important;
+  }
+  #login .bb-otp input,
+  #login .bb-otp .bb-cell{
+    width:100% !important;
+    height:54px !important;
+    background:var(--otp-card2) !important;
+    border:1.5px solid var(--otp-line) !important;
+    border-radius:13px !important;
+    color:var(--otp-ink) !important;
+    -webkit-text-fill-color:var(--otp-ink) !important;
+    font-size:20px !important;
+    font-weight:700 !important;
+    text-align:center !important;
+    caret-color:var(--otp-teal) !important;
+    transition:border-color .18s ease, box-shadow .18s ease, background .18s ease !important;
+  }
+  #login .bb-otp input:focus{
+    border-color:var(--otp-teal) !important;
+    box-shadow:0 0 0 3px var(--otp-teal-soft), 0 0 18px -4px rgba(0,229,176,.6) !important;
+    background:#22222A !important;
+    outline:none !important;
+  }
+  #login .bb-otp input.filled{
+    border-color:rgba(0,229,176,.55) !important;
+    background:#22222A !important;
+  }
+
+  /* resend line */
+  #login .bb-row{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:6px !important;
+    margin:6px 0 14px !important;
+  }
+  #login .bb-link{
+    color:var(--otp-teal) !important;
+    -webkit-text-fill-color:var(--otp-teal) !important;
+    font-size:10.5px !important;
+    font-weight:700 !important;
+    background:none !important;
+    border:0 !important;
+    padding:0 !important;
+    text-decoration:none !important;
+  }
+  #login .bb-link:disabled{
+    color:var(--otp-mut) !important;
+    -webkit-text-fill-color:var(--otp-mut) !important;
+  }
+
+  /* SMS chip */
+  #login .bb-paste{
+    display:flex !important;
+    align-items:center !important;
+    gap:10px !important;
+    width:100% !important;
+    background:var(--otp-card2) !important;
+    border:1px solid var(--otp-line) !important;
+    border-radius:14px !important;
+    padding:11px 12px !important;
+    margin:0 0 12px !important;
+    text-align:left !important;
+  }
+  #login .bb-paste .bp-ic{
+    width:26px; height:26px; border-radius:50%;
+    background:rgba(0,229,176,.14);
+    display:grid; place-items:center; flex:0 0 auto;
+  }
+  #login .bb-paste .bp-ic svg{width:13px;height:13px;stroke:var(--otp-teal);fill:none;stroke-width:2}
+  #login .bb-paste .bp-txt{
+    flex:1 1 auto; min-width:0;
+    font-size:10px !important;
+    color:var(--otp-mut) !important;
+    -webkit-text-fill-color:var(--otp-mut) !important;
+    font-weight:500 !important;
+    line-height:1.4 !important;
+    text-align:left !important;
+  }
+  #login .bb-paste .bp-txt b{
+    color:var(--otp-ink) !important;
+    -webkit-text-fill-color:var(--otp-ink) !important;
+    font-weight:700 !important;
+    font-size:11px !important;
+  }
+  #login .bb-paste .bp-go{
+    width:26px; height:26px; border-radius:50%;
+    background:rgba(255,255,255,.08);
+    display:grid; place-items:center; flex:0 0 auto;
+  }
+  #login .bb-paste .bp-go svg{width:12px;height:12px;stroke:#C9C9D4;fill:none;stroke-width:2.4}
+
+  /* primary button */
+  #login .bb-btn{
+    width:100% !important;
+    height:50px !important;
+    background:var(--otp-teal) !important;
+    color:#062018 !important;
+    -webkit-text-fill-color:#062018 !important;
+    border:0 !important;
+    border-radius:14px !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+    letter-spacing:.01em !important;
+    box-shadow:0 12px 30px -16px rgba(0,229,176,.85) !important;
+  }
+  #login .bb-btn:active{transform:scale(.985)}
+
+  /* status text */
+  #login .bb-status{
+    color:var(--otp-mut) !important;
+    -webkit-text-fill-color:var(--otp-mut) !important;
+    font-size:10px !important;
+    text-align:center !important;
+    min-height:14px !important;
+  }
+  #login .bb-status.ok{color:var(--otp-teal) !important; -webkit-text-fill-color:var(--otp-teal) !important}
+
+  /* demo hint */
+  #login .bb-demo{
+    color:var(--otp-mut) !important;
+    -webkit-text-fill-color:var(--otp-mut) !important;
+    font-size:10px !important;
+    text-align:center !important;
+  }
+  #login .bb-demo b{color:var(--otp-teal) !important; -webkit-text-fill-color:var(--otp-teal) !important}
+
+  /* phone input */
+  #login .bb-phone,
+  #login input[type="tel"],
+  #login input[type="text"]{
+    background:var(--otp-card2) !important;
+    border:1.5px solid var(--otp-line) !important;
+    border-radius:13px !important;
+    color:var(--otp-ink) !important;
+    -webkit-text-fill-color:var(--otp-ink) !important;
+    height:52px !important;
+    font-size:14px !important;
+    font-weight:600 !important;
+    padding:0 14px !important;
+  }
+  #login input::placeholder{color:#6E6E7A !important; -webkit-text-fill-color:#6E6E7A !important}
+  #login input:focus{
+    border-color:var(--otp-teal) !important;
+    box-shadow:0 0 0 3px var(--otp-teal-soft) !important;
+    outline:none !important;
+  }
+
+  /* success panel */
+  #login .bb-ok{
+    background:transparent !important;
+  }
+  #login .bb-ok h1{
+    color:var(--otp-ink) !important;
+    -webkit-text-fill-color:var(--otp-ink) !important;
+  }
+  #login .bb-ok .bb-note{
+    color:var(--otp-mut) !important;
+    -webkit-text-fill-color:var(--otp-mut) !important;
+  }
+  #login .bb-ok-ic{
+    background:rgba(0,229,176,.14) !important;
+    border:2px solid var(--otp-teal) !important;
+    box-shadow:0 0 0 8px rgba(0,229,176,.08), 0 0 40px -8px rgba(0,229,176,.7) !important;
+  }
+  #login .bb-ok-ic svg{stroke:var(--otp-teal) !important; fill:none !important}
+  #login .bb-ok-sec{
+    color:var(--otp-teal) !important;
+    -webkit-text-fill-color:var(--otp-teal) !important;
+  }
+  #login .bb-ok-sec svg{stroke:var(--otp-teal) !important; fill:none !important}
+
+  /* verifying spinner */
+  .otp-spinner{
+    width:46px; height:46px;
+    margin:10px auto 12px;
+    border-radius:50%;
+    border:3px solid rgba(255,255,255,.10);
+    border-top-color:var(--otp-teal);
+    animation:otpSpin .8s linear infinite;
+    display:none;
+  }
+  .otp-spinner.show{display:block}
+  @keyframes otpSpin{to{transform:rotate(360deg)}}
+
+  /* spacing fixes on the OTP card */
+  #login .sphere-wrap{margin-bottom:10px !important}
+  #login .sphere-title{margin:0 0 4px !important}
+  #login .sphere-sub{margin:0 0 18px !important}
+  #login .bb-row{
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:wrap !important;
+    justify-content:center !important;
+    align-items:center !important;
+    gap:14px !important;
+    margin:10px 0 6px !important;
+    position:static !important;
+  }
+  #login .bb-row .bb-link{
+    white-space:nowrap !important;
+    line-height:1.4 !important;
+  }
+
+  /* the login sheet is full screen — hide the bottom nav while it is open */
+  body.login-open .lnav.lgnav{
+    display:none !important;
+    visibility:hidden !important;
+    pointer-events:none !important;
+  }
+  /* fallback for browsers without :has() */
+  #login.show ~ .lnav,
+  #login.show ~ * .lnav{
+    display:none !important;
+  }
+  /* extra bottom room on the OTP card */
+  #login .bb-row{margin-bottom:18px !important}
 
 </style>
 </head>
@@ -19472,7 +19751,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v645.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v651.0</footer>
 </div>
 
 <div id="login">
@@ -19513,6 +19792,7 @@
       </div>
       <p class="sphere-title" id="sphereTitle">Enter the code</p>
       <p class="sphere-sub" id="sphereSub">Check your mobile for the 6-digit code</p>
+      <div class="otp-spinner" id="otpSpinner"></div>
       <div class="bb-otp" id="bbOtp"></div>
       <p class="bb-demo" id="bbDemo"></p>
       <button class="bb-paste" id="bbPaste" type="button">
@@ -22183,8 +22463,14 @@ function animateMoney(el, to){
 
     /* real SMS mode — the code lives on the server */
     if (otpUrl() && !code){
-      st("bbStatus2", "Checking\u2026");
+      st("bbStatus2", "Verifying\u2026");
+      var sp = document.getElementById("otpSpinner");
+      var ob = document.getElementById("bbOtp");
+      if (sp) sp.classList.add("show");
+      if (ob) ob.style.opacity = ".35";
       postOtp({ action:"verify", mobile: mobile, code: v }).then(function(r){
+        if (sp) sp.classList.remove("show");
+        if (ob) ob.style.opacity = "1";
         if (r && r.ok){
           code = null;
           st("bbStatus2", "Verified \u2713", true);
@@ -29135,8 +29421,9 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     ang += 0.006;
     sphereTargets(ang);
 
-    var base = document.body.classList.contains("light") ? [43, 21, 8] : [245, 230, 211];
-    var okCol = [46, 160, 90];
+    /* the OTP card is always dark → dots must be light */
+    var base = [200, 245, 235];
+    var okCol = [0, 229, 176];
 
     for (var i = 0; i < dots.length; i++){
       var d = dots[i];
@@ -29245,6 +29532,21 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     if (last) window.ssSphereTyping(last);
     else window.ssSphereTyping(null);
   }, true);
+})();
+
+
+/* ---------- hide the nav while the login sheet is open ---------- */
+(function(){
+  function sync(){
+    var lg = document.getElementById("login");
+    var open = lg && lg.classList.contains("show");
+    document.body.classList.toggle("login-open", !!open);
+    var nav = document.querySelector(".lnav.lgnav");
+    if (nav) nav.style.setProperty("display", open ? "none" : "", open ? "important" : "");
+  }
+  sync();
+  setInterval(sync, 700);
+  document.addEventListener("click", function(){ setTimeout(sync, 120); }, true);
 })();
 
 </script>
