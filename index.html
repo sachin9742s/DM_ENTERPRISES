@@ -15342,6 +15342,125 @@
   }
   @keyframes swSpin{ to{transform:rotate(360deg)} }
 
+
+  /* ============================================================
+     DM ENTERPRISES — unified BACK BUTTON (every screen)
+     ============================================================ */
+  #backBtn, #bbBack, #isBack, #owEditBack, #pfBack, #stBack, #tBack,
+  .backbtn, .ow-back, .pf-back, .st-back,
+  #itemBox .isheet-x{
+    position:relative !important;
+    width:40px !important;
+    height:40px !important;
+    min-width:40px !important;
+    min-height:40px !important;
+    padding:0 !important;
+    border:1px solid rgba(74,46,30,.10) !important;
+    border-radius:50% !important;
+    background:#FFFFFF !important;
+    background-image:none !important;
+    display:grid !important;
+    place-items:center !important;
+    box-shadow:0 6px 16px -10px rgba(74,46,30,.55),
+               inset 0 1px 0 rgba(255,255,255,.9) !important;
+    cursor:pointer !important;
+    overflow:hidden !important;
+    transition:transform .16s cubic-bezier(.22,1,.36,1),
+               box-shadow .2s ease,
+               background .2s ease !important;
+    z-index:12 !important;
+    font-size:0 !important;
+    color:transparent !important;
+    -webkit-text-fill-color:transparent !important;
+  }
+  /* the chevron */
+  #backBtn::before, #bbBack::before, #isBack::before, #owEditBack::before,
+  #pfBack::before, #stBack::before, #tBack::before,
+  .backbtn::before, .ow-back::before, .pf-back::before, .st-back::before,
+  #itemBox .isheet-x::before{
+    content:"" !important;
+    position:absolute !important;
+    width:9px !important;
+    height:9px !important;
+    border-left:2.2px solid #4A2E1E !important;
+    border-bottom:2.2px solid #4A2E1E !important;
+    transform:rotate(45deg) !important;
+    margin-left:3px !important;
+    border-radius:1px !important;
+    transition:border-color .2s ease !important;
+  }
+  /* hide any old svg/text inside */
+  #backBtn svg, #bbBack svg, #isBack svg, #owEditBack svg,
+  #pfBack svg, #stBack svg, #tBack svg,
+  .backbtn svg, .ow-back svg, .pf-back svg, .st-back svg,
+  #itemBox .isheet-x svg{
+    display:none !important;
+  }
+  /* press */
+  #backBtn:active, #bbBack:active, #isBack:active, #owEditBack:active,
+  #pfBack:active, #stBack:active, #tBack:active,
+  .backbtn:active, .ow-back:active, .pf-back:active, .st-back:active,
+  #itemBox .isheet-x:active{
+    transform:scale(.90) !important;
+    background:#FBF3EA !important;
+  }
+  /* dark surfaces → dark button */
+  body:not(.light) #backBtn,
+  body:not(.light) #bbBack,
+  body:not(.light) #isBack,
+  body:not(.light) #owEditBack,
+  body:not(.light) #stBack,
+  body:not(.light) #tBack{
+    background:#241A12 !important;
+    border-color:rgba(255,255,255,.10) !important;
+  }
+  body:not(.light) #backBtn::before,
+  body:not(.light) #bbBack::before,
+  body:not(.light) #isBack::before,
+  body:not(.light) #owEditBack::before,
+  body:not(.light) #stBack::before,
+  body:not(.light) #tBack::before{
+    border-left-color:#F5EDE4 !important;
+    border-bottom-color:#F5EDE4 !important;
+  }
+
+  /* items page: back button lives in the top bar */
+  body[data-pg="items"] #backBtn{
+    background:#FFFFFF !important;
+    border-color:rgba(17,17,17,.08) !important;
+  }
+  body[data-pg="items"] #backBtn::before{
+    border-left-color:#2B1508 !important;
+    border-bottom-color:#2B1508 !important;
+  }
+
+  /* light-page overrides for the top back button */
+  body[data-pg="profile"] #backBtn,
+  body[data-pg="items"] #backBtn,
+  body[data-pg="shop"] #backBtn,
+  body[data-pg="cart"] #backBtn,
+  body[data-pg="home"] #backBtn{
+    background:#FFFFFF !important;
+    border-color:rgba(17,17,17,.08) !important;
+  }
+  body[data-pg="profile"] #backBtn::before,
+  body[data-pg="items"] #backBtn::before,
+  body[data-pg="shop"] #backBtn::before,
+  body[data-pg="cart"] #backBtn::before,
+  body[data-pg="home"] #backBtn::before{
+    border-left-color:#2B1508 !important;
+    border-bottom-color:#2B1508 !important;
+  }
+  /* profile back button also white */
+  body[data-pg="profile"] #pfBack{
+    background:#FFFFFF !important;
+    border-color:rgba(17,17,17,.08) !important;
+  }
+  body[data-pg="profile"] #pfBack::before{
+    border-left-color:#2B1508 !important;
+    border-bottom-color:#2B1508 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -15987,7 +16106,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v548.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v550.0</footer>
 </div>
 
 <div id="login">
