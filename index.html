@@ -17692,6 +17692,269 @@
   }
   body:not(.light) .gps-skip{color:#C4A98C !important; -webkit-text-fill-color:#C4A98C !important}
 
+
+  /* ============================================================
+     CUSTOMER DETAILS FORM — full redesign, every label readable
+     ============================================================ */
+  #setup .sheet{
+    background:#1A120C !important;
+    padding:22px 20px 26px !important;
+    border-radius:26px !important;
+  }
+  /* eyebrow */
+  #setup .eyebrow{
+    display:inline-block !important;
+    color:#E8A33D !important;
+    -webkit-text-fill-color:#E8A33D !important;
+    font-size:9px !important;
+    font-weight:800 !important;
+    letter-spacing:.22em !important;
+    text-transform:uppercase !important;
+    margin:0 0 8px !important;
+    opacity:1 !important;
+  }
+  /* heading */
+  #setup h2{
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:22px !important;
+    line-height:1.2 !important;
+    font-weight:700 !important;
+    color:#FFF4E6 !important;
+    -webkit-text-fill-color:#FFF4E6 !important;
+    margin:0 0 8px !important;
+    text-align:left !important;
+  }
+  /* description */
+  #setup .note{
+    color:#C4A98C !important;
+    -webkit-text-fill-color:#C4A98C !important;
+    font-size:10.5px !important;
+    line-height:1.6 !important;
+    font-weight:500 !important;
+    margin:0 0 20px !important;
+    opacity:1 !important;
+  }
+  /* ALL field labels */
+  #setup label{
+    display:block !important;
+    color:#E8C89A !important;
+    -webkit-text-fill-color:#E8C89A !important;
+    font-size:9.5px !important;
+    font-weight:800 !important;
+    letter-spacing:.14em !important;
+    text-transform:uppercase !important;
+    margin:16px 0 7px !important;
+    opacity:1 !important;
+  }
+  #setup label:first-of-type{margin-top:0 !important}
+  /* inputs */
+  #setup input[type="text"],
+  #setup input[type="tel"],
+  #setup input[type="email"],
+  #setup input:not([type]),
+  #setup textarea{
+    width:100% !important;
+    box-sizing:border-box !important;
+    background:#FFFFFF !important;
+    color:#2B1508 !important;
+    -webkit-text-fill-color:#2B1508 !important;
+    border:1.5px solid rgba(255,244,230,.18) !important;
+    border-radius:14px !important;
+    padding:14px 15px !important;
+    font-size:12.5px !important;
+    font-weight:600 !important;
+    opacity:1 !important;
+    caret-color:#E8A33D !important;
+  }
+  #setup input::placeholder{
+    color:#A89684 !important;
+    -webkit-text-fill-color:#A89684 !important;
+    font-weight:500 !important;
+    opacity:1 !important;
+  }
+  #setup input:focus{
+    border-color:#E8A33D !important;
+    outline:none !important;
+    box-shadow:0 0 0 3px rgba(232,163,61,.18) !important;
+  }
+  /* name row */
+  #setup .namerow{
+    display:grid !important;
+    grid-template-columns:1fr 1fr 1fr !important;
+    gap:8px !important;
+  }
+  /* city + pin row */
+  #setup .row2,
+  #setup .cityrow{
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:8px !important;
+  }
+  /* Home / Work / Other chips */
+  #setup .lt-chip,
+  #setup .chip{
+    background:rgba(255,244,230,.06) !important;
+    border:1.5px solid rgba(255,244,230,.16) !important;
+    color:#E8C89A !important;
+    -webkit-text-fill-color:#E8C89A !important;
+    font-size:11px !important;
+    font-weight:800 !important;
+    border-radius:99px !important;
+    padding:11px 8px !important;
+    opacity:1 !important;
+  }
+  #setup .lt-chip svg,
+  #setup .chip svg{
+    stroke:#E8C89A !important;
+    fill:none !important;
+  }
+  #setup .lt-chip.on,
+  #setup .chip.on{
+    background:#E8722A !important;
+    border-color:#E8722A !important;
+    color:#FFFFFF !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+  }
+  #setup .lt-chip.on svg,
+  #setup .chip.on svg{
+    stroke:#FFFFFF !important;
+  }
+  /* "Open this location in Google Maps" link */
+  #setup #fMapCheck,
+  #setup .maplink{
+    display:inline-block !important;
+    color:#E8A33D !important;
+    -webkit-text-fill-color:#E8A33D !important;
+    font-size:10.5px !important;
+    font-weight:800 !important;
+    text-decoration:underline !important;
+    margin:12px 0 0 !important;
+    opacity:1 !important;
+  }
+  /* GPS + pin buttons */
+  #setup #geo,
+  #setup #setPin,
+  #setup .geobtn,
+  #setup .pinbtn{
+    width:100% !important;
+    box-sizing:border-box !important;
+    background:rgba(255,244,230,.07) !important;
+    border:1.5px solid rgba(255,244,230,.16) !important;
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-size:11.5px !important;
+    font-weight:800 !important;
+    border-radius:14px !important;
+    padding:14px !important;
+    margin:10px 0 0 !important;
+    opacity:1 !important;
+  }
+  #setup #geo svg, #setup #setPin svg{stroke:#E8A33D !important; fill:none !important}
+  /* permission hint lines */
+  #setup .permhint,
+  #setup .hint,
+  #setup p.hint{
+    color:#C4A98C !important;
+    -webkit-text-fill-color:#C4A98C !important;
+    font-size:10px !important;
+    line-height:1.6 !important;
+    font-weight:600 !important;
+    opacity:1 !important;
+  }
+  /* "OPEN MY LOCATION IN" label */
+  #setup .stack-lbl,
+  #setup .section-lbl{
+    color:#E8C89A !important;
+    -webkit-text-fill-color:#E8C89A !important;
+    font-size:9px !important;
+    font-weight:800 !important;
+    letter-spacing:.16em !important;
+    opacity:1 !important;
+  }
+  /* map links row */
+  #setup .maprow a,
+  #setup .maplinks a{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:700 !important;
+    opacity:1 !important;
+  }
+  /* Save & continue */
+  #setup #setupSave,
+  #setup #fSave,
+  #setup .savebtn{
+    width:100% !important;
+    height:54px !important;
+    background:#E8722A !important;
+    background-image:linear-gradient(150deg,#FF9A4D,#E8722A) !important;
+    color:#FFFFFF !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+    border:0 !important;
+    border-radius:99px !important;
+    font-size:13.5px !important;
+    font-weight:800 !important;
+    margin:18px 0 0 !important;
+    box-shadow:0 16px 32px -18px rgba(232,114,42,.9) !important;
+  }
+  /* Later */
+  #setup #setupLater,
+  #setup .laterbtn{
+    width:100% !important;
+    height:50px !important;
+    background:rgba(255,244,230,.07) !important;
+    border:1.5px solid rgba(255,244,230,.16) !important;
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    border-radius:99px !important;
+    font-size:12px !important;
+    font-weight:800 !important;
+    margin:9px 0 0 !important;
+  }
+
+  /* the 3 remaining buttons — force readable */
+  #setup #geo,
+  #setup .geobtn{
+    background:#2E2118 !important;
+    background-image:none !important;
+    border:1.5px solid rgba(232,163,61,.35) !important;
+    color:#F0C89A !important;
+    -webkit-text-fill-color:#F0C89A !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  #setup #geo *{color:#F0C89A !important; -webkit-text-fill-color:#F0C89A !important}
+  #setup #geo svg{stroke:#E8A33D !important; fill:none !important}
+
+  #setup #setupSave,
+  #setup #fSave,
+  #setup #saveSetup,
+  #setup #setupDone,
+  #setup .savebtn{
+    background:#E8722A !important;
+    background-image:linear-gradient(150deg,#FF9A4D,#E8722A) !important;
+    color:#FFFFFF !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+    border:0 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  #setup #setupSave *,
+  #setup #fSave *{color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important}
+
+  #setup #setupLater,
+  #setup #skipProf,
+  #setup .laterbtn{
+    background:rgba(255,244,230,.10) !important;
+    background-image:none !important;
+    border:1.5px solid rgba(255,244,230,.22) !important;
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  #setup #setupLater *,
+  #setup #skipProf *{color:#F5E6D3 !important; -webkit-text-fill-color:#F5E6D3 !important}
+
 </style>
 </head>
 <body>
@@ -18349,7 +18612,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v604.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v608.0</footer>
 </div>
 
 <div id="login">
@@ -26784,6 +27047,67 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       }, 300);
     }, true);
   }
+})();
+
+
+/* ---------- customer form: force button colours ---------- */
+(function(){
+  function paint(){
+    var s = document.getElementById("setup");
+    if (!s) return;
+    s.querySelectorAll("button").forEach(function(b){
+      var t = (b.textContent || "").trim().toLowerCase();
+      var cs = getComputedStyle(b);
+      var bg = cs.backgroundColor;
+
+      if (t.indexOf("save") === 0 || t.indexOf("save") > -1){
+        b.style.setProperty("background", "#E8722A", "important");
+        b.style.setProperty("background-image", "linear-gradient(150deg,#FF9A4D,#E8722A)", "important");
+        b.style.setProperty("color", "#FFFFFF", "important");
+        b.style.setProperty("-webkit-text-fill-color", "#FFFFFF", "important");
+        b.style.setProperty("font-weight", "800", "important");
+        b.style.setProperty("opacity", "1", "important");
+        b.querySelectorAll("*").forEach(function(e){
+          e.style.setProperty("color", "#FFFFFF", "important");
+          e.style.setProperty("-webkit-text-fill-color", "#FFFFFF", "important");
+        });
+      } else if (t.indexOf("later") > -1 || t.indexOf("skip") > -1){
+        b.style.setProperty("background-color", "#2E2118", "important");
+        b.style.setProperty("background", "#2E2118", "important");
+        b.style.setProperty("background-image", "none", "important");
+        b.style.setProperty("border", "1.5px solid rgba(255,244,230,.22)", "important");
+        b.style.setProperty("color", "#F5E6D3", "important");
+        b.style.setProperty("-webkit-text-fill-color", "#F5E6D3", "important");
+        b.style.setProperty("font-weight", "800", "important");
+        b.style.setProperty("opacity", "1", "important");
+        b.querySelectorAll("*").forEach(function(e){
+          e.style.setProperty("color", "#F5E6D3", "important");
+          e.style.setProperty("-webkit-text-fill-color", "#F5E6D3", "important");
+        });
+      } else if (t.indexOf("gps") > -1 || t.indexOf("location") > -1){
+        b.style.setProperty("background", "#2E2118", "important");
+        b.style.setProperty("background-image", "none", "important");
+        b.style.setProperty("border", "1.5px solid rgba(232,163,61,.35)", "important");
+        b.style.setProperty("color", "#F0C89A", "important");
+        b.style.setProperty("-webkit-text-fill-color", "#F0C89A", "important");
+        b.style.setProperty("font-weight", "800", "important");
+        b.style.setProperty("opacity", "1", "important");
+        b.querySelectorAll("*").forEach(function(e){
+          e.style.setProperty("color", "#F0C89A", "important");
+          e.style.setProperty("-webkit-text-fill-color", "#F0C89A", "important");
+        });
+      }
+    });
+  }
+  window.ssPaintSetup = paint;
+  paint();
+  document.addEventListener("click", function(){ setTimeout(paint, 200); }, true);
+  var obs = new MutationObserver(function(){ paint(); });
+  document.addEventListener("DOMContentLoaded", function(){
+    var s = document.getElementById("setup");
+    if (s) obs.observe(s, { attributes:true, attributeFilter:["class"], childList:true, subtree:true });
+  });
+  setTimeout(paint, 800);
 })();
 
 </script>
