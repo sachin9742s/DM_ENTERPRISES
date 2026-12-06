@@ -10667,6 +10667,345 @@
     color:#0BDC9A !important; -webkit-text-fill-color:#0BDC9A !important;
   }
 
+
+  /* ============================================================
+     CART — burgundy panel design (reference)
+     burgundy #6B0F2B · cream #FFF4E6 · gold #F5A623
+     ============================================================ */
+  :root{--ct-burg:#6B0F2B; --ct-burg2:#8A1236; --ct-gold:#F5A623; --ct-cream:#FFF4E6;}
+
+  /* ---------- cart page ---------- */
+  body[data-pg="cart"] .card,
+  body[data-pg="cart"] #billCard{
+    background:#FFFFFF !important;
+    border:0 !important;
+    border-radius:26px !important;
+    padding:18px 14px 16px !important;
+    box-shadow:0 20px 44px -28px rgba(0,0,0,.9) !important;
+  }
+  body[data-pg="cart"] #billCard h2,
+  body[data-pg="cart"] .bill-h{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    text-align:left !important;
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:22px !important; font-weight:700 !important;
+    color:#3D1520 !important; -webkit-text-fill-color:#3D1520 !important;
+    margin:0 0 16px !important;
+    padding:0 4px !important;
+  }
+  body[data-pg="cart"] #billCount{
+    display:inline-flex !important; align-items:center !important; justify-content:center !important;
+    min-width:28px !important; height:28px !important; padding:0 8px !important;
+    border-radius:50% !important;
+    background:#F5A623 !important; color:#3D1520 !important;
+    -webkit-text-fill-color:#3D1520 !important;
+    font-size:13px !important; font-weight:800 !important;
+    font-family:Helvetica,Arial,sans-serif !important;
+    letter-spacing:0 !important; text-transform:none !important;
+  }
+
+  /* burgundy item panel */
+  body[data-pg="cart"] #bill{
+    background:linear-gradient(170deg,#6B0F2B 0%,#5A0B23 100%) !important;
+    border-radius:24px !important;
+    padding:8px 12px !important;
+    margin:0 0 14px !important;
+  }
+  body[data-pg="cart"] .billrow{
+    display:grid !important;
+    grid-template-columns:44px 1fr auto !important;
+    grid-template-areas:"ico mid amt" "ico step step";
+    gap:3px 11px !important;
+    align-items:center !important;
+    padding:11px 0 !important;
+    border-bottom:1px solid rgba(255,244,230,.14) !important;
+  }
+  body[data-pg="cart"] .billrow:last-child{border-bottom:0 !important}
+  body[data-pg="cart"] .billrow .ico{
+    grid-area:ico;
+    width:44px !important; height:44px !important; border-radius:50% !important;
+    background:#FFF4E6 !important; color:#6B0F2B !important;
+    -webkit-text-fill-color:#6B0F2B !important;
+    font-size:12px !important; font-weight:800;
+    display:grid !important; place-items:center;
+    border:2px solid rgba(255,244,230,.25) !important;
+  }
+  body[data-pg="cart"] .billrow .mid{grid-area:mid; min-width:0}
+  body[data-pg="cart"] .billrow .nm{
+    font-size:12px !important; font-weight:800 !important;
+    color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important;
+    display:block; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  body[data-pg="cart"] .billrow .meta{
+    font-size:8.5px !important; font-weight:500 !important;
+    color:rgba(255,244,230,.62) !important; -webkit-text-fill-color:rgba(255,244,230,.62) !important;
+    display:block; margin-top:2px;
+  }
+  body[data-pg="cart"] .billrow .right{display:contents !important}
+  body[data-pg="cart"] .billrow .amt{
+    grid-area:amt; align-self:center; text-align:right;
+    background:#FFF4E6 !important;
+    color:#6B0F2B !important; -webkit-text-fill-color:#6B0F2B !important;
+    font-size:10.5px !important; font-weight:800 !important;
+    padding:5px 11px !important; border-radius:99px !important;
+    white-space:nowrap;
+  }
+  body[data-pg="cart"] .billrow .qstep{
+    grid-area:step; justify-self:end;
+    background:rgba(255,244,230,.14) !important;
+    border:1px solid rgba(255,244,230,.22) !important;
+    height:28px !important; min-height:28px !important; min-width:86px !important;
+    border-radius:99px !important; padding:0 4px !important;
+    display:inline-flex !important; align-items:center !important; justify-content:space-between !important;
+  }
+  body[data-pg="cart"] .billrow .qstep button{
+    color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important;
+    background:none !important; border:0 !important;
+    width:22px !important; height:26px !important; font-size:13px !important;
+  }
+  body[data-pg="cart"] .billrow .qstep .qval{
+    color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important;
+    font-size:11px !important; font-weight:800; min-width:16px; text-align:center;
+  }
+  body[data-pg="cart"] .billrow .del{display:none !important}
+
+  /* totals card */
+  body[data-pg="cart"] .totalbox{
+    background:#FBEBDA !important;
+    border:0 !important; border-radius:18px !important;
+    padding:14px 16px !important; margin:0 0 14px !important;
+    box-shadow:none !important;
+  }
+  body[data-pg="cart"] .tb-grand{
+    display:flex !important; align-items:flex-end !important; justify-content:space-between !important;
+    border:0 !important; margin:0 !important; padding:0 !important;
+  }
+  body[data-pg="cart"] .tb-grand span{
+    font-size:10px !important; font-weight:600 !important;
+    color:#8A6B5A !important; -webkit-text-fill-color:#8A6B5A !important;
+    letter-spacing:0 !important; text-transform:none !important;
+  }
+  body[data-pg="cart"] .tb-grand b{
+    font-size:22px !important; font-weight:800 !important;
+    color:#3D1520 !important; -webkit-text-fill-color:#3D1520 !important;
+  }
+
+  /* Make Payment button */
+  body[data-pg="cart"] #ordBtn{
+    background:#FFFFFF !important;
+    color:#3D1520 !important; -webkit-text-fill-color:#3D1520 !important;
+    border:1.5px solid rgba(61,21,32,.14) !important;
+    border-radius:99px !important;
+    padding:8px 8px 8px 22px !important;
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    box-shadow:0 14px 30px -20px rgba(0,0,0,.7) !important;
+    margin:0 !important;
+  }
+  body[data-pg="cart"] #ordBtn .gl-lbl{
+    color:#3D1520 !important; -webkit-text-fill-color:#3D1520 !important;
+    font-size:13px !important; font-weight:700 !important;
+  }
+  body[data-pg="cart"] #ordBtn::after{
+    content:"››";
+    width:42px; height:42px; border-radius:50%;
+    background:#F5A623; color:#3D1520;
+    display:grid; place-items:center;
+    font-size:15px; font-weight:800; letter-spacing:-2px;
+    -webkit-text-fill-color:#3D1520;
+    flex:0 0 auto;
+  }
+
+  /* promo bar */
+  body[data-pg="cart"] .promo-bar{
+    background:#FBEBDA !important; border-radius:14px !important;
+    margin:0 0 12px !important;
+  }
+  body[data-pg="cart"] .promo-bar .pb-txt{color:#8A6B5A !important; -webkit-text-fill-color:#8A6B5A !important}
+  body[data-pg="cart"] .promo-bar .pb-arw{color:#6B0F2B !important; -webkit-text-fill-color:#6B0F2B !important}
+  body[data-pg="cart"] .promo-bar .pb-ic svg{stroke:#6B0F2B !important}
+
+  /* ghost pills below */
+  body[data-pg="cart"] .card button:not(#ordBtn):not(.qstep button):not(.del){
+    background:#FFFFFF !important; color:#6B0F2B !important;
+    -webkit-text-fill-color:#6B0F2B !important;
+    border:1.4px solid rgba(107,15,43,.25) !important;
+    border-radius:99px !important;
+  }
+  body[data-pg="cart"] .card button:not(#ordBtn):not(.qstep button):not(.del) *{
+    color:#6B0F2B !important; -webkit-text-fill-color:#6B0F2B !important; stroke:#6B0F2B !important;
+  }
+  body[data-pg="cart"] .wahint, body[data-pg="cart"] .wahint b{
+    color:#8A6B5A !important; -webkit-text-fill-color:#8A6B5A !important;
+  }
+
+  /* ---------- basket bar → burgundy pill with count + thumbs ---------- */
+  body[data-pg="items"] .basketbar.show, .basketbar.show{
+    background:linear-gradient(135deg,#6B0F2B,#5A0B23) !important;
+    border:0 !important;
+    border-radius:99px !important;
+    padding:10px 14px 10px 10px !important;
+    display:flex !important; align-items:center !important; gap:10px !important;
+    box-shadow:0 18px 38px -18px rgba(107,15,43,.95) !important;
+  }
+  .basketbar .bk-ic{
+    display:grid !important; place-items:center !important;
+    width:34px !important; height:34px !important; border-radius:50% !important;
+    background:#F5A623 !important;
+    position:relative !important; flex:0 0 auto !important;
+  }
+  .basketbar .bk-ic svg{stroke:#3D1520 !important; fill:none !important; width:15px !important; height:15px !important}
+  .basketbar .bk-ic::after{
+    content:attr(data-count);
+    position:absolute; top:-4px; right:-4px;
+    min-width:15px; height:15px; padding:0 3px; border-radius:8px;
+    background:#FFF4E6; color:#6B0F2B;
+    font-size:8.5px; font-weight:800; line-height:15px; text-align:center;
+  }
+  .basketbar .bk-mid{flex:1 1 auto !important; min-width:0 !important}
+  .basketbar .bk-t{
+    display:block !important;
+    color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important;
+    font-size:12px !important; font-weight:800 !important; line-height:1.2;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .basketbar .bk-s{
+    display:block !important;
+    color:rgba(255,244,230,.6) !important; -webkit-text-fill-color:rgba(255,244,230,.6) !important;
+    font-size:8.5px !important; font-weight:500 !important; margin-top:1px;
+  }
+  .basketbar .bk-btn{
+    flex:0 0 auto !important;
+    background:#F5A623 !important;
+    color:#3D1520 !important; -webkit-text-fill-color:#3D1520 !important;
+    border:0 !important; border-radius:99px !important;
+    width:38px !important; height:38px !important; padding:0 !important;
+    font-size:0 !important;
+    display:grid !important; place-items:center !important;
+  }
+  .basketbar .bk-btn::after{
+    content:"›"; font-size:20px; font-weight:700; line-height:1;
+    color:#3D1520; -webkit-text-fill-color:#3D1520; margin-left:2px;
+  }
+
+  /* total row → cream, dark text */
+  body[data-pg="cart"] .totalbox,
+  body[data-pg="cart"] .totalbox *{
+    background:#FBEBDA !important;
+  }
+  body[data-pg="cart"] .totalbox{
+    border:0 !important; border-radius:18px !important;
+    padding:14px 16px !important; box-shadow:none !important;
+  }
+  body[data-pg="cart"] .tb-grand span{
+    background:transparent !important;
+    color:#8A6B5A !important; -webkit-text-fill-color:#8A6B5A !important;
+    font-size:10.5px !important; font-weight:600 !important;
+  }
+  body[data-pg="cart"] .tb-grand b,
+  body[data-pg="cart"] #total{
+    background:transparent !important;
+    color:#3D1520 !important; -webkit-text-fill-color:#3D1520 !important;
+    font-size:22px !important; font-weight:800 !important;
+  }
+
+  /* cart count badge */
+  body[data-pg="cart"] #billCount{
+    display:inline-flex !important; align-items:center !important; justify-content:center !important;
+    min-width:26px !important; height:26px !important; padding:0 7px !important;
+    border-radius:50% !important;
+    background:#F5A623 !important; color:#3D1520 !important;
+    -webkit-text-fill-color:#3D1520 !important;
+    font-size:12px !important; font-weight:800 !important;
+    font-family:Helvetica,Arial,sans-serif !important;
+  }
+
+  /* basket bar: gold circle button */
+  .basketbar .bk-btn{
+    background:#F5A623 !important;
+    color:transparent !important; -webkit-text-fill-color:transparent !important;
+    width:40px !important; height:40px !important; min-width:40px !important;
+    border-radius:50% !important; padding:0 !important;
+    font-size:0 !important;
+    display:grid !important; place-items:center !important;
+  }
+  .basketbar .bk-btn::after{
+    content:"›" !important;
+    font-size:20px !important; font-weight:800; line-height:1;
+    color:#3D1520 !important; -webkit-text-fill-color:#3D1520 !important;
+    margin-left:2px;
+  }
+  .basketbar .bk-ic{
+    background:#F5A623 !important;
+    border:0 !important;
+  }
+  .basketbar .bk-ic svg{stroke:#3D1520 !important; fill:none !important}
+
+  /* ===== payment sheet (order confirm) ===== */
+  #ordBox .ordsheet{
+    background:#FFFFFF !important;
+    border-radius:26px 26px 0 0 !important;
+    padding:0 16px calc(18px + env(safe-area-inset-bottom)) !important;
+  }
+  #ordBox .ord-h2{
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:20px !important; font-weight:700 !important;
+    color:#3D1520 !important; -webkit-text-fill-color:#3D1520 !important;
+    text-align:center !important; margin:14px 0 16px !important;
+  }
+  #ordBox .ord-list{
+    background:#6B0F2B !important;
+    border-radius:20px !important;
+    padding:8px 12px !important;
+    margin:0 0 12px !important;
+  }
+  #ordBox .ord-row, #ordBox .ol-row{
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    padding:9px 0 !important; gap:10px;
+    border-bottom:1px solid rgba(255,244,230,.14) !important;
+    color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important;
+    font-size:11.5px !important;
+  }
+  #ordBox .ord-row:last-child, #ordBox .ol-row:last-child{border-bottom:0 !important}
+  #ordBox .ord-row b, #ordBox .ol-row b{color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important}
+  #ordBox .ord-row span, #ordBox .ol-row span{color:rgba(255,244,230,.66) !important; -webkit-text-fill-color:rgba(255,244,230,.66) !important}
+  #ordBox .ord-total{
+    background:#FBEBDA !important; border-radius:16px !important;
+    padding:14px 16px !important; margin:0 0 12px !important; border:0 !important;
+  }
+  #ordBox .ord-total span{
+    color:#8A6B5A !important; -webkit-text-fill-color:#8A6B5A !important;
+    font-size:10px !important; letter-spacing:.14em !important; text-transform:uppercase !important;
+    font-weight:800 !important;
+  }
+  #ordBox .ord-total b{
+    color:#3D1520 !important; -webkit-text-fill-color:#3D1520 !important;
+    font-size:21px !important; font-weight:800 !important;
+  }
+  #ordBox .morph-pill, #ordBox #ordGo{
+    background:#FFFFFF !important;
+    color:#3D1520 !important; -webkit-text-fill-color:#3D1520 !important;
+    border:1.5px solid rgba(61,21,32,.14) !important;
+    border-radius:99px !important;
+    padding:8px 8px 8px 22px !important;
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    box-shadow:0 14px 30px -20px rgba(0,0,0,.6) !important;
+  }
+  #ordBox .mp-txt, #ordBox .mp-txt b{
+    color:#3D1520 !important; -webkit-text-fill-color:#3D1520 !important;
+    font-size:13px !important; font-weight:700 !important;
+  }
+  #ordBox .mp-ic svg{stroke:#3D1520 !important}
+  #ordBox .mp-chev{
+    width:42px !important; height:42px !important; border-radius:50% !important;
+    background:#F5A623 !important;
+    display:grid !important; place-items:center !important;
+  }
+  #ordBox .mp-chev svg{stroke:#3D1520 !important; width:16px !important; height:16px !important}
+  #ordBox .ord-mini{background:#FBEBDA !important; border-radius:16px !important; margin:12px 0 6px !important}
+  #ordBox .ord-mini-btn{background:#FFFFFF !important; border:1px solid rgba(107,15,43,.16) !important}
+  #ordBox .ord-mini-btn svg{stroke:#6B0F2B !important}
+  #ordBox .ord-close{color:#8A6B5A !important; -webkit-text-fill-color:#8A6B5A !important}
+
 </style>
 </head>
 <body>
@@ -11269,7 +11608,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v459.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v462.0</footer>
 </div>
 
 <div id="login">
@@ -18030,16 +18369,16 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   function paint(){
     var box = document.getElementById("totalBox");
     if (!box) return;
-    box.style.setProperty("background", "#262626", "important");
-    box.style.setProperty("border", "1px solid rgba(11,220,154,.24)", "important");
-    box.style.setProperty("box-shadow", "none", "important");
+    box.style.removeProperty("background");
+    box.style.removeProperty("border");
+    box.style.removeProperty("box-shadow");
     box.querySelectorAll("span, .tb-grand span").forEach(function(s){
-      s.style.setProperty("color", "#9A9A9A", "important");
-      s.style.setProperty("-webkit-text-fill-color", "#9A9A9A", "important");
+      s.style.removeProperty("color");
+      s.style.removeProperty("-webkit-text-fill-color");
     });
     box.querySelectorAll("b, #total").forEach(function(b){
-      b.style.setProperty("color", "#0BDC9A", "important");
-      b.style.setProperty("-webkit-text-fill-color", "#0BDC9A", "important");
+      b.style.removeProperty("color");
+      b.style.removeProperty("-webkit-text-fill-color");
     });
   }
   paint();
