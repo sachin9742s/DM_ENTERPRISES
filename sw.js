@@ -1,10 +1,1 @@
-const VERSION='dm-ent-v681'; const CACHE=VERSION;
-const CORE=['./','./index.html','./manifest.json'];
-self.addEventListener('install',(e)=>{ self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE).catch(()=>{}))); });
-self.addEventListener('activate',(e)=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });
-self.addEventListener('fetch',(e)=>{
-  const r=e.request;
-  if(r.method!=='GET') return;
-  if(!r.url.startsWith(self.location.origin)) return;
-  e.respondWith(fetch(r,{cache:'no-store'}).then((res)=>{ const cp=res.clone(); caches.open(CACHE).then(c=>c.put(r,cp).catch(()=>{})); return res; }).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))));
-});
+const C='dm-ent-v684';self.addEventListener('install',e=>{self.skipWaiting()});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c)).catch(()=>{});return r}).catch(()=>caches.match(e.request)))});
