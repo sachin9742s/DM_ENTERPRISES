@@ -14209,6 +14209,216 @@
     z-index:3 !important;
   }
 
+
+  /* ============================================================
+     PROFILE — reference layout
+     ============================================================ */
+  body[data-pg="profile"] .card.profile.pf-ref{
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+    padding:0 0 8px !important;
+    border-radius:0 !important;
+  }
+  .pf-head{
+    display:flex !important; align-items:center !important; gap:12px;
+    padding:6px 0 16px !important;
+  }
+  .pf-back{
+    width:38px !important; height:38px !important; border-radius:50% !important;
+    background:#FFFFFF !important; border:0 !important;
+    display:grid !important; place-items:center !important;
+    box-shadow:0 4px 12px -8px rgba(62,43,35,.5) !important;
+    cursor:pointer;
+  }
+  .pf-back svg{width:17px !important; height:17px !important; stroke:#3E2B23 !important; fill:none !important; stroke-width:2 !important; stroke-linecap:round; stroke-linejoin:round}
+  .pf-title{
+    margin:0 !important;
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-size:24px !important; font-weight:700 !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+  }
+
+  /* hero card */
+  .pf-hero{
+    background:#FFFFFF !important;
+    border-radius:24px !important;
+    padding:26px 20px 20px !important;
+    text-align:center !important;
+    box-shadow:0 12px 30px -24px rgba(62,43,35,.55) !important;
+    margin:0 0 14px !important;
+  }
+  .pf-hero .pf-av{
+    width:86px !important; height:86px !important;
+    border-radius:50% !important;
+    margin:0 auto 12px !important;
+    background:linear-gradient(150deg,#FFB27A,#E8722A) !important;
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+    font-size:26px !important; font-weight:800;
+    display:grid !important; place-items:center !important;
+    border:3px solid #FFF2E6 !important;
+    position:relative !important;
+    overflow:visible !important;
+    cursor:pointer;
+  }
+  .pf-hero .pf-cam{
+    position:absolute !important; right:-2px !important; bottom:-2px !important;
+    width:26px !important; height:26px !important; border-radius:50% !important;
+    background:#E8722A !important;
+    border:2px solid #FFFFFF !important;
+    display:grid !important; place-items:center !important;
+  }
+  .pf-hero .pf-cam svg{width:12px !important; height:12px !important; stroke:#FFFFFF !important; fill:none !important; stroke-width:2}
+  .pf-hero .pf-name{
+    font-size:16px !important; font-weight:800 !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+    margin:0 0 3px !important; text-align:center !important;
+  }
+  .pf-hero .pf-sub{
+    font-size:10.5px !important; font-weight:500 !important;
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    margin:0 0 4px !important; text-align:center !important;
+  }
+  .pf-hero .pf-meta{
+    font-size:9px !important; font-weight:500 !important;
+    color:#A89684 !important; -webkit-text-fill-color:#A89684 !important;
+    margin:0 0 16px !important; text-align:center !important;
+  }
+  .pf-editbig{
+    display:inline-flex !important; align-items:center !important; gap:7px;
+    background:linear-gradient(150deg,#FF9A4D,#E8722A) !important;
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+    border:0 !important; border-radius:99px !important;
+    padding:12px 24px !important;
+    font-size:12px !important; font-weight:700 !important;
+    box-shadow:0 12px 24px -14px rgba(232,114,42,.9) !important;
+    cursor:pointer;
+  }
+  .pf-editbig svg{width:14px !important; height:14px !important; stroke:#FFFFFF !important; fill:none !important; stroke-width:2 !important; stroke-linecap:round; stroke-linejoin:round}
+
+  /* menu groups */
+  .pf-group{
+    background:#FFFFFF !important;
+    border-radius:20px !important;
+    overflow:hidden !important;
+    margin:0 0 12px !important;
+    box-shadow:0 10px 26px -24px rgba(62,43,35,.5) !important;
+  }
+  .pf-item{
+    display:flex !important; align-items:center !important; gap:12px;
+    width:100% !important;
+    padding:15px 16px !important;
+    background:transparent !important;
+    border:0 !important;
+    border-bottom:1px solid rgba(62,43,35,.06) !important;
+    cursor:pointer !important;
+    text-align:left !important;
+  }
+  .pf-item:last-child{border-bottom:0 !important}
+  .pf-item .pf-ic{
+    width:30px !important; height:30px !important; border-radius:9px !important;
+    background:#FDF1E6 !important;
+    display:grid !important; place-items:center !important;
+    flex:0 0 auto;
+  }
+  .pf-item .pf-ic svg{width:15px !important; height:15px !important; stroke:#E8722A !important; fill:none !important; stroke-width:1.8 !important; stroke-linecap:round; stroke-linejoin:round}
+  .pf-item .pf-lb{
+    flex:1 1 auto !important;
+    font-size:12.5px !important; font-weight:600 !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+  }
+  .pf-item .pf-ch{flex:0 0 auto}
+  .pf-item .pf-ch svg{width:15px !important; height:15px !important; stroke:#C4B4A4 !important; fill:none !important; stroke-width:2 !important; stroke-linecap:round; stroke-linejoin:round}
+
+  /* hide the old stats + rows */
+  .pf-stats, .pf-rows, #pfEditBtn{display:none !important}
+
+  /* ===== profile page: force reference light look ===== */
+  body[data-pg="profile"]{
+    background:#FBF3EA !important;
+    background-image:linear-gradient(170deg,#FDF6EE 0%,#F7EFE6 55%,#F3E7DA 100%) !important;
+  }
+  body[data-pg="profile"] .top{
+    background:linear-gradient(180deg,#FDF6EE 74%,rgba(253,246,238,0)) !important;
+  }
+  body[data-pg="profile"] .brand{
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+  }
+  body[data-pg="profile"] .brandsub{
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+  }
+  body[data-pg="profile"] .menubtn,
+  body[data-pg="profile"] #backBtn{
+    background:#FFFFFF !important;
+    color:#2B1508 !important;
+    border:1px solid rgba(62,43,35,.10) !important;
+  }
+  body[data-pg="profile"] .menubtn i{background:#2B1508 !important}
+  body[data-pg="profile"] #backBtn svg{stroke:#2B1508 !important}
+
+  /* title */
+  body[data-pg="profile"] .pf-title{
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+    font-size:24px !important; font-weight:700 !important;
+  }
+  /* name + meta on the white card */
+  body[data-pg="profile"] .pf-hero .pf-name{
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+    font-size:16px !important; font-weight:800 !important;
+  }
+  body[data-pg="profile"] .pf-hero .pf-sub{
+    color:#8A7561 !important; -webkit-text-fill-color:#8A7561 !important;
+    font-size:10.5px !important;
+  }
+  body[data-pg="profile"] .pf-hero .pf-meta{
+    color:#A89684 !important; -webkit-text-fill-color:#A89684 !important;
+  }
+  /* Edit Profile pill → white text on orange */
+  body[data-pg="profile"] .pf-editbig{
+    background:linear-gradient(150deg,#FF9A4D,#E8722A) !important;
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+    border:0 !important;
+  }
+  body[data-pg="profile"] .pf-editbig svg{stroke:#FFFFFF !important}
+  /* menu labels */
+  body[data-pg="profile"] .pf-item .pf-lb{
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+  }
+  body[data-pg="profile"] .pf-item .pf-ic{background:#FDF1E6 !important}
+  body[data-pg="profile"] .pf-item .pf-ic svg{stroke:#E8722A !important}
+  body[data-pg="profile"] .pf-item .pf-ch svg{stroke:#C4B4A4 !important}
+
+  /* profile bottom nav → white */
+  body[data-pg="profile"] .lnav.lgnav{
+    background:#FFFFFF !important;
+    border:1px solid rgba(62,43,35,.08) !important;
+  }
+
+  /* Edit Profile: orange pill, white text */
+  body[data-pg="profile"] .pf-editbig,
+  body[data-pg="profile"] .pf-editbig:not(.x){
+    background:#E8722A !important;
+    background-image:linear-gradient(150deg,#FF9A4D,#E8722A) !important;
+    color:#FFFFFF !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+    border:0 !important;
+    box-shadow:0 12px 24px -14px rgba(232,114,42,.9) !important;
+  }
+  body[data-pg="profile"] .pf-editbig *{
+    color:#FFFFFF !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+  }
+  body[data-pg="profile"] .pf-editbig svg{
+    stroke:#FFFFFF !important; fill:none !important;
+  }
+  /* room so Sign out clears the tab bar */
+  body[data-pg="profile"] .shell{
+    padding-bottom:150px !important;
+  }
+  body[data-pg="profile"] .card.profile.pf-ref{
+    padding-bottom:24px !important;
+  }
+
 </style>
 </head>
 <body>
@@ -14558,25 +14768,65 @@
     </div>
   </section>
 
-  <section class="card profile" id="profileCard" data-page="profile">
-    <div class="pf-top">
-      <button class="pf-av" id="pfAv" type="button" aria-label="Add photo">R<span class="pf-cam"><svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2h7L17 8.5h3v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><circle cx="12" cy="13.5" r="3.2"/></svg></span></button>
+  <section class="card profile pf-ref" id="profileCard" data-page="profile">
+    <div class="pf-head">
+      <button class="pf-back" id="pfBack" type="button" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h1 class="pf-title">Profile</h1>
+    </div>
+
+    <div class="pf-hero">
+      <button class="pf-av" id="pfAv" type="button" aria-label="Add photo">
+        R<span class="pf-cam"><svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2h7L17 8.5h3v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><circle cx="12" cy="13.5" r="3.2"/></svg></span>
+      </button>
       <input type="file" id="pfFile" accept="image/*" style="display:none">
-      <div class="pf-id">
-        <div class="pf-name" id="pfName">Customer</div>
-        <div class="pf-sub" id="pfSub">No details yet</div>
-      </div>
-      <button class="pf-edit" id="pfEdit" type="button">Edit</button>
+      <div class="pf-name" id="pfName">Customer</div>
+      <div class="pf-sub" id="pfSub">No details yet</div>
+      <div class="pf-meta" id="pfMeta">Customer · Peenya, Bengaluru</div>
+      <button class="pf-editbig" id="pfEdit" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>
+        Edit Profile
+      </button>
     </div>
-    <div class="pf-stats">
-      <button class="pf-stat" type="button" id="pfStatOrders"><b id="pfOrdersN">0</b><span>Orders</span></button>
-      <span class="pf-stat-div"></span>
-      <button class="pf-stat" type="button" id="pfStatWish"><b id="pfWishN">0</b><span>Wishlist</span></button>
-      <span class="pf-stat-div"></span>
-      <button class="pf-stat" type="button" id="pfStatAddr"><b id="pfAddrN">1</b><span>Address</span></button>
+
+    <div class="pf-group">
+      <button class="pf-item" type="button" id="pfLang">
+        <span class="pf-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+        <span class="pf-lb">Language</span>
+        <span class="pf-ch"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+      <button class="pf-item" type="button" id="pfCur">
+        <span class="pf-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 0 0-3-2c-1.7 0-3 1-3 2.5S10 12 12 12s3 1 3 2.5S13.7 17 12 17a3 3 0 0 1-3-2"/></svg></span>
+        <span class="pf-lb">Currency</span>
+        <span class="pf-ch"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+      <button class="pf-item" type="button" id="pfLook">
+        <span class="pf-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg></span>
+        <span class="pf-lb">Appearance</span>
+        <span class="pf-ch"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
     </div>
-    <div class="pf-rows" id="pfRows"></div>
-    <button class="pill ghost" id="pfEditBtn" type="button">Change my details</button>
+
+    <div class="pf-group">
+      <button class="pf-item" type="button" id="pfDetails">
+        <span class="pf-ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+        <span class="pf-lb">Customer details</span>
+        <span class="pf-ch"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+      <button class="pf-item" type="button" id="pfMode2">
+        <span class="pf-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span>
+        <span class="pf-lb">App mode</span>
+        <span class="pf-ch"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+      <button class="pf-item" type="button" id="pfOut">
+        <span class="pf-ic"><svg viewBox="0 0 24 24"><path d="M15 12H4"/><path d="M8 8l-4 4 4 4"/><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/></svg></span>
+        <span class="pf-lb">Sign out</span>
+        <span class="pf-ch"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      </button>
+    </div>
+
+    <div class="pf-rows" id="pfRows" style="display:none"></div>
   </section>
 
   <section class="card pf-settings" data-page="profile">
@@ -14814,7 +15064,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v520.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v524.0</footer>
 </div>
 
 <div id="login">
@@ -16472,20 +16722,20 @@ function syncProfileSettings(){
   if (!api) return;
   var s = api.get();
   if ($("pfDark")) $("pfDark").checked = !!s.dark;
-  $("pfSound").checked = !!s.sound;
-  $("pfVibe").checked = !!s.vibe;
+  if ($("pfSound")) $("pfSound").checked = !!s.sound;
+  if ($("pfVibe")) $("pfVibe").checked = !!s.vibe;
   var names = { amber: "Amber", blue: "Blue", green: "Green", pink: "Pink", purple: "Purple" };
   if ($("pfThemeVal")) $("pfThemeVal").textContent = names[s.theme] || "Amber";
 }
 if ($("pfDark")) $("pfDark").addEventListener("change", function(){ if (window.ssSettingsAPI) window.ssSettingsAPI.set("dark", this.checked); });
-$("pfSound").addEventListener("change", function(){ if (window.ssSettingsAPI) window.ssSettingsAPI.set("sound", this.checked); });
-$("pfVibe").addEventListener("change", function(){ if (window.ssSettingsAPI) window.ssSettingsAPI.set("vibe", this.checked); });
+if ($("pfSound")) $("pfSound").addEventListener("change", function(){ if (window.ssSettingsAPI) window.ssSettingsAPI.set("sound", this.checked); });
+if ($("pfVibe")) $("pfVibe").addEventListener("change", function(){ if (window.ssSettingsAPI) window.ssSettingsAPI.set("vibe", this.checked); });
 if ($("pfAppearance")) $("pfAppearance").addEventListener("click", function(){ if (window.ssSettingsAPI) window.ssSettingsAPI.openAppearance(); });
-$("pfSettingsAll").addEventListener("click", function(){ if (window.openSettings) window.openSettings(); });
+if ($("pfSettingsAll")) $("pfSettingsAll").addEventListener("click", function(){ if (window.openSettings) window.openSettings(); });
 
-$("pfEdit").addEventListener("click", openSetup);
-$("pfEditBtn").addEventListener("click", openSetup);
-$("skipProf").addEventListener("click", function(){
+if ($("pfEdit")) $("pfEdit").addEventListener("click", openSetup);
+if ($("pfEditBtn")) $("pfEditBtn").addEventListener("click", openSetup);
+if ($("skipProf")) $("skipProf").addEventListener("click", function(){
   var n = fullNameFromFields(), ph = $("fPhone").value.trim();
   var parts = addrParts();
   var ad = joinAddr(parts);
@@ -21909,6 +22159,30 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   paint();
   setInterval(paint, 600);
   document.addEventListener("click", function(){ setTimeout(paint, 140); }, true);
+})();
+
+
+/* ---------- profile menu wiring ---------- */
+(function(){
+  function on(id, fn){
+    var el = document.getElementById(id);
+    if (!el || el.__w) return;
+    el.__w = true;
+    el.addEventListener("click", function(e){ e.preventDefault(); try{ fn(e); }catch(err){ console.warn(id, err); } });
+  }
+  function later(){
+    on("pfBack", function(){ showPage("items"); });
+    on("pfEdit", function(){ if (typeof openSetup === "function") openSetup(); });
+    on("pfDetails", function(){ if (typeof openSetup === "function") openSetup(); });
+    on("pfMode2", function(){ if (window.ssPickMode) window.ssPickMode(); else if (window.ssOpenMode) window.ssOpenMode(); });
+    on("pfLook", function(){ if (window.openSettings) window.openSettings(); });
+    on("pfLang", function(){ toast && toast("Language: English"); });
+    on("pfCur", function(){ toast && toast("Currency: INR ₹"); });
+    on("pfOut", function(){ try{ localStorage.removeItem("ss_session"); }catch(e){} location.reload(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", later);
+  else later();
+  setTimeout(later, 1200);
 })();
 
 </script>
