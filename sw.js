@@ -2,7 +2,7 @@
    Strategy: network-first for the app shell, cache only as offline fallback.
    A new deploy is picked up automatically on the next open — no manual cache clear. */
 
-const VERSION = 'dm-ent-v614';
+const VERSION = 'dm-ent-v615';
 const CACHE = VERSION;
 
 const CORE = [
