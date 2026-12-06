@@ -13408,6 +13408,206 @@
   body[data-pg="cart"] #ordBtn::before,
   body[data-pg="cart"] #ordBtn::after{content:none !important; display:none !important}
 
+
+  /* ============================================================
+     DM ENTERPRISES — TAB BAR
+     floating pill · filled active · elevated cart · gold badge
+     ============================================================ */
+  :root{--tb-brown:#4A2E1E;--tb-cream:#F7EFE6;--tb-gold:#C9A227;}
+
+  .lnav.lgnav{
+    position:fixed !important;
+    left:14px !important; right:14px !important;
+    bottom:14px !important;
+    width:auto !important;
+    height:64px !important;
+    padding:0 8px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:2px !important;
+    background:rgba(255,255,255,.96) !important;
+    -webkit-backdrop-filter:blur(20px) saturate(160%) !important;
+    backdrop-filter:blur(20px) saturate(160%) !important;
+    border:1px solid rgba(74,46,30,.10) !important;
+    border-radius:99px !important;
+    box-shadow:0 20px 44px -22px rgba(58,34,22,.75),
+               0 2px 10px -4px rgba(58,34,22,.18) !important;
+    z-index:95 !important;
+    overflow:visible !important;
+  }
+  .lnav.lgnav .lg-pill{display:none !important}
+
+  .lnav.lgnav button{
+    position:relative !important;
+    flex:1 1 0 !important;
+    min-width:0 !important;
+    height:48px !important;
+    border:0 !important;
+    background:transparent !important;
+    border-radius:99px !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:2px !important;
+    cursor:pointer !important;
+    transition:background .22s ease, transform .18s ease !important;
+    box-shadow:none !important;
+    padding:0 !important;
+  }
+  .lnav.lgnav button svg{
+    width:19px !important; height:19px !important;
+    stroke:#9A8878 !important; fill:none !important;
+    stroke-width:1.85 !important; stroke-linecap:round !important; stroke-linejoin:round !important;
+    transition:stroke .22s ease, transform .18s ease !important;
+  }
+  .lnav.lgnav button span{
+    font-size:8px !important;
+    font-weight:700 !important;
+    letter-spacing:.02em !important;
+    color:#9A8878 !important; -webkit-text-fill-color:#9A8878 !important;
+    line-height:1 !important;
+    transition:color .22s ease !important;
+  }
+  .lnav.lgnav button:active{transform:scale(.94) !important}
+
+  /* active tab → filled brown pill */
+  .lnav.lgnav button.on{
+    background:#4A2E1E !important;
+    box-shadow:0 8px 20px -10px rgba(74,46,30,.9) !important;
+  }
+  .lnav.lgnav button.on svg{
+    stroke:#F7EFE6 !important;
+    transform:translateY(-1px) !important;
+  }
+  .lnav.lgnav button.on span{
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+  }
+
+  /* cart tab: elevated with gold badge */
+  .lnav.lgnav button[data-go="bill"]{
+    overflow:visible !important;
+  }
+  .lnav.lgnav button[data-go="bill"] .badge,
+  .lnav.lgnav #navBadge{
+    position:absolute !important;
+    top:2px !important; right:calc(50% - 20px) !important;
+    min-width:15px !important; height:15px !important;
+    padding:0 4px !important;
+    border-radius:8px !important;
+    background:#C9A227 !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+    font-size:8px !important; font-weight:800 !important;
+    line-height:15px !important; text-align:center !important;
+    border:1.5px solid #FFFFFF !important;
+    box-shadow:none !important;
+    z-index:3 !important;
+  }
+
+  /* AI orb sits above the bar */
+  .navai{
+    bottom:88px !important;
+    z-index:96 !important;
+  }
+
+  /* page content clears the floating bar */
+  body .shell, body .wrap{padding-bottom:108px !important}
+  body[data-pg="items"] .shell{padding-bottom:190px !important}
+  body[data-pg="cart"] .shell{padding-bottom:150px !important}
+
+  /* basket bar above the tab bar */
+  body[data-pg="items"] .basketbar.show, .basketbar.show{
+    bottom:92px !important;
+  }
+
+  /* ===== tab bar fixes ===== */
+  .lnav.lgnav{
+    height:66px !important;
+    bottom:16px !important;
+    padding:0 6px !important;
+  }
+  .lnav.lgnav button{
+    height:52px !important;
+    gap:3px !important;
+    padding:6px 0 5px !important;
+  }
+  .lnav.lgnav button span{
+    display:block !important;
+    font-size:8.5px !important;
+    font-weight:700 !important;
+    color:#9A8878 !important;
+    -webkit-text-fill-color:#9A8878 !important;
+    opacity:1 !important;
+    visibility:visible !important;
+  }
+  .lnav.lgnav button.on span{
+    color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important;
+  }
+  .lnav.lgnav button.on{
+    background:#4A2E1E !important;
+  }
+  /* AI orb above the bar, not over the tabs */
+  .navai{
+    bottom:96px !important;
+    right:16px !important;
+    width:44px !important; height:44px !important;
+    z-index:96 !important;
+  }
+  /* badge */
+  .lnav.lgnav button[data-go="bill"] .badge,
+  .lnav.lgnav #navBadge{
+    top:1px !important;
+    right:calc(50% - 22px) !important;
+    background:#C9A227 !important;
+    color:#2B1508 !important; -webkit-text-fill-color:#2B1508 !important;
+  }
+  /* room at the bottom */
+  body .shell{padding-bottom:120px !important}
+  body[data-pg="items"] .shell{padding-bottom:200px !important}
+  body[data-pg="cart"] .shell{padding-bottom:160px !important}
+  body[data-pg="items"] .basketbar.show{bottom:96px !important}
+
+  /* active tab MUST be dark brown */
+  body .lnav.lgnav button.on,
+  body .lnav.lgnav button.on *,
+  .lnav.lgnav button.on{
+    background-color:#4A2E1E !important;
+    background-image:none !important;
+  }
+  body .lnav.lgnav button.on{
+    border-radius:99px !important;
+  }
+  body .lnav.lgnav button.on svg{stroke:#F7EFE6 !important; fill:none !important}
+  body .lnav.lgnav button.on span{color:#F7EFE6 !important; -webkit-text-fill-color:#F7EFE6 !important}
+
+  /* AI orb: move to the top-right corner, away from the tabs */
+  .navai{
+    position:fixed !important;
+    right:16px !important;
+    bottom:96px !important;
+    width:46px !important; height:46px !important;
+    border-radius:50% !important;
+    z-index:97 !important;
+    display:grid !important; place-items:center !important;
+  }
+  /* keep the tab bar fully on screen */
+  .lnav.lgnav{
+    bottom:18px !important;
+    height:64px !important;
+    padding-bottom:0 !important;
+  }
+
+  /* AI orb: sit it at the far right inside the bar area, not over content */
+  .navai{
+    position:fixed !important;
+    right:18px !important;
+    bottom:92px !important;
+    width:42px !important; height:42px !important;
+    z-index:94 !important;
+    opacity:.95 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -14013,7 +14213,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v495.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v500.0</footer>
 </div>
 
 <div id="login">
@@ -21099,6 +21299,32 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   }
   paint();
   setInterval(paint, 700);
+})();
+
+
+/* ---------- tab bar: force active state ---------- */
+(function(){
+  function paint(){
+    document.querySelectorAll(".lnav.lgnav button").forEach(function(b){
+      var on = b.classList.contains("on");
+      b.style.setProperty("background-color", on ? "#4A2E1E" : "transparent", "important");
+      b.style.setProperty("background-image", "none", "important");
+      b.style.setProperty("border-radius", "99px", "important");
+      b.style.setProperty("box-shadow", on ? "0 8px 20px -10px rgba(74,46,30,.9)" : "none", "important");
+      var sv = b.querySelector("svg");
+      if (sv) sv.style.setProperty("stroke", on ? "#F7EFE6" : "#9A8878", "important");
+      var sp = b.querySelector("span");
+      if (sp){
+        sp.style.setProperty("color", on ? "#F7EFE6" : "#9A8878", "important");
+        sp.style.setProperty("-webkit-text-fill-color", on ? "#F7EFE6" : "#9A8878", "important");
+        sp.style.setProperty("display", "block", "important");
+        sp.style.setProperty("opacity", "1", "important");
+      }
+    });
+  }
+  paint();
+  setInterval(paint, 600);
+  document.addEventListener("click", function(){ setTimeout(paint, 150); }, true);
 })();
 
 </script>
