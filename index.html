@@ -17502,6 +17502,105 @@
   /* the profile-card Order Sheet URL row needs the same styling as pf-items */
   #ownerUsage{ margin-top:14px !important }
 
+
+  /* location picker: clear states */
+  .loc-gps-state{font-size:9.5px; font-weight:600; color:#9A7B5F; -webkit-text-fill-color:#9A7B5F}
+  .loc-gps-state.ok{color:#1F7A45 !important; -webkit-text-fill-color:#1F7A45 !important; font-weight:800 !important}
+  .loc-gps-state.err{color:#B03050 !important; -webkit-text-fill-color:#B03050 !important; font-weight:800 !important}
+  .loc-gps.blocked{background:rgba(200,60,80,.07) !important; border:1px solid rgba(200,60,80,.22) !important}
+  .loc-gps.blocked .loc-gps-state{color:#B03050 !important; -webkit-text-fill-color:#B03050 !important}
+  .loc-gps:active{transform:scale(.99)}
+
+  /* location picker: address text must be readable */
+  #pinBox #pinAddr,
+  #pinBox .pin-addr,
+  #pinBox .loc-addr,
+  #pinBox .addr{
+    color:#3E2B23 !important;
+    -webkit-text-fill-color:#3E2B23 !important;
+    font-weight:700 !important;
+    opacity:1 !important;
+  }
+  #pinBox .pin-coords,
+  #pinBox .coords,
+  #pinBox #pinCoords{
+    color:#8A7561 !important;
+    -webkit-text-fill-color:#8A7561 !important;
+    font-weight:600 !important;
+    opacity:1 !important;
+  }
+  /* title */
+  #pinBox h2, #pinBox .pin-title{
+    color:#2B1508 !important;
+    -webkit-text-fill-color:#2B1508 !important;
+    font-weight:800 !important;
+  }
+  /* chips */
+  #pinBox .lt-chip{
+    background:#FFFFFF !important;
+    border:1px solid rgba(62,43,35,.14) !important;
+    color:#3E2B23 !important;
+    -webkit-text-fill-color:#3E2B23 !important;
+    font-weight:700 !important;
+  }
+  #pinBox .lt-chip.on{
+    background:#3E2B23 !important;
+    border-color:#3E2B23 !important;
+    color:#FFF4E6 !important;
+    -webkit-text-fill-color:#FFF4E6 !important;
+  }
+  /* input */
+  #pinBox input{
+    color:#3E2B23 !important;
+    -webkit-text-fill-color:#3E2B23 !important;
+    background:#FFFFFF !important;
+    border:1px solid rgba(62,43,35,.14) !important;
+  }
+  #pinBox input::placeholder{color:#A89684 !important}
+  /* confirm button */
+  #pinBox #pinSave{
+    background:#3E2B23 !important;
+    color:#FFF4E6 !important;
+    -webkit-text-fill-color:#FFF4E6 !important;
+    font-weight:800 !important;
+  }
+  /* GPS row */
+  #pinBox .loc-gps{
+    background:#FFFFFF !important;
+    border:1px solid rgba(62,43,35,.10) !important;
+  }
+  #pinBox .loc-gps b,
+  #pinBox .loc-gps strong{
+    color:#2B1508 !important;
+    -webkit-text-fill-color:#2B1508 !important;
+    font-weight:800 !important;
+  }
+
+  /* location picker address — real selectors */
+  #pinBox #locAddr,
+  #pinBox .loc-addr b{
+    color:#2B1508 !important;
+    -webkit-text-fill-color:#2B1508 !important;
+    font-weight:800 !important;
+    font-size:13px !important;
+    opacity:1 !important;
+    text-shadow:none !important;
+  }
+  #pinBox #pinCoords,
+  #pinBox .loc-coords{
+    color:#8A7561 !important;
+    -webkit-text-fill-color:#8A7561 !important;
+    font-weight:700 !important;
+    opacity:1 !important;
+  }
+  #pinBox .loc-addr{
+    background:#FFFFFF !important;
+    border-radius:14px !important;
+    padding:12px 14px !important;
+    margin:12px 0 0 !important;
+    border:1px solid rgba(62,43,35,.10) !important;
+  }
+
 </style>
 </head>
 <body>
@@ -18159,7 +18258,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v598.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v601.0</footer>
 </div>
 
 <div id="login">
@@ -23056,21 +23155,63 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     }, 140);
   };
 
-  /* GPS button inside the picker */
-  if ($("locGps")) $("locGps").addEventListener("click", function(){
+  /* ---------- GPS with permission awareness ---------- */
+  function gpsState(text, kind){
     var st = $("locGpsState");
-    if (st) st.textContent = "Detecting…";
-    if (!navigator.geolocation){ if (st) st.textContent = "GPS not available"; return; }
+    if (!st) return;
+    st.textContent = text;
+    st.className = "loc-gps-state" + (kind ? " " + kind : "");
+    var row = st.closest(".loc-gps");
+    if (row) row.classList.toggle("blocked", kind === "err");
+  }
+
+  function askGps(manual){
+    if (!navigator.geolocation){ gpsState("GPS not available on this device", "err"); return; }
+    gpsState(manual ? "Requesting permission…" : "Detecting your location…", "");
     navigator.geolocation.getCurrentPosition(function(pos){
       var lat = pos.coords.latitude, lng = pos.coords.longitude;
       setCoords(lat, lng);
       if (map) map.setView([lat, lng], 17);
-      if (st) st.textContent = "Found you ±" + Math.round(pos.coords.accuracy || 0) + "m";
+      gpsState("Location found \u00b1" + Math.round(pos.coords.accuracy || 0) + "m", "ok");
       reverse();
-    }, function(){
-      if (st) st.textContent = "GPS blocked — drag the map instead";
-    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
-  });
+    }, function(err){
+      if (err && err.code === 1){
+        gpsState("Location blocked \u2014 tap here to allow", "err");
+      } else if (err && err.code === 3){
+        gpsState("Location timed out \u2014 tap to retry", "err");
+      } else {
+        gpsState("Couldn't get location \u2014 tap to retry", "err");
+      }
+    }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  }
+  window.ssAskGps = askGps;
+
+  /* the whole GPS row is tappable */
+  var gpsRow = document.querySelector(".loc-gps");
+  if (gpsRow){
+    gpsRow.style.cursor = "pointer";
+    gpsRow.addEventListener("click", function(e){
+      e.preventDefault();
+      askGps(true);
+    });
+  }
+
+  /* try automatically when the picker opens (only if already allowed) */
+  if (navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({ name: "geolocation" }).then(function(p){
+      if (p.state === "granted"){
+        setTimeout(function(){ if (box.classList.contains("show")) askGps(false); }, 500);
+      } else if (p.state === "denied"){
+        gpsState("Location blocked \u2014 tap here to allow", "err");
+      } else {
+        gpsState("Tap to use your current location", "");
+      }
+      p.onchange = function(){
+        if (p.state === "granted") gpsState("Tap to use your current location", "");
+        else if (p.state === "denied") gpsState("Location blocked \u2014 tap here to allow", "err");
+      };
+    }).catch(function(){});
+  }
 
   if ($("pinClose")) $("pinClose").addEventListener("click", function(){
     box.classList.remove("show"); document.body.style.overflow = "";
