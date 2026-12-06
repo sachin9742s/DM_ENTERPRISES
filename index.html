@@ -19197,6 +19197,25 @@
 
 
 
+  /* ============================================================
+     INK-BLOT theme transition (View Transitions API)
+     ============================================================ */
+  ::view-transition-old(root),
+  ::view-transition-new(root){
+    animation:none;
+    mix-blend-mode:normal;
+  }
+  ::view-transition-old(root){ z-index:1 }
+  ::view-transition-new(root){
+    z-index:2;
+    mask-image:var(--ink-mask);
+    -webkit-mask-image:var(--ink-mask);
+    mask-repeat:no-repeat;
+    -webkit-mask-repeat:no-repeat;
+    mask-size:0 0;
+    -webkit-mask-size:0 0;
+  }
+
 </style>
 </head>
 <body>
@@ -19892,7 +19911,7 @@ window.glStage = window.glStage || function(){};
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v667.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v668.0</footer>
 </div>
 
 <div id="login">
@@ -22889,47 +22908,63 @@ function showSigning(done){
   window.openSettings = openSettings;
   window.closeSettings = closeSettings;
   /* ink-blob reveal between dark and light (video style) */
+  /* ------------------------------------------------------------
+     INK-BLOT theme transition (from dm-enterprises-theme-toggle.zip)
+     A hand-inked SVG blot grows from the toggle and reveals the
+     other theme, using the View Transitions API.
+     ------------------------------------------------------------ */
+  var INK_BLOB = encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="#000">' +
+    '<path d="M50 8c8 0 12 6 19 7 9 1 13 8 15 15 2 6 9 9 8 18-1 8-8 11-8 18 0 9-7 13-14 16-7 3-10 10-19 9-8-1-11-8-19-10-8-2-14-8-14-16 0-7-6-11-6-19 0-9 7-12 10-19 3-7 8-8 14-10 5-2 8-9 14-9z"/>' +
+    '<circle cx="8" cy="22" r="3"/><circle cx="93" cy="12" r="2.2"/><circle cx="96" cy="80" r="3.2"/><circle cx="14" cy="90" r="2.4"/>' +
+    '<circle cx="50" cy="3" r="1.8"/><circle cx="48" cy="98" r="2"/><circle cx="3" cy="55" r="1.6"/></g></svg>'
+  );
+  var INK_MASK = 'url("data:image/svg+xml,' + INK_BLOB + '")';
+  var INK_DURATION = 1200;
+
+  function setLight(on){
+    document.body.classList.toggle("light", !!on);
+    try { document.documentElement.dataset.theme = on ? "light" : "dark"; } catch(e){}
+  }
+
   function themeVeil(toLight, x, y){
     if (document.body.classList.contains("light") === !!toLight) return;
+
     var cx = (x === undefined) ? window.innerWidth / 2 : x;
-    var cy = (y === undefined) ? window.innerHeight * 0.35 : y;
-    var base = toLight ? "#F3EFE7" : "#0E1016";
-    var ink  = toLight ? "#FFFFFF" : "#1A1208";
+    var cy = (y === undefined) ? window.innerHeight / 2 : y;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    var v = document.createElement("div");
-    v.className = "theme-veil";
-    v.style.background = base;
+    /* no View Transitions support → switch instantly */
+    if (!document.startViewTransition || reduce){
+      setLight(toLight);
+      return;
+    }
 
-    /* organic ink blobs that grow from the tap point */
-    var spots = [
-      { dx:   0, dy:   0, s: 1.00, d: 0.00 },
-      { dx: -34, dy:  18, s: 0.82, d: 0.05 },
-      { dx:  38, dy: -22, s: 0.78, d: 0.09 },
-      { dx:  12, dy:  40, s: 0.66, d: 0.13 },
-      { dx: -22, dy: -38, s: 0.60, d: 0.17 }
-    ];
-    spots.forEach(function(o, i){
-      var b = document.createElement("i");
-      b.className = "veil-blob";
-      b.style.left = (cx + o.dx) + "px";
-      b.style.top  = (cy + o.dy) + "px";
-      b.style.background = "radial-gradient(circle, " + ink + " 0%, " + ink + " 62%, rgba(0,0,0,0) 72%)";
-      b.style.setProperty("--s", o.s);
-      b.style.animationDelay = o.d + "s";
-      v.appendChild(b);
-    });
+    var root = document.documentElement;
+    root.style.setProperty("--ink-mask", INK_MASK);
 
-    document.body.appendChild(v);
-    document.body.classList.add("mode-switching");
+    var far = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+    var S = far * 3.6;
 
-    requestAnimationFrame(function(){ v.classList.add("grow"); });
+    var vt = document.startViewTransition(function(){ setLight(toLight); });
 
-    setTimeout(function(){
-      document.body.classList.toggle("light", !!toLight);
-      document.body.classList.remove("mode-switching");
-      v.classList.add("fade");
-      setTimeout(function(){ v.remove(); }, 420);
-    }, 620);
+    vt.ready.then(function(){
+      try {
+        root.animate(
+          {
+            maskSize: ["0px 0px", S + "px " + S + "px"],
+            webkitMaskSize: ["0px 0px", S + "px " + S + "px"],
+            maskPosition: [cx + "px " + cy + "px", (cx - S / 2) + "px " + (cy - S / 2) + "px"],
+            webkitMaskPosition: [cx + "px " + cy + "px", (cx - S / 2) + "px " + (cy - S / 2) + "px"]
+          },
+          {
+            duration: INK_DURATION,
+            easing: "cubic-bezier(.65,0,.2,1)",
+            pseudoElement: "::view-transition-new(root)"
+          }
+        );
+      } catch(e){}
+    }).catch(function(){});
   }
   window.ssThemeVeil = themeVeil;
 
