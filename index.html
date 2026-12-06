@@ -16891,6 +16891,400 @@
     -webkit-text-fill-color:#3A1208 !important;
   }
 
+
+  /* ============================================================
+     INVISIBLE TEXT FIX — every low-contrast label, bolded
+     ============================================================ */
+
+  /* ---------- LIGHT MODE ---------- */
+  /* home: section subtitle */
+  body.light .hs-sub,
+  body.light .home-sub,
+  body.light .sec-sub{
+    color:#7A5B47 !important;
+    -webkit-text-fill-color:#7A5B47 !important;
+    font-weight:700 !important;
+  }
+  /* home: product names on white cards */
+  body.light .pcard .pname,
+  body.light .pcard .ptitle,
+  body.light .mcard .pname,
+  body.light .hs-card .pname{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+    font-weight:800 !important;
+  }
+  /* home: prices */
+  body.light .pcard .pprice,
+  body.light .mcard .pprice,
+  body.light .hs-card .pprice{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+    font-weight:800 !important;
+  }
+  /* any "Spaces"-style chip text on white */
+  body.light .spaces,
+  body.light .hs-chip,
+  body.light .spacechip{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+    background:#FFF4E6 !important;
+    font-weight:800 !important;
+  }
+  /* cart: empty bill line */
+  body.light .billrow .meta,
+  body.light .empty,
+  body.light .bill-empty,
+  body.light .wahint{
+    color:#FFF4E6 !important;
+    -webkit-text-fill-color:#FFF4E6 !important;
+    font-weight:600 !important;
+  }
+
+  /* ---------- DARK MODE ---------- */
+  /* home: live clock */
+  body:not(.light) .hs-clock,
+  body:not(.light) .hs-time,
+  body:not(.light) #liveClock,
+  body:not(.light) .clock{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:800 !important;
+  }
+  /* home: section headings */
+  body:not(.light) .hs-h2,
+  body:not(.light) .sec-h,
+  body:not(.light) .sectitle,
+  body:not(.light) .home-h2,
+  body:not(.light) .hs-title{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:800 !important;
+  }
+  /* shop: big monogram + name + hours */
+  body:not(.light) .storecard .sc-logo,
+  body:not(.light) .storecard .sc-mark,
+  body:not(.light) .storecard h1,
+  body:not(.light) .storecard h2,
+  body:not(.light) .storecard .sc-name{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:800 !important;
+  }
+  body:not(.light) .storecard .bigtime,
+  body:not(.light) .storecard .sc-hours,
+  body:not(.light) .bigtime{
+    color:#D4A574 !important;
+    -webkit-text-fill-color:#D4A574 !important;
+    font-weight:800 !important;
+  }
+  /* shop: contact rows */
+  body:not(.light) .shopCard a,
+  body:not(.light) .shopCard .row b,
+  body:not(.light) .shopCard .row span,
+  body:not(.light) .shopCard .val{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:700 !important;
+  }
+  body:not(.light) .shopCard .row small,
+  body:not(.light) .shopCard .lbl{
+    color:#B49B84 !important;
+    -webkit-text-fill-color:#B49B84 !important;
+    font-weight:600 !important;
+  }
+  /* any light card text sitting on white in dark mode */
+  body:not(.light) .shopCard .card,
+  body:not(.light) .shopCard .card *{
+    color:#3E2B23 !important;
+    -webkit-text-fill-color:#3E2B23 !important;
+  }
+
+
+  /* ============================================================
+     INVISIBLE TEXT — exact selectors, bolded, both modes
+     ============================================================ */
+
+  /* ---------- HOME: clock ---------- */
+  #hsClock, #g2Time, .g2-time, .hm-time b{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  body.light #hsClock,
+  body.light #g2Time,
+  body.light .g2-time,
+  body.light .hm-time b{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+  }
+  .hm-time, .g2-meta{opacity:1 !important}
+
+  /* ---------- HOME: section headings ---------- */
+  .rr-head h2, .rr-head h3,
+  .sec-h, .home-h2, .hs-h2,
+  .pw-head h2, .ec-head h2{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  body.light .rr-head h2, body.light .rr-head h3,
+  body.light .sec-h, body.light .home-h2, body.light .hs-h2,
+  body.light .pw-head h2, body.light .ec-head h2{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+  }
+
+  /* ---------- HOME: product names (all card variants) ---------- */
+  .rr-pcard b,
+  .esp-card .ec-nm,
+  .aipick .ap-nm,
+  .pw-card .pw-nm,
+  .mcard .mn,
+  .pcard .pname{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  body.light .rr-pcard b,
+  body.light .esp-card .ec-nm,
+  body.light .aipick .ap-nm,
+  body.light .pw-card .pw-nm,
+  body.light .mcard .mn,
+  body.light .pcard .pname{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+  }
+
+  /* ---------- HOME: prices ---------- */
+  .rr-pcard .rr-price,
+  .rr-pcard small,
+  .esp-card .ec-pr,
+  .aipick .ap-pr,
+  .pw-card .pw-pr,
+  .mcard .mp,
+  .pcard .pprice{
+    color:#D4A574 !important;
+    -webkit-text-fill-color:#D4A574 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  body.light .rr-pcard .rr-price,
+  body.light .rr-pcard small,
+  body.light .esp-card .ec-pr,
+  body.light .aipick .ap-pr,
+  body.light .pw-card .pw-pr,
+  body.light .mcard .mp,
+  body.light .pcard .pprice{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+  }
+
+  /* ---------- "Spaces" chip ---------- */
+  .spaces, .space-chip, .spaces-chip,
+  [class*="spaces"]{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+    background:#FFF4E6 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+
+  /* ---------- SHOP: monogram + name + meta ---------- */
+  .sc-av{
+    color:#FFF4E6 !important;
+    -webkit-text-fill-color:#FFF4E6 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  .sc-nm{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  .sc-meta{
+    color:#D4A574 !important;
+    -webkit-text-fill-color:#D4A574 !important;
+    font-weight:700 !important;
+    opacity:1 !important;
+  }
+  body.light .sc-nm{color:#6A0D2A !important; -webkit-text-fill-color:#6A0D2A !important}
+  body.light .sc-meta{color:#A8214A !important; -webkit-text-fill-color:#A8214A !important}
+  body.light .sc-av{color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important}
+
+  /* ---------- SHOP: hours ---------- */
+  #btVal, .bt-val, .bigtime, .bigtime *{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  body.light #btVal, body.light .bt-val,
+  body.light .bigtime, body.light .bigtime *{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+  }
+
+  /* ---------- SHOP: contact rows ---------- */
+  .act, .act *,
+  .act .av,
+  .act .lb{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:700 !important;
+    opacity:1 !important;
+  }
+  .act .lb, .act small{
+    color:#B49B84 !important;
+    -webkit-text-fill-color:#B49B84 !important;
+    font-weight:600 !important;
+  }
+  body.light .act, body.light .act *,
+  body.light .act .av{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+  }
+  body.light .act .lb, body.light .act small{
+    color:#9A7B5F !important;
+    -webkit-text-fill-color:#9A7B5F !important;
+  }
+  /* shop anchors */
+  .shopCard a, .shopCard a *{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:700 !important;
+  }
+  body.light .shopCard a, body.light .shopCard a *{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+  }
+
+
+  /* ===== REAL invisible text fixes ===== */
+
+  /* dark home greeting */
+  body:not(.light) .greet,
+  body:not(.light) .greet b,
+  body:not(.light) #greet,
+  body:not(.light) .hs-greet,
+  body:not(.light) .g1,
+  body:not(.light) .g2{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  body:not(.light) .greet em,
+  body:not(.light) .greet i,
+  body:not(.light) .name,
+  body:not(.light) .u-name{
+    color:#E8A33D !important;
+    -webkit-text-fill-color:#E8A33D !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+
+  /* "Shop" label sitting on a WHITE card → must be dark */
+  .stack-lbl,
+  .shopCard .stack-lbl,
+  .card .stack-lbl{
+    color:#8A7561 !important;
+    -webkit-text-fill-color:#8A7561 !important;
+    font-weight:800 !important;
+    opacity:1 !important;
+  }
+  /* any cream text that lands on a white card */
+  .card h2, .card h3, .card p, .card small, .card b, .card span{
+    color:#3E2B23 !important;
+    -webkit-text-fill-color:#3E2B23 !important;
+  }
+  .card h2, .card h3{font-weight:800 !important}
+
+  /* keep the shop header text cream (it sits on dark) */
+  body:not(.light) .sc-nm,
+  body:not(.light) .sc-meta,
+  body:not(.light) .sc-av,
+  body:not(.light) .bt-val,
+  body:not(.light) .bigtime *{
+    color:inherit;
+  }
+  body:not(.light) .sc-nm{color:#F5E6D3 !important; -webkit-text-fill-color:#F5E6D3 !important}
+  body:not(.light) .sc-meta{color:#D4A574 !important; -webkit-text-fill-color:#D4A574 !important}
+  body:not(.light) .bt-val{color:#F5E6D3 !important; -webkit-text-fill-color:#F5E6D3 !important}
+
+  /* section subtitle on home */
+  body:not(.light) .rr-sub,
+  body:not(.light) .sec-sub,
+  body:not(.light) .hs-sub{
+    color:#C4A98C !important;
+    -webkit-text-fill-color:#C4A98C !important;
+    font-weight:600 !important;
+  }
+
+
+  /* ===== dark home greeting: real selectors ===== */
+  body:not(.light) .hs-hello,
+  body:not(.light) .hs-hello .gline,
+  body:not(.light) .gline,
+  body:not(.light) .g2-hi,
+  body:not(.light) .g2-hi .w,
+  body:not(.light) .g2-hi .nm,
+  body:not(.light) .hs-greet h1,
+  body:not(.light) .hs-greet h1 span,
+  body:not(.light) .greet2 h1,
+  body:not(.light) .greet2 h1 span{
+    color:#F5E6D3 !important;
+    -webkit-text-fill-color:#F5E6D3 !important;
+    background:none !important;
+    background-image:none !important;
+    -webkit-background-clip:border-box !important;
+    background-clip:border-box !important;
+    opacity:1 !important;
+    text-shadow:none !important;
+  }
+  /* the customer's name in warm gold */
+  body:not(.light) .g2-hi .nm,
+  body:not(.light) .greet2 .nm{
+    color:#E8A33D !important;
+    -webkit-text-fill-color:#E8A33D !important;
+  }
+  /* light mode mirrors */
+  body.light .hs-hello,
+  body.light .hs-hello .gline,
+  body.light .gline,
+  body.light .g2-hi,
+  body.light .g2-hi .w,
+  body.light .g2-hi .nm,
+  body.light .hs-greet h1,
+  body.light .hs-greet h1 span,
+  body.light .greet2 h1,
+  body.light .greet2 h1 span{
+    color:#6A0D2A !important;
+    -webkit-text-fill-color:#6A0D2A !important;
+    background:none !important;
+    background-image:none !important;
+    -webkit-background-clip:border-box !important;
+    background-clip:border-box !important;
+    opacity:1 !important;
+  }
+  body.light .g2-hi .nm,
+  body.light .greet2 .nm{
+    color:#A8214A !important;
+    -webkit-text-fill-color:#A8214A !important;
+  }
+  /* home section subtitle */
+  body:not(.light) .rr-head p,
+  body:not(.light) .rr-sub,
+  body:not(.light) .sec-sub{
+    color:#C4A98C !important;
+    -webkit-text-fill-color:#C4A98C !important;
+    font-weight:600 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -17536,7 +17930,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v577.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v582.0</footer>
 </div>
 
 <div id="login">
@@ -25129,6 +25523,73 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   fixBar();
   setInterval(fixBar, 800);
   document.addEventListener("click", function(){ setTimeout(fixBar, 220); }, true);
+})();
+
+
+/* ---------- GLOBAL text contrast fixer (both modes) ---------- */
+(function(){
+  var DARK = {
+    name:"#F5E6D3", price:"#D4A574", head:"#F5E6D3",
+    body:"#F5E6D3", muted:"#B49B84", accent:"#D4A574"
+  };
+  var LIGHT = {
+    name:"#6A0D2A", price:"#6A0D2A", head:"#6A0D2A",
+    body:"#6A0D2A", muted:"#9A7B5F", accent:"#A8214A"
+  };
+
+  function set(el, color, weight){
+    if (!el) return;
+    el.style.setProperty("color", color, "important");
+    el.style.setProperty("-webkit-text-fill-color", color, "important");
+    el.style.setProperty("opacity", "1", "important");
+    if (weight) el.style.setProperty("font-weight", weight, "important");
+  }
+
+  function fix(){
+    var L = document.body.classList.contains("light");
+    var C = L ? LIGHT : DARK;
+
+    /* ---- HOME ---- */
+    set(document.getElementById("hsClock"), C.body, "800");
+    set(document.getElementById("g2Time"), C.body, "800");
+    document.querySelectorAll(".g2-time, .hm-time b, .hm-time").forEach(function(e){ set(e, C.body, "800"); });
+
+    document.querySelectorAll(".rr-head h2, .rr-head h3, .sec-h, .home-h2, .hs-h2, .pw-head h2, .ec-head h2").forEach(function(e){ set(e, C.head, "800"); });
+
+    /* product names */
+    document.querySelectorAll(".rr-pcard b, .ec-nm, .ap-nm, .pw-nm, .mcard .mn, .pcard .pname").forEach(function(e){ set(e, C.name, "800"); });
+    /* prices */
+    document.querySelectorAll(".rr-pcard small, .ec-pr, .ap-pr, .pw-pr, .mcard .mp, .pcard .pprice").forEach(function(e){ set(e, C.price, "800"); });
+
+    /* ---- "Spaces" chip ---- */
+    document.querySelectorAll('[class*="spaces"], .space-chip, .spaces-chip').forEach(function(e){
+      set(e, L ? "#6A0D2A" : "#F5E6D3", "800");
+      e.style.setProperty("background", L ? "#FFF4E6" : "#3A2418", "important");
+    });
+
+    /* ---- SHOP ---- */
+    document.querySelectorAll(".sc-av").forEach(function(e){ set(e, "#FFF4E6", "800"); });
+    document.querySelectorAll(".sc-nm").forEach(function(e){ set(e, C.name, "800"); });
+    document.querySelectorAll(".sc-meta").forEach(function(e){ set(e, C.accent, "700"); });
+    set(document.getElementById("btVal"), C.head, "800");
+    document.querySelectorAll(".bt-val, .bigtime, .bigtime *").forEach(function(e){ set(e, C.head, "800"); });
+
+    document.querySelectorAll(".act, .act *").forEach(function(e){
+      var cls = (e.className || "").toString();
+      if (cls.indexOf("lb") > -1 || e.tagName === "SMALL") set(e, C.muted, "600");
+      else set(e, C.body, "700");
+    });
+    document.querySelectorAll(".shopCard a, .shopCard a *").forEach(function(e){ set(e, C.body, "700"); });
+  }
+
+  fix();
+  setInterval(fix, 900);
+  document.addEventListener("click", function(){ setTimeout(fix, 240); }, true);
+  var orig = window.showPage;
+  if (typeof orig === "function" && !orig.__cf){
+    window.showPage = function(){ var r = orig.apply(this, arguments); setTimeout(fix, 60); setTimeout(fix, 400); return r; };
+    window.showPage.__cf = true;
+  }
 })();
 
 </script>
