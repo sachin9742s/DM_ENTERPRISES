@@ -10185,18 +10185,17 @@
   #permBox .perm-manual{border-color:var(--bg-line) !important; color:#6A0D2A !important}
   #permBox .perm-manual svg{stroke:#6A0D2A !important}
 
-  /* onboarding */
-  #onboard{background:#FFF4E6 !important}
-  #onboard .ob-veil{background:linear-gradient(180deg,#FFF4E6 0%,rgba(255,244,230,.55) 32%,rgba(255,244,230,.92) 62%,#FFF4E6 100%) !important}
-  #onboard .ob-eyebrow{color:#8A6B5A !important; -webkit-text-fill-color:#8A6B5A !important}
-  #onboard .ob-title{color:#6A0D2A !important; -webkit-text-fill-color:#6A0D2A !important}
-  #onboard .ob-sub{color:#8A6B5A !important; -webkit-text-fill-color:#8A6B5A !important}
-  #onboard .ob-btn{background:#6A0D2A !important; color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important}
-  #onboard .ob-btn svg{stroke:#FFF4E6 !important}
-  #onboard .ob-dots i{background:rgba(106,13,42,.22) !important}
-  #onboard .ob-dots i.on{background:#6A0D2A !important}
-  #onboard .ob-logo-svg circle{stroke:#6A0D2A !important}
-  #onboard .ob-logo-svg text{fill:#6A0D2A !important}
+  /* onboarding — always dark */
+  #onboard{background:#050208 !important}
+  #onboard .ob-eyebrow{color:#E8A33D !important; -webkit-text-fill-color:#E8A33D !important}
+  #onboard .ob-title{color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important}
+  #onboard .ob-sub{color:#D9C7FF !important; -webkit-text-fill-color:#D9C7FF !important}
+  #onboard .ob-btn{background:linear-gradient(120deg,#7B5CFF,#B44BE0 55%,#F03FA0) !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important}
+  #onboard .ob-btn svg{stroke:#FFFFFF !important}
+  #onboard .ob-dots i{background:rgba(255,255,255,.28) !important}
+  #onboard .ob-dots i.on{background:linear-gradient(90deg,#7B5CFF,#F03FA0) !important}
+  #onboard .ob-logo-svg circle{stroke:#FFFFFF !important}
+  #onboard .ob-logo-svg text{fill:#FFFFFF !important}
 
   /* mode picker */
   .modebox .mb-card{background:#FFF4E6 !important}
@@ -18668,6 +18667,123 @@
   .sphere-chip.show{display:flex}
   .sphere-chip svg{width:12px;height:12px;stroke:#1F7A45;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
+  /* ============================================================
+     WELCOME / ONBOARDING — always dark, whatever the app theme
+     ============================================================ */
+  #onboard,
+  #onboard.show{
+    background:#050208 !important;
+    background-image:
+      radial-gradient(80% 55% at 50% 30%, rgba(123,92,255,.22) 0%, rgba(123,92,255,0) 70%),
+      radial-gradient(70% 50% at 70% 65%, rgba(240,63,160,.16) 0%, rgba(240,63,160,0) 72%),
+      linear-gradient(180deg,#050208 0%,#0A0410 50%,#050208 100%) !important;
+  }
+  /* every text element on the welcome page: cream / white */
+  #onboard .ob-brand,
+  #onboard .ob-brand b,
+  #onboard h1,
+  #onboard h2,
+  #onboard p,
+  #onboard span,
+  #onboard div{
+    -webkit-text-fill-color:inherit;
+  }
+  #onboard .ob-brand{
+    color:#FFFFFF !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+    font-weight:800 !important;
+    text-shadow:0 2px 18px rgba(123,92,255,.55) !important;
+    opacity:1 !important;
+  }
+  #onboard .ob-sub,
+  #onboard .ob-tag{
+    color:#D9C7FF !important;
+    -webkit-text-fill-color:#D9C7FF !important;
+    font-weight:700 !important;
+    letter-spacing:.32em !important;
+    opacity:1 !important;
+    text-shadow:0 2px 12px rgba(0,0,0,.6) !important;
+  }
+  #onboard .ob-h1,
+  #onboard .ob-headline,
+  #onboard .ob-title{
+    color:#FFFFFF !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+    font-family:Georgia,"Playfair Display",serif !important;
+    font-weight:700 !important;
+    opacity:1 !important;
+    text-shadow:0 4px 24px rgba(0,0,0,.5) !important;
+  }
+  #onboard .ob-desc,
+  #onboard .ob-note{
+    color:#C9B8E8 !important;
+    -webkit-text-fill-color:#C9B8E8 !important;
+    font-weight:500 !important;
+    opacity:1 !important;
+    text-shadow:0 2px 14px rgba(0,0,0,.6) !important;
+  }
+  /* the Skip link */
+  #onboard .ob-skip,
+  #onboard a{
+    color:#B9A6DA !important;
+    -webkit-text-fill-color:#B9A6DA !important;
+    font-weight:700 !important;
+    opacity:1 !important;
+  }
+  /* Next button stays a gradient pill with white text */
+  #onboard .ob-next,
+  #onboard .ob-btn{
+    background:linear-gradient(120deg,#7B5CFF,#B44BE0 55%,#F03FA0) !important;
+    color:#FFFFFF !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+    font-weight:800 !important;
+    box-shadow:0 18px 40px -22px rgba(180,75,224,.95) !important;
+  }
+  /* dots */
+  #onboard .ob-dots i{
+    background:rgba(255,255,255,.28) !important;
+  }
+  #onboard .ob-dots i.on{
+    background:linear-gradient(90deg,#7B5CFF,#F03FA0) !important;
+  }
+  /* aurora + stars must stay visible */
+  #onboard .aurora i{
+    opacity:.85 !important;
+  }
+  #onboard .stars i{
+    background:#FFFFFF !important;
+  }
+  /* DM logo blob */
+  #onboard .ob-blob{
+    background:linear-gradient(150deg,#7B5CFF,#B44BE0 55%,#F03FA0) !important;
+    box-shadow:0 0 0 6px rgba(255,255,255,.08), 0 18px 50px -20px rgba(180,75,224,.9) !important;
+  }
+  #onboard .ob-blob b{
+    color:#FFFFFF !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+  }
+
+  /* the onboarding veil must not paint cream over the dark bg */
+  #onboard .ob-veil{
+    background:transparent !important;
+    background-image:none !important;
+  }
+
+  /* the .show rule paints cream — override it explicitly */
+  #onboard.show,
+  #onboard.onboard.show,
+  body.light #onboard.show,
+  body #onboard.show{
+    background:#050208 !important;
+    background-color:#050208 !important;
+    background-image:
+      radial-gradient(80% 55% at 50% 28%, rgba(123,92,255,.24) 0%, rgba(123,92,255,0) 70%),
+      radial-gradient(70% 50% at 72% 66%, rgba(240,63,160,.18) 0%, rgba(240,63,160,0) 72%),
+      linear-gradient(180deg,#050208 0%,#0A0410 50%,#050208 100%) !important;
+  }
+  /* the photo background layer must not wash it out */
+  #onboard #obBg{opacity:.16 !important}
+
 </style>
 </head>
 <body>
@@ -19356,7 +19472,7 @@
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v642.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v645.0</footer>
 </div>
 
 <div id="login">
