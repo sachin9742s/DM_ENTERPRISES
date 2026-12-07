@@ -18550,12 +18550,15 @@
     background:#241A12 !important;
   }
 
-  /* 2. room at the bottom of every page for the bar + raised button */
-  .shell,
-  #itemsPage,
+  /* 2. room at the bottom of every PAGE for the bar + raised button.
+        It belongs on the page container, not inside individual cards —
+        padding a card just leaves a big empty gap under its content. */
+  .shell{
+    padding-bottom:150px !important;
+  }
   #profileCard,
   .card[data-page]{
-    padding-bottom:150px !important;
+    padding-bottom:24px !important;
   }
   body[data-pg="items"] .shell{padding-bottom:170px !important}
   body[data-pg="cart"] .shell{padding-bottom:160px !important}
@@ -19525,6 +19528,34 @@
 
 
 
+  /* ---- profile: tighten so Settings is reachable on the first screen ---- */
+  body[data-pg="profile"] .pf-hero{
+    padding:16px 18px 14px !important;
+    margin-bottom:10px !important;
+  }
+  body[data-pg="profile"] .pf-av{
+    width:48px !important; height:48px !important;
+    font-size:16px !important;
+    margin-bottom:8px !important;
+  }
+  body[data-pg="profile"] .pf-name{font-size:15px !important; line-height:1.25 !important}
+  body[data-pg="profile"] .pf-sub{font-size:10.5px !important; margin-top:1px !important}
+  body[data-pg="profile"] .pf-meta{font-size:9.5px !important; margin-top:2px !important}
+  body[data-pg="profile"] .pf-editbig{
+    padding:9px 20px !important;
+    font-size:11px !important;
+    margin-top:10px !important;
+    height:auto !important; min-height:0 !important;
+  }
+  body[data-pg="profile"] .pf-item{
+    padding:10px 14px !important;
+    min-height:0 !important;
+    height:auto !important;
+  }
+  body[data-pg="profile"] .pf-item > *{line-height:1.25 !important}
+  body[data-pg="profile"] .pf-group{margin-bottom:9px !important}
+  body[data-pg="profile"] .pf-head{padding-bottom:6px !important}
+
 </style>
 </head>
 <body>
@@ -20015,7 +20046,7 @@ window.glStage = window.glStage || function(){};
     <div class="st-row" style="border-bottom:0">
       <span class="st-ico"><svg viewBox="0 0 24 24"><path d="M12 3.5 4.5 7v5c0 4.4 3 7.6 7.5 8.5 4.5-.9 7.5-4.1 7.5-8.5V7z"/></svg></span>
       <span class="st-label">Version<small>DM ENTERPRISES · price list &amp; booking</small></span>
-      <span class="st-val">v48</span>
+      <span class="st-val" id="pfVerVal">v703</span>
     </div>
   </section>
 
@@ -20228,7 +20259,7 @@ window.glStage = window.glStage || function(){};
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v700.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v703.0</footer>
 </div>
 
 <div id="login">
@@ -29513,7 +29544,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     });
     var foot = document.createElement("div");
     foot.className = "lic-foot";
-    foot.innerHTML = "DM ENTERPRISES · Proprietary Software<br>Build v626.0 · © 2026 All rights reserved";
+    foot.innerHTML = "DM ENTERPRISES · Proprietary Software<br>Build v703.0 · © 2026 All rights reserved";
     body.appendChild(foot);
   }
 
@@ -30070,6 +30101,20 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
 
 
+
+
+/* keep the profile Version row in sync with the build stamp */
+(function(){
+  function sync(){
+    var el=document.getElementById("pfVerVal");
+    if(!el) return;
+    var m=(document.body.textContent||"").match(/BUILD V(\d+)\.0/i) || (document.body.textContent||"").match(/Build v(\d+)\.0/);
+    if(m) el.textContent="v"+m[1];
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",sync);
+  else sync();
+  setInterval(sync,2000);
+})();
 
 </script>
 
