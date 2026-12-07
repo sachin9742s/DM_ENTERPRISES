@@ -19703,6 +19703,54 @@
   body:not(.light) .pan-ic{background:#D4A574;color:#241A12}
   body:not(.light) .pan-tx{color:#D4A574 !important;-webkit-text-fill-color:#D4A574 !important}
 
+
+  /* ---- owner control centre ---- */
+  #ownerAll{display:none}
+  body.mode-owner[data-pg="profile"] #ownerAll{display:block !important}
+  body:not(.mode-owner) #ownerAll{display:none !important}
+
+  .oa-head{padding:2px 2px 12px}
+  .oa-title{
+    margin:0; font-family:Georgia,serif; font-size:16px; font-weight:700;
+    color:#6A0D2A; -webkit-text-fill-color:#6A0D2A;
+  }
+  body:not(.light) .oa-title{color:#F5E6D3 !important;-webkit-text-fill-color:#F5E6D3 !important}
+  .oa-sub{margin:3px 0 0;font-size:10px;font-weight:600;letter-spacing:.06em;color:#9A7B5F;-webkit-text-fill-color:#9A7B5F}
+
+  .oa-grp{margin-bottom:14px}
+  .oa-gh{
+    font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:#9A7B5F;-webkit-text-fill-color:#9A7B5F;margin:0 0 6px 4px;
+  }
+  .oa-row{
+    display:flex;align-items:center;gap:10px;width:100%;
+    padding:11px 12px;margin-bottom:1px;cursor:pointer;
+    border:0;background:#fff;font:inherit;text-align:left;
+    border-radius:12px;
+  }
+  .oa-row + .oa-row{border-top-left-radius:0;border-top-right-radius:0}
+  .oa-row:first-of-type{border-top-left-radius:12px;border-top-right-radius:12px}
+  body:not(.light) .oa-row{background:#1E1710}
+  .oa-ic{
+    width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+    background:#F7EDEF;color:#8A1338;font-size:13px;
+  }
+  body:not(.light) .oa-ic{background:#2A1E15;color:#D4A574}
+  .oa-tx{flex:1 1 auto;min-width:0}
+  .oa-lb{
+    display:block;font-size:11.5px;font-weight:700;line-height:1.3;
+    color:#2B1508;-webkit-text-fill-color:#2B1508;
+  }
+  body:not(.light) .oa-lb{color:#F5E6D3 !important;-webkit-text-fill-color:#F5E6D3 !important}
+  .oa-vl{
+    display:block;font-size:9.5px;font-weight:600;margin-top:2px;
+    color:#9A7B5F;-webkit-text-fill-color:#9A7B5F;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .oa-chev{width:14px;height:14px;flex:0 0 auto;stroke:#B6A595;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .oa-row.danger .oa-ic{background:#FDECEC;color:#C0281E}
+  .oa-row.danger .oa-lb{color:#C0281E !important;-webkit-text-fill-color:#C0281E !important}
+
 </style>
 </head>
 <body>
@@ -20160,6 +20208,14 @@ window.glStage = window.glStage || function(){};
       <div class="ou-list" id="ouList"></div>
     </div>
   </section>
+
+<section class="card" id="ownerAll" data-page="profile">
+  <div class="oa-head">
+    <h2 class="oa-title">Control centre</h2>
+    <p class="oa-sub">Everything in the app · owner only</p>
+  </div>
+  <div id="oaList"></div>
+</section>
 <section class="card" id="ownerHistory" data-page="profile">
   <div class="oh-head">
     <h2 class="oh-title">App history</h2>
@@ -20414,7 +20470,7 @@ window.glStage = window.glStage || function(){};
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v697.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v699.0</footer>
 </div>
 
 <div id="login">
@@ -30304,6 +30360,184 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       window.showPage.__oh = true;
     }
     render();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+
+/* ============================================================
+   OWNER CONTROL CENTRE — every setting the app has, in one place
+   ============================================================ */
+(function(){
+  var K = {
+    profile:"ss_profile", wa:"ss_wa_num", otp:"ss_otp_url", sheet:"ss_sheet_url",
+    store:"ss_store", settings:"ss_settings", lang:"ss_lang", mode:"ss_app_mode",
+    overrides:"ss_overrides", newItems:"ss_new", catLive:"ss_cat_live",
+    orders:"ss_orders", orderLog:"ss_order_log", logins:"ss_logins"
+  };
+
+  function read(k, d){
+    try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; }
+    catch(e){ return d; }
+  }
+  function write(k, v){
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch(e){ alert("Storage full — try a smaller photo"); return false; }
+  }
+  function toast(m){ if (typeof window.toast === "function") window.toast(m); }
+
+  function esc(s){ return String(s == null ? "" : s); }
+
+  /* ---------- rows ---------- */
+  var ROWS = [
+    { g:"Brand & shop", k:"name",  ic:"N", lb:"App name",        get:function(){ return (read(K.profile,{}).name) || "Sachin S"; },
+      set:function(v){ var p=read(K.profile,{}); p.name=v; write(K.profile,p); } },
+    { g:"Brand & shop", k:"addr",  ic:"A", lb:"Shop address",    get:function(){ return (read(K.profile,{}).addr) || "Peenya, Bengaluru"; },
+      set:function(v){ var p=read(K.profile,{}); p.addr=v; write(K.profile,p); } },
+    { g:"Brand & shop", k:"wa",    ic:"W", lb:"WhatsApp number", get:function(){ return read(K.wa,"917975261497"); },
+      set:function(v){ write(K.wa, v.replace(/\D/g,"")); } },
+
+    { g:"Catalogue", k:"additem", ic:"+", lb:"Add a new item", act:function(){ if (window.ssNewItem) window.ssNewItem(); } },
+    { g:"Catalogue", k:"count",   ic:"C", lb:"Items in catalogue", get:function(){ return (typeof ITEMS!=="undefined" ? ITEMS.length : 0) + " items"; },
+      act:function(){ if (typeof showPage==="function") showPage("items"); } },
+    { g:"Catalogue", k:"resetov", ic:"↺", lb:"Clear price & photo edits", act:function(){
+        if (!confirm("Remove every saved price and photo change?")) return;
+        localStorage.removeItem(K.overrides); toast("Edits cleared"); setTimeout(function(){location.reload();},600); } },
+
+    { g:"Store", k:"open",  ic:"S", lb:"Shop open / closed", get:function(){ var s=read(K.store,{}); return s.open===false ? "Closed" : "Open"; },
+      set:function(v){ var s=read(K.store,{}); s.open = !/^c/i.test(v); write(K.store,s); } },
+    { g:"Store", k:"min",   ic:"M", lb:"Minimum order (₹)", get:function(){ return "₹" + (read(K.store,{}).min || 0); },
+      set:function(v){ var s=read(K.store,{}); s.min=parseFloat(v)||0; write(K.store,s); } },
+    { g:"Store", k:"fee",   ic:"D", lb:"Delivery fee (₹)", get:function(){ return "₹" + (read(K.store,{}).fee || 0); },
+      set:function(v){ var s=read(K.store,{}); s.fee=parseFloat(v)||0; write(K.store,s); } },
+    { g:"Store", k:"ann",   ic:"!", lb:"Announcement banner", get:function(){ return (read(K.store,{}).ann) || "none"; },
+      set:function(v){ var s=read(K.store,{}); s.ann=v; write(K.store,s); } },
+
+    { g:"Orders", k:"sheet", ic:"L", lb:"Order Sheet URL", get:function(){ return read(K.sheet,"") ? "Connected ✓" : "Not set"; },
+      set:function(v){ write(K.sheet, v.trim()); } },
+    { g:"Orders", k:"otp",   ic:"P", lb:"OTP SMS URL",     get:function(){ return read(K.otp,"") ? "Connected ✓" : "Not set"; },
+      set:function(v){ write(K.otp, v.trim()); } },
+    { g:"Orders", k:"ord",   ic:"O", lb:"Orders saved",    get:function(){ var o=read(K.orders,[]); return (Array.isArray(o)?o.length:0) + " orders"; },
+      act:function(){ toast("Order log is in the Google Sheet"); } },
+
+    { g:"Appearance", k:"lang",  ic:"G", lb:"Language", get:function(){ return read(K.lang,"en"); },
+      act:function(){ if (window.ssOpenLang) window.ssOpenLang(); } },
+    { g:"Appearance", k:"dark",  ic:"T", lb:"Dark mode", get:function(){ return document.body.classList.contains("light") ? "Off" : "On"; },
+      act:function(){ if (window.ssThemeVeil) window.ssThemeVeil(document.body.classList.contains("light")); } },
+    { g:"Appearance", k:"mode",  ic:"U", lb:"App mode", get:function(){ return read(K.mode,"customer"); },
+      act:function(){ toast("Change it from Settings → App mode"); } },
+
+    { g:"Data", k:"export", ic:"↓", lb:"Export everything (JSON)", act:function(){ exportAll(); } },
+    { g:"Data", k:"import", ic:"↑", lb:"Import a backup", act:function(){ importAll(); } },
+    { g:"Data", k:"logins", ic:"K", lb:"Login history", get:function(){ var a=read(K.logins,[]); return (Array.isArray(a)?a.length:0) + " logins"; },
+      act:function(){ var s=document.getElementById("ownerHistory"); if (s) s.scrollIntoView({behavior:"smooth",block:"center"}); } },
+
+    { g:"Danger", k:"wipe", ic:"!", lb:"Erase all app data", danger:true, act:function(){
+        if (!confirm("This removes the catalogue, orders, logins and every setting on this phone. Continue?")) return;
+        if (!confirm("Really erase everything? This cannot be undone.")) return;
+        localStorage.clear(); location.reload(); } }
+  ];
+
+  /* ---------- export / import ---------- */
+  function exportAll(){
+    var out = {};
+    Object.keys(localStorage).forEach(function(k){
+      if (k.indexOf("ss_") === 0) out[k] = localStorage.getItem(k);
+    });
+    var blob = new Blob([JSON.stringify({ app:"DM ENTERPRISES", at:new Date().toISOString(), data:out }, null, 2)],
+                        { type:"application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "DM_ENTERPRISES_backup_" + new Date().toISOString().slice(0,10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Backup downloaded");
+  }
+
+  function importAll(){
+    var inp = document.createElement("input");
+    inp.type = "file"; inp.accept = "application/json,.json";
+    inp.addEventListener("change", function(){
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function(){
+        try {
+          var j = JSON.parse(r.result);
+          var d = j && j.data ? j.data : j;
+          if (!d || typeof d !== "object") throw new Error("bad file");
+          Object.keys(d).forEach(function(k){
+            if (k.indexOf("ss_") === 0) localStorage.setItem(k, d[k]);
+          });
+          toast("Restored — reloading");
+          setTimeout(function(){ location.reload(); }, 700);
+        } catch(e){ alert("That file could not be read"); }
+      };
+      r.readAsText(f);
+    });
+    inp.click();
+  }
+
+  /* ---------- render ---------- */
+  function build(){
+    var host = document.getElementById("oaList");
+    if (!host) return;
+    host.innerHTML = "";
+    var lastG = null, grp = null;
+
+    ROWS.forEach(function(r){
+      if (r.g !== lastG){
+        lastG = r.g;
+        grp = document.createElement("div");
+        grp.className = "oa-grp";
+        var gh = document.createElement("p");
+        gh.className = "oa-gh";
+        gh.textContent = r.g;
+        grp.appendChild(gh);
+        host.appendChild(grp);
+      }
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "oa-row" + (r.danger ? " danger" : "");
+      var val = "";
+      try { val = r.get ? r.get() : ""; } catch(e){ val = ""; }
+      b.innerHTML =
+        '<span class="oa-ic"></span>' +
+        '<span class="oa-tx"><span class="oa-lb"></span><span class="oa-vl"></span></span>' +
+        '<svg class="oa-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+      b.querySelector(".oa-ic").textContent = r.ic;
+      b.querySelector(".oa-lb").textContent = r.lb;
+      var vl = b.querySelector(".oa-vl");
+      if (val) vl.textContent = val; else vl.remove();
+
+      b.addEventListener("click", function(){
+        if (r.act){ r.act(); setTimeout(build, 400); return; }
+        var cur = "";
+        try { cur = r.get ? r.get() : ""; } catch(e){}
+        if (/^₹/.test(cur)) cur = cur.replace("₹","");
+        var v = prompt(r.lb, cur);
+        if (v === null) return;
+        r.set(v);
+        toast("Saved ✓");
+        build();
+      });
+      grp.appendChild(b);
+    });
+  }
+
+  function boot(){
+    if (!document.getElementById("oaList")) return;
+    build();
+    var orig = window.showPage;
+    if (typeof orig === "function" && !orig.__oa){
+      window.showPage = function(){
+        var r = orig.apply(this, arguments);
+        if (document.body.getAttribute("data-pg") === "profile") setTimeout(build, 150);
+        return r;
+      };
+      window.showPage.__oa = true;
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
