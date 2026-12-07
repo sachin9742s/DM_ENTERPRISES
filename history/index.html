@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF4E6">
+<title>DM ENTERPRISES — History</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:#FBF6EF;color:#2B1508;
+    padding:0 0 40px;
+  }
+  header{
+    position:sticky;top:0;z-index:10;
+    background:linear-gradient(170deg,#8A1338,#5C0A2E);
+    color:#FFF4E6;padding:calc(18px + env(safe-area-inset-top)) 18px 16px;
+    border-radius:0 0 22px 22px;
+    box-shadow:0 14px 30px -20px rgba(92,10,46,.9);
+  }
+  h1{
+    margin:0;font-family:Georgia,serif;font-size:19px;font-weight:700;
+    letter-spacing:.02em;
+  }
+  .sub{margin:5px 0 0;font-size:10.5px;font-weight:600;letter-spacing:.14em;opacity:.8;text-transform:uppercase}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+  .bar{
+    display:flex;gap:8px;margin:16px 0 6px;
+  }
+  .bar input{
+    flex:1;min-width:0;height:42px;border-radius:12px;
+    border:1.5px solid rgba(106,13,42,.14);background:#fff;
+    padding:0 14px;font:inherit;font-size:13px;outline:none;color:#2B1508;
+  }
+  .bar input:focus{border-color:#8A1338;box-shadow:0 0 0 3px rgba(138,19,56,.10)}
+  .bar button{
+    height:42px;padding:0 16px;border-radius:12px;border:0;cursor:pointer;
+    background:#8A1338;color:#FFF4E6;font:inherit;font-size:12px;font-weight:700;
+  }
+  .day{
+    margin:20px 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:#9A7B5F;
+  }
+  .item{
+    background:#fff;border:1px solid rgba(106,13,42,.09);border-radius:14px;
+    padding:13px 14px;margin-bottom:8px;
+    box-shadow:0 8px 20px -18px rgba(106,13,42,.6);
+  }
+  .msg{font-size:13px;font-weight:600;line-height:1.45;word-break:break-word}
+  .meta{
+    display:flex;gap:10px;align-items:center;margin-top:6px;
+    font-size:10px;font-weight:600;color:#9A7B5F;
+  }
+  .sha{
+    font-family:ui-monospace,Menlo,monospace;background:#F7EDEF;
+    color:#8A1338;padding:2px 6px;border-radius:5px;font-size:9.5px;
+  }
+  .empty{text-align:center;padding:40px 10px;color:#9A7B5F;font-size:12px;font-weight:600}
+  .foot{
+    text-align:center;margin-top:26px;font-size:10px;color:#9A7B5F;font-weight:600;
+  }
+  @media (prefers-color-scheme: dark){
+    body{background:#14100C;color:#F5E6D3}
+    .item{background:#1E1710;border-color:rgba(245,230,211,.10)}
+    .bar input{background:#1E1710;border-color:rgba(245,230,211,.14);color:#F5E6D3}
+    .sha{background:#2A1E15;color:#D4A574}
+    .day,.meta,.empty,.foot{color:#B49B84}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>DM ENTERPRISES</h1>
+  <p class="sub">Change history</p>
+</header>
+
+<div class="wrap">
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search changes…" autocomplete="off">
+    <button id="reload" type="button">Refresh</button>
+  </div>
+  <div id="list"></div>
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+(function(){
+  var REPO = "sachin9742s/DM_ENTERPRISES";
+  var ALL = [];
+  var list = document.getElementById("list");
+  var foot = document.getElementById("foot");
+  var q = document.getElementById("q");
+
+  function el(t, c, x){ var d=document.createElement(t); if(c)d.className=c; if(x!=null)d.textContent=x; return d; }
+
+  function pad(n){ return (n<10?"0":"")+n; }
+  function dayKey(d){
+    return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear();
+  }
+  function dayName(d){
+    return ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()];
+  }
+  function hhmm(d){ return pad(d.getHours())+":"+pad(d.getMinutes()); }
+
+  function render(){
+    var term = (q.value||"").trim().toLowerCase();
+    list.innerHTML = "";
+    var rows = ALL.filter(function(c){
+      return !term || (c.msg||"").toLowerCase().indexOf(term) !== -1;
+    });
+    if (!rows.length){
+      list.appendChild(el("div","empty","No changes found"));
+      return;
+    }
+    var lastDay = null;
+    rows.forEach(function(c){
+      var d = new Date(c.date);
+      var k = dayKey(d);
+      if (k !== lastDay){
+        lastDay = k;
+        list.appendChild(el("div","day",k+" · "+dayName(d)));
+      }
+      var item = el("div","item");
+      item.appendChild(el("div","msg", c.msg));
+      var meta = el("div","meta");
+      meta.appendChild(el("span","sha", c.sha));
+      meta.appendChild(el("span",null, hhmm(d)));
+      item.appendChild(meta);
+      list.appendChild(item);
+    });
+  }
+
+  function load(){
+    list.innerHTML = "";
+    list.appendChild(el("div","empty","Loading…"));
+    fetch("https://api.github.com/repos/"+REPO+"/commits?per_page=100")
+      .then(function(r){ return r.json(); })
+      .then(function(arr){
+        if (!Array.isArray(arr)){
+          list.innerHTML = "";
+          list.appendChild(el("div","empty","Could not load — API limit reached"));
+          return;
+        }
+        ALL = arr.map(function(c){
+          return {
+            msg: (c.commit && c.commit.message || "").split("\n")[0],
+            date: c.commit && c.commit.author && c.commit.author.date,
+            sha: (c.sha||"").slice(0,7)
+          };
+        });
+        foot.textContent = ALL.length + " changes · updated " + hhmm(new Date());
+        render();
+      })
+      .catch(function(){
+        list.innerHTML = "";
+        list.appendChild(el("div","empty","Network error — check your connection"));
+      });
+  }
+
+  q.addEventListener("input", render);
+  document.getElementById("reload").addEventListener("click", load);
+  load();
+})();
+</script>
+</body>
+</html>
