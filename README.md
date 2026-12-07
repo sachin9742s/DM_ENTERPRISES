@@ -102,7 +102,7 @@ Needs Android Studio or the Android SDK. The web assets are in `android/app/src/
 
 ## Owner mode
 
-**Account → Settings → App mode → Owner → PIN `1986`**
+**Account → Settings → App mode → Owner → PIN `1234`**
 
 | Where | What you control |
 |---|---|
