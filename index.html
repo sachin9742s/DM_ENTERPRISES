@@ -19620,6 +19620,78 @@
   .pcard .pimg{cursor:zoom-in}
   .pcard .pimg:active{transform:scale(.97)}
 
+  /* ============================================================
+     ITEM SHEET PHOTO — same round look as the Items page cards
+     ============================================================ */
+  #itemBox .iphotowrap{
+    position:relative !important;
+    margin:6px auto 10px !important;
+    width:176px !important;
+    height:176px !important;
+    min-height:176px !important;
+    padding:0 !important;
+    border-radius:50% !important;
+    overflow:visible !important;
+    background:transparent !important;
+    display:block !important;
+  }
+  #itemBox .iphotowrap::before{
+    content:""; position:absolute; inset:-7px; border-radius:50%;
+    background:#FFF6EC;
+    box-shadow:0 14px 30px -18px rgba(106,13,42,.55), inset 0 0 0 1px rgba(106,13,42,.10);
+    z-index:0;
+  }
+  body:not(.light) #itemBox .iphotowrap::before{
+    background:#2A1E15;
+    box-shadow:0 14px 30px -18px rgba(0,0,0,.9), inset 0 0 0 1px rgba(245,230,211,.12);
+  }
+  #itemBox .iphotowrap .iphoto{
+    position:relative !important; z-index:1;
+    width:100% !important; height:100% !important;
+    border-radius:50% !important;
+    object-fit:cover !important;
+    object-position:center !important;
+    padding:0 !important;
+    margin:0 !important;
+    display:block !important;
+    box-shadow:0 0 0 3px #FFFBF5;
+  }
+  body:not(.light) #itemBox .iphotowrap .iphoto{box-shadow:0 0 0 3px #241A12}
+
+  /* floating controls hug the circle instead of the old banner */
+  #itemBox .ifl-back{top:-6px !important; left:-10px !important}
+  #itemBox .ifl-heart{top:-6px !important; right:-10px !important}
+  #itemBox .isheet-x{top:10px !important; right:12px !important}
+  #itemBox .iveg{
+    left:50% !important; bottom:-8px !important;
+    transform:translateX(-50%);
+    z-index:3;
+  }
+  #itemBox .icount{
+    right:auto !important; left:50% !important; bottom:-8px !important;
+    transform:translateX(-50%);
+    display:none !important;
+  }
+
+  /* the inner photo must be a perfect circle too */
+  #itemBox .iphotowrap .iphoto,
+  .isheet #itemBox .iphoto,
+  #itemBox .isheet .iphoto{
+    width:176px !important;
+    height:176px !important;
+    min-width:176px !important;
+    min-height:176px !important;
+    max-width:176px !important;
+    max-height:176px !important;
+    aspect-ratio:1/1 !important;
+    border-radius:50% !important;
+    object-fit:cover !important;
+    padding:0 !important;
+    margin:0 !important;
+    position:relative !important;
+    z-index:1;
+  }
+
 </style>
 </head>
 <body>
