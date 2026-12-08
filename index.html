@@ -19689,6 +19689,53 @@
     display:none !important;
   }
 
+
+  /* ---- product details: photo + controls, finally aligned ---- */
+  #itemBox .iphotowrap{
+    padding:0 !important;
+    margin:16px auto 20px !important;
+  }
+  #itemBox .iphotowrap .iphoto{
+    box-shadow:0 0 0 3px #FFF6EC, 0 12px 24px -16px rgba(106,13,42,.45) !important;
+  }
+  body:not(.light) #itemBox .iphotowrap .iphoto{
+    box-shadow:0 0 0 3px #2A1E15, 0 12px 24px -16px rgba(0,0,0,.9) !important;
+  }
+  /* the two floating buttons live on the sheet, level with the title row */
+  #itemBox .ifl-back,
+  #itemBox .ifl-heart{
+    position:absolute !important;
+    top:14px !important;
+    width:38px !important; height:38px !important;
+    border-radius:50% !important;
+    display:grid !important; place-items:center !important;
+    background:#FFFFFF !important;
+    border:1px solid rgba(106,13,42,.10) !important;
+    box-shadow:0 6px 14px -10px rgba(106,13,42,.6) !important;
+    z-index:20 !important;
+    padding:0 !important;
+  }
+  #itemBox .ifl-back{ left:16px !important; right:auto !important }
+  #itemBox .ifl-heart{ right:16px !important; left:auto !important }
+  body:not(.light) #itemBox .ifl-back,
+  body:not(.light) #itemBox .ifl-heart{
+    background:#2A1E15 !important; border-color:rgba(245,230,211,.14) !important;
+  }
+  #itemBox .ifl-back svg,
+  #itemBox .ifl-heart svg{
+    width:16px !important; height:16px !important;
+    stroke:#8A1338 !important; fill:none !important;
+    stroke-width:2.1 !important; stroke-linecap:round !important; stroke-linejoin:round !important;
+  }
+  body:not(.light) #itemBox .ifl-back svg,
+  body:not(.light) #itemBox .ifl-heart svg{ stroke:#D4A574 !important }
+  #itemBox .iveg{
+    position:absolute !important;
+    left:50% !important; bottom:-10px !important;
+    transform:translateX(-50%) !important;
+    z-index:6 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -30309,6 +30356,56 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
   else wire();
+})();
+
+
+/* pin the photo block so nothing can push it off centre */
+(function(){
+  function fix(){
+    var w = document.querySelector("#itemBox .iphotowrap");
+    var im = document.querySelector("#itemBox .iphoto");
+    if (!w) return;
+    w.style.setProperty("padding","0","important");
+    w.style.setProperty("margin","16px auto 20px","important");
+    w.style.setProperty("width","180px","important");
+    w.style.setProperty("height","180px","important");
+    w.style.setProperty("background","transparent","important");
+    w.style.setProperty("border-radius","50%","important");
+    if (im){
+      im.style.setProperty("width","180px","important");
+      im.style.setProperty("height","180px","important");
+      im.style.setProperty("margin","0","important");
+      im.style.setProperty("padding","0","important");
+      im.style.setProperty("border-radius","50%","important");
+      im.style.setProperty("object-fit","cover","important");
+    }
+  }
+  document.addEventListener("click", function(e){
+    if (e.target.closest && e.target.closest(".pcard")) setTimeout(fix, 80);
+  }, true);
+  setInterval(function(){
+    var s = document.getElementById("itemBox");
+    if (s && s.classList.contains("show")) fix();
+  }, 600);
+})();
+
+/* put the back + heart buttons on the sheet header, not on the photo */
+(function(){
+  function lift(){
+    var sheet = document.querySelector("#itemBox .isheet");
+    if (!sheet || sheet.__lifted) return;
+    var back = sheet.querySelector(".ifl-back");
+    var heart = sheet.querySelector(".ifl-heart");
+    if (!back || !heart) return;
+    sheet.appendChild(back);
+    sheet.appendChild(heart);
+    sheet.__lifted = true;
+  }
+  document.addEventListener("click", function(e){
+    if (e.target.closest && e.target.closest(".pcard")) setTimeout(lift, 60);
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lift);
+  else lift();
 })();
 
 </script>
