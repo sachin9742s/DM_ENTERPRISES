@@ -19578,6 +19578,48 @@
   body:not(.mode-owner) .pcam{display:none !important}
   .pcam:active{transform:scale(.92)}
 
+
+  /* ---- tap a product photo to see it full screen ---- */
+  .pvbox{
+    z-index:940 !important;
+    align-items:center !important;
+    justify-content:center !important;
+    background:rgba(12,6,3,.94) !important;
+    -webkit-backdrop-filter:blur(14px) !important;
+    backdrop-filter:blur(14px) !important;
+    padding:0;
+  }
+  .pv-wrap{
+    position:relative; width:100%; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  .pv-img{
+    max-width:min(92vw,560px); max-height:70vh; width:auto; height:auto;
+    border-radius:22px; object-fit:contain;
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.95);
+    background:#fff;
+    animation:pvIn .28s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes pvIn{ from{opacity:0; transform:scale(.86)} to{opacity:1; transform:scale(1)} }
+  .pv-cap{
+    margin:16px 0 0; font-size:12.5px; font-weight:700; letter-spacing:.06em;
+    color:#FFF4E6; -webkit-text-fill-color:#FFF4E6; text-align:center;
+  }
+  .pv-x{
+    position:absolute; top:calc(12px + env(safe-area-inset-top)); right:14px;
+    width:40px; height:40px; border-radius:50%; cursor:pointer;
+    border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.12);
+    display:grid; place-items:center; z-index:2;
+  }
+  .pv-x svg{width:16px;height:16px;stroke:#FFF4E6;fill:none;stroke-width:2.4;stroke-linecap:round}
+  .pv-x:active{transform:scale(.92)}
+
+  /* photo gets a tap affordance */
+  .pcard .pimg{cursor:zoom-in}
+  .pcard .pimg:active{transform:scale(.97)}
+
 </style>
 </head>
 <body>
@@ -30135,6 +30177,71 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
   setInterval(sync,2000);
 })();
 
+
+/* ============================================================
+   Tap a product photo → full-screen view
+   ============================================================ */
+(function(){
+  var box, img, cap;
+
+  function open(src, label){
+    box = box || document.getElementById("photoView");
+    img = img || document.getElementById("pvImg");
+    cap = cap || document.getElementById("pvCap");
+    if (!box || !img || !src) return;
+    img.src = src;
+    cap.textContent = label || "";
+    box.classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+  function close(){
+    if (!box) return;
+    box.classList.remove("show");
+    document.body.style.overflow = "";
+  }
+  window.ssPhoto = open;
+
+  function wire(){
+    box = document.getElementById("photoView");
+    if (!box || box.__w) return;
+    box.__w = true;
+    document.getElementById("pvClose").addEventListener("click", close);
+    box.addEventListener("click", function(e){
+      if (e.target === box || e.target.classList.contains("pv-wrap")) close();
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape") close();
+    });
+  }
+
+  /* capture phase so the card's own click never fires */
+  document.addEventListener("click", function(e){
+    var im = e.target.closest && e.target.closest(".pcard .pimg, .pcard .ptile");
+    if (!im) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var card = im.closest(".pcard");
+    var nmEl = card && card.querySelector(".pname");
+    var nm = nmEl ? nmEl.textContent.trim() : "";
+    var src = "";
+    if (im.tagName === "IMG") src = im.getAttribute("src") || "";
+    else if (nm && typeof IMG !== "undefined") src = IMG[nm] || "";
+    if (src) open(src, nm);
+  }, true);
+
+  /* also let the item sheet's photo open the viewer */
+  document.addEventListener("click", function(e){
+    var im = e.target.closest && e.target.closest("#itemBox .isheet-img, #itemBox .ipic img, #itemBox img.ip-img");
+    if (!im) return;
+    e.preventDefault(); e.stopPropagation();
+    var nm = document.querySelector("#itemBox .isheet-nm");
+    if (im.src) open(im.src, nm ? nm.textContent.trim() : "");
+  }, true);
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+
 </script>
 
 
@@ -30158,6 +30265,17 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 </div>
 <input type="file" id="avFile" accept="image/*" style="display:none">
 <div id="sendWait"><i></i><span>Sending to WhatsApp…</span></div>
+
+
+<div class="overlay pvbox" id="photoView">
+  <div class="pv-wrap">
+    <button class="pv-x" id="pvClose" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <img class="pv-img" id="pvImg" alt="">
+    <p class="pv-cap" id="pvCap"></p>
+  </div>
+</div>
 
 </body>
 </html>
