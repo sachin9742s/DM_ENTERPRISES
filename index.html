@@ -30347,10 +30347,10 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
 
   /* also let the item sheet's photo open the viewer */
   document.addEventListener("click", function(e){
-    var im = e.target.closest && e.target.closest("#itemBox .isheet-img, #itemBox .ipic img, #itemBox img.ip-img");
+    var im = e.target.closest && e.target.closest("#itemBox .iphoto, #itemBox .isheet-img, #itemBox .ipic img, #itemBox img.ip-img");
     if (!im) return;
     e.preventDefault(); e.stopPropagation();
-    var nm = document.querySelector("#itemBox .isheet-nm");
+    var nm = document.querySelector("#itemBox #isName") || document.querySelector("#itemBox .isheet-nm");
     if (im.src) open(im.src, nm ? nm.textContent.trim() : "");
   }, true);
 
