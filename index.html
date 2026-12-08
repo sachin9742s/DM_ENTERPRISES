@@ -19621,75 +19621,72 @@
   .pcard .pimg:active{transform:scale(.97)}
 
   /* ============================================================
-     ITEM SHEET PHOTO — same round look as the Items page cards
+     ITEM SHEET PHOTO — clean round photo, no stray circles
      ============================================================ */
   #itemBox .iphotowrap{
     position:relative !important;
-    margin:6px auto 10px !important;
-    width:176px !important;
-    height:176px !important;
-    min-height:176px !important;
+    width:180px !important; height:180px !important;
+    min-width:180px !important; min-height:180px !important;
+    max-width:180px !important; max-height:180px !important;
+    margin:14px auto 22px !important;
     padding:0 !important;
     border-radius:50% !important;
     overflow:visible !important;
     background:transparent !important;
+    box-shadow:none !important;
     display:block !important;
   }
-  #itemBox .iphotowrap::before{
-    content:""; position:absolute; inset:-7px; border-radius:50%;
-    background:#FFF6EC;
-    box-shadow:0 14px 30px -18px rgba(106,13,42,.55), inset 0 0 0 1px rgba(106,13,42,.10);
-    z-index:0;
-  }
-  body:not(.light) #itemBox .iphotowrap::before{
-    background:#2A1E15;
-    box-shadow:0 14px 30px -18px rgba(0,0,0,.9), inset 0 0 0 1px rgba(245,230,211,.12);
-  }
+  #itemBox .iphotowrap::before{ content:none !important; display:none !important }
+  #itemBox .iphotowrap::after{ content:none !important; display:none !important }
+
   #itemBox .iphotowrap .iphoto{
-    position:relative !important; z-index:1;
-    width:100% !important; height:100% !important;
+    position:static !important;
+    width:180px !important; height:180px !important;
+    min-width:180px !important; min-height:180px !important;
+    max-width:180px !important; max-height:180px !important;
     border-radius:50% !important;
     object-fit:cover !important;
     object-position:center !important;
-    padding:0 !important;
-    margin:0 !important;
+    padding:0 !important; margin:0 !important;
     display:block !important;
-    box-shadow:0 0 0 3px #FFFBF5;
+    box-shadow:0 0 0 4px #FFF6EC, 0 14px 28px -16px rgba(106,13,42,.5) !important;
   }
-  body:not(.light) #itemBox .iphotowrap .iphoto{box-shadow:0 0 0 3px #241A12}
-
-  /* floating controls hug the circle instead of the old banner */
-  #itemBox .ifl-back{top:-6px !important; left:-10px !important}
-  #itemBox .ifl-heart{top:-6px !important; right:-10px !important}
-  #itemBox .isheet-x{top:10px !important; right:12px !important}
-  #itemBox .iveg{
-    left:50% !important; bottom:-8px !important;
-    transform:translateX(-50%);
-    z-index:3;
-  }
-  #itemBox .icount{
-    right:auto !important; left:50% !important; bottom:-8px !important;
-    transform:translateX(-50%);
-    display:none !important;
+  body:not(.light) #itemBox .iphotowrap .iphoto{
+    box-shadow:0 0 0 4px #2A1E15, 0 14px 28px -16px rgba(0,0,0,.9) !important;
   }
 
-  /* the inner photo must be a perfect circle too */
-  #itemBox .iphotowrap .iphoto,
-  .isheet #itemBox .iphoto,
-  #itemBox .isheet .iphoto{
-    width:176px !important;
-    height:176px !important;
-    min-width:176px !important;
-    min-height:176px !important;
-    max-width:176px !important;
-    max-height:176px !important;
-    aspect-ratio:1/1 !important;
+  /* controls: keep them on the sheet, clear of the circle */
+  #itemBox .ifl-back{
+    position:absolute !important;
+    top:-10px !important; left:-34px !important;
+    width:36px !important; height:36px !important;
     border-radius:50% !important;
-    object-fit:cover !important;
-    padding:0 !important;
-    margin:0 !important;
-    position:relative !important;
-    z-index:1;
+    display:grid !important; place-items:center !important;
+    z-index:6 !important;
+  }
+  #itemBox .ifl-heart{
+    position:absolute !important;
+    top:-10px !important; right:-34px !important;
+    width:36px !important; height:36px !important;
+    border-radius:50% !important;
+    display:grid !important; place-items:center !important;
+    z-index:6 !important;
+  }
+  #itemBox .ifl-back svg,
+  #itemBox .ifl-heart svg{ width:16px !important; height:16px !important; display:block !important }
+
+  #itemBox .iveg{
+    position:absolute !important;
+    left:50% !important; bottom:-11px !important;
+    transform:translateX(-50%) !important;
+    z-index:5 !important;
+    display:flex !important;
+  }
+  #itemBox .icount{ display:none !important }
+
+  #itemBox .isheet-x{
+    top:12px !important; right:14px !important;
+    display:none !important;
   }
 
 </style>
