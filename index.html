@@ -62,7 +62,16 @@
     background:linear-gradient(180deg,rgba(14,16,22,.92),rgba(14,16,22,.55) 70%,rgba(14,16,22,0));
     -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
   }
-  .brandwrap{min-width:0}
+  .brandwrap{min-width:0; display:flex; align-items:center; gap:7px; flex:1 1 auto; overflow:hidden}
+  .brandlogo{
+    width:30px; height:30px; flex:0 0 auto;
+    object-fit:contain; filter:drop-shadow(0 1px 4px rgba(0,0,0,.30));
+  }
+  .brandtext{min-width:0; display:flex; flex-direction:column; justify-content:center}
+  .brandwrap .brand,
+  .brandwrap .brandsub{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brandwrap .brand{font-size:10.5px; letter-spacing:.10em; margin:0; line-height:1.2}
+  .brandwrap .brandsub{font-size:7.5px; letter-spacing:.06em; margin:3px 0 0; line-height:1.2}
   .brand{
     margin:0; font-size:15px; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
     color:#fff; line-height:1.2;
@@ -20033,6 +20042,39 @@
     -webkit-text-fill-color:#CBB49B !important;
   }
 
+  /* reorder pill on an order card */
+  .oi-again{
+    margin-left:8px; padding:6px 13px; border-radius:99px; flex:0 0 auto;
+    border:1px solid rgba(138,19,56,.28); background:rgba(138,19,56,.07);
+    color:#8A1338; font:inherit; font-size:9.5px; font-weight:800;
+    letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+    transition:background .16s ease, transform .16s ease;
+  }
+  .oi-again:active{transform:scale(.95); background:rgba(138,19,56,.16)}
+  body:not(.light) .oi-again{
+    border-color:rgba(212,165,116,.34); background:rgba(212,165,116,.12); color:#E8C9A0;
+  }
+
+  /* order card text was washing out on the light card */
+  #ordersList .ord-item .oi-mid b,
+  .ord-item .oi-mid b{
+    color:#1A0B10 !important;
+    -webkit-text-fill-color:#1A0B10 !important;
+    opacity:1 !important;
+  }
+  #ordersList .ord-item .oi-mid span,
+  .ord-item .oi-mid span{
+    color:#7A5C46 !important;
+    -webkit-text-fill-color:#7A5C46 !important;
+    opacity:1 !important;
+  }
+  body:not(.light) #ordersList .ord-item .oi-mid b{
+    color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important;
+  }
+  body:not(.light) #ordersList .ord-item .oi-mid span{
+    color:#C9A48F !important; -webkit-text-fill-color:#C9A48F !important;
+  }
+
 </style>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#8A1338">
@@ -20066,8 +20108,11 @@ window.glStage = window.glStage || function(){};
   <div class="top">
     <button class="backbtn" id="backBtn" type="button" aria-label="Back" style="display:none">←</button>
     <div class="brandwrap">
-      <p class="brand">DM <i>·</i> ENTERPRISES</p>
-      <p class="brandsub">SS Dry Fruits &amp; Spices · Peenya</p>
+      <img class="brandlogo" src="logo-mark.png" alt="DM ENTERPRISES" width="30" height="30">
+      <span class="brandtext">
+        <p class="brand">DM <i>·</i> ENTERPRISES</p>
+        <p class="brandsub">SS Dry Fruits &amp; Spices · Peenya</p>
+      </span>
     </div>
     <button class="menubtn kebabnav" id="menuBtn" type="button" aria-label="Menu">
       <i></i><i></i><i></i>
@@ -20795,7 +20840,7 @@ window.glStage = window.glStage || function(){};
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v737.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v739.0</footer>
 </div>
 
 <div id="login">
@@ -25575,6 +25620,9 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       lng: (typeof PROF !== "undefined") ? PROF.lng : null,
       addr: (typeof PROF !== "undefined") ? PROF.addr : ""
     };
+    try {
+      o.lines = bill.map(function(l){ return { name:l.name, w:l.w, rate:l.rate, qty:l.qty, note:l.note || "" }; });
+    } catch(e){ o.lines = []; }
     var a = readOrders(); a.unshift(o); writeOrders(a);
     renderOrders();
     return o;
@@ -25602,9 +25650,33 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
         '<span class="oi-segs">' + segs + '</span>' +
         '<span class="oi-state">' + trackText(stage) + '</span></span>' +
         '<span class="oi-amt">' + money(o.total) + '</span>' +
+        ((o.lines && o.lines.length) ? '<button class="oi-again" type="button" data-again="' + o.id + '">Reorder</button>' : '') +
         (o.lat ? '<button class="oi-loc" type="button" data-lat="' + o.lat + '" data-lng="' + o.lng + '" aria-label="Send location"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button>' : '') +
         '</div>';
     }).join("");
+    box.querySelectorAll("[data-again]").forEach(function(b){
+      b.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        var id = b.getAttribute("data-again");
+        var ord = readOrders().filter(function(x){ return x.id === id; })[0];
+        if (!ord || !ord.lines || !ord.lines.length){
+          if (typeof window.toast === "function") window.toast("This order has no saved items");
+          return;
+        }
+        try {
+          bill.length = 0;
+          ord.lines.forEach(function(l){
+            bill.push({ name:l.name, w:l.w, rate:l.rate, qty:l.qty, note:l.note || "" });
+          });
+          save();
+          if (typeof renderBill === "function") renderBill();
+          if (typeof updateBasket === "function") updateBasket();
+          if (typeof showPage === "function") showPage("cart");
+          if (typeof window.toast === "function") window.toast(ord.lines.length + " items back in your cart");
+          if (typeof window.ssSound === "function") { try { window.ssSound("add"); } catch(e){} }
+        } catch(e){}
+      });
+    });
     box.querySelectorAll("[data-lat]").forEach(function(b){
       b.addEventListener("click", function(){
         var lat = b.dataset.lat, lng = b.dataset.lng;
@@ -30098,7 +30170,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     });
     var foot = document.createElement("div");
     foot.className = "lic-foot";
-    foot.innerHTML = "DM ENTERPRISES · Proprietary Software<br>Build v737.0 · © 2026 All rights reserved";
+    foot.innerHTML = "DM ENTERPRISES · Proprietary Software<br>Build v739.0 · © 2026 All rights reserved";
     body.appendChild(foot);
   }
 
