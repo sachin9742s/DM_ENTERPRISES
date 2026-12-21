@@ -20054,6 +20054,118 @@
   body:not(.light) #ordersList .ord-item .oi-mid b{color:#FFF4E6 !important; -webkit-text-fill-color:#FFF4E6 !important}
   body:not(.light) #ordersList .ord-item .oi-mid span{color:#C9A48F !important; -webkit-text-fill-color:#C9A48F !important}
 
+
+/* ============================================================
+   SMOKED OPTICAL GLASS — component layer
+   liquid tabs · liquid rating · reaction dock · split confirm
+   ============================================================ */
+.lgx-glass{
+  position:relative; border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),
+             inset 0 -1px 0 rgba(0,0,0,.28),
+             0 10px 26px rgba(0,0,0,.28);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+}
+body.light .lgx-glass{
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.62));
+  border-color:rgba(20,10,6,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 8px 22px rgba(90,60,40,.14);
+}
+
+/* ---- liquid tabs (items categories) ---- */
+#grid ~ * .ip-cat, .ip-cat{
+  border-radius:999px !important;
+  border:1px solid rgba(255,255,255,.13) !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 4px 12px rgba(0,0,0,.18) !important;
+  transition:transform .22s cubic-bezier(.22,1,.36,1), background .22s ease !important;
+}
+.ip-cat.on{
+  background:linear-gradient(180deg,#8A1338,#5E0C25) !important;
+  border-color:rgba(255,255,255,.26) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 8px 20px rgba(138,19,56,.42) !important;
+  transform:translateY(-1px);
+}
+
+/* ---- liquid rating ---- */
+.lgx-rate{
+  display:flex; align-items:center; gap:10px;
+  padding:11px 15px; margin:12px 0 4px;
+  border-radius:999px;
+}
+.lgx-rate .lgx-stars{display:flex; gap:5px}
+.lgx-rate .lgx-star{
+  width:22px; height:22px; border:0; background:none; padding:0; cursor:pointer;
+  color:rgba(255,255,255,.30); transition:transform .18s cubic-bezier(.22,1,.36,1), color .18s ease;
+}
+.lgx-rate .lgx-star svg{width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round}
+.lgx-rate .lgx-star.on svg{fill:#F0C070; stroke:#F0C070}
+.lgx-rate .lgx-star.on{color:#F0C070; filter:drop-shadow(0 2px 6px rgba(240,192,112,.5))}
+.lgx-rate .lgx-star:active{transform:scale(1.22)}
+.lgx-rate .lgx-val{
+  font-size:11px; font-weight:800; letter-spacing:.06em;
+  color:rgba(255,255,255,.72); margin-left:auto;
+}
+body.light .lgx-rate .lgx-star{color:rgba(90,60,40,.42)}
+body.light .lgx-rate .lgx-val{color:#7A5C46}
+
+/* ---- reaction dock ---- */
+.lgx-dock{
+  display:flex; align-items:center; gap:9px;
+  padding:10px 12px; margin:10px 0 14px; border-radius:999px;
+}
+.lgx-dock .lgx-orb{
+  width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.14);
+  background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.18),rgba(255,255,255,.04));
+  display:grid; place-items:center; cursor:pointer; padding:0;
+  transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease;
+}
+.lgx-dock .lgx-orb svg{width:19px; height:19px; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.lgx-dock .lgx-orb[data-k="love"] svg{stroke:#FF7BA8}
+.lgx-dock .lgx-orb[data-k="fire"] svg{stroke:#FF9B4A}
+.lgx-dock .lgx-orb[data-k="bolt"] svg{stroke:#FFD75E}
+.lgx-dock .lgx-orb[data-k="magic"] svg{stroke:#C08BFF}
+.lgx-dock .lgx-orb[data-k="star"] svg{stroke:#5EC8FF}
+.lgx-dock .lgx-orb.hit{
+  transform:scale(1.16);
+  box-shadow:0 0 0 2px rgba(255,255,255,.22), 0 8px 20px rgba(0,0,0,.3);
+}
+.lgx-dock .lgx-count{
+  margin-left:auto; display:flex; align-items:center; gap:6px;
+  padding:7px 14px; border-radius:999px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12);
+  font-size:12px; font-weight:800; color:#FF7BA8;
+}
+body.light .lgx-dock .lgx-count{background:rgba(138,19,56,.07); border-color:rgba(138,19,56,.14)}
+
+/* ---- split confirm ---- */
+.lgx-split{
+  display:flex; align-items:center; gap:10px; margin:14px 0 4px;
+}
+.lgx-split .lgx-half{
+  flex:1 1 0; min-height:54px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
+  display:grid; place-items:center; cursor:pointer; font:inherit;
+  font-size:12px; font-weight:800; letter-spacing:.10em; text-transform:uppercase;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  color:rgba(255,255,255,.82);
+  transition:transform .2s cubic-bezier(.22,1,.36,1), background .2s ease;
+}
+.lgx-split .lgx-half:active{transform:scale(.97)}
+.lgx-split .lgx-go{
+  background:linear-gradient(180deg,#1FA05A,#137A41);
+  border-color:rgba(255,255,255,.24); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 10px 24px rgba(31,160,90,.38);
+}
+.lgx-split .lgx-dot{
+  width:11px; height:11px; border-radius:50%; flex:0 0 auto;
+  background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.35));
+  box-shadow:0 0 0 3px rgba(255,255,255,.10);
+}
+body.light .lgx-split .lgx-half{background:linear-gradient(180deg,#fff,#F3EDE4); border-color:rgba(20,10,6,.10); color:#5A3B2A}
+
 </style>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#8A1338">
@@ -20819,7 +20931,7 @@ window.glStage = window.glStage || function(){};
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v740.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v741.0</footer>
 </div>
 
 <div id="login">
@@ -30150,7 +30262,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     });
     var foot = document.createElement("div");
     foot.className = "lic-foot";
-    foot.innerHTML = "DM ENTERPRISES · Proprietary Software<br>Build v740.0 · © 2026 All rights reserved";
+    foot.innerHTML = "DM ENTERPRISES · Proprietary Software<br>Build v741.0 · © 2026 All rights reserved";
     body.appendChild(foot);
   }
 
@@ -31837,5 +31949,147 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   setInterval(sync,2000);sync();
 })();
 </script>
+
+<script>
+/* ---------- smoked optical glass: rating, dock, split confirm ---------- */
+(function(){
+  var STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5-5.8-3.05L6.2 20.5l1.1-6.5-4.7-4.6 6.5-.95z"/></svg>';
+  var ICON = {
+    love:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg>',
+    fire:'<svg viewBox="0 0 24 24"><path d="M12 3s5 4 5 8a5 5 0 0 1-10 0c0-2 1-3 1-3s.5 2 2 2c0-3 2-7 2-7z"/></svg>',
+    bolt:'<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>',
+    magic:'<svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>',
+    star:'<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .8-4.4 4.3 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8z"/></svg>'
+  };
+  function ls(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:JSON.parse(v); }catch(e){ return d; } }
+  function ss(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+  /* --- rating + dock inside the item sheet --- */
+  function decorate(){
+    var box = document.getElementById('itemBox');
+    if (!box || !box.classList.contains('show')) return;
+    if (box.querySelector('.lgx-rate')) return;
+    var nameEl = document.getElementById('isName');
+    var name = nameEl ? (nameEl.textContent || '').trim() : '';
+    if (!name) return;
+
+    var host = box.querySelector('.iserves') || nameEl;
+    if (!host) return;
+
+    /* rating */
+    var rk = 'ss_rate_' + name;
+    var cur = ls(rk, 0);
+    var rate = document.createElement('div');
+    rate.className = 'lgx-rate lgx-glass';
+    var stars = '';
+    for (var i = 1; i <= 5; i++) stars += '<button class="lgx-star' + (i <= cur ? ' on' : '') + '" type="button" data-s="' + i + '" aria-label="' + i + ' star">' + STAR + '</button>';
+    rate.innerHTML = '<span class="lgx-stars">' + stars + '</span><span class="lgx-val">' + (cur ? cur.toFixed(1) : 'Rate this') + '</span>';
+    rate.querySelectorAll('.lgx-star').forEach(function(b){
+      b.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var v = parseInt(b.getAttribute('data-s'), 10);
+        ss(rk, v);
+        rate.querySelectorAll('.lgx-star').forEach(function(x, ix){ x.classList.toggle('on', ix < v); });
+        rate.querySelector('.lgx-val').textContent = v.toFixed(1);
+        if (window.ssSound) { try { window.ssSound('add'); } catch(e){} }
+      });
+    });
+
+    /* reaction dock */
+    var dk = 'ss_react_' + name;
+    var counts = ls(dk, {});
+    var total = 0; for (var k in counts) total += counts[k];
+    var dock = document.createElement('div');
+    dock.className = 'lgx-dock lgx-glass';
+    dock.innerHTML = Object.keys(ICON).map(function(k){
+      return '<button class="lgx-orb" type="button" data-k="' + k + '" aria-label="' + k + '">' + ICON[k] + '</button>';
+    }).join('') + '<span class="lgx-count">' + ICON.love + '<b>' + (total || 0) + '</b></span>';
+    dock.querySelectorAll('.lgx-orb').forEach(function(b){
+      b.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var k = b.getAttribute('data-k');
+        counts[k] = (counts[k] || 0) + 1;
+        ss(dk, counts);
+        var t = 0; for (var kk in counts) t += counts[kk];
+        dock.querySelector('.lgx-count b').textContent = t;
+        b.classList.add('hit');
+        setTimeout(function(){ b.classList.remove('hit'); }, 220);
+        if (window.ssSound) { try { window.ssSound('add'); } catch(e){} }
+      });
+    });
+
+    host.parentNode.insertBefore(rate, host.nextSibling);
+    rate.parentNode.insertBefore(dock, rate.nextSibling);
+  }
+
+  /* --- split confirm on the cart --- */
+  function splitConfirm(){
+    var btn = document.getElementById('ordBtn');
+    if (!btn || btn.dataset.lgxSplit === '1') return;
+    if (!btn.parentNode) return;
+    btn.dataset.lgxSplit = '1';
+
+    var wrap = document.createElement('div');
+    wrap.className = 'lgx-split';
+    wrap.id = 'lgxSplit';
+
+    var cancel = document.createElement('button');
+    cancel.type = 'button'; cancel.className = 'lgx-half';
+    cancel.textContent = 'Cancel';
+
+    var dot = document.createElement('span');
+    dot.className = 'lgx-dot';
+
+    btn.classList.add('lgx-half', 'lgx-go');
+    var lbl = btn.querySelector('.gl-lbl');
+    if (lbl) lbl.textContent = 'Confirm';
+
+    btn.parentNode.insertBefore(wrap, btn);
+    wrap.appendChild(cancel);
+    wrap.appendChild(dot);
+    wrap.appendChild(btn);   /* moving keeps its listeners */
+
+    cancel.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (typeof showPage === 'function') showPage('items');
+    });
+  }
+
+  /* --- verified capsule after a successful OTP --- */
+  function verified(){
+    var login = document.getElementById('login');
+    if (!login) return;
+    var done = login.querySelector('.lgx-verified');
+    if (done) return;
+    var cap = document.createElement('div');
+    cap.className = 'lgx-verified lgx-glass';
+    cap.style.cssText = 'position:fixed;left:50%;bottom:86px;transform:translateX(-50%) scale(.9);opacity:0;' +
+      'display:flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;z-index:9999;' +
+      'background:linear-gradient(180deg,#1FA05A,#137A41);border:1px solid rgba(255,255,255,.24);' +
+      'color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1)';
+    cap.innerHTML = '<svg viewBox="0 0 24 24" style="width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Verified';
+    login.appendChild(cap);
+    requestAnimationFrame(function(){ cap.style.opacity='1'; cap.style.transform='translateX(-50%) scale(1)'; });
+    setTimeout(function(){ cap.style.opacity='0'; cap.style.transform='translateX(-50%) scale(.94)'; }, 2200);
+    setTimeout(function(){ cap.remove(); }, 2700);
+  }
+  window.ssLgVerified = verified;
+
+  /* --- observers --- */
+  var box = document.getElementById('itemBox');
+  if (box && window.MutationObserver){
+    new MutationObserver(function(){ if (box.classList.contains('show')) setTimeout(decorate, 60); })
+      .observe(box, { attributes:true, attributeFilter:['class'] });
+  }
+  var tries = 0;
+  var t = setInterval(function(){
+    splitConfirm();
+    if (document.body.getAttribute('data-pg') === 'cart') splitConfirm();
+    if (++tries > 40) clearInterval(t);
+  }, 500);
+  document.addEventListener('click', function(){ setTimeout(splitConfirm, 80); }, true);
+})();
+</script>
+
 </body>
 </html>
