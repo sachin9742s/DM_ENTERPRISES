@@ -1,4 +1,4 @@
-const C = 'dm-ent-v739';
+const C = 'dm-ent-v740';
 const SHELL = ['./', './index.html', './offline.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
