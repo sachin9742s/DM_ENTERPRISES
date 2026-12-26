@@ -20524,6 +20524,89 @@ body.light .v60-seg-lbl{color:#9A8270 !important; -webkit-text-fill-color:#9A827
   /* Shop view floating button removed */
   #svBtn{display:none !important; visibility:hidden !important; pointer-events:none !important}
 
+
+/* ============================================================
+   DESIGN STUDY patterns (@bee_ui.ux reference)
+   swipe-to-add · ticket+barcode · curved CTA · 2x2 cats · display type
+   ============================================================ */
+
+/* --- display headings (Sneaker / NFT) --- */
+.dash-hi, .cats-head h2, .story h2, .boxSec h2, .wallSec h2{
+  font-family:"Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+  letter-spacing:-.01em;
+}
+.cats-head h2{
+  font-size:22px !important; font-weight:900 !important;
+  letter-spacing:-.02em !important; line-height:.95 !important;
+  text-transform:uppercase;
+}
+
+/* --- 2x2 category cards (Smart Home) --- */
+.cats-row#catsRow{
+  display:grid !important; grid-template-columns:1fr 1fr !important; gap:10px !important;
+}
+.cats-row#catsRow .cat-card{
+  border-radius:20px !important; padding:14px 12px !important;
+  background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.03)) !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 10px 22px rgba(0,0,0,.22) !important;
+  min-height:96px;
+}
+body.light .cats-row#catsRow .cat-card{
+  background:linear-gradient(165deg,#FFFFFF,#F7F1E8) !important;
+  border-color:rgba(120,90,60,.10) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 8px 20px rgba(120,90,60,.12) !important;
+}
+
+/* --- curved CTA cut-out (Capsule Homes) --- */
+#ordBtn, .addbtn, #isAdd{
+  position:relative; overflow:hidden;
+}
+#ordBtn::after{
+  content:""; position:absolute; right:-2px; top:-2px; bottom:-2px; width:34px;
+  background:radial-gradient(circle at 100% 50%, transparent 56%, rgba(0,0,0,.16) 57%, transparent 62%);
+  pointer-events:none;
+}
+
+/* --- swipe to add to cart (Sneaker) --- */
+.pcard{position:relative; will-change:transform}
+.pcard .swipe-hint{
+  position:absolute; inset:0 auto 0 0; width:74px; display:grid; place-items:center;
+  background:linear-gradient(90deg,#1FA05A,rgba(31,160,90,0));
+  border-radius:inherit; pointer-events:none; opacity:0;
+  transition:opacity .18s ease;
+  z-index:1;
+}
+.pcard .swipe-hint svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pcard.swiping .swipe-hint{opacity:1}
+.pcard.swipe-go{animation:swGo .42s cubic-bezier(.34,1.56,.64,1)}
+@keyframes swGo{0%{transform:translateX(0)}45%{transform:translateX(52px)}100%{transform:translateX(0)}}
+
+/* --- ticket + barcode (NFT Marketplace) --- */
+.v60-ticket{
+  position:relative; margin:14px 0 6px; padding:16px 16px 14px;
+  border-radius:18px 18px 0 0;
+  background:linear-gradient(165deg,#FFFDF9,#F4EDE3);
+  border:1px solid rgba(120,90,60,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 10px 26px rgba(120,90,60,.16);
+  -webkit-mask-image:radial-gradient(circle at 0 100%, transparent 9px, #000 10px), radial-gradient(circle at 100% 100%, transparent 9px, #000 10px);
+  mask-image:radial-gradient(circle at 0 100%, transparent 9px, #000 10px), radial-gradient(circle at 100% 100%, transparent 9px, #000 10px);
+  -webkit-mask-composite:source-in; mask-composite:intersect;
+}
+.v60-ticket .tk-row{display:flex; justify-content:space-between; align-items:center; gap:10px}
+.v60-ticket .tk-lbl{font-size:9px; letter-spacing:.14em; font-weight:800; color:#9A8270; text-transform:uppercase}
+.v60-ticket .tk-id{font-size:13px; font-weight:900; color:#241108; letter-spacing:.02em}
+.v60-ticket .tk-total{font-size:22px; font-weight:900; color:#8A1338; letter-spacing:-.02em}
+.v60-ticket .tk-dash{margin:12px 0 10px; border-top:1px dashed rgba(120,90,60,.28)}
+.v60-ticket .tk-bars{
+  display:flex; align-items:flex-end; gap:2px; height:44px; justify-content:center;
+}
+.v60-ticket .tk-bars i{display:block; background:#241108; border-radius:1px}
+.v60-ticket .tk-code{
+  text-align:center; margin-top:8px; font-size:9.5px; letter-spacing:.28em;
+  font-weight:800; color:#7A5C46;
+}
+
 </style>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#8A1338">
@@ -21289,7 +21372,7 @@ window.glStage = window.glStage || function(){};
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v752.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v754.0</footer>
 </div>
 
 <div id="login">
@@ -30620,7 +30703,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     });
     var foot = document.createElement("div");
     foot.className = "lic-foot";
-    foot.innerHTML = "DM ENTERPRISES · Proprietary Software<br>Build v752.0 · © 2026 All rights reserved";
+    foot.innerHTML = "DM ENTERPRISES · Proprietary Software<br>Build v754.0 · © 2026 All rights reserved";
     body.appendChild(foot);
   }
 
@@ -32780,6 +32863,79 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   document.addEventListener('change', function(){ setTimeout(paint,0); }, true);
   document.addEventListener('click', function(){ setTimeout(paint,120); }, true);
   paint();
+})();
+</script>
+
+
+<script>
+/* ---------- design study: swipe-to-add + ticket on the order sheet ---------- */
+(function(){
+  /* swipe a product card to the right → add to cart */
+  function wireSwipe(){
+    document.querySelectorAll('.pcard').forEach(function(card){
+      if(card.__sw) return;
+      card.__sw=1;
+      var hint=document.createElement('span');
+      hint.className='swipe-hint';
+      hint.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>';
+      card.appendChild(hint);
+      var sx=0, dx=0, active=false;
+      function down(e){ active=true; sx=(e.touches?e.touches[0].clientX:e.clientX); dx=0; card.classList.add('swiping'); }
+      function move(e){
+        if(!active) return;
+        var x=(e.touches?e.touches[0].clientX:e.clientX);
+        dx=x-sx;
+        if(dx>0) card.style.transform='translateX('+Math.min(dx,70)+'px)';
+      }
+      function up(){
+        if(!active) return; active=false;
+        card.classList.remove('swiping');
+        card.style.transform='';
+        if(dx>56){
+          var btn=card.querySelector('.addbtn');
+          if(btn){ btn.click(); card.classList.add('swipe-go'); setTimeout(function(){ card.classList.remove('swipe-go'); },460); }
+        }
+        dx=0;
+      }
+      card.addEventListener('touchstart',down,{passive:true});
+      card.addEventListener('touchmove',move,{passive:true});
+      card.addEventListener('touchend',up,{passive:true});
+      card.addEventListener('mousedown',down);
+      card.addEventListener('mousemove',move);
+      card.addEventListener('mouseup',up);
+      card.addEventListener('mouseleave',up);
+    });
+  }
+
+  /* ticket + barcode inside the order-placed sheet */
+  function ticket(){
+    var rows=document.getElementById('stRows');
+    if(!rows) return;
+    var host=rows.parentNode;
+    if(host && host.querySelector('.v60-ticket')) return;
+    var tot=0, n=0;
+    try{ var b=JSON.parse(localStorage.getItem('dm_bill')||'[]'); n=b.length; b.forEach(function(l){ tot+=l.rate*l.qty; }); }catch(e){}
+    if(!n) return;
+    var t=document.createElement('div');
+    t.className='v60-ticket';
+    var code='DM'+String(Date.now()).slice(-6);
+    var bars='';
+    for(var i=0;i<44;i++){
+      var w=1+Math.round(Math.random()*2);
+      var hgt=16+Math.round(Math.random()*26);
+      bars+='<i style="width:'+w+'px;height:'+hgt+'px"></i>';
+    }
+    t.innerHTML='<div class="tk-row"><div><div class="tk-lbl">Order</div><div class="tk-id">'+code+'</div></div>'+
+      '<div style="text-align:right"><div class="tk-lbl">Total</div><div class="tk-total">₹'+(Math.round(tot*100)/100)+'</div></div></div>'+
+      '<div class="tk-dash"></div>'+
+      '<div class="tk-bars">'+bars+'</div>'+
+      '<div class="tk-code">'+code+'</div>';
+    rows.parentNode.insertBefore(t, rows);
+  }
+
+  var n=0, t=setInterval(function(){ wireSwipe(); ticket(); if(++n>40) clearInterval(t); }, 500);
+  document.addEventListener('click', function(){ setTimeout(function(){ wireSwipe(); ticket(); }, 200); }, true);
+  wireSwipe();
 })();
 </script>
 
