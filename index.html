@@ -20705,6 +20705,134 @@ body.light .chips-row .chip, body.light .ip-chips .chip{
   .lgx-split .lgx-go .co-amt::after{width:5px !important; height:5px !important}
   .lgx-split .lgx-half:not(.lgx-go){flex:0 0 27% !important; font-size:10.5px !important}
 
+
+/* ============================================================
+   STUDY THEME — Sneaker / Pottery / Smart Home look
+   black #0D0D0D · lime #A6FF5C · white text · pill shapes
+   ============================================================ */
+body, body.light{
+  background:#0D0D0D !important;
+  color:#FFFFFF !important;
+}
+body.light .shell, body .shell{background:transparent !important}
+
+/* page surfaces */
+body.light .card, body.light .sheet, body.light .dash-card, body.light .kpi,
+body .card, body .sheet{
+  background:#161616 !important;
+  border-color:#242424 !important;
+  color:#fff !important;
+}
+
+/* headings */
+body.light h1, body.light h2, body.light h3, body h1, body h2, body h3{
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+}
+.cats-head h2, .sectitle, .dash-hi{
+  text-transform:uppercase !important;
+  letter-spacing:-.02em !important;
+  font-weight:900 !important;
+}
+
+/* text */
+body.light p, body.light span, body.light b, body.light small, body p, body span, body b{
+  color:#EDEDED;
+}
+body.light .kpi-lbl, body .kpi-lbl{color:#8C8C8C !important; -webkit-text-fill-color:#8C8C8C !important}
+body.light .kpi-val, body .kpi-val{color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important}
+body.light .dash-sub, body .dash-sub{color:#8C8C8C !important; -webkit-text-fill-color:#8C8C8C !important}
+
+/* product cards */
+body.light .grid .pcard, body .grid .pcard{
+  background:#161616 !important;
+  border:1px solid #242424 !important;
+  border-radius:22px !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.55) !important;
+}
+body.light .pcard .pname, body .pcard .pname,
+body.light .pcard h3, body .pcard h3{color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important}
+
+/* category tabs — active lime */
+body.light .ip-cat, body .ip-cat{
+  background:#1A1A1A !important; color:#BFBFBF !important;
+  -webkit-text-fill-color:#BFBFBF !important;
+  border:1px solid #262626 !important;
+}
+body.light .ip-cat.on, body .ip-cat.on{
+  background:#A6FF5C !important; color:#0D0D0D !important;
+  -webkit-text-fill-color:#0D0D0D !important;
+  border-color:#A6FF5C !important;
+  box-shadow:0 8px 20px rgba(166,255,92,.28) !important;
+}
+
+/* size chips */
+body.light .ip-size, body .ip-size, body.light .chip, body .chip{
+  background:#1A1A1A !important; color:#BFBFBF !important;
+  -webkit-text-fill-color:#BFBFBF !important;
+  border-color:#262626 !important;
+}
+
+/* primary CTA — lime */
+body.light .addbtn, body .addbtn{
+  background-image:linear-gradient(180deg,#B8FF7A,#A6FF5C) !important;
+  background-color:#A6FF5C !important;
+  color:#0D0D0D !important;
+  box-shadow:0 10px 22px rgba(166,255,92,.30) !important;
+}
+body.light .qstep, body .qstep{
+  background-image:linear-gradient(180deg,#B8FF7A,#A6FF5C) !important;
+  background-color:#A6FF5C !important;
+}
+body.light .qstep button, body .qstep button, body.light .qstep b, body .qstep b{
+  color:#0D0D0D !important; -webkit-text-fill-color:#0D0D0D !important;
+}
+
+/* cart rows */
+body.light #bill .billrow, body #bill .billrow{
+  background:#161616 !important; border-color:#242424 !important;
+}
+body.light #bill .billrow .nm, body #bill .billrow .nm{color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important}
+body.light #bill .billrow .meta, body #bill .billrow .meta{color:#9A9A9A !important; -webkit-text-fill-color:#9A9A9A !important}
+
+/* bottom nav */
+body.light .lnav, body .lnav{
+  background:#161616 !important; border-color:#242424 !important;
+}
+
+/* search bar */
+body.light .search, body .search, body.light .searchbar, body .searchbar{
+  background:#161616 !important; border-color:#242424 !important; color:#fff !important;
+}
+
+/* split confirm */
+body.light .lgx-split, body .lgx-split{
+  background:linear-gradient(180deg,#1C1C1C,#141414) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+body.light .lgx-split .lgx-half:not(.lgx-go), body .lgx-split .lgx-half:not(.lgx-go){
+  color:#BFBFBF !important; background:transparent !important;
+}
+body.light .lgx-split .lgx-go, body .lgx-split .lgx-go{
+  background:linear-gradient(180deg,#B8FF7A,#A6FF5C) !important;
+  color:#0D0D0D !important;
+  box-shadow:0 10px 22px rgba(166,255,92,.30) !important;
+}
+body.light .lgx-split .lgx-go .gl-lbl, body .lgx-split .lgx-go .gl-lbl{
+  color:#0D0D0D !important; -webkit-text-fill-color:#0D0D0D !important;
+}
+body.light .lgx-split .lgx-go .co-amt, body .lgx-split .lgx-go .co-amt{
+  background:rgba(0,0,0,.14) !important; color:#0D0D0D !important;
+  -webkit-text-fill-color:#0D0D0D !important; border-color:rgba(0,0,0,.18) !important;
+}
+
+/* silicone cart pill */
+body.light .sbcart, body .sbcart{
+  background:linear-gradient(180deg,#1E1E1E,#151515) !important;
+  border-color:#2A2A2A !important;
+}
+body.light .sbcart .sb-txt, body .sbcart .sb-txt{color:#FFFFFF !important}
+body.light .sbcart .sb-ic svg, body .sbcart .sb-ic svg{stroke:#A6FF5C !important}
+
 </style>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#8A1338">
@@ -21470,7 +21598,7 @@ window.glStage = window.glStage || function(){};
     <summary>Photo credits</summary>
     <p>7.5MM: Cardamom pods - Green BNC.jpg — Prathyush Thomas (GFDL 1.2)<br>7MM: Elettaria cardamomum Capsules and seeds.jpg — Didier Descouens (CC BY-SA 4.0)<br>8MM: Green Cardamom Pods.jpg — Misterneedlemouse (CC0)<br>AJWAN: Carom.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>ANJEER: Dried figs (2).jpg — Fumikas Sagisavas (CC0)<br>BADAM: Almonds - in shell, shell cracked open, shelled, blanched.jpg — Ivar Leidus (CC BY-SA 4.0)<br>BARLY: Barley grains 3 cropped.jpg — 국립국어원 (CC BY-SA 2.0 kr)<br>BIG MUSTARD: Senf-Variationen.jpg — Rainer Zenz (CC BY-SA 3.0)<br>BLACK ELACHI: Amomum subulatum MHNT.BOT.2021.17.28.jpg — Roger Culos (CC BY-SA 4.0)<br>BLACK GRAPES: BLACK RAISINS.jpg — Ranjithkumar Murugesan (CC0)<br>BLACK JEERA: Nigella Sativa Seed.jpg — No machine-readable author provided. TheGoblin~commonswiki a (CC BY-SA 3.0)<br>BLACK TILL: Harbison cheese (Jasper Hill) on Japanese rice-soy crackers with black sesame seeds - Massachusetts.jpg — Daderot (CC0)<br>CHIYA SEEDS: Chia Seeds with the word Chia spelled out.jpg — formulatehealth (CC BY 2.0)<br>DIAMOND SUGAR: Würfelzucker -- 2018 -- 3564.jpg — Dietmar Rabich (CC BY-SA 4.0)<br>FLEX SEEDS: Linum usitatissimum (seedpods).jpg — (Hans Hillewaert) (CC BY-SA 3.0)<br>GRAPES: Raisins and Sultanas (4849308352).jpg — bongo vongo (CC BY-SA 2.0)<br>JAAKAI: Nutmeg ready.jpg — Terrence Coombes (CC BY-SA 4.0)<br>JAAPATHRI: Macis-1.jpg — Rainer Z ... (CC BY-SA 3.0)<br>JEERA: Cuminum seeds.jpg — Retro Lenses (CC BY 4.0)<br>JH: Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore (CC BY 2.0)<br>KHASKHAS: Papaver somniferum 'Lilac Pompom' (poppy), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>LAVANGA: Bumbu dan Rempah - rempah.jpg — Galeri ega (CC BY-SA 4.0)<br>MAGAJ: Roasted watermelon seeds 2.jpg — Mx. Granger (CC0)<br>METHI: Fenugreek Seeds 01.jpg — சந்திரகலா (CC BY-SA 4.0)<br>MUSTARD: Black mustard.jpg — Gaurav Dhwaj Khadka (CC BY 4.0)<br>NYLON SABAKI: Dried sago pearls.jpg — Fumikas Sagisavas (CC0)<br>NYLON TILL: Sesame-Seeds.jpg — No machine-readable author provided. Ies assumed (based on c (Public domain)<br>PEPPER: Black Peppercorns.jpg — Xitop753 (CC BY-SA 4.0)<br>PUMKIN SEEDS: Cucurbita pepo seeds in mature fruit (in a Halloween pumpkin cultivar).jpg — Wyscan (CC BY 2.0)<br>SABAKI: Sago gs.jpg — Gausanchennai (CC BY-SA 4.0)<br>SABJA SEEDS: Ocimum tenuiflorum (holy basil, tulsi), seeds (SaatPilot).jpg — Steffen Bauer (www.saatpilot.de) (CC BY 4.0)<br>SALTED PISTA: Pistachio macro whitebackground NS.jpg — Muhammad Mahdi Karim edited by Noodle snacks (GFDL 1.2)<br>SHAH JEERA: Caraway Seed.jpg — OttawaAC (CC BY-SA 3.0)<br>SOAD: Sodium bicarbonate.jpg — Thavox (Public domain)<br>SOUMP: Fennel seed.jpg — Holly Cheng (CC BY-SA 3.0)<br>STAR FLOWER: Star anise (Illicium verum) fruits.jpg — THOR (CC BY 2.0)<br>SUNFLOWER SEEDS: Pipas de girasol peladas, 2021-01-05, DD 041-080 FS.jpg — Diego Delso (CC BY-SA 4.0)<br>TASTING POWDER: Monosodium glutamate crystals.jpg — Ragesoss (CC BY-SA 3.0)<br>W240: DFC 6137 Close-up of fresh cashew apples yellow fruits and shelled cashew kernels at a local market in Klet Kaeo Sattahip Chon Buri Thailand.jpg — PattayaPatrol (CC BY-SA 4.0)<br>W320: Bowl of Cashews and Almonds (48140118636).jpg — Wikimedia Commons contributors (CC BY 2.0)<br>WALNUT: Walnuts - whole and open with halved kernel.jpg — Ivar Leidus (CC BY-SA 4.0)<br>WHITE TILL: Sa white sesame seeds.jpg<br>YELLOW MUSTARD: Sa yellow mustard.jpg — Sanjay Acharya (CC BY-SA 3.0)<br>Photos from Wikimedia Commons, used under their stated licences. Items without a photo show an initials tile.</p>
   </details>
-  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v758.0</footer>
+  <footer>SS Dry Fruits &amp; Spices · Peenya · 74112 91014 · WhatsApp 79752 61497 · Build v764.0</footer>
 </div>
 
 <div id="login">
@@ -29311,8 +29439,8 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
       }
       var add = card.querySelector(".addbtn");
       if (add){
-        add.style.setProperty("background", L ? "#6A0D2A" : "#0E0E0E", "important");
-        add.style.setProperty("background-image", "none", "important");
+        add.style.setProperty("background", "#A6FF5C", "important");
+        add.style.setProperty("background-image", "linear-gradient(180deg,#B8FF7A,#A6FF5C)", "important");
         add.style.setProperty("border", "2px solid #0E0E0E", "important");
         add.style.setProperty("box-sizing", "border-box", "important");
         add.style.setProperty("border-radius", "99px", "important");
@@ -29324,11 +29452,11 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
         add.style.setProperty("align-items", "center", "important");
         add.style.setProperty("justify-content", "center", "important");
         add.style.setProperty("gap", "5px", "important");
-        add.style.setProperty("color", "#FFFFFF", "important");
-        add.style.setProperty("-webkit-text-fill-color", "#FFFFFF", "important");
+        add.style.setProperty("color", "#0D0D0D", "important");
+        add.style.setProperty("-webkit-text-fill-color", "#0D0D0D", "important");
         add.style.setProperty("box-shadow", "0 4px 12px -8px rgba(0,0,0,.5)", "important");
         var cart = add.querySelector(".ab-cart");
-        if (cart) cart.style.setProperty("stroke", "#FFFFFF", "important");
+        if (cart) cart.style.setProperty("stroke", "#0D0D0D", "important");
       }
     });
   }
@@ -30801,7 +30929,7 @@ if (!isLoggedIn()) setTimeout(openSetup, 500);
     });
     var foot = document.createElement("div");
     foot.className = "lic-foot";
-    foot.innerHTML = "DM ENTERPRISES · Proprietary Software<br>Build v758.0 · © 2026 All rights reserved";
+    foot.innerHTML = "DM ENTERPRISES · Proprietary Software<br>Build v764.0 · © 2026 All rights reserved";
     body.appendChild(foot);
   }
 
@@ -32405,6 +32533,30 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   /* the old basket bar — id selector beats every body[data-pg] .basketbar rule */
   #basketBar{display:none !important; visibility:hidden !important; pointer-events:none !important}
 
+  /* study theme — headings + tabs (higher specificity than the app rules) */
+  html body h1, html body h2, html body h3,
+  html body.light h1, html body.light h2, html body.light h3{
+    color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  }
+  html body .ip-cat, html body.light .ip-cat{
+    background-image:none !important; background-color:#1A1A1A !important;
+    color:#BFBFBF !important; -webkit-text-fill-color:#BFBFBF !important;
+    border-color:#262626 !important;
+  }
+  html body .ip-cat.on, html body.light .ip-cat.on{
+    background-image:linear-gradient(180deg,#B8FF7A,#A6FF5C) !important;
+    background-color:#A6FF5C !important;
+    color:#0D0D0D !important; -webkit-text-fill-color:#0D0D0D !important;
+    border-color:#A6FF5C !important;
+    box-shadow:0 8px 20px rgba(166,255,92,.28) !important;
+  }
+  html body .ip-size, html body .chip, html body .fchip,
+  html body.light .ip-size, html body.light .chip, html body.light .fchip{
+    background-image:none !important; background-color:#1A1A1A !important;
+    color:#BFBFBF !important; -webkit-text-fill-color:#BFBFBF !important;
+    border-color:#262626 !important;
+  }
+
 </style>
 <script>
 (function(){
@@ -32972,7 +33124,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   }
   var n=0, t=setInterval(function(){ paint(); if(++n>40) clearInterval(t); }, 400);
   document.addEventListener('change', function(){ setTimeout(paint,0); }, true);
-  document.addEventListener('click', function(){ setTimeout(paint,120); }, true);
+  document.addEventListener('click', function(){ setTimeout(function(){ paint(); theme(); },120); }, true);
   paint();
 })();
 </script>
@@ -33061,6 +33213,99 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   kill();
   var n=0, t=setInterval(function(){ kill(); if(++n>30) clearInterval(t); }, 400);
   document.addEventListener('click', function(){ setTimeout(kill,120); }, true);
+})();
+</script>
+
+
+<script>
+/* ---------- design study: force the colours inline (app style pass overrides CSS) ---------- */
+(function(){
+  var BURG_IMG='linear-gradient(160deg,#A81B47,#6A0D2A)';
+  function paint(){
+    var ARROW='url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23FFF4E6\' stroke-width=\'2.6\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M5 12h13\'/><path d=\'M13 6l6 6-6 6\'/></svg>")';
+    document.querySelectorAll('.addbtn').forEach(function(b){
+      b.style.setProperty('background-image', ARROW + ', ' + BURG_IMG,'important');
+      b.style.setProperty('background-repeat','no-repeat, no-repeat','important');
+      b.style.setProperty('background-position','right 15px center, center','important');
+      b.style.setProperty('background-size','14px 14px, cover','important');
+      b.style.setProperty('padding-right','34px','important');
+      b.style.setProperty('background-color','#8A1338','important');
+      b.style.setProperty('border-radius','999px','important');
+      b.style.setProperty('box-shadow','0 12px 26px -14px rgba(138,19,56,.85), inset 0 1px 0 rgba(255,255,255,.28)','important');
+    });
+    document.querySelectorAll('.qstep').forEach(function(q){
+      q.style.setProperty('background-image',BURG_IMG,'important');
+      q.style.setProperty('background-color','#8A1338','important');
+      q.style.setProperty('border-radius','999px','important');
+    });
+    document.querySelectorAll('.ip-cat.on').forEach(function(c){
+      c.style.setProperty('background-image',BURG_IMG,'important');
+      c.style.setProperty('background-color','#8A1338','important');
+      c.style.setProperty('color','#FFF4E6','important');
+      c.style.setProperty('-webkit-text-fill-color','#FFF4E6','important');
+    });
+    document.querySelectorAll('.ip-cat:not(.on)').forEach(function(c){
+      c.style.setProperty('background-image','linear-gradient(180deg,#FFFFFF,#F3EDE4)','important');
+      c.style.setProperty('background-color','#FFFFFF','important');
+      c.style.setProperty('color','#5A3B2A','important');
+      c.style.setProperty('-webkit-text-fill-color','#5A3B2A','important');
+    });
+    document.querySelectorAll('.pcard').forEach(function(c){
+      c.style.setProperty('border-radius','26px','important');
+    });
+  }
+  /* ---- study theme painter: app style pass overrides CSS, so force inline ---- */
+  var LIME='linear-gradient(180deg,#B8FF7A,#A6FF5C)';
+  function theme(){
+    document.querySelectorAll('.ip-cat').forEach(function(c){
+      if(c.classList.contains('on')){
+        c.style.setProperty('background-image',LIME,'important');
+        c.style.setProperty('background-color','#A6FF5C','important');
+        c.style.setProperty('color','#0D0D0D','important');
+        c.style.setProperty('-webkit-text-fill-color','#0D0D0D','important');
+        c.style.setProperty('border-color','#A6FF5C','important');
+      } else {
+        c.style.setProperty('background-image','none','important');
+        c.style.setProperty('background-color','#1A1A1A','important');
+        c.style.setProperty('color','#BFBFBF','important');
+        c.style.setProperty('-webkit-text-fill-color','#BFBFBF','important');
+        c.style.setProperty('border-color','#262626','important');
+      }
+    });
+    document.querySelectorAll('.ip-size,.chip,.fchip').forEach(function(c){
+      c.style.setProperty('background-image','none','important');
+      c.style.setProperty('background-color','#1A1A1A','important');
+      c.style.setProperty('color','#BFBFBF','important');
+      c.style.setProperty('-webkit-text-fill-color','#BFBFBF','important');
+      c.style.setProperty('border-color','#262626','important');
+    });
+    document.querySelectorAll('.addbtn').forEach(function(b){
+      b.style.setProperty('background-image','url("data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'%230D0D0D\\' stroke-width=\\'2.6\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'><path d=\\'M5 12h13\\'/><path d=\\'M13 6l6 6-6 6\\'/></svg>"), '+LIME,'important');
+      b.style.setProperty('background-repeat','no-repeat, no-repeat','important');
+      b.style.setProperty('background-position','right 15px center, center','important');
+      b.style.setProperty('background-size','14px 14px, cover','important');
+      b.style.setProperty('background-color','#A6FF5C','important');
+      b.style.setProperty('color','#0D0D0D','important');
+      b.style.setProperty('-webkit-text-fill-color','#0D0D0D','important');
+    });
+    document.querySelectorAll('.qstep').forEach(function(q){
+      q.style.setProperty('background-image',LIME,'important');
+      q.style.setProperty('background-color','#A6FF5C','important');
+    });
+    document.querySelectorAll('h1,h2,h3,.dash-hi,.sectitle').forEach(function(t){
+      t.style.setProperty('color','#FFFFFF','important');
+      t.style.setProperty('-webkit-text-fill-color','#FFFFFF','important');
+    });
+    var nav=document.querySelector('.lnav');
+    if(nav){ nav.style.setProperty('background','#161616','important'); nav.style.setProperty('border-color','#242424','important'); }
+  }
+
+  paint();
+  theme();
+  var n=0, t=setInterval(function(){ paint(); theme(); if(++n>60) clearInterval(t); }, 400);
+  document.addEventListener('click', function(){ setTimeout(paint,120); }, true);
+  document.addEventListener('input', function(){ setTimeout(paint,120); }, true);
+  window.ssDesignPaint = paint;
 })();
 </script>
 
